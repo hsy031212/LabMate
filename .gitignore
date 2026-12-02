@@ -22,6 +22,7 @@
 # Local model/data storage: allow only the directory README by default
 /models/*
 !/models/README.md
+!/models/*.py
 /data/*
 !/data/README.md
 **/datasets/

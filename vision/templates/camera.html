@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabMate · 실시간 카메라</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #10161d; color: #ecf4f9; font: 1rem system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 1280px); margin: 2rem auto; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+    #status { color: #a9e9d1; min-height: 1.5em; }
+    #status.error { color: #ffb4ac; }
+    section { border: 1px solid #384655; border-radius: .75rem; overflow: hidden; background: #06090c; }
+    .models { background: #1b2530; }
+    h2 { margin: 0; padding: .75rem; text-align: center; font-size: clamp(.875rem, 2vw, 1.125rem); }
+    img { display: block; width: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>LabMate 실시간 카메라</h1>
+    <p id="status" role="status">카메라 연결 중…</p>
+    <section aria-label="실시간 검출 결과">
+      <div class="models"><h2>{{ model_name }}</h2></div>
+      <img src="{{ url_for('stream') }}" alt="{{ model_name }} 카메라 검출 화면">
+    </section>
+  </main>
+  <script>
+    const status = document.querySelector('#status');
+    async function refreshStatus() {
+      try {
+        const response = await fetch('{{ url_for("camera_status") }}', {cache: 'no-store'});
+        const {message, error} = await response.json();
+        status.textContent = message;
+        status.classList.toggle('error', error);
+      } catch {
+        status.textContent = '서버 연결을 확인하세요.';
+        status.classList.add('error');
+      }
+      setTimeout(refreshStatus, 1000);
+    }
+    refreshStatus();
+  </script>
+</body>
+</html>
