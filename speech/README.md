@@ -84,7 +84,7 @@ arecord -L
 python -m speech --mic default --max-seconds 10 --model tiny --device cpu
 ```
 
-첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 모델은 `tiny` 또는 `base`, 장치는 `cpu` 또는 `cuda`를 선택합니다. 기본값은 `tiny`와 `cpu`입니다.
+첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 모델은 `tiny` 또는 `base`, 장치는 `cpu` 또는 `cuda`를 선택합니다. 빠른 실행 확인의 기본값은 `tiny`와 `cpu`입니다. 팀 통합 시에는 [실제 녹음 평가](evaluation.md#최종-모델-선정)에 따라 `--model base --device cpu`를 사용합니다.
 
 ```bash
 # 16 kHz 모노 PCM16 WAV를 한 개 또는 여러 개 전사
@@ -98,30 +98,39 @@ printf '13주차 실습 준비물 알려줘.\n' | python -m speech --text
 
 ## 4. 동일 녹음으로 tiny와 base 비교
 
-실제 마이크가 잡힌 Jetson에서 아래 순서의 문장을 각각 한 번 녹음합니다. 파일은 `tmp/`에만 보관합니다.
-
-1. 13주차 실습 준비물 알려줘.
-2. 아두이노 하나 빌릴게.
-3. 빌렸던 부품 반납할게.
-4. 서보모터는 내일 반납할게.
-5. 브레드보드 두 개 반납할게.
-6. 다시 확인해 줘.
+Jetson 옆에서 VS Code Remote SSH 터미널을 열고, `arecord -l`에 표시된 USB 장치를 `mic`에 넣습니다. 각 문장에서 첫 Enter를 누르고, 녹음 중 안내가 뜨면 문장을 읽은 뒤 두 번째 Enter를 누릅니다. 녹음은 `tmp/stt/01.wav`부터 `06.wav`에 저장됩니다. 명령을 다시 실행하면 이미 저장된 파일부터 건너뜁니다.
 
 ```bash
 mkdir -p tmp/stt
-for n in 01 02 03 04 05 06; do
-  python -m speech --record "tmp/stt/$n.wav" --mic default --max-seconds 10 || break
+mic=plughw:2,0
+sentences=(
+  '13주차 실습 준비물 알려줘.'
+  '아두이노 하나 빌릴게.'
+  '빌렸던 부품 반납할게.'
+  '서보모터는 내일 반납할게.'
+  '브레드보드 두 개 반납할게.'
+  '다시 확인해 줘.'
+)
+for i in "${!sentences[@]}"; do
+  printf -v n '%02d' "$((i+1))"
+  [[ -e "tmp/stt/$n.wav" ]] && continue
+  printf '\n[%s] %s\n' "$n" "${sentences[$i]}"
+  .venv/bin/python -m speech --record "tmp/stt/$n.wav" --mic "$mic" --max-seconds 10 || break
 done
+```
 
-# GPU 여유가 확인되면 같은 명령을 cuda로도 반복합니다.
+여섯 파일이 모두 저장됐으면 같은 순서로 두 모델에 입력합니다. Jetson에서 GPU와 시스템 메모리 여유를 확인한 뒤 `device=cuda`로도 반복할 수 있습니다.
+
+```bash
 device=cpu
 for model in tiny base; do
-  python -m speech --file tmp/stt/{01,02,03,04,05,06}.wav --model "$model" --device "$device" \
+  OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -m speech \
+    --file tmp/stt/{01,02,03,04,05,06}.wav --model "$model" --device "$device" \
     > "tmp/stt/$model-$device.txt" 2> "tmp/stt/$model-$device.log" || break
 done
 ```
 
-각 실행을 별도 프로세스로 비교하고, 같은 WAV의 실제 출력과 기준 문장을 대조합니다. 1번은 `13주차`와 준비물 조회 의도, 2번은 대여·아두이노·1개, 3번은 기존 대여품 반납, 4번은 서보모터·내일 반납, 5번은 브레드보드·2개·반납, 6번은 재확인 의도를 기록합니다. 모델 로딩과 각 문장의 전사 시간을 구분하세요. 최대 RSS는 프로세스 시작 이후의 누적 최고치이며 Jetson의 전체 GPU 메모리와는 별개의 측정값입니다. 시스템 메모리와 GPU 부하도 함께 비교할 때는 별도 터미널에서 `tegrastats --interval 500`을 실행합니다.
+판정 기준과 측정 결과는 [STT 평가 기록](evaluation.md)을 참고하세요.
 
 ## 5. Python 및 기존 질문 입력 경로
 
@@ -131,7 +140,7 @@ from pathlib import Path
 from speech.audio import Recorder, read_audio
 from speech.stt import WhisperSTT
 
-stt = WhisperSTT(model="tiny", device="cpu")  # 프로세스 수명 동안 재사용
+stt = WhisperSTT(model="base", device="cpu")  # 프로세스 수명 동안 재사용
 question: str = stt.transcribe(read_audio(Path("tmp/stt/01.wav")))
 
 recorder = Recorder(device="default", max_seconds=10)
@@ -142,6 +151,45 @@ recorder = Recorder(device="default", max_seconds=10)
 웹 마이크 버튼이 실행 중인 브라우저에서 오디오를 직접 녹음한다면, 브라우저 녹음 파일을 서버로 전달한 뒤 서버에서 포맷을 변환해 전사하는 흐름을 사용할 수 있습니다. Jetson에 연결된 마이크를 Arduino 물리 버튼으로 제어하는 경우에는 버튼 이벤트를 받아 `Recorder`의 시작·종료를 호출합니다. 두 경우 모두 전사는 질문 처리 전에 완료하고 같은 모델 인스턴스를 재사용합니다.
 
 생성한 문자열을 기존 질문 입력칸에 붙여 넣거나, 실행 중인 LabMate 웹 UI의 `POST /question`에 `{"question": question}` 형태로 전달할 수 있습니다. 기존 UI의 기본 주소는 `http://127.0.0.1:5002`이며 접수 시 `202`를 반환합니다. [기존 질문 처리 코드](../check_materials.py)
+
+## 6. Windows에서 Git bundle로 브랜치 push
+
+Jetson STT worktree에서 브랜치의 커밋 이력을 bundle로 내보낼 수 있습니다. 최신 커밋까지 검증한 뒤 Windows에 복사합니다. [Git bundle 문서](https://git-scm.com/docs/git-bundle)
+
+```bash
+mkdir -p artifacts
+git bundle create artifacts/labmate-speech-korean-stt.bundle refs/heads/feature/speech-korean-stt
+git bundle verify artifacts/labmate-speech-korean-stt.bundle
+sha256sum artifacts/labmate-speech-korean-stt.bundle
+```
+
+Windows PowerShell에서 `$jetson`에 VS Code에서 쓰는 SSH 호스트 별칭을, `$worktree`에 Jetson worktree 루트 경로를 입력합니다. `$repo`에는 노트북의 LabMate clone 경로를 입력합니다. clone이 없으면 노트북에서 `git clone https://github.com/hsy031212/LabMate.git`을 먼저 실행합니다. GitHub 인증은 노트북에서 진행합니다. [Windows OpenSSH 문서](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview)
+
+```powershell
+$jetson = 'SSH-호스트-별칭'
+$worktree = '/Jetson/의/LabMate-speech-korean-stt'
+$repo = 'C:\경로\LabMate'
+$bundle = Join-Path $env:USERPROFILE 'Downloads\labmate-speech-korean-stt.bundle'
+$branch = 'refs/heads/feature/speech-korean-stt'
+$imported = 'refs/remotes/jetson-bundle/feature/speech-korean-stt'
+
+scp "${jetson}:${worktree}/artifacts/labmate-speech-korean-stt.bundle" $bundle
+if ($LASTEXITCODE -ne 0) { throw 'Bundle 복사 실패' }
+Get-FileHash $bundle -Algorithm SHA256
+Set-Location $repo -ErrorAction Stop
+git remote get-url origin
+git bundle verify $bundle
+if ($LASTEXITCODE -ne 0) { throw 'Bundle 검증 실패' }
+git fetch $bundle "${branch}:${imported}"
+if ($LASTEXITCODE -ne 0) { throw 'Bundle 가져오기 실패' }
+git log -4 --format='%h %an <%ae> %s' $imported
+```
+
+복사한 파일의 SHA-256이 Jetson의 출력과 일치하고 `origin`이 팀 LabMate 리포지터리를 가리키면 `feature/speech-korean-stt`를 push합니다. 커밋 ID와 작성자 정보는 bundle에 보존됩니다. 노트북에 같은 로컬 브랜치가 없다면 `git branch feature/speech-korean-stt $imported`로 만들 수 있습니다.
+
+```powershell
+git push origin "${imported}:${branch}"
+```
 
 ## 검증 및 AI 활용 기록
 
@@ -158,11 +206,4 @@ for model in tiny base; do
 done
 ```
 
-두 모델 모두 11.731초 WAV에서 `디저트 카페 리뷰가 엄청 좋아서 주문해보려 하는데요.`로 시작하는 전사를 출력했습니다. 뒷부분의 표기는 서로 달랐습니다. 네트워크가 제한된 환경에서 실행했고 아래 수치는 모델당 한 번의 관측입니다.
-
-| 모델·장치 | 모델 로딩 | 전사 | 최대 RSS |
-| --- | ---: | ---: | ---: |
-| tiny · CPU | 0.743초 | 4.064초 | 662.9 MiB |
-| base · CPU | 1.252초 | 7.355초 | 825.9 MiB |
-
-USB 마이크는 `plughw:2,0`에서 감지됐습니다. 사용자가 직접 읽은 과제 6문장의 실측과 의미·부품명·수량·주차 정확도 평가는 남아 있습니다. 기존 LLM이 실행 중이고 가용 메모리가 줄어든 상태라 CUDA 전사는 보류했습니다. 현재 `tiny`는 빠른 실행 확인용 기본 모델입니다. 과제에 사용할 모델은 4절의 비교 결과를 기준으로 결정합니다. 새 Jetson에서 시스템 패키지 및 Jetson 전용 휠을 처음부터 설치하는 과정과 선택 기능인 `ffmpeg` 변환은 별도 검증이 필요합니다.
+공개 파일과 과제 문장의 실측은 [STT 평가 기록](evaluation.md)에 기록합니다. 새 Jetson에서 시스템 패키지 및 전용 휠을 처음부터 설치하는 과정과 선택 기능인 `ffmpeg` 변환은 별도 검증이 필요합니다.
