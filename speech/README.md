@@ -4,6 +4,10 @@ Jetson에서 Enter로 녹음을 시작·종료하고 OpenAI Whisper로 한국어
 
 ## 1. 저장소와 Python 환경 준비
 
+별도 worktree의 가상환경은 STT 개발과 검증에 사용합니다. 팀 통합 시에는 LabMate의 기존 `.venv` 하나에 LLM·RAG 클라이언트, YOLO, Whisper의 Python 의존성을 설치합니다. LLM 서버의 Docker 실행 방식은 [agent/README.md](../agent/README.md)를 따릅니다.
+
+### 새 Jetson 또는 개발용 checkout
+
 ```bash
 git clone --branch feature/speech-korean-stt https://github.com/hsy031212/LabMate.git
 cd LabMate
@@ -30,6 +34,26 @@ python -c 'import torch, torchvision, numpy; print(torch.__version__, torchvisio
 ```
 
 위 환경 확인의 기대값은 각각 `2.8.0 0.23.0 1.26.4 12.6 True`입니다. 장치 접근이 제한된 터미널에서 `False`가 나오면 GPU 장치가 노출된 Jetson 터미널에서 다시 확인하거나 `--device cpu`로 실행합니다.
+
+### 팀 통합 시 기존 LabMate `.venv` 사용
+
+STT 변경이 통합된 LabMate 저장소 루트에서 기존 `.venv`를 활성화합니다. 설치 전에 위의 PyTorch·torchvision·NumPy·CUDA 버전과 `pip check` 결과를 확인합니다.
+
+```bash
+source .venv/bin/activate
+python -c 'import torch, torchvision, numpy; print(torch.__version__, torchvision.__version__, numpy.__version__, torch.version.cuda, torch.cuda.is_available())'
+python -m pip check
+```
+
+기존 Jetson 빌드가 위 버전과 일치하면 루트 `requirements.txt`를 설치합니다. 이 명령은 버전 조건을 충족하는 패키지를 재사용하며, 새 의존성에 필요한 경우에만 추가 설치나 버전 조정을 수행합니다. 예를 들어 `tiktoken`은 `requests>=2.26.0`이 필요합니다.
+
+```bash
+python -m pip install --upgrade-strategy only-if-needed -r requirements.txt
+python -m pip check
+python -c 'import cv2, flask, pypdf, rank_bm25, ultralytics, whisper; print("LabMate imports OK")'
+```
+
+통합 환경의 `models/whisper/`에는 2절의 가중치를 준비하고 3절의 파일 전사 명령으로 확인합니다. 루트 `requirements.txt` 전체의 설치와 임포트는 개발용 격리 환경에서 검증했습니다. 공용 `.venv`에서의 설치와 서비스 동시 실행은 팀 통합 시 검증합니다.
 
 ## 2. Whisper 가중치 준비
 
