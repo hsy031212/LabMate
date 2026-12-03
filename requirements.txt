@@ -13,6 +13,7 @@ pypdf>=5,<7
 rank-bm25==0.2.2
 
 # Korean Whisper STT. numba/llvmlite retain NumPy 1.26 and Python 3.10 support.
+# Speech component-name normalization uses Python's standard library; no extra package is needed.
 openai-whisper==20250625
 numba==0.61.2
 llvmlite==0.44.0
