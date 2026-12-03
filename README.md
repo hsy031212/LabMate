@@ -7,6 +7,8 @@ Python 의존성은 루트의 `requirements.txt` 한 파일에서 관리합니�
 수업 PDF 기반 Qwen RAG 실행·설치 순서는 [agent/README.md](agent/README.md)를 참고하세요.
 Python 진입점은 `agent/rag.py`, 전용 LLM 서버 스크립트는 `start_server.sh`입니다.
 
+한국어 마이크 입력과 Whisper STT 설치·실행은 [speech/README.md](speech/README.md)를 참고하세요.
+
 실습 장비의 대여·반납 및 검수를 보조하는 Jetson 온디바이스 AI 시스템.
 
 현재는 **3인 팀 공동 개발을 위한 초기 문서와 폴더만 준비한 상태**입니다. 실행 가능한 앱, 학습된 팀 모델, 실험 결과는 아직 없습니다. 이번 구성은 사용자 요청과 「지능형 IoT 통신시스템 2026 기말 프로젝트 안내」를 기준으로 하며, 팀 회의 제안서는 사용자 지시에 따라 제외했습니다.
