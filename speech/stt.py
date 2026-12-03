@@ -15,7 +15,7 @@ MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "whisper"
 class WhisperSTT:
     """Load one checkpoint and return Korean text from each PCM recording."""
 
-    def __init__(self, model: str = "tiny", device: str = "cpu"):
+    def __init__(self, model: str = "base", device: str = "cpu"):
         if model not in MODELS or device not in DEVICES:
             raise ValueError("model은 tiny/base, device는 cpu/cuda 중 하나여야 합니다.")
         checkpoint = MODEL_DIR / f"{model}.pt"
@@ -42,8 +42,8 @@ class WhisperSTT:
             raise SpeechError(f"{model} 모델 로딩에 실패했습니다. {exc}") from exc
         self.load_seconds = perf_counter() - started
 
-    def transcribe(self, pcm: bytes) -> str:
-        """Transcribe mono 16 kHz PCM16LE bytes into a nonempty string."""
+    def transcribe(self, pcm: bytes, *, initial_prompt: str | None = None) -> str:
+        """Transcribe mono 16 kHz PCM16LE bytes, optionally with vocabulary context."""
         import numpy as np
 
         if not pcm or len(pcm) % SAMPLE_BYTES:
@@ -56,7 +56,7 @@ class WhisperSTT:
             with self._torch.inference_mode():
                 result = self._model.transcribe(
                     audio, language="ko", task="transcribe", fp16=self.device == "cuda",
-                    verbose=None, condition_on_previous_text=False,
+                    verbose=None, condition_on_previous_text=False, initial_prompt=initial_prompt,
                 )
             if self.device == "cuda":
                 self._torch.cuda.synchronize()

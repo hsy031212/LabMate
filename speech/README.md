@@ -81,20 +81,32 @@ WEIGHTS
 ```bash
 arecord -l
 arecord -L
-python -m speech --mic default --max-seconds 10 --model tiny --device cpu
+python -m speech --mic default --max-seconds 10 --model base --device cpu --confirm
 ```
 
-첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 모델은 `tiny` 또는 `base`, 장치는 `cpu` 또는 `cuda`를 선택합니다. 빠른 실행 확인의 기본값은 `tiny`와 `cpu`입니다. 팀 통합 시에는 [실제 녹음 평가](evaluation.md#최종-모델-선정)에 따라 `--model base --device cpu`를 사용합니다.
+첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 기본 모델과 장치는 `base`와 `cpu`입니다. `--confirm`을 지정하면 출력 전에 Enter로 확정하거나 문장을 직접 수정할 수 있습니다.
 
 ```bash
 # 16 kHz 모노 PCM16 WAV를 한 개 또는 여러 개 전사
-python -m speech --file ./tmp/question.wav --model base --device cuda
+python -m speech --file ./tmp/question.wav --model base --device cuda --confirm
 
 # 키보드 입력 경로 점검
 printf '13주차 실습 준비물 알려줘.\n' | python -m speech --text
 ```
 
 키보드 명령의 표준 출력은 `13주차 실습 준비물 알려줘.`입니다. 음성 모드에서는 인식한 문장이 표준 출력에 나오고, 진행 메시지·모델 로딩 시간·파일별 음성 길이·전사 시간·프로세스 최대 RSS가 표준 오류에 표시됩니다. 여러 파일을 전달하면 모델을 한 번만 로드합니다. 빈 입력, 디지털 무음, 장치 오류, 전사 오류는 메시지와 종료 코드로 확인할 수 있습니다.
+
+### 실습 용어와 부품명 보정 사용
+
+```bash
+python -m speech --mic plughw:2,0 --confirm
+python -m speech --file tmp/stt/01.wav --json
+```
+
+- 기본으로 켜진 `--initial-prompt`는 Whisper에 검수 대상 장비명과 실습·대여·반납 관련 용어를 제공합니다. `--no-initial-prompt`로 비교용 원시 출력을 만듭니다. 예시 발화나 회차·수량 정답은 프롬프트에 넣지 않습니다.
+- 기본으로 켜진 `--normalize-components`는 `check_materials.py`의 비교 대상과 `models/README.md`의 검출 클래스에서 확인한 부품 별칭만 치환합니다. 예를 들어 `써보모터는`을 `서보모터는`으로 바꿉니다. `--no-normalize-components`로 보정을 끌 수 있습니다. 조사가 붙어도 부품명만 바꾸며, 주차·수량·대여·반납 표현은 입력 그대로 둡니다.
+- `--json`은 파일별 `raw_text`(Whisper 원문), `normalized_text`(부품명 보정), `text`(최종 출력), `confirmed`(사용자 확인), `transcribe_seconds`와 `normalization_seconds`를 출력합니다. 일반 출력에서는 원문과 보정 결과를 항상 표준 오류에 각각 표시하고, 표준 출력에는 최종 문자열이 나옵니다.
+- 용어 프롬프트도 Whisper의 전사 오류를 일으킬 수 있습니다. 주차·수량·명령 의도가 불분명한 경우 `--confirm`에서 원문과 보정문을 비교한 뒤 필요한 부분을 직접 수정합니다.
 
 ## 4. 동일 녹음으로 tiny와 base 비교
 
@@ -132,6 +144,30 @@ done
 
 판정 기준과 측정 결과는 [STT 평가 기록](evaluation.md)을 참고하세요.
 
+### 네 가지 비교 재현
+
+같은 파일 순서와 장치로 네 조건을 전사합니다. `raw_text`는 Whisper 원문이고 `normalized_text`는 그 출력의 부품명 보정 결과입니다. 새 녹음은 별도 경로에 저장한 뒤 `clips`만 바꿉니다.
+
+```bash
+(
+  set -e
+  clips=tmp/stt  # 새 녹음은 tmp/stt/holdout
+  device=cpu
+  out="$clips/ablation-$device"
+  mkdir -p "$out"
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+  files=("$clips"/{01,02,03,04,05,06}.wav)
+  nice -n 10 .venv/bin/python -m speech --file "${files[@]}" --model tiny --device "$device" \
+    --no-initial-prompt --no-normalize-components --json > "$out/tiny-baseline.jsonl"
+  nice -n 10 .venv/bin/python -m speech --file "${files[@]}" --model base --device "$device" \
+    --no-initial-prompt --no-normalize-components --json > "$out/base-baseline.jsonl"
+  nice -n 10 .venv/bin/python -m speech --file "${files[@]}" --model base --device "$device" \
+    --initial-prompt --no-normalize-components --json > "$out/base-prompt.jsonl"
+  nice -n 10 .venv/bin/python -m speech --file "${files[@]}" --model base --device "$device" \
+    --initial-prompt --normalize-components --json > "$out/base-prompt-normalized.jsonl"
+)
+```
+
 ## 5. Python 및 기존 질문 입력 경로
 
 ```python
@@ -139,9 +175,11 @@ from pathlib import Path
 
 from speech.audio import Recorder, read_audio
 from speech.stt import WhisperSTT
+from speech.vocabulary import LABMATE_PROMPT, normalize_components
 
 stt = WhisperSTT(model="base", device="cpu")  # 프로세스 수명 동안 재사용
-question: str = stt.transcribe(read_audio(Path("tmp/stt/01.wav")))
+raw_text = stt.transcribe(read_audio(Path("tmp/stt/01.wav")), initial_prompt=LABMATE_PROMPT)
+question = normalize_components(raw_text)
 
 recorder = Recorder(device="default", max_seconds=10)
 # 같은 제어 흐름에서 버튼 시작 이벤트에 recorder.start()를 호출합니다.
