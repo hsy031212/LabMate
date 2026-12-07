@@ -5,14 +5,16 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 case "${1:-}" in
   dev)
-    directory=tmp/stt/vocab-dev
+    directory=tmp/stt/lab-dev
     references=speech/vocab-dev.tsv
     prefix=d
+    count=15
     ;;
   final)
-    directory=tmp/stt/vocab-final
+    directory=tmp/stt/lab-final
     references="$directory/references.tsv"
     prefix=f
+    count=12
     ;;
   *)
     printf '사용법: bash speech/record_batch.sh {dev|final} [ALSA 장치]\n' >&2
@@ -29,29 +31,32 @@ if [[ ! -x .venv/bin/python ]]; then
   exit 1
 fi
 
-mic="${2:-plughw:2,0}"
-mkdir -p -- "$directory"
-{
-  read -r header
-  index=0
-  while IFS=$'\t' read -r file reference rest; do
-    ((index += 1))
-    printf -v expected '%s%02d.wav' "$prefix" "$index"
-    if [[ "$file" != "$expected" || -z "$reference" ]]; then
-      printf '기준 TSV의 파일명 또는 문장 오류. %s의 %d행\n' "$references" "$((index + 1))" >&2
-      exit 1
-    fi
-    target="$directory/$file"
-    if [[ -s "$target" ]]; then
-      printf '이미 녹음됨: %s\n' "$file"
-      continue
-    fi
-    printf '\n[%s] %s\n' "$file" "$reference"
-    .venv/bin/python -m speech --record "$target" --mic "$mic" --max-seconds 15 </dev/tty
-  done
-} < "$references"
-if [[ "$index" -ne 18 ]]; then
-  printf '기준 문장 18개가 필요합니다. 현재 %d개입니다.\n' "$index" >&2
+mapfile -t rows < "$references"
+if [[ "${rows[0]}" != $'file\treference\tintent\tparts\tdetails' || "${#rows[@]}" -ne $((count + 1)) ]]; then
+  printf '기준 TSV에 헤더와 문장 %d개가 필요합니다. %s\n' "$count" "$references" >&2
   exit 1
 fi
-printf '\n녹음 목록 처리 완료: %s (%d개)\n' "$directory" "$index"
+for ((index = 1; index <= count; index++)); do
+  IFS=$'\t' read -r file reference rest <<< "${rows[index]}"
+  printf -v expected '%s%02d.wav' "$prefix" "$index"
+  if [[ "$file" != "$expected" || -z "$reference" ]]; then
+    printf '기준 TSV의 파일명 또는 문장 오류. %s의 %d행\n' "$references" "$((index + 1))" >&2
+    exit 1
+  fi
+  files[index]="$file"
+  prompts[index]="$reference"
+done
+
+mic="${2:-plughw:2,0}"
+mkdir -p -- "$directory"
+for ((index = 1; index <= count; index++)); do
+  file="${files[index]}"
+  target="$directory/$file"
+  if [[ -s "$target" ]]; then
+    printf '이미 녹음됨: %s\n' "$file"
+    continue
+  fi
+  printf '\n[%s] %s\n' "$file" "${prompts[index]}"
+  .venv/bin/python -m speech --record "$target" --mic "$mic" --max-seconds 10
+done
+printf '\n녹음 목록 처리 완료: %s (%d개)\n' "$directory" "$count"
