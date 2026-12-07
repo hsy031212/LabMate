@@ -3,14 +3,13 @@
 LabMate 폴더에서 실행한 뒤 브라우저에서 [실시간 화면](http://127.0.0.1:5000)을 엽니다.
 
 ```bash
-cd "$HOME/LabMate"
 source .venv/bin/activate
 python vision/web_camera.py
 ```
 
 기본 모델은 `eesob.pt`입니다. 카메라 하나에 모델 하나만 로드하고, 바운딩 박스에 클래스 이름과 신뢰도를 표시합니다. 서버는 `Ctrl+C`로 종료합니다.
 
-모델을 바꾸려면 기존 카메라 프로그램을 Ctrl+C로 종료한 뒤, `~/LabMate/models` 안의 파일명을 지정하세요.
+모델을 바꾸려면 기존 카메라 프로그램을 Ctrl+C로 종료한 뒤, 현재 체크아웃의 `models/` 안에 있는 파일명을 지정하세요.
 
 ```bash
 python vision/web_camera.py --model circuitcoach-yolo26n.pt

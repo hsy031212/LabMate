@@ -25,6 +25,7 @@
 !/models/*.py
 /data/*
 !/data/README.md
+!/data/classes.csv
 **/datasets/
 **/checkpoints/
 **/weights/

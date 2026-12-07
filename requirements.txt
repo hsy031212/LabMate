@@ -8,6 +8,10 @@ opencv-python==4.11.0.86
 numpy==1.26.4
 Flask==3.1.3
 
+# TensorRT engine exports use ONNX and JetPack's trtexec.
+# The GPU runtime uses JetPack's python3-libnvinfer bindings.
+onnx==1.23.2
+
 # PDF RAG client. llama.cpp uses the dedicated start_server.sh container.
 pypdf>=5,<7
 rank-bm25==0.2.2

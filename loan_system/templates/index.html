@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243b">
+  <title>LabMate 물품 대여·반납</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='forms.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="{{ url_for('borrow') }}">LabMate</a>
+      <nav aria-label="대여 관리 메뉴">
+        <a href="{{ url_for('borrow') }}"{% if section == 'borrow' %} aria-current="page"{% endif %}>대여 등록</a>
+        <a href="{{ url_for('returns') }}"{% if section == 'returns' %} aria-current="page"{% endif %}>반납 처리</a>
+        <a href="{{ url_for('records') }}"{% if section == 'records' %} aria-current="page"{% endif %}>기록 조회</a>
+      </nav>
+    </div>
+  </header>
+
+  {% macro item_row(selected='', quantity='1') %}
+    <div class="item-row">
+      <label class="field item-select"><span>물품</span>
+        <select name="item">
+          <option value="">물품 선택</option>
+          {% for item, label in names.items() %}
+            <option value="{{ item }}"{% if item == selected %} selected{% endif %}>{{ label }}{% if item != label %} · {{ item }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field quantity-field"><span>수량</span><input name="quantity" type="number" min="1" step="1" value="{{ quantity }}"></label>
+      <button class="button subtle remove-item" type="button">삭제</button>
+    </div>
+  {% endmacro %}
+
+  <main class="shell workspace">
+    <div class="page-title">
+      <p class="section-label">실습 물품 관리</p>
+      <h1>{{ {'borrow': '대여 등록', 'returns': '반납 처리', 'records': '대여 기록', 'error': '기록을 불러올 수 없습니다'}[section] }}</h1>
+    </div>
+
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+
+    {% if section == 'borrow' %}
+      <div class="borrow-layout">
+        <form class="panel borrow-form" method="post" action="{{ url_for('register') }}" autocomplete="on">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <fieldset>
+            <legend>대여자 정보</legend>
+            <div class="fields-grid">
+              <label class="field"><span>조 번호</span><input name="group" type="number" min="1" step="1" required value="{{ fields.get('group', '') }}"></label>
+              <label class="field"><span>대여자 이름</span><input name="borrower" maxlength="50" required value="{{ fields.get('borrower', '') }}"></label>
+              <label class="field"><span>학번</span><input name="student_id" maxlength="32" required value="{{ fields.get('student_id', '') }}"></label>
+              <label class="field"><span>전화번호</span><input name="phone" type="tel" maxlength="30" required value="{{ fields.get('phone', '') }}" placeholder="010-1234-5678"></label>
+              <label class="field"><span>대여일</span><input name="borrowed_on" type="date" required value="{{ fields.get('borrowed_on', '') }}"></label>
+              <label class="field"><span>반납 예정일</span><input name="due_on" type="date" required min="{{ fields.get('borrowed_on', '') }}" value="{{ fields.get('due_on', '') }}"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="items-fieldset">
+            <legend>대여 물품</legend>
+            <div id="item-rows">
+              {% for selected, quantity in item_rows %}{{ item_row(selected, quantity) }}{% endfor %}
+            </div>
+            <template id="item-template">{{ item_row() }}</template>
+            <button id="add-item" class="button secondary" type="button" hidden>물품 추가</button>
+            <details class="text-entry"{% if fields.get('item_text') %} open{% endif %}>
+              <summary>물품과 수량을 문장으로 입력</summary>
+              <label class="field"><span>대여할 물품</span><textarea name="item_text" rows="2" maxlength="2000" placeholder="아두이노우노 2개 서보모터 1개 빌린다">{{ fields.get('item_text', '') }}</textarea></label>
+            </details>
+          </fieldset>
+          <div class="form-footer"><button class="button primary" type="submit">대여 등록</button></div>
+        </form>
+
+        <aside class="panel activity" aria-labelledby="activity-title">
+          <h2 id="activity-title">현재 미반납</h2>
+          <dl class="metrics">
+            <div><dt>대여 중인 조</dt><dd>{{ active_groups }}<span>조</span></dd></div>
+            <div><dt>미반납 수량</dt><dd>{{ active_quantity }}<span>개</span></dd></div>
+          </dl>
+          {% if active %}
+            <ul class="activity-list" aria-label="최근 미반납 물품">
+              {% for loan in active|reverse|list %}
+                {% if loop.index <= 6 %}
+                  <li><a href="{{ url_for('returns', group=loan.group) }}">
+                    <span><strong>{{ names.get(loan.item, loan.item) }}</strong><small>{{ loan.group }}조 · {{ loan.borrower or '대여자 미기록' }}</small></span>
+                    <span class="badge active">{{ loan.remaining }}개</span>
+                  </a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">미반납 물품이 없습니다.</p>
+          {% endif %}
+          <a class="management-link" href="{{ url_for('returns') }}">반납 처리 열기</a>
+        </aside>
+      </div>
+
+    {% elif section in ('returns', 'records') %}
+      <section class="panel list-panel" aria-label="{{ '미반납 물품' if section == 'returns' else '대여 기록' }}">
+        <form class="filter" method="get" action="{{ url_for(section) }}">
+          <label class="field"><span>조 번호</span><input name="group" type="number" min="1" step="1" value="{{ group }}" placeholder="전체 조"></label>
+          <button class="button secondary" type="submit">조회</button>
+          {% if group %}<a class="button subtle" href="{{ url_for(section) }}">전체 보기</a>{% endif %}
+        </form>
+
+        {% if loans %}
+          {% if section == 'returns' %}
+            <form action="{{ url_for('record_returns', group=group or none) }}" method="post" id="return-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          {% endif %}
+          <div class="table-scroll" tabindex="0" role="region" aria-label="{{ '반납할 물품 목록' if section == 'returns' else '대여 기록 목록' }}">
+            <table>
+              <thead><tr>
+                <th scope="col">조</th><th scope="col">대여자</th><th scope="col">물품</th>
+                <th scope="col">대여일</th><th scope="col">반납 예정일</th>
+                {% if section == 'returns' %}<th scope="col">미반납</th><th scope="col">반납 수량</th>
+                {% else %}<th scope="col">대여 / 반납</th><th scope="col">미반납</th><th scope="col">최근 반납일</th>{% endif %}
+              </tr></thead>
+              <tbody>
+                {% for loan in loans|reverse %}
+                  <tr>
+                    <td><strong>{{ loan.group }}조</strong></td>
+                    <td>{{ loan.borrower or '미기록' }}
+                      {% if loan.student_id %}<small>{{ loan.student_id }}</small>{% endif %}
+                      {% if section == 'records' and loan.phone %}<small>{{ loan.phone }}</small>{% endif %}
+                    </td>
+                    <td>{{ names.get(loan.item, loan.item) }}{% if names.get(loan.item, loan.item) != loan.item %}<small>{{ loan.item }}</small>{% endif %}</td>
+                    <td class="date-cell">{{ loan.borrowed_on or '미기록' }}</td>
+                    <td class="date-cell">{{ loan.due_on or '미기록' }}{% if loan.remaining and loan.due_on and loan.due_on < today %}<small class="overdue">기한 초과</small>{% endif %}</td>
+                    {% if section == 'records' %}<td>{{ loan.quantity }}개 / {{ loan.returned }}개</td>{% endif %}
+                    <td><span class="badge {{ 'active' if loan.remaining else 'closed' }}">{{ (loan.remaining|string ~ '개') if loan.remaining else '반납 완료' }}</span></td>
+                    {% if section == 'returns' %}
+                      <td>
+                        <input type="hidden" name="loan_id" value="{{ loan.loan_id }}">
+                        <input type="hidden" name="expected_returned" value="{{ loan.returned }}">
+                        <input class="return-quantity" name="return_quantity" type="number" min="1" max="{{ loan.remaining }}" placeholder="0"
+                               aria-label="{{ loan.group }}조 {{ loan.borrower }} {{ names.get(loan.item, loan.item) }} 반납 수량"
+                               data-label="{{ loan.group }}조 {{ names.get(loan.item, loan.item) }}">
+                      </td>
+                    {% else %}<td class="date-cell">{{ loan.last_returned_on or '–' }}</td>{% endif %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if section == 'returns' %}
+              <div class="form-footer"><button class="button primary" type="submit">입력한 수량 반납 확인</button></div>
+            </form>
+          {% endif %}
+        {% else %}
+          <p class="empty">{{ '미반납 물품이 없습니다.' if section == 'returns' else '조회할 대여 기록이 없습니다.' }}</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

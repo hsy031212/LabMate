@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-ROOT = Path.home() / 'LabMate'
+ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'labmate-qwen3'
 MAX_CONTEXT_CHARS = 5000
 
@@ -139,7 +139,7 @@ def request_json(url, payload=None):
         raise RuntimeError('LabMate 서버 연결 실패. start_server.sh와 포트를 확인하세요.') from exc
 
 
-def answer(question, sources, server, report):
+def answer(question, sources, server, report, *, echo=True):
     context = '\n\n'.join(f'[{i}] {s["file"]} / PDF {s["page"]}페이지'
                             + (' (일부 발췌)' if s['truncated'] else '') + f'\n{s["text"]}'
                             for i, s in enumerate(sources, 1))
@@ -165,9 +165,10 @@ def answer(question, sources, server, report):
     text = re.sub(r'<think>.*?</think>', '', choice['message'].get('content') or '', flags=re.S).strip()
     if not text:
         raise RuntimeError('모델이 답변을 생성하지 않았습니다. 서버 로그를 확인하세요.')
-    print('\n답변:\n' + text)
-    if choice.get('finish_reason') == 'length':
-        print('[안내] 출력 한도로 답변이 잘렸을 수 있습니다.')
+    if echo:
+        print('\n답변:\n' + text)
+        if choice.get('finish_reason') == 'length':
+            print('[안내] 출력 한도로 답변이 잘렸을 수 있습니다.')
     return text
 
 
