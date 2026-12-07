@@ -101,7 +101,7 @@ CUDA는 이번 평가에서 실행을 보류했습니다. 기존 `labmate_llm`�
 - 최종 문장은 원문 전사와 보정 결과를 따로 제공하고, 통합 시 주차·수량·대여·반납 정보가 모호하면 사용자가 확인·수정하도록 해야 합니다. 이 개발 평가는 자동으로 LLM에 전송하기 위한 정확도 보증이 아닙니다.
 - CUDA는 실행하지 않았습니다. 확인 시점에 GPU 사용률은 0%였지만 Jetson RAM은 7.62 GB 중 약 6.39 GB 사용, `free`의 가용 메모리는 1.3 GiB뿐이었습니다. 팀 작업 프로세스에 메모리 압박을 줄 가능성이 있어 CUDA 모델을 올리지 않았습니다.
 
-새 음성 일반화 평가와 마이크 재연결 후 실시간 PTT 확인은 보류 상태입니다. 네 조건의 JSONL 원시 측정 파일은 `tmp/stt/ablation-cpu/`에 있으며 Git에는 커밋하지 않았습니다. [재현 명령](README.md#네-가지-비교-재현)
+개발 평가의 JSONL 원시 측정 파일은 로컬 `tmp/stt/ablation-cpu/`에 있습니다. 이후 녹음은 아래 새 음성 검증에 기록했습니다. [재현 명령](README.md#네-가지-비교-재현)
 
 ## 새 음성 검증
 
@@ -128,20 +128,22 @@ done < <(sed -n "2,$((count + 1))p" speech/holdout.tsv)
 
 ### 전사와 채점
 
-모델은 한 번 로드합니다. 다른 팀 작업이 사용하는 메모리와 GPU 부하를 확인한 후 CPU에서 시작합니다. CUDA는 공유 메모리와 GPU에 여유가 있을 때 같은 파일과 옵션으로 별도 실행합니다. 먼저 측정할 개수에 맞춰 `count`를 지정합니다.
+모델은 한 번 로드합니다. 다른 팀 작업이 사용하는 메모리와 GPU 부하를 확인한 후 CPU에서 시작합니다. CUDA는 공유 메모리와 GPU에 여유가 있을 때 같은 파일과 옵션으로 별도 실행합니다. 측정할 개수에 맞춰 `count`를 지정하고 실행마다 새로운 `out` 경로를 사용합니다.
 
 ```bash
 (
   set -e
   count=6
-  out=tmp/stt/holdout
+  clips=tmp/stt/holdout
+  out="$clips/run-01"
   device=cpu
   files=()
   for ((i=1; i<=count; i++)); do
-    printf -v file '%s/h%02d.wav' "$out" "$i"
+    printf -v file '%s/h%02d.wav' "$clips" "$i"
     [[ -s "$file" ]] || { printf '녹음 누락: %s\n' "$file" >&2; exit 1; }
     files+=("$file")
   done
+  mkdir "$out"
   OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -m speech \
     --file "${files[@]}" --model base --device "$device" --initial-prompt \
     --normalize-components --json > "$out/base-prompt-$device.jsonl"
@@ -153,8 +155,9 @@ done < <(sed -n "2,$((count + 1))p" speech/holdout.tsv)
 검증에서는 `--confirm`을 생략해 모델의 원문과 정규화 결과를 그대로 남깁니다. 생성한 TSV에서 `normalized_text`를 보고 `intent_ok`, `parts_ok`, `details_ok`만 채웁니다. 항목당 보존은 `1`, 누락·모호함·오류는 `0`입니다. 항목이 두 개면 기준 순서로 `1|0`처럼 기록하고, 기준 항목이 빈 열은 비워 둡니다. 일반 “아두이노”는 “아두이노 우노” 보존으로 세지 않습니다. “2개”와 “두 개”처럼 의미가 같은 표기는 인정합니다. 부품별 수량·부정·제외 관계가 바뀌면 해당 세부 항목을 실패로 판정하고, 요청의 의미까지 바뀌면 의도도 실패로 판정합니다.
 
 ```bash
-.venv/bin/python -m speech.evaluate tmp/stt/holdout/base-prompt-cpu.jsonl --count 6 \
-  --ratings tmp/stt/holdout/review-cpu.tsv > tmp/stt/holdout/summary-cpu.json
+out=tmp/stt/holdout/run-01
+.venv/bin/python -m speech.evaluate "$out/base-prompt-cpu.jsonl" --count 6 \
+  --ratings "$out/review-cpu.tsv" > "$out/summary-cpu.json"
 ```
 
 - 핵심 정보 보존율은 의도·부품·세부 항목의 성공 합을 전체 기준 항목 수로 나눕니다. 명령 의도와 부품명은 각각의 분모도 따로 냅니다.
@@ -163,14 +166,30 @@ done < <(sed -n "2,$((count + 1))p" speech/holdout.tsv)
 
 ### 측정 기록
 
-2026-12-07 점검 시작 시 새 WAV가 없었습니다. STT 전용 환경의 Python 3.10.12, Whisper 20250625, PyTorch 2.8.0, 공식 `base.pt`의 SHA-256을 확인했습니다. CUDA는 Jetson 가용 RAM 약 363 MiB, 짧은 관측 중 GPU 부하 최대 60% 상태여서 보류했습니다.
+2026-12-07 Jetson Orin Nano에서 카메라 내장 마이크로 새로 녹음한 `h01.wav`~`h06.wav`를 평가했습니다. 파일은 16 kHz 모노 PCM16이며 총 24.125초입니다. STT 전용 환경의 Python 3.10.12, Whisper 20250625, PyTorch 2.8.0, 공식 `base.pt`를 사용했습니다. CPU에서 모델을 한 번 로드해 6개 녹음을 순서대로 한 번씩 전사했습니다. 두 스레드와 `nice -n 10`을 사용했습니다. 모델 로딩은 1.242초, 프로세스 최대 RSS는 800.0 MiB였습니다.
 
 채점 도구는 저장된 개발 평가 JSONL로 검증했습니다. 기존 결과인 코어 12/14, 의도 6/6, 부품명 3/3, CER 5/58, 전사 합계 21.360초를 재현했습니다. 아래 새 음성 검증 표에는 이 값을 합산하지 않습니다.
 
 | 설정 | 녹음 수 | 핵심 정보 | 명령 의도 | 부품명 | CER 원문 / 보정 | 전사 합계 / 중앙값 |
 | --- | ---: | --- | --- | --- | --- | --- |
-| base + prompt + 정규화 · CPU | 대기 | — | — | — | — | — |
+| base + prompt + 정규화 · CPU | 6 | 14/19 (73.7%) | 5/6 (83.3%) | 3/5 (60.0%) | 22/100 (22.0%) / 22/100 (22.0%) | 25.302초 / 3.856초 |
 | base + prompt + 정규화 · CUDA | 보류 | — | — | — | — | — |
+
+| 파일 | 음성 길이 | 원문 전사 | 코어 보존 | 문자 오류 / 기준 문자 | 전사 시간 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| `h01.wav` | 6.750초 | 제스 배 무슨 준비물이 필요한지 알려줘. | 1/2 | 7/20 | 4.415초 |
+| `h02.wav` | 2.250초 | 두 대를 빌리고 싶어요. | 2/3 | 6/15 | 3.316초 |
+| `h03.wav` | 4.000초 | 브레드보드 한개만 오늘 돌려줄게요. | 4/4 | 0/15 | 3.745초 |
+| `h04.wav` | 1.625초 | 잘 수 있나요? | 0/3 | 9/13 | 6.190초 |
+| `h05.wav` | 4.250초 | 아까 검사한 물건을 한 번 더 확인해주세요. | 2/2 | 0/17 | 3.668초 |
+| `h06.wav` | 5.250초 | 서보모터 말고 아두이노 우노 한대를 반납할게요. | 5/5 | 0/20 | 3.968초 |
+
+- `h01`은 준비물 조회를 보존했지만 11주차를 놓쳤습니다. `h02`는 대여 의도와 2대를 보존했지만 아두이노 우노가 누락됐습니다. `h04`는 서보모터·3개·대여 문의를 모두 놓쳤습니다. 전사 결과만으로 녹음 상태와 모델 오류의 영향을 분리할 수 없어 저장된 6개 파일을 모두 채점에 포함했습니다.
+- `h03`은 오늘 브레드보드 한 개만 반납한다는 내용을 보존했습니다. `h05`는 직전 검사의 재확인을, `h06`은 서보모터를 제외하고 우노 한 대를 반납한다는 내용을 보존했습니다. 부품명 정규화 전후 문자열은 6개 모두 같았습니다.
+- 이번 새 녹음의 CER은 22.0%, 기존 개발용 6개는 8.6%였습니다. 문장과 녹음 조건이 다른 소표본이므로 각 결과를 별도로 보고합니다. 시연에서 준비물 조회의 주차나 대여·반납의 부품·수량·제외 범위가 빠져 있으면 사용자가 직접 고치거나 다시 말한 뒤 제출합니다.
+- CPU 전사 직전 GPU 사용률은 세 관측 모두 0%였지만 가용 RAM은 약 1.3 GiB였습니다. 공유 자원에 여유가 충분하다고 확인되지 않아 CUDA 추론을 보류했습니다.
+
+이번 실행의 `base-prompt-cpu.jsonl`, `review-cpu.tsv`, `summary-cpu.json`은 녹음과 함께 로컬 `tmp/stt/holdout/`에 있습니다.
 
 ## RAG 웹 UI 연동 검토
 
