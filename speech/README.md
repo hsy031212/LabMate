@@ -2,6 +2,8 @@
 
 Jetson에서 Enter로 녹음을 시작·종료하고 OpenAI Whisper로 한국어를 전사합니다. 결과는 터미널 표준 출력과 Python `str`로 받을 수 있습니다. 모델을 준비한 뒤에는 인터넷 연결 없이 이 모듈을 독립 실행할 수 있습니다.
 
+실습 어휘와 실제 전사 오류는 [어휘 분석 보고서](vocabulary_analysis.md), PDF 페이지 근거와 한·영 명칭은 [용어 사전](lab_vocabulary.tsv)에 정리했습니다. 새 개발용 음성과 독립 검증용 음성은 [녹음 계획](recording_plan.md)을 따릅니다.
+
 ## 1. 저장소와 Python 환경 준비
 
 별도 worktree의 가상환경은 STT 개발과 검증에 사용합니다. 팀 통합 시에는 LabMate의 기존 `.venv` 하나에 LLM·RAG 클라이언트, YOLO, Whisper의 Python 의존성을 설치합니다. LLM 서버의 Docker 실행 방식은 [agent/README.md](../agent/README.md)를 따릅니다.
