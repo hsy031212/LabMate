@@ -14,11 +14,6 @@ smartphone	hardware	스마트폰	smartphone	manual	P2	W12:p4,p33; W15:p34,p46	ne
 led	part	발광 다이오드	light-emitting diode (LED)	manual	P1	W11:p5,p6,p7; W12:p4; W13:p42,p45	listed	led_matrix	단일 LED의 대응 라벨 없음. LED 매트릭스와 구분
 rgb_led	part	RGB LED	RGB light-emitting diode	stt_rag	P1	W15:p6,p16,p29	new	led_matrix	Nano 보드의 내장 소자. 별도 대여품으로 카운트하지 않음
 led_builtin	part	내장 LED	built-in LED / LED_BUILTIN	stt_rag	P1	W15:p16,p33	new	led_matrix	주황 LED와 보드의 전원·RGB LED를 구별
-resistor	part	저항	resistor	manual	P1	W11:p5,p6,p7,p40; W13:p45	listed	—	아래 규격은 속성. 가변저항과 구별
-resistor_330_ohm	spec	330Ω 저항	330-ohm resistor	manual	P1	W11:p5,p6,p7	detail	—	11주차 LED 전류 제한용. PDF p5는 1개 명시
-resistor_220_ohm	spec	220Ω 저항	220-ohm resistor	manual	P1	W13:p45	new	—	13주차 배선도에 표기. 11주차와 수치를 통일해 해석하지 않음
-resistor_10k_ohm	spec	10kΩ 저항	10-kilohm resistor	manual	P1	W11:p5,p7,p39,p40,p43; W13:p45	detail	—	11주차 준비물은 2개. 13주차 배선도는 조도센서 경로에 표기
-jumper_wire	part	점퍼선	jumper wire	manual	P1	W11:p5,p8,p39,p42,p43	listed	—	준비물 수량과 추가 배선 개수는 각각 해당 페이지를 확인
 usb_data_cable	part	USB 데이터 케이블	USB data cable	manual	P1	W11:p5,p12; W15:p6,p7	listed	—	단자 외관만으로 데이터 기능을 확정할 수 없음
 micro_usb_data_cable	spec	마이크로 USB 데이터 케이블	Micro-USB data cable	manual	P1	W15:p6,p7	detail	—	유형 속성. 충전 전용과 구분
 bluetooth_dongle	part	블루투스 USB 동글	Bluetooth USB dongle	manual	P1	W15:p6,p7,p21	new	bluetooth	내장 어댑터가 없을 때의 대안. 포괄 라벨에 따라 판정하지 않음
@@ -41,9 +36,8 @@ baud_rate	concept	보율	baud rate	stt_rag	P2	W11:p11,p61; W15:p28	na	—	문서
 serial_device	concept	시리얼 포트	serial port / ttyACM / ttyUSB	stt_rag	P1	W11:p12,p26,p27; W13:p45; W15:p7	na	—	장치 파일명은 기술 질문에서만 사용
 serial_ack	concept	명령 확인 응답	acknowledgement / ACK	stt_rag	P1	W11:p13,p35; W12:p15; W13:p42; W14:p27	na	—	실행 확인 신호. 사용자의 대여 승인과 별개
 serial_protocol	concept	시리얼 명령과 이벤트	serial commands and events	stt_rag	P2	W11:p13,p29,p45,p62; W13:p42	na	—	ON/OFF/LIGHT/SERVO와 READY/ERR/BTN 등은 문서·로그 검색용
-pull_up	concept	풀업 저항	pull-up resistor	stt_rag	P1	W11:p7,p15	na	—	저항의 회로 역할. 수치가 없으면 10kΩ으로 치환하지 않음
 debouncing	concept	디바운싱	debouncing	stt_rag	P2	W11:p16,p30,p65	na	—	스위치 채터링 제거
-voltage_divider	concept	전압 분배	voltage divider	stt_rag	P2	W11:p40,p41	na	—	CdS와 저항으로 구성
+voltage_divider	concept	전압 분배	voltage divider	stt_rag	P2	W11:p40,p41	na	—	조도 측정 회로의 동작 원리
 adc	concept	아날로그 디지털 변환기	analog-to-digital converter (ADC)	stt_rag	P2	W11:p40	na	—	analogRead와 구별해 원문 표기 보존
 servo_pulse	concept	서보 제어 펄스 폭	servo control pulse width	stt_rag	P2	W11:p41,p54	na	—	PWM 핀 표기는 W11:p8,p42. 속도 제어 기능의 근거로 쓰지 않음
 polarity	concept	극성	polarity / anode / cathode	stt_rag	P1	W11:p6,p8	na	—	애노드·캐소드와 핀 방향 확인에 사용

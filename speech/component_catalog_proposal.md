@@ -17,8 +17,8 @@
 | CdS 조도센서 | `ldr` | 자동 검수 후보. CdS 종류와 동작 여부는 시각 검출로 확인 불가 |
 | SG90 서보모터 | `servo` | 자동 검수 후보. SG90 규격과 동작 여부는 별도 확인 |
 | 일반 LED | 없음. `led_matrix`는 별도 제품 | 수동 확인 |
-| 330Ω·10kΩ 저항 | 없음 | 수동 확인. 저항 종류·색상 띠·값은 검출 모델이 지원하지 않음 |
-| 점퍼선 | 없음 | 수동 확인. 연결 연속성도 영상 검출로 판단하지 않음 |
+| 저항 | 없음 | 이번 지원 범위 제외 |
+| 배선용 전선·점퍼선 | 없음 | 이번 지원 범위 제외 |
 | USB 데이터 케이블 | 없음 | 수동 확인. 충전 전용 여부는 시각 검출로 판단하지 않음 |
 | 자석 | 없음 | 수동 확인 |
 | 스피커 대체품 | `speaker` | 자동 검수 후보. 자석 대신 허용되는 제품인지 사용자가 확인 |
@@ -30,8 +30,10 @@
 ### 세 범주 요약
 
 - **자동 검수 후보:** Arduino Uno 호환 보드, 브레드보드, 택트 스위치, CdS 조도센서, 서보모터, 스피커. 클래스가 있다는 뜻일 뿐 실제 검출률·개수 판정은 별도 확인해야 합니다.
-- **수동 확인 대상:** Nano 33 BLE/Rev2의 정확한 보드 종류, 저항값, LED, 점퍼선과 연결 상태, USB 케이블의 데이터 기능, 자석·스피커 중 과제에서 허용한 준비물, 부품 수량·규격·작동 여부. 이 중 LED·저항·점퍼선·USB 케이블·자석은 EESOB에 직접 대응 클래스가 없어 EESOB 자동 검수로 판정하지 않습니다.
-- **EESOB 시각 검출 미지원:** Jetson Orin Nano, 보드 내장 IMU, 저항, 단일 LED, 점퍼선, USB 데이터 케이블, 자석. 일부는 사람이 준비 여부를 확인할 수 있지만 EESOB 자동 검출 지원과는 구분합니다. IMU는 외관 대신 BLE 센서 데이터나 펌웨어 응답으로 확인합니다.
+- **수동 확인 대상:** Nano 33 BLE/Rev2의 정확한 보드 종류, LED, USB 케이블의 데이터 기능, 자석·스피커 중 과제에서 허용한 준비물, 부품 수량·규격·작동 여부.
+- **EESOB 시각 검출 미지원:** Jetson Orin Nano, 보드 내장 IMU, 단일 LED, USB 데이터 케이블, 자석. IMU는 외관 대신 BLE 센서 데이터나 펌웨어 응답으로 확인합니다.
+
+저항과 배선용 전선·점퍼선은 수업자료 조사 기록에만 남기고 자동·수동 검수 목록과 신규 녹음에서 제외합니다. USB 데이터 케이블은 별도 품목으로 다룹니다.
 
 ## EESOB에 있는 48개 클래스
 
@@ -58,7 +60,7 @@ stepper_driver, stepper_motor, support_pile, switch, ultrasonic
 | `aliases` | STT·LLM 사용자 표현 | `서보`, `써보모터` |
 | `eesob_classes` | YOLO 모델의 정확한 문자열 라벨 | `servo` |
 | `inspection_status` | 회의에서 정하는 범위 | `candidate`, `manual`, `unsupported`, `pending` |
-| `properties` | 형식·저항값·보드 개정 등 식별 속성 | `{"variant": "SG90"}` |
+| `properties` | 부품 형식·보드 개정 등 식별 속성 | `{"variant": "SG90"}` |
 | `weight_profile` | 로드셀 보정용 품목·개수별 기준 무게 참조 | null 또는 별도 프로필 ID |
 | `source` | PDF·가중치·팀 결정 근거 | `11주차 PDF`, `EESOB` |
 
@@ -73,8 +75,6 @@ stepper_driver, stepper_motor, support_pile, switch, ultrasonic
 | `cds_photoresistor` | CdS 조도센서 | `ldr` |
 | `servo_motor` | 서보모터 | `servo` |
 | `led` | LED | 없음 |
-| `resistor` | 저항 | 없음. `resistance_ohm`은 별도 속성 |
-| `jumper_wire` | 점퍼선 | 없음 |
 | `usb_data_cable` | USB 데이터 케이블 | 없음 |
 | `magnet` | 자석 | 없음 |
 | `speaker` | 스피커 | `speaker` |
