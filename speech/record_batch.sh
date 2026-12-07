@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+case "${1:-}" in
+  dev)
+    directory=tmp/stt/vocab-dev
+    references=speech/vocab-dev.tsv
+    prefix=d
+    ;;
+  final)
+    directory=tmp/stt/vocab-final
+    references="$directory/references.tsv"
+    prefix=f
+    ;;
+  *)
+    printf '사용법: bash speech/record_batch.sh {dev|final} [ALSA 장치]\n' >&2
+    exit 2
+    ;;
+esac
+
+if [[ ! -s "$references" ]]; then
+  printf '기준 문장 파일을 찾을 수 없습니다. %s\n' "$references" >&2
+  exit 1
+fi
+if [[ ! -x .venv/bin/python ]]; then
+  printf '이 worktree의 .venv/bin/python을 찾을 수 없습니다.\n' >&2
+  exit 1
+fi
+
+mic="${2:-plughw:2,0}"
+mkdir -p -- "$directory"
+{
+  read -r header
+  index=0
+  while IFS=$'\t' read -r file reference rest; do
+    ((index += 1))
+    printf -v expected '%s%02d.wav' "$prefix" "$index"
+    if [[ "$file" != "$expected" || -z "$reference" ]]; then
+      printf '기준 TSV의 파일명 또는 문장 오류. %s의 %d행\n' "$references" "$((index + 1))" >&2
+      exit 1
+    fi
+    target="$directory/$file"
+    if [[ -s "$target" ]]; then
+      printf '이미 녹음됨: %s\n' "$file"
+      continue
+    fi
+    printf '\n[%s] %s\n' "$file" "$reference"
+    .venv/bin/python -m speech --record "$target" --mic "$mic" --max-seconds 15 </dev/tty
+  done
+} < "$references"
+if [[ "$index" -ne 18 ]]; then
+  printf '기준 문장 18개가 필요합니다. 현재 %d개입니다.\n' "$index" >&2
+  exit 1
+fi
+printf '\n녹음 목록 처리 완료: %s (%d개)\n' "$directory" "$index"
