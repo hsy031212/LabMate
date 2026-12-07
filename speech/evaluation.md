@@ -102,3 +102,90 @@ CUDA는 이번 평가에서 실행을 보류했습니다. 기존 `labmate_llm`�
 - CUDA는 실행하지 않았습니다. 확인 시점에 GPU 사용률은 0%였지만 Jetson RAM은 7.62 GB 중 약 6.39 GB 사용, `free`의 가용 메모리는 1.3 GiB뿐이었습니다. 팀 작업 프로세스에 메모리 압박을 줄 가능성이 있어 CUDA 모델을 올리지 않았습니다.
 
 새 음성 일반화 평가와 마이크 재연결 후 실시간 PTT 확인은 보류 상태입니다. 네 조건의 JSONL 원시 측정 파일은 `tmp/stt/ablation-cpu/`에 있으며 Git에는 커밋하지 않았습니다. [재현 명령](README.md#네-가지-비교-재현)
+
+## 새 음성 검증
+
+검증 설정은 Whisper 다국어 `base`, 한국어, 기존 `initial_prompt`와 부품명 정규화입니다. [검증 문장과 채점 항목](holdout.tsv)의 처음 6개를 기본으로 녹음하고, 가능하면 10개까지 진행합니다. 준비물 조회·대여·반납·재확인과 주차·수량·제외 표현을 포함합니다. 가능하면 개발 녹음과 다른 발화자나 시연 거리에서도 녹음하고 측정 조건을 적습니다. 기준 문장이나 발음 오류를 보고 이번 검증용 프롬프트와 별칭을 수정하면 별도 개발 평가로 기록합니다.
+
+### 카메라 내장 마이크로 녹음
+
+Jetson의 VS Code Remote SSH 터미널에서 프로젝트 루트로 이동합니다. 2026-12-07 호스트 `arecord -l`에서 카메라 USB 오디오는 카드 2, 장치 0으로 확인했습니다. 재연결 뒤 번호가 바뀌면 `mic`을 조정합니다. 화면에 문장이 나오면 Enter로 녹음을 시작하고, 문장을 읽은 뒤 Enter로 종료합니다.
+
+```bash
+arecord -l
+mkdir -p tmp/stt/holdout
+mic=plughw:2,0
+count=6  # 최대 10
+while IFS=$'\t' read -r file sentence rest; do
+  [[ -e "tmp/stt/holdout/$file" ]] && continue
+  printf '\n[%s] %s\n' "$file" "$sentence"
+  .venv/bin/python -m speech --record "tmp/stt/holdout/$file" \
+    --mic "$mic" --max-seconds 10 </dev/tty || break
+done < <(sed -n "2,$((count + 1))p" speech/holdout.tsv)
+```
+
+녹음은 파일당 한 발화로 저장합니다. 음성이 잘렸거나 마이크에 문제가 있으면 전사하기 전에 해당 파일의 녹음을 다시 준비합니다. 기존 개발 녹음은 `tmp/stt/01.wav`~`06.wav`, 새 녹음은 `tmp/stt/holdout/h01.wav` 이후입니다. 녹음과 전사 원본은 로컬에 보관합니다.
+
+### 전사와 채점
+
+모델은 한 번 로드합니다. 다른 팀 작업이 사용하는 메모리와 GPU 부하를 확인한 후 CPU에서 시작합니다. CUDA는 공유 메모리와 GPU에 여유가 있을 때 같은 파일과 옵션으로 별도 실행합니다. 먼저 측정할 개수에 맞춰 `count`를 지정합니다.
+
+```bash
+(
+  set -e
+  count=6
+  out=tmp/stt/holdout
+  device=cpu
+  files=()
+  for ((i=1; i<=count; i++)); do
+    printf -v file '%s/h%02d.wav' "$out" "$i"
+    [[ -s "$file" ]] || { printf '녹음 누락: %s\n' "$file" >&2; exit 1; }
+    files+=("$file")
+  done
+  OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -m speech \
+    --file "${files[@]}" --model base --device "$device" --initial-prompt \
+    --normalize-components --json > "$out/base-prompt-$device.jsonl"
+  .venv/bin/python -m speech.evaluate "$out/base-prompt-$device.jsonl" --count "$count" \
+    --review-out "$out/review-$device.tsv" > "$out/automatic-$device.json"
+)
+```
+
+검증에서는 `--confirm`을 생략해 모델의 원문과 정규화 결과를 그대로 남깁니다. 생성한 TSV에서 `normalized_text`를 보고 `intent_ok`, `parts_ok`, `details_ok`만 채웁니다. 항목당 보존은 `1`, 누락·모호함·오류는 `0`입니다. 항목이 두 개면 기준 순서로 `1|0`처럼 기록하고, 기준 항목이 빈 열은 비워 둡니다. 일반 “아두이노”는 “아두이노 우노” 보존으로 세지 않습니다. “2개”와 “두 개”처럼 의미가 같은 표기는 인정합니다. 부품별 수량·부정·제외 관계가 바뀌면 해당 세부 항목을 실패로 판정하고, 요청의 의미까지 바뀌면 의도도 실패로 판정합니다.
+
+```bash
+.venv/bin/python -m speech.evaluate tmp/stt/holdout/base-prompt-cpu.jsonl --count 6 \
+  --ratings tmp/stt/holdout/review-cpu.tsv > tmp/stt/holdout/summary-cpu.json
+```
+
+- 핵심 정보 보존율은 의도·부품·세부 항목의 성공 합을 전체 기준 항목 수로 나눕니다. 명령 의도와 부품명은 각각의 분모도 따로 냅니다.
+- CER은 NFC 정규화 뒤 공백과 문장부호를 제외한 편집 거리 합을 기준 문자 수로 나눕니다. 원문과 보정문 모두 계산하며 숫자 표기 차이는 문자 오류에 포함됩니다.
+- 전사 시간은 파일별·합계·중앙값을 기록합니다. 모델 로딩 시간, 총 음성 길이, 최대 RSS는 별도 값입니다.
+
+### 측정 기록
+
+2026-12-07 점검 시작 시 새 WAV가 없었습니다. STT 전용 환경의 Python 3.10.12, Whisper 20250625, PyTorch 2.8.0, 공식 `base.pt`의 SHA-256을 확인했습니다. CUDA는 Jetson 가용 RAM 약 363 MiB, 짧은 관측 중 GPU 부하 최대 60% 상태여서 보류했습니다.
+
+채점 도구는 저장된 개발 평가 JSONL로 검증했습니다. 기존 결과인 코어 12/14, 의도 6/6, 부품명 3/3, CER 5/58, 전사 합계 21.360초를 재현했습니다. 아래 새 음성 검증 표에는 이 값을 합산하지 않습니다.
+
+| 설정 | 녹음 수 | 핵심 정보 | 명령 의도 | 부품명 | CER 원문 / 보정 | 전사 합계 / 중앙값 |
+| --- | ---: | --- | --- | --- | --- | --- |
+| base + prompt + 정규화 · CPU | 대기 | — | — | — | — | — |
+| base + prompt + 정규화 · CUDA | 보류 | — | — | — | — | — |
+
+## RAG 웹 UI 연동 검토
+
+현재 팀 작업 폴더의 `check_materials.py`에서 `#question` 입력칸을 확인했습니다. 입력 폼은 질문을 JSON 객체의 `question` 필드에 넣어 `POST /question`으로 전송합니다. 서버는 양끝 공백을 제거한 뒤 1~2000자의 문자열을 `session.submit`에 넘깁니다. 모의 세션을 사용한 Flask 테스트 클라이언트에서 페이지 `200`, 질문 접수 `202`, 잘못된 입력 `400`, 처리 중 `409`를 확인했습니다. 이 테스트는 Qwen과 카메라, 대여 DB 없이 폼과 라우트 계약을 확인한 것입니다.
+
+1. 시연에서는 STT worktree의 CLI로 전사한 뒤 `--confirm`에서 문장을 확인하거나 수정합니다.
+2. 최종 문자열을 RAG의 기존 **질문** 칸에 붙여 넣습니다. 사용자는 입력칸에서도 수정할 수 있습니다.
+3. 사용자가 **질문하기**를 눌렀을 때만 기존 폼이 같은 JSON을 제출합니다. 기존 답변 표시는 `GET /status`를 사용합니다.
+
+추후 입력을 자동으로 채울 때는 전사 결과를 받는 브라우저 핸들러에서 기존 `#question.value`를 채우고 포커스를 주는 방식이 최소 변경입니다. 전사 완료 시점에는 폼을 제출하지 않습니다. 사용자가 작성 중인 질문이 있으면 적용 여부를 먼저 확인합니다. `POST /question`과 RAG 처리 경로는 그대로 재사용할 수 있습니다.
+
+팀 worktree에는 `check_materials.py`와 `agent/rag.py`의 미커밋 변경이 있습니다. STT 기존 커밋과 팀 작업본에 공통으로 바뀐 루트 README는 임시 파일로 3방향 비교했을 때 충돌했습니다. 웹 UI 연동 코드는 팀원 작업이 커밋된 이후 그 버전에서 검토합니다. 팀 공용 `.venv`에는 Whisper가 없으므로 현재 시연은 STT 전용 `.venv`와 기존 RAG 웹 실행을 각각 사용합니다.
+
+## Vision 검수 평가 인계
+
+우선 후보는 Arduino UNO(`arduino_uno`), 브레드보드(`breadboard`), 서보모터(`servo`)입니다. EESOB의 클래스 목록을 기준으로 뽑은 후보이며, 실제 시연 조건에서 검출과 수량이 맞는지 확인한 후 지원 범위를 확정합니다. [부품 카탈로그 제안](component_catalog_proposal.md)
+
+Vision 단계에서는 EESOB 원본 모델을 기준으로 세 부품의 실제 이미지와 정답 수량을 먼저 확보합니다. 단품, 여러 개, 다른 물건과 함께 둔 경우, 대상이 없는 경우를 포함합니다. 같은 입력과 판정 기준으로 클래스별 오검출·미검출, 수량 일치율, 추론 시간과 메모리를 비교한 뒤 최적화 여부를 결정합니다. 센서 연결은 배송 후 별도 작업입니다.

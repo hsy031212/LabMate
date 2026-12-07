@@ -88,7 +88,7 @@ python -m speech --mic default --max-seconds 10 --model base --device cpu --conf
 
 ```bash
 # 16 kHz 모노 PCM16 WAV를 한 개 또는 여러 개 전사
-python -m speech --file ./tmp/question.wav --model base --device cuda --confirm
+python -m speech --file ./tmp/question.wav --model base --device cpu --confirm
 
 # 키보드 입력 경로 점검
 printf '13주차 실습 준비물 알려줘.\n' | python -m speech --text
@@ -138,6 +138,7 @@ device=cpu
 for model in tiny base; do
   OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -m speech \
     --file tmp/stt/{01,02,03,04,05,06}.wav --model "$model" --device "$device" \
+    --no-initial-prompt --no-normalize-components \
     > "tmp/stt/$model-$device.txt" 2> "tmp/stt/$model-$device.log" || break
 done
 ```
@@ -146,12 +147,12 @@ done
 
 ### 네 가지 비교 재현
 
-같은 파일 순서와 장치로 네 조건을 전사합니다. `raw_text`는 Whisper 원문이고 `normalized_text`는 그 출력의 부품명 보정 결과입니다. 새 녹음은 별도 경로에 저장한 뒤 `clips`만 바꿉니다.
+같은 개발용 파일 순서와 장치로 네 조건을 전사합니다. `raw_text`는 Whisper 원문이고 `normalized_text`는 그 출력의 부품명 보정 결과입니다. 새 음성은 [별도 검증 절차](evaluation.md#새-음성-검증)를 따릅니다.
 
 ```bash
 (
   set -e
-  clips=tmp/stt  # 새 녹음은 tmp/stt/holdout
+  clips=tmp/stt
   device=cpu
   out="$clips/ablation-$device"
   mkdir -p "$out"
@@ -188,7 +189,7 @@ recorder = Recorder(device="default", max_seconds=10)
 
 웹 마이크 버튼이 실행 중인 브라우저에서 오디오를 직접 녹음한다면, 브라우저 녹음 파일을 서버로 전달한 뒤 서버에서 포맷을 변환해 전사하는 흐름을 사용할 수 있습니다. Jetson에 연결된 마이크를 Arduino 물리 버튼으로 제어하는 경우에는 버튼 이벤트를 받아 `Recorder`의 시작·종료를 호출합니다. 두 경우 모두 전사는 질문 처리 전에 완료하고 같은 모델 인스턴스를 재사용합니다.
 
-생성한 문자열을 기존 질문 입력칸에 붙여 넣거나, 실행 중인 LabMate 웹 UI의 `POST /question`에 `{"question": question}` 형태로 전달할 수 있습니다. 기존 UI의 기본 주소는 `http://127.0.0.1:5002`이며 접수 시 `202`를 반환합니다. [기존 질문 처리 코드](../check_materials.py)
+현재 시연은 `--confirm`으로 확인한 전사문을 기존 브라우저 질문 입력칸에 붙여 넣어 진행합니다. 입력칸에서 수정한 뒤 **질문하기**를 누르면 기존 폼이 `POST /question`에 `{"question": "..."}`을 보냅니다. Jetson 주소는 기본 `http://127.0.0.1:5002`이며, Remote SSH에서는 VS Code에서 5002 포트를 전달합니다. [연동 확인과 충돌 검토](evaluation.md#rag-웹-ui-연동-검토)
 
 ## 6. Windows에서 Git bundle로 브랜치 push
 
