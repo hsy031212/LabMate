@@ -88,6 +88,20 @@ python -m speech --mic default --max-seconds 10 --model base --device cpu --conf
 
 첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 기본 모델과 장치는 `base`와 `cpu`입니다. `--confirm`을 지정하면 출력 전에 Enter로 확정하거나 문장을 직접 수정할 수 있습니다.
 
+### 잠정 설정으로 마이크 사용자 테스트
+
+Jetson의 STT worktree 루트에서 실행합니다. 이 시험은 5개 품목 프롬프트로 전사한 Whisper 원문을 보여 줍니다. [문장형 명령 재검토](evaluation.md#문장형-명령-재검토와-잠정-설정)
+
+```bash
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \
+  --model base --device cpu --mic plughw:2,0 --max-seconds 10 \
+  --initial-prompt --no-normalize --confirm
+```
+
+Enter로 녹음을 시작하고 평소 쓰는 문장형 명령을 말한 뒤 Enter로 종료합니다. 전사문을 확인해 Enter로 확정하거나 수정한 내용을 입력합니다. 새 발화는 명령을 다시 실행합니다. USB 마이크 번호가 달라졌다면 `arecord -l`에 표시된 카드와 장치 번호를 사용합니다.
+
+### 파일과 키보드 입력
+
 ```bash
 # 16 kHz 모노 PCM16 WAV를 한 개 또는 여러 개 전사
 python -m speech --file ./tmp/question.wav --model base --device cpu --confirm

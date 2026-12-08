@@ -301,3 +301,126 @@ CER은 NFC 정규화 뒤 공백과 문장부호를 뺀 문자 편집 거리의 �
 | E5 | 전후 비교, 부품 누락·주차 오인식·빈 출력 사례, 안전한 별칭 선정 및 F 독립 검증 계획 |
 | E6 | 기존 코드 커밋, 환경과 가중치, 고정 WAV 목록, 전사·채점 명령, 문항 판정표, 회귀 테스트 |
 | B1 | 팀원 녹음, Codex 구현·실측·전사문 검토, 팀 독립 검토 상태. 보고서와 발표에서 인용할 상세 내역은 [AI 활용 기록](../docs/ai_usage.md#stt-성능-개선) 참고 |
+
+## 문장형 명령 재검토와 잠정 설정
+
+앞 절의 ‘채택’은 `8e53402`에서 비교한 5개 품목 프롬프트와 새 정규화의 조합을 가리킵니다. 같은 27개를 사용해 기존 설정 `b05a86b`와 이 조합의 문항별 판정을 다시 확인했습니다. 잠정 선정은 아래에서 문장형 명령의 의미 보존과 같은 조건에서 잰 처리 시간을 기준으로 합니다.
+
+### 문항별 의미 판정 변화
+
+| 채점 항목 | 성공 유지 | 성공 → 실패 | 실패 → 성공 | 실패 유지 |
+| --- | ---: | ---: | ---: | ---: |
+| 부품명 | 12 | 0 | 0 | 8 |
+| 명령 의도 | 19 | 0 | 0 | 4 |
+| 주차·수량 등 세부 정보 | 16 | 0 | 0 | 7 |
+| 합계 | 47 | 0 | 0 | 19 |
+
+모든 항목이 맞은 12개 문항은 양쪽에서 동일했습니다. `02`, `04`, `05`, `06`, `h03`, `h05`, `h06`, `d04`, `d05`, `d10`, `d11`, `d15`입니다. 나머지 15개 문항은 양쪽 모두 실패 항목이 남았습니다. `d14`는 출력 길이가 줄어든 경우이며 부품명과 검수 의도 판정은 둘 다 실패였습니다. [문항별 원문과 판정표](improvement-ratings.tsv)
+
+### 발화 형태와 d14의 영향
+
+| 분할 | 핵심 정보 전 → 후 | 부품명 전 → 후 | 원문 CER 전 → 후 | 정규화 후 CER 전 → 후 |
+| --- | ---: | ---: | ---: | ---: |
+| 전체 27개 | 47/66 → 47/66 | 12/20 → 12/20 | 66.78% → 43.00% | 66.78% → 44.95% |
+| 전체에서 `d14` 제외 26개 | 47/64 → 47/64 | 12/19 → 12/19 | 27.89% → 40.82% | 27.89% → 42.86% |
+| 단독 부품명 `d01`–`d04` 4개 | 1/4 → 1/4 | 1/4 → 1/4 | 123.53% → 364.71% | 123.53% → 364.71% |
+| 문장형 명령 23개 | 46/62 → 46/62 | 11/16 → 11/16 | 63.45% → 24.14% | 63.45% → 26.21% |
+| 문장형에서 `d14` 제외 22개 | 46/60 → 46/60 | 11/15 → 11/15 | 22.02% → 20.94% | 22.02% → 23.10% |
+
+단독 부품명은 두 설정에서 조도센서 `d04`만 맞았습니다. `d01`은 빈 전사였고, `d02`와 `d03`은 목표 부품명을 보존하지 못했습니다. 최신 설정에서는 특히 `d03`의 무관 전사 삽입이 길었습니다. 문장형 명령 23개에서 모든 항목이 맞은 것은 각각 11개, 의도 보존은 각각 19/23입니다. `d14`를 제외한 문장형 원문 CER 차이는 277자 중 오류 3개 감소에 해당하고, 숫자 표기 변환 뒤에는 문자 오류가 3개 늘었습니다. 전체 CER은 이 민감도 분석과 함께 참고 지표로 남깁니다.
+
+### 정규화 오보정 확인
+
+최신 전사 27개에서 정규화가 바꾼 것은 `h02`, `h03`, `h06`, `d08`, `d10`, `d12`의 수량 표기 6건입니다. 각 수량의 값·단위와 원문에 인식된 부품·명령·제외 정보는 보존됐습니다. 새 부품명 별칭이나 주차 규칙이 실측 전사를 바꾼 사례는 0건입니다. 아래는 정규화 함수를 직접 실행한 별도 정상 문장입니다.
+
+| 원문 | 기존 정규화 | 최신 정규화 | 확인 |
+| --- | --- | --- | --- |
+| 사진을 LDR로 저장해 주세요. | 사진을 조도센서로 저장해 주세요. | 사진을 조도센서로 저장해 주세요. | 사진 표현의 LDR을 부품으로 바꾸는 기존 별칭 오보정 |
+| 교재에서 두개 내 압력이라는 표현을 찾아 주세요. | 원문 유지 | 교재에서 2개 내 압력이라는 표현을 찾아 주세요. | ‘두개 내’의 명사를 수량으로 바꾼 새 오보정 |
+| 아두이노 세대 확인해 주세요. | 원문 유지 | 원문 유지 | 장치 세대 표현 보존 |
+| 네 개가 짖어요. | 원문 유지 | 원문 유지 | 수량과 겹치는 표현 보존 |
+| 13주에 서보모터 다섯 개를 대여할게요. | 원문 유지 | 13주에 서보모터 5개를 대여할게요. | ‘13주’와 수량값·단위·대여 의도 보존 |
+
+### 같은 추론 조건의 문장형 처리 시간
+
+2026-12-08 Jetson에서 동일한 `base.pt`를 CPU FP32로 한 번 로드했습니다. `01.wav`로 예열한 뒤 문장형 파일 23개에서 기존 프롬프트와 최신 프롬프트를 연속 실행했습니다. 앞 조건을 파일마다 교대로 바꿨으며 기존이 먼저인 쌍은 12개, 최신이 먼저인 쌍은 11개였습니다. 각 추론 직전에 시드 0을 다시 설정했습니다. 언어·디코더·스레드·우선순위·PCM은 동일했습니다. 파일 읽기, 예열, 모델 로딩과 정규화는 아래 전사 시간에서 제외했습니다. 총 46개 전사에서 원문과 각 조건의 정규화문이 앞 절 판정표와 모두 일치했습니다.
+
+| 문장형 분할 | 전사 합계 전 → 후 | 전사 중앙값 전 → 후 | 최신이 빠른 문장 수 |
+| --- | ---: | ---: | ---: |
+| 전체 23개 | 116.870초 → 92.989초 | 3.560초 → 3.395초 | 21/23 |
+| `d14` 제외 22개 | 95.135초 → 74.114초 | 3.543초 → 3.373초 | 20/22 |
+| 두 설정 모두 모든 채점 항목을 맞힌 11개 | 38.789초 → 37.663초 | 3.527초 → 3.422초 | 9/11 |
+| `d14`·`d06`·`h04` 제외 20개 | 70.427초 → 68.085초 | 3.517초 → 3.396초 | 18/20 |
+
+합계 감소 23.881초 중 18.678초는 여전히 실패한 `d06`과 `h04`에서 나왔습니다. 전자는 18.593초 → 3.063초, 후자는 6.115초 → 2.967초입니다. 성과는 이번 개발 녹음에서 관측한 문장형 처리 시간 단축으로 기록합니다. 성공한 11개에서 중앙값 차이는 약 0.104초였습니다. 별도 프로세스에서 실행한 앞 절의 단독 발화 4개는 중앙값이 33.558초 → 27.698초였고, 단독 발화는 이번 교차 측정에서 제외했습니다.
+
+교차 측정의 실행 코드, 전사 JSONL, 집계는 Jetson 로컬의 `tmp/stt/paired-review.k4bmQ0/`에 보관했습니다.
+
+<details>
+<summary>교차 측정 재현 명령</summary>
+
+```bash
+(
+  set -euo pipefail
+  sha256sum -c speech/improvement-inputs.sha256
+  out=$(mktemp -d tmp/stt/paired-review.XXXXXX)
+  git show b05a86b:speech/vocabulary.py > "$out/legacy-vocabulary.py"
+  files=(tmp/stt/{01,02,03,04,05,06}.wav tmp/stt/holdout/h{01,02,03,04,05,06}.wav
+         tmp/stt/lab-dev/d{05,06,07,08,09,10,11,12,13,14,15}.wav)
+  OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 \
+    .venv/bin/python - "$out/legacy-vocabulary.py" "${files[@]}" \
+    > "$out/paired.jsonl" 2> "$out/paired.log" <<'PY'
+import json
+from pathlib import Path
+import runpy
+import sys
+from time import perf_counter
+
+import torch
+
+from speech import SpeechError
+from speech.audio import read_audio
+from speech.stt import WhisperSTT
+from speech.vocabulary import LABMATE_PROMPT, normalize_transcript
+
+legacy = runpy.run_path(sys.argv[1])
+conditions = (
+    ("baseline", legacy["LABMATE_PROMPT"], legacy["normalize_components"]),
+    ("latest", LABMATE_PROMPT, normalize_transcript),
+)
+model = WhisperSTT(model="base", device="cpu")
+torch.manual_seed(0)
+model.transcribe(read_audio(Path(sys.argv[2])), initial_prompt=None)
+for index, path in enumerate(map(Path, sys.argv[2:])):
+    pcm = read_audio(path)
+    order = conditions if index % 2 == 0 else conditions[::-1]
+    for position, (setting, prompt, normalize) in enumerate(order, 1):
+        torch.manual_seed(0)
+        started = perf_counter()
+        try:
+            raw = model.transcribe(pcm, initial_prompt=prompt)
+        except SpeechError as exc:
+            if str(exc) != "인식된 텍스트가 없습니다.":
+                raise
+            raw = ""
+        decoded = perf_counter()
+        normalized = normalize(raw)
+        finished = perf_counter()
+        print(json.dumps({
+            "file": path.name, "setting": setting, "position": position,
+            "raw_text": raw, "normalized_text": normalized,
+            "transcribe_seconds": decoded - started,
+            "normalize_seconds": finished - decoded,
+        }, ensure_ascii=False), flush=True)
+PY
+  printf '%s\n' "$out"
+)
+```
+
+</details>
+
+### 사용자 테스트 전 잠정 확정
+
+**Whisper 다국어 `base` · CPU FP32, 5개 품목 `initial_prompt`, Whisper 원문 표시**를 사용자 테스트용으로 잠정 확정합니다. 문장형 핵심 정보 보존율은 두 프롬프트에서 46/62였고, 5개 품목 프롬프트에서 처리 시간이 짧았습니다. 실제 녹음의 수량 표기 6건은 원문의 값과 단위로 판정이 가능했고, 별도 정상 문장에서 자동 정규화의 오보정을 확인했습니다. 따라서 사용자 테스트는 `--no-normalize --confirm`으로 원문을 보고 필요할 때 직접 수정하는 방식입니다. [마이크 사용자 테스트 명령](README.md#잠정-설정으로-마이크-사용자-테스트)
+
+사용자 테스트 후 설정을 확정하면 독립 F 12개로 비교합니다. 기본 Whisper `base`는 프롬프트 없이 원문을, 확정 후보는 5개 품목 프롬프트로 원문을 출력하도록 두고 동일 WAV·시드·장치·디코더·스레드·채점 기준을 적용합니다. 이번 재검토는 기존 12개와 D를 근거로 했으며, F 결과는 별도 독립 검증으로 기록합니다.
