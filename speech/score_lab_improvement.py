@@ -3,10 +3,9 @@
 import argparse
 import json
 from pathlib import Path
-import re
 
 from .evaluate import (
-    RATING_FIELDS, ratio, read_predictions, read_tsv, review_rows, semantic_scores, summarize,
+    RATING_FIELDS, read_predictions, read_tsv, review_rows, semantic_scores, summarize,
 )
 
 
@@ -16,7 +15,6 @@ GROUPS = {
     "D01-07": [f"d{i:02}.wav" for i in range(1, 8)],
     "D08-15": [f"d{i:02}.wav" for i in range(8, 16)],
 }
-DETAIL_PATTERNS = {"weeks": r"\d+주차$", "quantities": r"\d+(?:개|대)(?:만)?$"}
 REFERENCE_FIELDS = ("file", "reference", *RATING_FIELDS)
 
 
@@ -26,14 +24,6 @@ def score(ratings, predictions):
     rows = review_rows(refs, batch)
     summary = summarize(rows, batch)
     summary["semantic"] = semantic_scores(rows, ratings)
-    for key, pattern in DETAIL_PATTERNS.items():
-        bits = [
-            int(bit)
-            for row in ratings
-            for label, bit in zip(row["details"].split("|"), row["details_ok"].split("|"))
-            if re.search(pattern, label)
-        ]
-        summary["semantic"][key] = ratio(sum(bits), len(bits))
     summary["empty_clips"] = [file for file, row in batch.items() if not row["raw_text"]]
     summary["normalization_seconds_total"] = round(sum(
         row["normalization_seconds"] for row in batch.values()

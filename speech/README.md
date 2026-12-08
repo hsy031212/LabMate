@@ -90,7 +90,7 @@ python -m speech --mic default --max-seconds 10 --model base --device cpu --conf
 
 ### 잠정 설정으로 마이크 사용자 테스트
 
-Jetson의 STT worktree 루트에서 실행합니다. 이 명령은 5개 품목 프롬프트로 전사한 Whisper 원문을 보여 줍니다. [비공식 사용성 검증](evaluation.md#새-발화자의-비공식-사용성-검증)
+Jetson의 STT worktree 루트에서 실행합니다. 이 명령은 5개 품목 프롬프트로 전사한 Whisper 원문을 보여 줍니다. [비공식 사용성 검증](evaluation.md#발화자-a의-비공식-사용성-검증)
 
 ```bash
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \

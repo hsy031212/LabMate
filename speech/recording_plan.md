@@ -10,7 +10,8 @@ STT는 사용자가 말한 품목과 요청을 전달합니다. Vision의 자동
 | --- | ---: | --- | --- |
 | 기존 녹음 | 12개 완료 | `tmp/stt/01.wav`~`06.wav`, `tmp/stt/holdout/h01.wav`~`h06.wav` | 재녹음 없이 이전 실패 분석과 회귀 확인에 사용. 기존 점수는 당시 기준 그대로 보관 |
 | 개발 D | 15개 | `tmp/stt/lab-dev/d01.wav`~`d15.wav` | 부품명 단독 4개, 자연어 요청 11개. 사전·프롬프트·표기 보정 비교 |
-| 최종 독립 F | 12개 | `tmp/stt/lab-final/f01.wav`~`f12.wav` | 자연어 요청 12개. 최종 설정을 고정한 후 한 번 평가 |
+| 추가 개발 A | 12개 | `tmp/stt/lab-dev-a/a01.wav`~`a12.wav` | 개선된 PTT로 녹음한 문장형 명령. S1·S2·S3 비교 |
+| 최종 독립 F | 24개 | `tmp/stt/lab-final/a/`, `tmp/stt/lab-final/c/`에 각각 12개 | A와 신규 C가 같은 F 문장 12개씩 녹음. 설정 고정 후 평가 |
 
 기존 녹음의 기준 문장과 신규 기준 문장에 정확히 겹치는 발화가 없는지 확인했습니다. 앞서 시작한 상세 녹음 4개는 `tmp/stt/vocab-dev/`에 원래 기준표와 함께 보관합니다. 세부 규격 발화와 길이 0.5초인 단독 녹음 등은 아래 새 문항에 연결하지 않습니다. 새 경로를 사용하므로 번호가 같아도 이전 WAV를 건너뛰거나 덮어쓰지 않습니다.
 
@@ -40,7 +41,7 @@ STT는 사용자가 말한 품목과 요청을 전달합니다. Vision의 자동
 
 Jetson 로컬의 `tmp/stt/lab-final/references.tsv`에 기준 문장 12개와 채점 항목을 준비했습니다. `f01.wav`~`f05.wav`는 11~15주차 준비물 조회, `f06.wav`~`f07.wav`는 대여, `f08.wav`~`f09.wav`는 반납, `f10.wav`~`f12.wav`는 검수·재검수입니다. 수량 1~5도 포함합니다. F 기준표는 Git에서 제외하며 다른 checkout에서 쓰려면 별도로 옮깁니다.
 
-D와 기존 12개로 설정을 고정한 뒤 F를 별도 세션에서 평가합니다. 가능하면 다른 발화자가 F를 녹음합니다. 같은 발화자라면 문장·세션만 분리했다고 기록합니다. F 문장이나 결과로 설정을 수정하면 그 설정에는 별도의 최종 녹음이 필요합니다.
+기존 12개, D 15개, A의 추가 개발 12개로 설정을 고정한 뒤 A와 C의 F를 별도 세션에서 평가합니다. F 문장이나 결과로 설정을 수정하면 그 설정에는 별도의 최종 녹음이 필요합니다.
 
 ## 순서대로 녹음
 
@@ -49,7 +50,8 @@ STT worktree의 Jetson 터미널에서 원하는 분할을 실행합니다. 문�
 ```bash
 bash speech/record_batch.sh dev plughw:2,0
 # 설정 고정 후 별도 세션에서 실행
-bash speech/record_batch.sh final plughw:2,0
+bash speech/record_batch.sh final-a plughw:2,0
+bash speech/record_batch.sh final-c plughw:2,0
 ```
 
 기준 문장과 실제 발화가 다르거나 음성이 잘렸으면 전사 전에 청취로 확인합니다. 기준과 다른 실제 발화를 채점할 때는 실제로 말한 문장을 기준표에 반영합니다. WAV와 각 세션의 짧은 메모는 로컬에 보관합니다.
@@ -61,57 +63,50 @@ bash speech/record_batch.sh final plughw:2,0
 - **주차·수량**은 `십일주차`·`십일 주차`·`11주차`, `두 개`·`두개`·`2개`처럼 의미가 같으면 인정합니다. `11주`를 `11주차`로 추정하거나, 빠진 부품·수량을 채우거나, 다른 숫자·대상을 정답으로 바꾸지 않습니다. 향후 숫자 보정은 명시된 값의 표기에만 적용합니다.
 - **CER**은 기존처럼 NFC 정규화 뒤 공백·문장부호를 제외한 편집 거리로 계산합니다. `두 개`와 `2개`는 의미상 일치해도 CER에 문자 차이가 남습니다. 원문·보정문 CER을 각각 기록하고, 의도·부품명 보존율 및 전사 시간도 함께 냅니다.
 
-[기존 평가 도구](evaluate.py)의 6~12개 범위에 맞춰 D는 기준 TSV와 JSONL을 앞 7개와 뒤 8개로 나눠 채점하고, F는 12개를 한 번에 채점합니다. 집계는 항목별 성공 수·분모와 CER 편집 거리·기준 문자 수를 각각 합산합니다. 파일별 전사 시간에서 전체 중앙값을 계산합니다. 기존 12개 결과와 새 D·F 점수는 분리해 기록합니다. [기존 평가 결과](evaluation.md)
+[기존 평가 도구](evaluate.py)의 6~12개 범위에 맞춰 D는 기준 TSV와 JSONL을 앞 7개와 뒤 8개로 나눠 채점합니다. A의 추가 개발 및 F의 각 발화자 세트는 12개씩 채점합니다. 집계는 항목별 성공 수·분모와 CER 편집 거리·기준 문자 수를 각각 합산합니다. 파일별 전사 시간에서 전체 중앙값을 계산합니다. 기존 결과와 신규 개발·독립 평가 점수는 분리해 기록합니다. [기존 평가 결과](evaluation.md)
 
 ## F 원본 WAV 전사와 채점
 
-Jetson 터미널에서 F 녹음을 별도 세션으로 시작합니다. 스크립트가 기준 문장을 하나씩 표시하고 `tmp/stt/lab-final/f01.wav`부터 `f12.wav`까지 16 kHz 모노 PCM16 원본을 저장합니다. 발화자, 테스트 시각, 마이크와 거리를 메모합니다. 전사 전에 WAV를 청취해 문장 앞뒤가 잘렸는지 확인하고, 재녹음이 필요하면 이전 파일을 별도 경로에 보관합니다. 두 조건에 입력할 12개 원본은 같은 세트로 고정합니다.
+독립 F 기준 문장 12개는 기존 Jetson 로컬 `tmp/stt/lab-final/references.tsv`를 사용합니다. A와 신규 발화자 C가 같은 문장을 발화자별 다른 경로에 한 번씩 녹음합니다. A는 개발에 참여한 발화자의 새 문장, C는 신규 발화자의 새 문장을 평가합니다. 기준을 전사 전에 청취로 확인하고, 마이크·거리·주변 소음·재녹음 여부를 메모합니다.
 
 ```bash
 cd /home/hansungai/LabMate-speech-korean-stt
-bash speech/record_batch.sh final plughw:2,0
+bash speech/record_batch.sh final-a plughw:2,0  # A 세션
+bash speech/record_batch.sh final-c plughw:2,0  # C 세션
 ```
 
-기본 조건은 프롬프트 없는 Whisper `base`, 최종 조건은 5개 품목 프롬프트를 넣은 Whisper `base`입니다. 두 조건에서 CPU FP32, 한국어 전사, 시드 0, WAV의 순서와 원문 출력 방식을 같게 둡니다. 빈 전사도 평가 행으로 기록합니다. 아래 명령은 원본 WAV와 기준표의 해시를 기록하고, 실행 뒤 같은 파일인지 확인합니다.
+저장 경로는 `tmp/stt/lab-final/a/f01.wav`~`f12.wav`와 `tmp/stt/lab-final/c/f01.wav`~`f12.wav`입니다. 기존의 루트 경로 `tmp/stt/lab-final/fNN.wav`는 이전 실행에서 사용한 경로입니다. 새 평가에는 A·C 하위 폴더의 24개만 입력합니다.
+
+개발 결과를 채점해 설정을 확정한 뒤, 아래 `S2` 예시를 확정된 설정 이름으로 바꿔 한 번 실행합니다. A·C에 같은 설정을 적용합니다. 사용자 확인 전 원문과 정규화문을 저장하며, 각 발화자의 동일 WAV를 S1과 확정 설정에 사용합니다. 확정 설정이 S1이면 두 조건이 동일하므로 S1을 한 번 실행합니다.
 
 ```bash
-(
-  set -euo pipefail
-  clips=tmp/stt/lab-final
-  refs="$clips/references.tsv"
-  files=("$clips"/f{01..12}.wav)
-  out=$(mktemp -d "$clips/final-eval.XXXXXX")
-  sha256sum models/whisper/base.pt "$refs" "${files[@]}" > "$out/inputs.sha256"
-  git rev-parse HEAD > "$out/revision.txt"
-  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-
-  nice -n 10 .venv/bin/python -m speech.benchmark --no-initial-prompt --no-normalize "${files[@]}" \
-    > "$out/base.jsonl" 2> "$out/base.log"
-  nice -n 10 .venv/bin/python -m speech.benchmark --no-normalize "${files[@]}" \
-    > "$out/final.jsonl" 2> "$out/final.log"
-  sha256sum -c "$out/inputs.sha256"
-
-  for setting in base final; do
-    .venv/bin/python -m speech.evaluate "$out/$setting.jsonl" --count 12 --references "$refs" \
-      --review-out "$out/$setting-review.tsv" > "$out/$setting-automatic.json"
-  done
-  printf '평가 폴더 %s\n' "$out"
-)
+bash speech/compare_profiles.sh final S2
 ```
 
-두 `*-review.tsv`에서 `intent_ok`, `parts_ok`, `details_ok`만 채웁니다. 기준표의 항목 순서대로 보존은 `1`, 실패는 `0`을 쓰고, 멀티 항목은 `1|0`처럼 입력합니다. 기준이 비어 있으면 판정도 비워 둡니다. 출력에만 나타난 부품·주차·수량과 의도 반전은 파일별 평가 메모에 남깁니다. 아래 `out`을 위에서 출력된 평가 폴더로 바꾼 뒤 집계합니다.
+출력된 `profiles.XXXXXX` 경로에서 `a/`와 `c/`의 판정표를 각각 채운 뒤, 같은 `score` 명령으로 집계합니다. 결과에 발화자별 12개와 `combined-S*.json` 전체 24개가 포함됩니다. 통합 지표는 각 발화자의 성공 수와 분모, CER 편집 거리와 기준 글자 수를 합쳐 계산하고, 처리 지연 중앙값은 24개의 파일별 지연에서 구합니다.
+
+## 발화자 A 추가 개발 검증
+
+[문장형 명령 12개 및 기준](vocab-dev-a.tsv)은 `a01.wav`~`a12.wav`에 대응합니다. 준비물 조회 5개, 대여 2개, 반납 2개, 검수·재검수 3개입니다. 개선된 PTT에서 준비 완료 안내를 기다린 뒤 녹음하며, 시작과 끝을 전사 전에 청취로 확인합니다. 소음·잘림으로 다시 녹음하면 첫 녹음은 별도 경로에 보관하고 재녹음 사유를 남깁니다. 소음과 장치 초기화 지연이 기존 실패를 설명하는지는 별도의 검증이 필요합니다.
 
 ```bash
-(
-  set -euo pipefail
-  out=tmp/stt/lab-final/final-eval.XXXXXX
-  refs=tmp/stt/lab-final/references.tsv
-  sha256sum -c "$out/inputs.sha256"
-  for setting in base final; do
-    .venv/bin/python -m speech.evaluate "$out/$setting.jsonl" --count 12 --references "$refs" \
-      --ratings "$out/$setting-review.tsv" > "$out/$setting-summary.json"
-  done
-)
+cd /home/hansungai/LabMate-speech-korean-stt
+bash speech/record_batch.sh dev-a plughw:2,0
+bash speech/compare_profiles.sh dev-a
 ```
 
-두 요약에서 핵심 정보·부품명·의도 보존율, 원문 CER, 전사 시간 합계·중앙값, 최대 RSS를 비교합니다. 주차·수량의 성공은 `details`의 기준 항목과 `details_ok`의 대응하는 판정으로 집계합니다. 결과는 F와 두 조건을 표시해 새 평가로 기록합니다.
+| 설정 | Whisper 입력과 최종 출력 |
+| --- | --- |
+| S1 | `base`, 프롬프트 없이 원문 출력 |
+| S2 | `base`, 현재 5개 품목 프롬프트와 원문 출력 |
+| S3 | S2와 동일 전사에 현재 부품명 매핑 및 주차·수량 표기 정규화 적용 |
+
+모든 비교는 한국어 CPU FP32, 파일별 시드 0, 동일 순서와 WAV를 사용합니다. S3는 S2 원문을 재사용해 정규화 효과를 분리하고 매핑 시간을 따로 잽니다. 전사 시간과 후처리까지의 합계를 함께 기록합니다. 생성된 폴더에는 원본 WAV·기준표·가중치 해시, 비교 JSONL, 판정 TSV가 들어갑니다.
+
+개발과 F 모두 `*-review.tsv`에서 `intent_ok`, `parts_ok`, `details_ok`를 채웁니다. 기준 항목의 순서대로 보존은 `1`, 실패는 `0`으로 기록하고 여러 항목은 `1|0`처럼 입력합니다. 기준이 빈 열은 비워 둡니다. S3에서 올바른 정보가 망가진 경우 `correction_error`에 원문, 바뀐 부분과 근거를 적습니다. 원문 단계의 새로운 정보 삽입이나 누락은 파일별 평가 메모에 남깁니다.
+
+```bash
+bash speech/compare_profiles.sh score tmp/stt/lab-dev-a/profiles.XXXXXX
+```
+
+예시 경로를 앞 단계에서 출력된 평가 경로로 바꿉니다. 핵심 정보·부품명·주차·수량·의도 보존, CER, 전사·처리 지연과 오보정 사례를 비교합니다. 새 녹음에서 반복되고 근거가 확인된 오류에 한해 최소 수정을 적용하고, 같은 개발 WAV에서 영향과 오보정을 다시 확인한 뒤 설정을 잠급니다.

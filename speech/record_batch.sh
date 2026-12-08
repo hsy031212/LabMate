@@ -10,14 +10,26 @@ case "${1:-}" in
     prefix=d
     count=15
     ;;
+  dev-a)
+    directory=tmp/stt/lab-dev-a
+    references=speech/vocab-dev-a.tsv
+    prefix=a
+    count=12
+    ;;
   final)
     directory=tmp/stt/lab-final
     references="$directory/references.tsv"
     prefix=f
     count=12
     ;;
+  final-a|final-c)
+    directory="tmp/stt/lab-final/${1#final-}"
+    references=tmp/stt/lab-final/references.tsv
+    prefix=f
+    count=12
+    ;;
   *)
-    printf '사용법: bash speech/record_batch.sh {dev|final} [ALSA 장치]\n' >&2
+    printf '사용법: bash speech/record_batch.sh {dev|dev-a|final|final-a|final-c} [ALSA 장치]\n' >&2
     exit 2
     ;;
 esac
