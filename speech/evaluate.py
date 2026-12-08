@@ -14,7 +14,7 @@ RATING_FIELDS = ("intent", "parts", "details")
 DETAIL_PATTERNS = {"weeks": r"\d+주차$", "quantities": r"\d+(?:개|대)(?:만)?$"}
 REVIEW_COLUMNS = (
     "file", "reference", "raw_text", "normalized_text", *RATING_FIELDS,
-    *(f"{field}_ok" for field in RATING_FIELDS), "correction_error",
+    *(f"{field}_ok" for field in RATING_FIELDS), "correction_error", "sentence_error",
 )
 
 
@@ -107,6 +107,16 @@ def ratio(numerator, denominator):
     }
 
 
+def sentence_scores(ratings):
+    """Count sentences with every rated item preserved and no added semantic error."""
+    passed = sum(
+        not any("0" in row[f"{field}_ok"].strip().split("|") for field in RATING_FIELDS)
+        and not (row.get("sentence_error") or "").strip()
+        for row in ratings
+    )
+    return ratio(passed, len(ratings))
+
+
 def summarize(rows, predictions):
     reference_chars = [characters(row["reference"]) for row in rows]
     denominator = sum(map(len, reference_chars))
@@ -163,6 +173,11 @@ def main():
         if args.ratings:
             ratings = read_tsv(args.ratings)
             result["semantic"] = semantic_scores(rows, ratings)
+            result["sentence_success"] = sentence_scores(ratings)
+            result["sentence_errors"] = {
+                row["file"]: row["sentence_error"].strip()
+                for row in ratings if (row.get("sentence_error") or "").strip()
+            }
             result["false_corrections"] = {
                 row["file"]: row["correction_error"].strip()
                 for row in ratings if (row.get("correction_error") or "").strip()

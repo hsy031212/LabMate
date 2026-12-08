@@ -2,7 +2,7 @@
 
 Jetson에서 Enter로 녹음을 시작·종료하고 OpenAI Whisper로 한국어를 전사합니다. 결과는 터미널 표준 출력과 Python `str`로 받을 수 있습니다. 모델을 준비한 뒤에는 인터넷 연결 없이 이 모듈을 독립 실행할 수 있습니다.
 
-실습 어휘와 실제 전사 오류는 [어휘 분석 보고서](vocabulary_analysis.md), PDF 페이지 근거와 한·영 명칭은 [용어 사전](lab_vocabulary.tsv)에 정리했습니다. 새 개발용 음성과 독립 검증용 음성은 [녹음 계획](recording_plan.md)을 따릅니다.
+실습 어휘와 실제 전사 오류는 [어휘 분석 보고서](../docs/LabMate_Development_Report.md#이력-어휘-분석), PDF 페이지 근거와 한·영 명칭은 [용어 사전](lab_vocabulary.tsv)에 정리했습니다. 새 개발용 음성과 독립 검증용 음성은 [녹음 계획](../docs/LabMate_Development_Report.md#이력-녹음-계획)을 따릅니다.
 
 ## 1. 저장소와 Python 환경 준비
 
@@ -98,7 +98,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \
   --initial-prompt --no-normalize --confirm
 ```
 
-녹음 준비 완료 안내 후 평소 쓰는 문장형 명령을 말하고, 말이 끝난 뒤 Enter를 누릅니다. 전사문을 확인해 Enter로 확정하거나 수정한 내용을 입력합니다. 새 발화는 명령을 다시 실행합니다. USB 마이크 번호가 달라졌다면 `arecord -l`에 표시된 카드와 장치 번호를 사용합니다. 원본 WAV가 필요한 최종 평가는 [원본 녹음 및 F 평가 절차](recording_plan.md#f-원본-wav-전사와-채점)를 따릅니다.
+녹음 준비 완료 안내 후 평소 쓰는 문장형 명령을 말하고, 말이 끝난 뒤 Enter를 누릅니다. 전사문을 확인해 Enter로 확정하거나 수정한 내용을 입력합니다. 새 발화는 명령을 다시 실행합니다. USB 마이크 번호가 달라졌다면 `arecord -l`에 표시된 카드와 장치 번호를 사용합니다. 원본 WAV가 필요한 최종 평가는 [원본 녹음 및 F 평가 절차](../docs/LabMate_Development_Report.md#이력-녹음-계획-f-원본-wav-전사와-채점)를 따릅니다.
 
 ### 파일과 키보드 입력
 
@@ -159,11 +159,11 @@ for model in tiny base; do
 done
 ```
 
-판정 기준과 측정 결과는 [STT 평가 기록](evaluation.md)을 참고하세요.
+판정 기준과 측정 결과는 [STT 평가 기록](../docs/LabMate_Development_Report.md#이력-stt-평가)을 참고하세요.
 
 ### 네 가지 비교 재현
 
-같은 개발용 파일 순서와 장치로 네 조건을 전사합니다. `raw_text`는 Whisper 원문이고 `normalized_text`는 CLI 정규화를 적용한 결과입니다. 기존 여섯 문장에 대한 당시 설정은 커밋 `b05a86b`에서 재현할 수 있습니다. 이번 27개 비교는 [STT 평가 기록](evaluation.md#기존-12개와-개발-d-15개-개선-평가)을 따릅니다.
+같은 개발용 파일 순서와 장치로 네 조건을 전사합니다. `raw_text`는 Whisper 원문이고 `normalized_text`는 CLI 정규화를 적용한 결과입니다. 기존 여섯 문장에 대한 당시 설정은 커밋 `b05a86b`에서 재현할 수 있습니다. 이번 27개 비교는 [STT 평가 기록](../docs/LabMate_Development_Report.md#이력-stt-평가-기존-12개와-개발-d-15개-개선-평가)을 따릅니다.
 
 ```bash
 (
@@ -205,7 +205,7 @@ recorder = Recorder(device="default", max_seconds=10)
 
 웹 마이크 버튼이 실행 중인 브라우저에서 오디오를 직접 녹음한다면, 브라우저 녹음 파일을 서버로 전달한 뒤 서버에서 포맷을 변환해 전사하는 흐름을 사용할 수 있습니다. Jetson에 연결된 마이크를 Arduino 물리 버튼으로 제어하는 경우에는 버튼 이벤트를 받아 `Recorder`의 시작·종료를 호출합니다. 두 경우 모두 전사는 질문 처리 전에 완료하고 같은 모델 인스턴스를 재사용합니다.
 
-현재 시연은 `--confirm`으로 확인한 전사문을 기존 브라우저 질문 입력칸에 붙여 넣어 진행합니다. 입력칸에서 수정한 뒤 **질문하기**를 누르면 기존 폼이 `POST /question`에 `{"question": "..."}`을 보냅니다. Jetson 주소는 기본 `http://127.0.0.1:5002`이며, Remote SSH에서는 VS Code에서 5002 포트를 전달합니다. [연동 확인과 충돌 검토](evaluation.md#rag-웹-ui-연동-검토)
+현재 시연은 `--confirm`으로 확인한 전사문을 기존 브라우저 질문 입력칸에 붙여 넣어 진행합니다. 입력칸에서 수정한 뒤 **질문하기**를 누르면 기존 폼이 `POST /question`에 `{"question": "..."}`을 보냅니다. Jetson 주소는 기본 `http://127.0.0.1:5002`이며, Remote SSH에서는 VS Code에서 5002 포트를 전달합니다. [연동 확인과 충돌 검토](../docs/LabMate_Development_Report.md#이력-stt-평가-rag-웹-ui-연동-검토)
 
 ## 6. Windows에서 Git bundle로 브랜치 push
 
@@ -261,4 +261,4 @@ for model in tiny base; do
 done
 ```
 
-공개 파일과 과제 문장의 실측은 [STT 평가 기록](evaluation.md)에 기록합니다. 새 Jetson에서 시스템 패키지 및 전용 휠을 처음부터 설치하는 과정과 선택 기능인 `ffmpeg` 변환은 별도 검증이 필요합니다.
+공개 파일과 과제 문장의 실측은 [STT 평가 기록](../docs/LabMate_Development_Report.md#이력-stt-평가)에 기록합니다. 새 Jetson에서 시스템 패키지 및 전용 휠을 처음부터 설치하는 과정과 선택 기능인 `ffmpeg` 변환은 별도 검증이 필요합니다.

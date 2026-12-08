@@ -63,6 +63,7 @@ for result_a in (scored / "a").glob("S*.json"):
         "semantic": {
             key: pooled([row["semantic"][key] for row in pair]) for key in pair[0]["semantic"]
         },
+        "sentence_success": pooled([row["sentence_success"] for row in pair]),
         "cer": pooled([row["cer_normalized_text"] for row in pair]),
         "latency_seconds_total": round(sum(latency), 6),
         "latency_seconds_median": round(median(latency), 6),
@@ -70,6 +71,11 @@ for result_a in (scored / "a").glob("S*.json"):
             f"{speaker}/{file}": note
             for speaker, row in zip(("a", "c"), pair)
             for file, note in row["false_corrections"].items()
+        },
+        "sentence_errors": {
+            f"{speaker}/{file}": note
+            for speaker, row in zip(("a", "c"), pair)
+            for file, note in row["sentence_errors"].items()
         },
     }
     (scored / f"combined-{result_a.name}").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")

@@ -97,7 +97,7 @@ servo_angle	practice	서보 각도 제어	servo angle control	stt_rag	P1	W11:p54
 light_measurement	practice	조도 측정	light level measurement	stt_rag	P1	W11:p39,p47,p48; W13:p2,p42	na	—	조도값 조회와 조도센서 재고를 구분
 evidence_capture	practice	실행 결과·화면 기록	result logging and screenshot capture	stt_rag	P2	W12:p28,p29,p35; W13:p6; W15:p4,p5	na	—	수업의 증빙 절차
 materials_lookup	command	실습 준비물 조회	lab materials lookup	stt_rag	P0	LabMate:agent/README.md; W11:p5; W15:p6	na	—	목록·재료·뭐 챙겨 등. 주차와 PDF 페이지는 별도 필드
-borrow	command	대여	borrow / checkout	stt_rag	P0	LabMate:agent/README.md; speech/evaluation.md	na	—	빌리다의 요청과 가능 여부 문의를 구분
-return	command	반납	return / check-in	stt_rag	P0	LabMate:agent/README.md; speech/evaluation.md	na	—	돌려주다의 문맥과 반납 의도 확인
-quantity_check	command	수량 확인	quantity check	stt_rag	P0	LabMate:agent/README.md; speech/evaluation.md	na	—	필요 수량·감지 수량·대여 잔량을 구분
-reinspect	command	재검수	reinspection / rescan	stt_rag	P0	LabMate:agent/README.md; speech/evaluation.md	na	—	다시 봐·다시 찍어·재확인은 대상과 직전 맥락 확인
+borrow	command	대여	borrow / checkout	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	빌리다의 요청과 가능 여부 문의를 구분
+return	command	반납	return / check-in	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	돌려주다의 문맥과 반납 의도 확인
+quantity_check	command	수량 확인	quantity check	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	필요 수량·감지 수량·대여 잔량을 구분
+reinspect	command	재검수	reinspection / rescan	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	다시 봐·다시 찍어·재확인은 대상과 직전 맥락 확인

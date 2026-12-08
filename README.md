@@ -7,11 +7,17 @@ Python 의존성은 루트의 `requirements.txt` 한 파일에서 관리합니�
 수업 PDF 기반 Qwen RAG 실행·설치 순서는 [agent/README.md](agent/README.md)를 참고하세요.
 Python 진입점은 `agent/rag.py`, 전용 LLM 서버 스크립트는 `start_server.sh`입니다.
 
-한국어 마이크 입력·Whisper STT의 설치와 실행은 [안내서](speech/README.md), 기존 6개 녹음의 개발 평가 결과는 [평가 기록](speech/evaluation.md)을 참고하세요. EESOB 클래스와 수업 준비물 대조 및 공통 부품 ID 초안은 [부품 카탈로그 제안](speech/component_catalog_proposal.md)에 정리했습니다. 지원 부품 범위는 팀 회의에서 확정합니다.
+한국어 마이크 입력·Whisper STT의 설치와 실행은 [안내서](speech/README.md), 실험 결과와 실패 사례는 [통합 개발 기록](docs/LabMate_Development_Report.md#정량-결과와-실패-사례)을 참고하세요. EESOB 클래스와 수업 준비물 대조 및 공통 부품 ID 초안은 [부품 분류 이력](docs/LabMate_Development_Report.md#이력-부품-카탈로그)에 있습니다.
 
 실습 장비의 대여·반납 및 검수를 보조하는 Jetson 온디바이스 AI 시스템.
 
-현재 전체 통합 앱과 팀이 학습한 모델은 준비 중입니다. 이 브랜치에는 독립 실행 가능한 Whisper STT 모듈과 기존 마이크 녹음 6개에 대한 개발 평가가 있으며, 새 발화에 대한 일반화 검증 및 자동 검수 대상 확정은 남아 있습니다. 이번 구성은 사용자 요청과 「지능형 IoT 통신시스템 2026 기말 프로젝트 안내」를 기준으로 하며, 팀 회의 제안서는 사용자 지시에 따라 제외했습니다.
+현재 전체 통합 앱과 팀이 학습한 모델은 준비 중입니다. STT는 독립 실행 가능한 Whisper 모듈과 개발 평가를 완료했고, 최종 S2의 독립 F 24개 검증을 준비했습니다. 최신 현황과 과거 실험은 [통합 개발 기록](docs/LabMate_Development_Report.md)에 있습니다.
+
+## 개발 기록 관리
+
+- 개발 결정, 실험 결과, 측정값, 실패 사례, 검증과 AI 활용 이력은 별도 요약 파일 없이 [통합 개발 기록](docs/LabMate_Development_Report.md)의 해당 절에 추가합니다.
+- 날짜·설정·표본·측정 결과와 커밋, 원본 경로를 남깁니다. 이전 결과는 이력으로 보존하고 현재 채택 설정은 문서 앞부분에서 갱신합니다.
+- README는 과제 제출용 설치·실행 안내로 관리합니다. WAV, 실험 로그, CSV·TSV, 판정표, 코드, 테스트, 데이터셋과 Colab 노트북은 증빙 경로에서 보관합니다.
 
 ## 목적과 계획 중인 구조
 
@@ -114,13 +120,13 @@ git push -u origin feature/vision-camera
 
 ## 설치·실행·검증의 현재 상태
 
-현재는 문서 기반만 있으므로 의존성 설치나 앱 실행 명령은 없습니다. 기존 Jetson 실습 환경을 변경하지 않았습니다. 회의 이후 실제 환경을 확인하고 JetPack·CUDA·Python·라이브러리 버전, 모델 준비, 통신·배선, 실행 순서와 검증 명령을 이 README에 추가합니다. 학습·추론·센서 제어 및 성능 측정은 수행하지 않았습니다.
+STT의 환경·가중치·실행은 [STT 설치·실행 안내](speech/README.md)를 따릅니다. 검증된 Jetson 환경과 실험별 명령·결과, 최종 F 평가 절차는 [통합 개발 기록](docs/LabMate_Development_Report.md#실행과-독립-f-최종-성능평가)에 있습니다. 전체 통합 앱, 파인튜닝 및 센서·장치 검증 현황도 해당 문서의 영역별 절에서 관리합니다.
 
 ## 관련 문서
 
 - [시스템 구조](docs/architecture.md)
 - [회의 결정 기록](docs/meeting_decisions.md)
 - [모델 출처와 준비](docs/model_sources.md)
-- [AI 활용 및 검증 기록](docs/ai_usage.md)
+- [AI 활용 및 검증 기록](docs/LabMate_Development_Report.md#이력-ai-활용)
 - [요구사항·평가 기준 매핑](docs/requirements_mapping.md)
 - [원격 저장소 연결·초대 방법](docs/github_setup.md)
