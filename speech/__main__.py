@@ -6,12 +6,15 @@ from pathlib import Path
 import resource
 from select import select
 import sys
-from time import monotonic, perf_counter
+from time import monotonic, perf_counter, sleep
 
 from . import SpeechError
 from .audio import Recorder, SAMPLE_BYTES, SAMPLE_RATE, read_audio, write_wav
 from .stt import DEVICES, MODELS, WhisperSTT
 from .vocabulary import LABMATE_PROMPT, normalize_components, normalize_transcript
+
+
+STOP_TAIL_SECONDS = 0.25
 
 
 def record_ptt(device: str, max_seconds: int) -> bytes:
@@ -20,9 +23,11 @@ def record_ptt(device: str, max_seconds: int) -> bytes:
     recorder = Recorder(device, max_seconds)
     print("Enter를 눌러 녹음을 시작하세요.", file=sys.stderr)
     input()
+    print("마이크 준비 중입니다.", file=sys.stderr)
     recorder.start()
     try:
-        print(f"녹음 중. Enter로 종료하세요. 최대 {max_seconds}초.", file=sys.stderr)
+        print(f"녹음 준비 완료. 지금 말씀하세요. 말을 마친 뒤 Enter를 누르세요. 최대 {max_seconds}초.",
+              file=sys.stderr)
         deadline = monotonic() + max_seconds
         while recorder.recording:
             remaining = deadline - monotonic()
@@ -30,6 +35,7 @@ def record_ptt(device: str, max_seconds: int) -> bytes:
                 break
             if select([sys.stdin], [], [], min(0.1, remaining))[0]:
                 input()
+                sleep(min(STOP_TAIL_SECONDS, max(0, deadline - monotonic())))
                 break
     finally:
         pcm = recorder.stop()

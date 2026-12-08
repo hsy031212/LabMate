@@ -1,8 +1,10 @@
 """Capture and read mono 16 kHz signed 16-bit little-endian PCM."""
 
+from os import fstat
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryFile
+from time import monotonic, sleep
 import wave
 
 from . import SpeechError
@@ -10,6 +12,7 @@ from . import SpeechError
 
 SAMPLE_RATE = 16_000
 SAMPLE_BYTES = 2
+CAPTURE_START_TIMEOUT = 3.0
 
 
 class Recorder:
@@ -23,6 +26,7 @@ class Recorder:
         self._process = None
 
     def start(self) -> None:
+        """Start arecord and return after the first PCM frame is available."""
         if self._process is not None:
             raise SpeechError("이전 녹음을 먼저 종료하세요.")
         # Write PCM to a file so capture can continue while waiting for a button event.
@@ -37,6 +41,22 @@ class Recorder:
         except (OSError, ValueError) as exc:
             self._output.close()
             raise SpeechError(f"arecord를 시작할 수 없습니다. {exc}") from exc
+
+        try:
+            deadline = monotonic() + CAPTURE_START_TIMEOUT
+            while self.recording:
+                # fstat sees bytes written by arecord without moving the stream offset.
+                if fstat(self._output.fileno()).st_size >= SAMPLE_BYTES:
+                    return
+                if monotonic() >= deadline:
+                    raise SpeechError(f"마이크 입력 대기 시간이 초과됐습니다. ({self.device})")
+                sleep(0.01)
+            _, stderr = self._process.communicate()
+            detail = stderr.decode(errors="replace").strip()
+            raise SpeechError(f"녹음 준비 중 마이크가 종료됐습니다. ({self.device}) {detail}".rstrip())
+        except BaseException:
+            self._close_capture(self._process)
+            raise
 
     @property
     def recording(self) -> bool:
@@ -65,9 +85,15 @@ class Recorder:
                 raise SpeechError("녹음된 오디오가 없습니다. 마이크를 확인하고 다시 녹음하세요.")
             return pcm
         finally:
+            self._close_capture(process)
+
+    def _close_capture(self, process: subprocess.Popen) -> None:
+        try:
             if process.poll() is None:
                 process.kill()
-            process.communicate()
+            process.wait()
+        finally:
+            process.stderr.close()
             self._output.close()
             self._process = None
 

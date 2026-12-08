@@ -86,11 +86,11 @@ arecord -L
 python -m speech --mic default --max-seconds 10 --model base --device cpu --confirm
 ```
 
-첫 Enter로 녹음을 시작하고, 질문을 말한 뒤 두 번째 Enter로 종료합니다. 최대 시간에 도달해도 녹음을 종료합니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 기본 모델과 장치는 `base`와 `cpu`입니다. `--confirm`을 지정하면 출력 전에 Enter로 확정하거나 문장을 직접 수정할 수 있습니다.
+첫 Enter를 누른 뒤 **“녹음 준비 완료. 지금 말씀하세요.”**가 표시되면 말합니다. 말을 마치고 두 번째 Enter를 누르면 최대 녹음 시간 안에서 최대 0.25초를 더 기다린 뒤 종료합니다. 최대 시간에 도달하면 자동 종료됩니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 기본 모델과 장치는 `base`와 `cpu`입니다. `--confirm`을 지정하면 출력 전에 Enter로 확정하거나 문장을 직접 수정할 수 있습니다.
 
 ### 잠정 설정으로 마이크 사용자 테스트
 
-Jetson의 STT worktree 루트에서 실행합니다. 이 시험은 5개 품목 프롬프트로 전사한 Whisper 원문을 보여 줍니다. [문장형 명령 재검토](evaluation.md#문장형-명령-재검토와-잠정-설정)
+Jetson의 STT worktree 루트에서 실행합니다. 이 명령은 5개 품목 프롬프트로 전사한 Whisper 원문을 보여 줍니다. [비공식 사용성 검증](evaluation.md#새-발화자의-비공식-사용성-검증)
 
 ```bash
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \
@@ -98,7 +98,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \
   --initial-prompt --no-normalize --confirm
 ```
 
-Enter로 녹음을 시작하고 평소 쓰는 문장형 명령을 말한 뒤 Enter로 종료합니다. 전사문을 확인해 Enter로 확정하거나 수정한 내용을 입력합니다. 새 발화는 명령을 다시 실행합니다. USB 마이크 번호가 달라졌다면 `arecord -l`에 표시된 카드와 장치 번호를 사용합니다.
+녹음 준비 완료 안내 후 평소 쓰는 문장형 명령을 말하고, 말이 끝난 뒤 Enter를 누릅니다. 전사문을 확인해 Enter로 확정하거나 수정한 내용을 입력합니다. 새 발화는 명령을 다시 실행합니다. USB 마이크 번호가 달라졌다면 `arecord -l`에 표시된 카드와 장치 번호를 사용합니다. 원본 WAV가 필요한 최종 평가는 [원본 녹음 및 F 평가 절차](recording_plan.md#f-원본-wav-전사와-채점)를 따릅니다.
 
 ### 파일과 키보드 입력
 

@@ -44,7 +44,7 @@ D와 기존 12개로 설정을 고정한 뒤 F를 별도 세션에서 평가합�
 
 ## 순서대로 녹음
 
-STT worktree의 Jetson 터미널에서 개발용부터 실행합니다. 문장이 표시되면 Enter를 누르고 짧게 기다렸다 읽습니다. 말 끝에 짧게 여유를 둔 뒤 Enter로 저장합니다. 최대 10초이며, 중단 후 같은 명령을 실행하면 새 경로에 이미 저장된 WAV는 건너뜁니다. 카드 번호가 바뀌었으면 `arecord -l`로 확인합니다.
+STT worktree의 Jetson 터미널에서 원하는 분할을 실행합니다. 문장이 표시되면 Enter를 누르고 **“녹음 준비 완료. 지금 말씀하세요.”**가 뜬 뒤 읽습니다. 말이 끝난 뒤 Enter를 누르면 최대 0.25초를 더 기다린 뒤 원본 WAV를 저장합니다. 녹음 제한은 10초입니다. 중단 후 같은 명령을 실행하면 이미 저장된 WAV는 건너뜁니다. 카드 번호가 바뀌었으면 `arecord -l`로 확인합니다.
 
 ```bash
 bash speech/record_batch.sh dev plughw:2,0
@@ -62,3 +62,56 @@ bash speech/record_batch.sh final plughw:2,0
 - **CER**은 기존처럼 NFC 정규화 뒤 공백·문장부호를 제외한 편집 거리로 계산합니다. `두 개`와 `2개`는 의미상 일치해도 CER에 문자 차이가 남습니다. 원문·보정문 CER을 각각 기록하고, 의도·부품명 보존율 및 전사 시간도 함께 냅니다.
 
 [기존 평가 도구](evaluate.py)의 6~12개 범위에 맞춰 D는 기준 TSV와 JSONL을 앞 7개와 뒤 8개로 나눠 채점하고, F는 12개를 한 번에 채점합니다. 집계는 항목별 성공 수·분모와 CER 편집 거리·기준 문자 수를 각각 합산합니다. 파일별 전사 시간에서 전체 중앙값을 계산합니다. 기존 12개 결과와 새 D·F 점수는 분리해 기록합니다. [기존 평가 결과](evaluation.md)
+
+## F 원본 WAV 전사와 채점
+
+Jetson 터미널에서 F 녹음을 별도 세션으로 시작합니다. 스크립트가 기준 문장을 하나씩 표시하고 `tmp/stt/lab-final/f01.wav`부터 `f12.wav`까지 16 kHz 모노 PCM16 원본을 저장합니다. 발화자, 테스트 시각, 마이크와 거리를 메모합니다. 전사 전에 WAV를 청취해 문장 앞뒤가 잘렸는지 확인하고, 재녹음이 필요하면 이전 파일을 별도 경로에 보관합니다. 두 조건에 입력할 12개 원본은 같은 세트로 고정합니다.
+
+```bash
+cd /home/hansungai/LabMate-speech-korean-stt
+bash speech/record_batch.sh final plughw:2,0
+```
+
+기본 조건은 프롬프트 없는 Whisper `base`, 최종 조건은 5개 품목 프롬프트를 넣은 Whisper `base`입니다. 두 조건에서 CPU FP32, 한국어 전사, 시드 0, WAV의 순서와 원문 출력 방식을 같게 둡니다. 빈 전사도 평가 행으로 기록합니다. 아래 명령은 원본 WAV와 기준표의 해시를 기록하고, 실행 뒤 같은 파일인지 확인합니다.
+
+```bash
+(
+  set -euo pipefail
+  clips=tmp/stt/lab-final
+  refs="$clips/references.tsv"
+  files=("$clips"/f{01..12}.wav)
+  out=$(mktemp -d "$clips/final-eval.XXXXXX")
+  sha256sum models/whisper/base.pt "$refs" "${files[@]}" > "$out/inputs.sha256"
+  git rev-parse HEAD > "$out/revision.txt"
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+
+  nice -n 10 .venv/bin/python -m speech.benchmark --no-initial-prompt --no-normalize "${files[@]}" \
+    > "$out/base.jsonl" 2> "$out/base.log"
+  nice -n 10 .venv/bin/python -m speech.benchmark --no-normalize "${files[@]}" \
+    > "$out/final.jsonl" 2> "$out/final.log"
+  sha256sum -c "$out/inputs.sha256"
+
+  for setting in base final; do
+    .venv/bin/python -m speech.evaluate "$out/$setting.jsonl" --count 12 --references "$refs" \
+      --review-out "$out/$setting-review.tsv" > "$out/$setting-automatic.json"
+  done
+  printf '평가 폴더 %s\n' "$out"
+)
+```
+
+두 `*-review.tsv`에서 `intent_ok`, `parts_ok`, `details_ok`만 채웁니다. 기준표의 항목 순서대로 보존은 `1`, 실패는 `0`을 쓰고, 멀티 항목은 `1|0`처럼 입력합니다. 기준이 비어 있으면 판정도 비워 둡니다. 출력에만 나타난 부품·주차·수량과 의도 반전은 파일별 평가 메모에 남깁니다. 아래 `out`을 위에서 출력된 평가 폴더로 바꾼 뒤 집계합니다.
+
+```bash
+(
+  set -euo pipefail
+  out=tmp/stt/lab-final/final-eval.XXXXXX
+  refs=tmp/stt/lab-final/references.tsv
+  sha256sum -c "$out/inputs.sha256"
+  for setting in base final; do
+    .venv/bin/python -m speech.evaluate "$out/$setting.jsonl" --count 12 --references "$refs" \
+      --ratings "$out/$setting-review.tsv" > "$out/$setting-summary.json"
+  done
+)
+```
+
+두 요약에서 핵심 정보·부품명·의도 보존율, 원문 CER, 전사 시간 합계·중앙값, 최대 RSS를 비교합니다. 주차·수량의 성공은 `details`의 기준 항목과 `details_ok`의 대응하는 판정으로 집계합니다. 결과는 F와 두 조건을 표시해 새 평가로 기록합니다.
