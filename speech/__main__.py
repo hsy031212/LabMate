@@ -11,7 +11,7 @@ from time import monotonic, perf_counter
 from . import SpeechError
 from .audio import Recorder, SAMPLE_BYTES, SAMPLE_RATE, read_audio, write_wav
 from .stt import DEVICES, MODELS, WhisperSTT
-from .vocabulary import LABMATE_PROMPT, normalize_components
+from .vocabulary import LABMATE_PROMPT, normalize_components, normalize_transcript
 
 
 def record_ptt(device: str, max_seconds: int) -> bytes:
@@ -47,16 +47,19 @@ def main() -> int:
     parser.add_argument("--model", choices=MODELS, default="base")
     parser.add_argument("--device", choices=DEVICES, default="cpu")
     parser.add_argument("--initial-prompt", dest="initial_prompt", action="store_true",
-                        help="Whisper에 LabMate 검수 용어 제공 (기본값)")
+                        help="Whisper에 LabMate 실습 용어 제공 (기본값)")
     parser.add_argument("--no-initial-prompt", dest="initial_prompt", action="store_false",
                         help="용어 프롬프트 끄기")
-    parser.add_argument("--normalize-components", dest="normalize_components", action="store_true",
-                        help="등록된 부품명 표기 보정 (기본값)")
-    parser.add_argument("--no-normalize-components", dest="normalize_components", action="store_false",
-                        help="부품명 표기 보정 끄기")
+    parser.add_argument("--normalize", dest="normalizer", action="store_const", const=normalize_transcript,
+                        help="부품명·주차·수량 표기 정규화 (기본값)")
+    parser.add_argument("--normalize-components", dest="normalizer", action="store_const", const=normalize_components,
+                        help="부품명만 정규화")
+    parser.add_argument("--no-normalize", "--no-normalize-components", dest="normalizer",
+                        action="store_const", const=None,
+                        help="표기 정규화 끄기")
     parser.add_argument("--confirm", action="store_true", help="출력 전에 전사문을 확인하거나 직접 수정")
     parser.add_argument("--json", action="store_true", help="파일마다 원본·보정·시간을 JSON 한 줄로 출력")
-    parser.set_defaults(initial_prompt=True, normalize_components=True)
+    parser.set_defaults(initial_prompt=True, normalizer=normalize_transcript)
     args = parser.parse_args()
     if args.max_seconds < 1:
         parser.error("--max-seconds는 1 이상이어야 합니다.")
@@ -87,11 +90,11 @@ def main() -> int:
             raw_text = model.transcribe(pcm, initial_prompt=prompt)
             elapsed = perf_counter() - started
             started = perf_counter()
-            normalized_text = normalize_components(raw_text) if args.normalize_components else raw_text
-            normalization_seconds = perf_counter() - started if args.normalize_components else 0.0
+            normalized_text = args.normalizer(raw_text) if args.normalizer else raw_text
+            normalization_seconds = perf_counter() - started if args.normalizer else 0.0
             text = normalized_text
-            if args.confirm or (args.normalize_components and not args.json):
-                print(f"원본 전사: {raw_text}\n부품명 보정: {normalized_text}", file=sys.stderr)
+            if args.confirm or (args.normalizer and not args.json):
+                print(f"원본 전사: {raw_text}\n표기 정규화: {normalized_text}", file=sys.stderr)
             if args.confirm:
                 print("Enter로 확정하거나 수정한 문장을 입력하세요. Ctrl+C로 취소할 수 있습니다.", file=sys.stderr)
                 text = input().strip() or normalized_text
