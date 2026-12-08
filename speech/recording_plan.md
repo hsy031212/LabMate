@@ -77,7 +77,7 @@ bash speech/record_batch.sh final-c plughw:2,0  # C 세션
 
 저장 경로는 `tmp/stt/lab-final/a/f01.wav`~`f12.wav`와 `tmp/stt/lab-final/c/f01.wav`~`f12.wav`입니다. 기존의 루트 경로 `tmp/stt/lab-final/fNN.wav`는 이전 실행에서 사용한 경로입니다. 새 평가에는 A·C 하위 폴더의 24개만 입력합니다.
 
-개발 결과를 채점해 설정을 확정한 뒤, 아래 `S2` 예시를 확정된 설정 이름으로 바꿔 한 번 실행합니다. A·C에 같은 설정을 적용합니다. 사용자 확인 전 원문과 정규화문을 저장하며, 각 발화자의 동일 WAV를 S1과 확정 설정에 사용합니다. 확정 설정이 S1이면 두 조건이 동일하므로 S1을 한 번 실행합니다.
+A·C의 24개 녹음을 저장한 뒤 아래 명령을 한 번 실행합니다. 각 발화자의 동일 WAV로 기본 `base`(S1)와 최종 설정인 5개 품목 프롬프트·원문 출력(S2)을 비교합니다. 두 조건 모두 한국어 CPU FP32로 전사합니다. [최종 설정 선정 근거](evaluation.md#발화자-a-추가-개발-12문장-채점과-최종-설정)
 
 ```bash
 bash speech/compare_profiles.sh final S2
