@@ -209,6 +209,8 @@ recorder = Recorder(device="default", max_seconds=10)
 
 현재 시연은 `--confirm`으로 확인한 전사문을 기존 브라우저 질문 입력칸에 붙여 넣어 진행합니다. 입력칸에서 수정한 뒤 **질문하기**를 누르면 기존 폼이 `POST /question`에 `{"question": "..."}`을 보냅니다. Jetson 주소는 기본 `http://127.0.0.1:5002`이며, Remote SSH에서는 VS Code에서 5002 포트를 전달합니다. [연동 확인과 충돌 검토](../docs/LabMate_Development_Report.md#이력-stt-평가-rag-웹-ui-연동-검토)
 
+최종 시스템의 마이크 입력은 확인·수정·취소를 필수 흐름으로 제공합니다. 사용자가 명시적으로 제출한 전사문을 LLM에 전달합니다. [통합 필수 조건](../docs/LabMate_Development_Report.md#최종-시스템-통합-필수-조건)
+
 ## 6. Windows에서 Git bundle로 브랜치 push
 
 Jetson STT worktree에서 브랜치의 커밋 이력을 bundle로 내보낼 수 있습니다. 최신 커밋까지 검증한 뒤 Windows에 복사합니다. [Git bundle 문서](https://git-scm.com/docs/git-bundle)

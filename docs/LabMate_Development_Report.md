@@ -10,6 +10,7 @@
 - [데이터와 발화자](#데이터와-발화자)
 - [정량 결과와 실패 사례](#정량-결과와-실패-사례)
 - [실행과 독립 F 최종 성능평가](#실행과-독립-f-최종-성능평가)
+- [STT 종료 점검과 인계](#stt-종료-점검과-인계)
 - [AI 활용과 검증](#ai-활용과-검증)
 - [커밋·원본 증빙·출처](#커밋원본-증빙출처)
 - [기말 프로젝트 평가항목 대응](#기말-프로젝트-평가항목-대응)
@@ -124,6 +125,42 @@ bash speech/compare_profiles.sh score tmp/stt/lab-final/profiles.XXXXXX
 bash speech/compare_profiles.sh score tmp/stt/lab-final/profiles.bwD4RI
 ```
 
+## STT 종료 점검과 인계
+
+2026-12-08 STT 단독 개발·평가를 종료하고, `S2`를 최종 설정으로 유지합니다. F 원본 24개와 S1·S2 전사 48행을 기준표·판정표와 대조했습니다. 분모는 발화자별 문장 12개, 핵심 항목 31개(부품명 9개·주차 5개·수량 5개·의도 12개), CER 기준 145자입니다. 전체 분모는 각각 24개, 62개, 290자입니다. 전체 62개 핵심 항목의 전이는 성공 유지 35건·실패→성공 16건·성공→실패 2건·실패 유지 9건으로, 핵심 정보 +22.58%p, 문장 성공 +33.33%p, CER −7.59%p를 재현했습니다. 전사 시간 합계·중앙값과 프로세스 최대 RSS도 원본 JSONL에서 다시 집계했습니다.
+
+### 팀 직접 청취 절차
+
+원본 기준 문장 12개는 `tmp/stt/lab-final/references.tsv`에 있습니다. `tmp/stt/lab-final/listening-review.tsv`에는 A·C의 WAV 경로와 해당 기준 문장을 24행으로 나란히 배치했습니다. Jetson 작업 트리 루트에서 예를 들어 아래처럼 재생합니다. 재생 장치가 연결된 환경에서 각 행에 대해 같은 절차를 반복하고, 실제 발화·앞뒤 잘림·차이 여부를 청취표의 빈 칸에 기록합니다.
+
+```bash
+aplay -q tmp/stt/lab-final/a/f01.wav
+aplay -q tmp/stt/lab-final/c/f01.wav
+```
+
+현 수치는 기준 TSV와 전사문으로 채점한 결과입니다. 사람의 원본 청취 확인은 후속 팀 검수 항목입니다. 실제 발화가 기준과 달라 판정을 정정하는 경우, 기존 WAV·기준표·채점표와 함께 청취 근거 및 변경 시점을 보존하고 결과 정정을 별도 이력으로 남깁니다. 확정 S2 설정은 평가 결과와 독립적으로 고정합니다.
+
+### 최종 시스템 통합 필수 조건
+
+STT 자동 실행이나 마이크 입력 경로를 통합할 때 **전사문 확인·수정·취소**를 사용자에게 제공해야 합니다. 수량·주차·부품명·의도가 잘못 전사되는 사례가 독립 F에 남아 있으므로 이 단계는 필수입니다. 전사가 완료되면 편집 가능한 원문을 표시하고, 사용자가 명시적으로 제출한 현재 문자열만 LLM 또는 요청 처리 단계에 전달합니다. 취소, 빈 입력, 전사 실패 시 다음 단계는 중단합니다. 통합 검증에서 수정값 전달, 확인 전 자동 제출 차단, 취소 시 대여·반납·장치 호출 미실행을 각각 확인합니다. CLI의 `--confirm`은 이 절차를 단독 STT에서 재현하는 경로입니다.
+
+### Git bundle과 증빙 복구
+
+Jetson의 인계 폴더는 `/home/hansungai/LabMate-STT-Handoff-20261208.XZXoTc/`입니다. `labmate-speech-korean-stt.bundle`에는 STT 기능 브랜치의 전체 커밋 이력이 들어 있습니다. `labmate-stt-evidence.tar.gz`는 `tmp/stt/`의 별도 로컬 백업으로, 평가에 사용한 WAV 63개와 별도 상세·재녹음 전 WAV 5개, 기준표·청취표·전사 로그·채점표·해시를 포함합니다. Whisper 체크포인트는 가중치 설치 절차와 기록된 해시로 준비합니다. `SHA256SUMS`는 전송 확인에, `WAV-63.sha256`은 복구한 평가 WAV 확인에 사용합니다. 음성·실험 증빙 압축 파일은 접근 권한이 제한된 저장 위치에 별도로 복사합니다.
+
+GitHub 팀 저장소를 바라보는 기존 clone에서, 복사한 번들 경로를 지정한 뒤 다음 순서로 확인·업로드합니다. push의 대상 ref는 STT 기능 브랜치 하나입니다.
+
+```bash
+git remote get-url origin
+git bundle verify /path/to/labmate-speech-korean-stt.bundle
+git fetch /path/to/labmate-speech-korean-stt.bundle \
+  refs/heads/feature/speech-korean-stt:refs/remotes/jetson-bundle/feature/speech-korean-stt
+git log -1 --oneline refs/remotes/jetson-bundle/feature/speech-korean-stt
+git push origin refs/remotes/jetson-bundle/feature/speech-korean-stt:refs/heads/feature/speech-korean-stt
+```
+
+복사본은 `sha256sum -c SHA256SUMS`로 확인합니다. 증빙은 비어 있는 복구 폴더에 `tar -xzf labmate-stt-evidence.tar.gz -C 복구폴더`로 풀면 `tmp/stt/` 구조가 복원됩니다. 입력 해시를 재검증하려면 동일 체크포인트를 별도로 준비하고 복구된 파일을 프로젝트 루트의 원래 상대 경로에 둡니다. Windows의 전송 단계는 [Git bundle 안내](../speech/README.md#6-windows에서-git-bundle로-브랜치-push)에 있습니다.
+
 ## AI 활용과 검증
 
 아래는 대화 프롬프트의 요약입니다. 정확한 대화 전문을 대신하는 인용문이 아닙니다. 날짜와 입력·검증 범위를 결과와 구분해 기록합니다.
@@ -135,6 +172,7 @@ bash speech/compare_profiles.sh score tmp/stt/lab-final/profiles.bwD4RI
 | PTT 및 추가 개발 | 마이크 준비 안내 간격을 측정하고 동일 녹음으로 S1/S2/S3 검증 | ALSA·PTY로 첫 PCM/종료/시간 제한 확인. 팀이 A의 원본 12개를 녹음하고 Codex가 해시 대조·채점·지표 계산. A 결과로 S2 고정 |
 | 기록 정리 | 자료를 단일 보고서에 누적하고 원본 근거·히스토리를 보존 | 이전 본문과 표를 부록으로 옮겨 원문 대조, 내부 경로·앵커와 파일 보존을 검사. 최종 F 채점기에 문장 단위 집계를 추가해 기존 채점과 모의 통합을 검증 |
 | 독립 F 최종 검증 | A·C의 24개 동일 WAV로 고정 S1/S2를 비교하고 모든 지표·실패 사례·근거를 단일 문서에 기록 | 팀이 F를 녹음. Codex가 WAV 형식·프레임·해시를 검증하고 48건을 전사·판정, 발화자별 및 통합 수치를 산출. 통합 전사 시간·최대 RSS 집계를 추가해 원본 JSONL과 대조 |
+| STT 종료와 인계 | S2를 유지하고 F의 사람 청취 검수, 평가 수치 검증, 사용자 확인 의무와 별도 백업을 준비 | 24개 WAV·기준표를 청취표로 묶고 48건 판정과 지표를 독립 재계산. STT 기능 브랜치 bundle과 로컬 증빙 아카이브를 각각 복구·검증 |
 
 팀의 음성 녹음, Codex가 한 명령 실행·텍스트 판정, 추후 팀 독립 청취·검토를 구분합니다. 저장된 원본과 채점 기록이 있는 평가만 정량 실적으로 사용합니다. [AI 작업 상세 이력](#이력-ai-활용)
 
