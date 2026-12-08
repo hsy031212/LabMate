@@ -11,7 +11,7 @@ Python 진입점은 `agent/rag.py`, 전용 LLM 서버 스크립트는 `start_ser
 
 실습 장비의 대여·반납 및 검수를 보조하는 Jetson 온디바이스 AI 시스템.
 
-현재 전체 통합 앱과 팀이 학습한 모델은 준비 중입니다. STT는 독립 실행 가능한 Whisper 모듈과 개발 평가를 완료했고, 최종 S2의 독립 F 24개 검증을 준비했습니다. 최신 현황과 과거 실험은 [통합 개발 기록](docs/LabMate_Development_Report.md)에 있습니다.
+현재 전체 통합 앱과 팀이 학습한 모델은 준비 중입니다. STT는 독립 Whisper 모듈 구현과 개발 평가를 마쳤고, 발화자 A·C의 독립 F 24개에서 기본 S1과 고정 S2를 비교했습니다. 최신 현황과 과거 실험은 [통합 개발 기록](docs/LabMate_Development_Report.md)에 있습니다.
 
 ## 개발 기록 관리
 

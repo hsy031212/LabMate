@@ -57,6 +57,7 @@ for result_a in (scored / "a").glob("S*.json"):
     def pooled(rows):
         return ratio(sum(row["numerator"] for row in rows), sum(row["denominator"] for row in rows))
 
+    transcription = [value for row in pair for value in row["transcribe_seconds_by_file"].values()]
     latency = [value for row in pair for value in row["latency_seconds_by_file"].values()]
     summary = {
         "clips": sum(row["clips"] for row in pair),
@@ -65,8 +66,11 @@ for result_a in (scored / "a").glob("S*.json"):
         },
         "sentence_success": pooled([row["sentence_success"] for row in pair]),
         "cer": pooled([row["cer_normalized_text"] for row in pair]),
+        "transcribe_seconds_total": round(sum(transcription), 6),
+        "transcribe_seconds_median": round(median(transcription), 6),
         "latency_seconds_total": round(sum(latency), 6),
         "latency_seconds_median": round(median(latency), 6),
+        "peak_rss_mib": max(row["peak_rss_mib"] for row in pair),
         "false_corrections": {
             f"{speaker}/{file}": note
             for speaker, row in zip(("a", "c"), pair)

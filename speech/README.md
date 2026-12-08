@@ -88,9 +88,11 @@ python -m speech --mic default --max-seconds 10 --model base --device cpu --conf
 
 첫 Enter를 누른 뒤 **“녹음 준비 완료. 지금 말씀하세요.”**가 표시되면 말합니다. 말을 마치고 두 번째 Enter를 누르면 최대 녹음 시간 안에서 최대 0.25초를 더 기다린 뒤 종료합니다. 최대 시간에 도달하면 자동 종료됩니다. USB 마이크의 카드가 `2`, 장치가 `0`으로 표시되면 `--mic plughw:2,0`을 사용합니다. 기본 모델과 장치는 `base`와 `cpu`입니다. `--confirm`을 지정하면 출력 전에 Enter로 확정하거나 문장을 직접 수정할 수 있습니다.
 
-### 잠정 설정으로 마이크 사용자 테스트
+<a id="잠정-설정으로-마이크-사용자-테스트"></a>
 
-Jetson의 STT worktree 루트에서 실행합니다. 이 명령은 5개 품목 프롬프트로 전사한 Whisper 원문을 터미널에 보여 줍니다. 프로젝트에 WAV를 남기려면 녹음용 옵션 `--record`를 사용합니다.
+### 고정 S2 설정으로 마이크 실행
+
+Jetson의 STT worktree 루트에서 실행합니다. 이 명령은 최종 비교에 사용한 S2의 5개 품목 프롬프트와 Whisper 원문 출력을 사용합니다. 프로젝트에 WAV를 남기려면 녹음용 옵션 `--record`를 사용합니다. [독립 F 실측 결과](../docs/LabMate_Development_Report.md#독립-f-실측-결과)
 
 ```bash
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv/bin/python -m speech \
