@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "return_success",
+              "arguments": "{\"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}"
+            },
+            "id": "S5gaoFPrK2WEHoEiubZfKAFfDb0xJhPK"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1796791891,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 37,
+    "prompt_tokens": 1105,
+    "total_tokens": 1142,
+    "prompt_tokens_details": {
+      "cached_tokens": 786
+    }
+  },
+  "id": "chatcmpl-kLj6McjqNP0tscCDhbAixknAR91fGkYT",
+  "timings": {
+    "cache_n": 786,
+    "prompt_n": 319,
+    "prompt_ms": 218.637,
+    "prompt_per_token_ms": 0.6853824451410658,
+    "prompt_per_second": 1459.0394123592987,
+    "predicted_n": 37,
+    "predicted_ms": 830.812,
+    "predicted_per_token_ms": 22.45437837837838,
+    "predicted_per_second": 44.534744322421915
+  }
+}

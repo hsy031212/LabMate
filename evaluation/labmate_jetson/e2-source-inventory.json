@@ -1,0 +1,2145 @@
+{
+  "e2_base_commit": "05814ac08c0486f48bc51e72b4b20d7ff39044c6",
+  "original_worktree": "Jetson의 LabMate, 원래 상대 경로 기준",
+  "additional_authored_paths": [
+    "README.md",
+    "training/README.md",
+    "evaluation/README.md",
+    "docs/requirements_mapping.md",
+    "docs/e2-handoff-and-hardware-integration.md",
+    "evaluation/labmate_jetson/evidence/r2-camera-return/r2-camera-return-summary.md",
+    "evaluation/labmate_jetson/e2-source-inventory.json",
+    "evaluation/labmate_jetson/handoff-validation.json"
+  ],
+  "excluded_groups": [
+    {
+      "path": "benchmarks/yolo_tensorrt/",
+      "role": "E1 INT8 촬영·캘리브레이션·벤치마크",
+      "included_in_e2_commits": false
+    },
+    {
+      "path": "**/__pycache__/",
+      "role": "재생성 가능한 인터프리터 캐시",
+      "included_in_e2_commits": false
+    }
+  ],
+  "unlocated_e2_inputs": [
+    "LabMate 전용 학습 데이터 생성기 및 train/validation 분할 원본",
+    "LabMate 전용 실행 Colab 노트북·학습 로그·GGUF 변환 명령 원본",
+    "확정 BOM·기구 도면·배선표·센서 펌웨어"
+  ],
+  "files": [
+    {
+      "original_path": ".gitignore",
+      "handoff_path": ".gitignore",
+      "role": "생성된 원본 실행 자료 분리",
+      "included_in_e2_commits": true,
+      "decision": "현장 원본과 새 평가 재실행 결과의 자동 스테이징 제외 규칙 추가",
+      "original_sha256": "2db5543b1eaba77aa44d42db1d185938afdaa4fd4260105dc887dbfd1716e312"
+    },
+    {
+      "original_path": "LabMate_small_parts_update.py",
+      "handoff_path": null,
+      "role": "기존 UI·카메라 보조 또는 Jetson 환경 수집 자료",
+      "included_in_e2_commits": false,
+      "decision": "E2 작업 범위 외, 원래 위치 유지",
+      "original_sha256": "aa21162bfeb975624b29d57d6c3507da18a7f8f6155f99ca1fcf22deeca42b25"
+    },
+    {
+      "original_path": "LabMate_stable_inspection.patch",
+      "handoff_path": null,
+      "role": "기존 UI·카메라 보조 또는 Jetson 환경 수집 자료",
+      "included_in_e2_commits": false,
+      "decision": "E2 작업 범위 외, 원래 위치 유지",
+      "original_sha256": "650af033357dc13920fd30be416b6b366f7b97da1ee019390ebe262cc633f829"
+    },
+    {
+      "original_path": "agent/rag.py",
+      "handoff_path": "agent/rag.py",
+      "role": "R2 선행 의존성",
+      "included_in_e2_commits": false,
+      "decision": "선행 브랜치 및 main에 이미 포함된 공유 파일, 이번 E2 변경 없음",
+      "original_sha256": "00da1d21b63e32993b5ea1bb6ff3f9c11d473528c4138b9074b054253f28bb1a"
+    },
+    {
+      "original_path": "agent/return_decision.py",
+      "handoff_path": "agent/return_decision.py",
+      "role": "격리 R2 Qwen 결정·쓰기 추적",
+      "included_in_e2_commits": true,
+      "decision": "원본 경로 유지",
+      "original_sha256": "9c872c0b17b45b8e442fe505f3adf8aaf3c1db4812de5ecb85a0db0f7578c29c"
+    },
+    {
+      "original_path": "check_materials.py",
+      "handoff_path": "check_materials.py",
+      "role": "실제 YOLO 및 반납 앱 접점",
+      "included_in_e2_commits": true,
+      "decision": "이전 미커밋 변경을 재구성해 제외하고 R2 블록만 선행 체크포인트에 적용",
+      "original_sha256": "cd471242bf0c45ec1befef95c7266a7bc7d13015bea8ac2120da5bb5c663fd60"
+    },
+    {
+      "original_path": "collect_jetson_info.sh",
+      "handoff_path": null,
+      "role": "기존 UI·카메라 보조 또는 Jetson 환경 수집 자료",
+      "included_in_e2_commits": false,
+      "decision": "E2 작업 범위 외, 원래 위치 유지",
+      "original_sha256": "cd0e443f0d198b5b3c95efba7bcb3b6b032ee135538342b55a00abdb478f9e82"
+    },
+    {
+      "original_path": "data/classes.csv",
+      "handoff_path": "data/classes.csv",
+      "role": "R2 선행 의존성",
+      "included_in_e2_commits": false,
+      "decision": "선행 브랜치 및 main에 이미 포함된 공유 파일, 이번 E2 변경 없음",
+      "original_sha256": "0a82d9449966308a49f138fc6f4752f24c9aa2302c132840d96d5b2885275f97"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/01_Jetson_기본모델_192문항.json",
+      "handoff_path": "evaluation/labmate_jetson/results/qwen-base-192-jetson.json",
+      "role": "Jetson Qwen 함수 호출 평가 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "5b6447acc649a84bb796960a27d9793979a2416df964fde45b00f50503845d00"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/02_Jetson_튜닝모델_192문항.json",
+      "handoff_path": "evaluation/labmate_jetson/results/qwen-finetuned-192-jetson.json",
+      "role": "Jetson Qwen 함수 호출 평가 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "9f4edaeb1e3dbf56e601039c65e7890bd2d1eafe8a42900ebca2f181b0e8c4f5"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/03_Jetson_튜닝모델_5문항_동작확인.json",
+      "handoff_path": "evaluation/labmate_jetson/results/qwen-finetuned-5-jetson-smoke.json",
+      "role": "Jetson Qwen 함수 호출 평가 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "6744a90ae18511bd70a17ad5ba033346df41b4f255d178efb5a301d9c774535a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/LabMate_Jetson_Eval.zip",
+      "handoff_path": null,
+      "role": "동일 평가 실행 도구·고정 평가셋·도구 계약 압축 사본",
+      "included_in_e2_commits": false,
+      "decision": "중복 ZIP, Jetson 원래 위치에 보관",
+      "original_sha256": "33ee91d513da79ed93ac8caeb63f82f19ce6f9209b95a9a61f91ab6ffa3ffb58"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/camera_devices.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "771c81b25beb7132b890a7c2abe601ba9cb9a93b959afe08e04528fed1b16d01"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/camera_occupancy_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/camera_occupancy_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/code_review.md",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "66851fbe057a6e01ed33b86be7a3e6179c8ef48e7db06647a5d892b83fd2f6aa"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/config.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "704f02876529f639eb1162475cf39cecd12983710b1ca056d0dfec92d439d996"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/default_data_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e9b47ddd28e692372f5f9d2df80192e24657bc7b1d91953ee52f5162b76d8189"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/default_data_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e9b47ddd28e692372f5f9d2df80192e24657bc7b1d91953ee52f5162b76d8189"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/git_status_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/git_status_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "2658cd3d6650c72f0f84133c38785cb724dba5f061e5d0bb04ab424de99b44a2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e590a4b0bce7b19a1393e268e5fb276474e96cf5bb0a3cc470b1a9e41c1bdd47"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e590a4b0bce7b19a1393e268e5fb276474e96cf5bb0a3cc470b1a9e41c1bdd47"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e9cbf888eb3f8173a709a50efe94411e85b1bf24a3b52806fe32936a7e92dc90"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e9cbf888eb3f8173a709a50efe94411e85b1bf24a3b52806fe32936a7e92dc90"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "9983374497bb38b3a89cc547839c31fe2d632ff1a15de1cf1b3b9b50f9bde427"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/question.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "fb9a29415d56de029eaa231c9ea592135c69f0e0b2427ca5d9135feebee70481"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/rag_http.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "8784c2e104e4197201cdff33faae745a3bfc335bd68c23c21832f03ef9b69eae"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b72c66db4edf68c69f284bb68cbee33eb822734afdaee01df4c23282e90091bf"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e91f92d109ac0222aa143ca93f0edae10e74cb74aa654b4d9b0776340b7f78ac"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T132004+0900-missing.json",
+      "role": "R2 이전 실물 카메라 기준 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "5b621fc31edcd303d620fdce04755789219ebf17e7334f49aaf7e8aad5df23a4"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f97060fee77d4b4281547cdd8436986c99ee3bd4f4c8e57dc809d0c7de869ca8"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e9cbf888eb3f8173a709a50efe94411e85b1bf24a3b52806fe32936a7e92dc90"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f9636975c1ce8fc26587a2ca8ae755de835aef7977d293be7dbcf4c396fe6200"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/startup.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "8ab459f1d9e1aa89749acca2991f412bafdf5e187b933965a320b7636828fffe"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/missing/yolo_scan.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "4bba33086cd393f99a914c54dfc50df90054d21697e53048db49e61b4a8294e8"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_container.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a2da1c983dcf5566a584f19de9edbd8a802d890e26fc390e6bf2595e751f37d3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_container_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "eaaebc53e2871f68daea364ab76cd3af766d8a1bfcc4c44ffbd39498f36b4b89"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_health.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_health_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_health_after_http.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/model_health_http.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/models.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "296d36db441b5c352410dd53718f2ff8867301f410e84973826050ceaec3f39e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "225b88725b43ce5e52a04394694af464f160b92166ad9090c11cee95153145ec"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "37ba420f447ab03867e6d9a7d5311db31df66389c0b9b6b048753bb09d6c96da"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "6435a85a409140d71c119497a082002f8598554969fba7a61a110ee7c4b809f2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "86dceda94a27e75aed5f6deee83ce95982860fa4f49f1ce42110b507618d7fca"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "915c06c417efa922cea28a43c0ca790b3d5f8b65284132ebe5ea929102eda260"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "7adfc6a8af64f741c25d3a6217c141c4efe13dc4628c517397aa7265d1608976"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/question.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "2e3d1f361a34c3939d5d4f9df42f09d1fcfa866830d4fcce6b3e4972230e6381"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/rag_http.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "6077167c6705b5a86e1003acc0dfe95c535cee46fc84b1fdc138d5e8392b3449"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "98c37ffcbe3d2a98ee61e2093df800c19ca844227a9589785c1d20f2b5260050"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a04f2e4158be7ea695c02f3ad60c63ab05aae025d1df81929e36057dd0513067"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T132004+0900-normal.json",
+      "role": "R2 이전 실물 카메라 기준 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "e514996187920caf66914edd3c8ae81ebda1f372e36e2678903c2eeae48b80e8"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "7b703e5f214e33e8d2674307753328d872fa9c3e4f6b49ef623f897c7aa57d66"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "915c06c417efa922cea28a43c0ca790b3d5f8b65284132ebe5ea929102eda260"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "016c68e7cb812b8ab43266460edb62052a8acdc30dfeb728f2594cbc9eab72bb"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/startup.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f76f649291cb9c4f95d9d8f4dfe7e9ac4628ec65e3c56a85a301800a9cbed4bf"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/normal/yolo_scan.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "5939fc4b97338b3c87579eed16a276e452a97d42330db8c8b7ffdc50c8628d25"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/run_camera_return.py",
+      "handoff_path": null,
+      "role": "이전 테스트 러너",
+      "included_in_e2_commits": false,
+      "decision": "현재 R2 실행 도구와 중복되는 이전 스냅샷",
+      "original_sha256": "4d37de06491d79b2c523a9409c5f3d112b7d9ab628575a3670796d20e264cb97"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/source_sha256.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e800c5b50d1daa295e062f9e718e03cab5a42006d8ab013458fa9c974ed23e61"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/summary.md",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/r2-camera-return-summary.md",
+      "role": "현장 원본 실행 보고서",
+      "included_in_e2_commits": false,
+      "decision": "새 상대 링크를 갖는 통합 보고서로 대체, 원본 로컬 보관",
+      "original_sha256": "f5803ff3bfbef226518a1ea7968df7401d784542a27d4b924a8092a37bae087b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T132004+0900/verification.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T132004+0900-verification.json",
+      "role": "이전 두 케이스의 스캔 및 DB 비교",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "7a3bb5d50b1358b8e2514641f3c8a5169a76c31e5ad6a8547139029574fc8801"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/app_source_sha256.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e800c5b50d1daa295e062f9e718e03cab5a42006d8ab013458fa9c974ed23e61"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/camera_occupancy_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/camera_occupancy_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/config.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ba3387cf86381684f47a7b0a6e21b97e8f8f02cc0fc159de40563d3d1e86eb09"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/git_status_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/git_status_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/method.md",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3dad7ae8b52703befa7be7385bae31d9bb63fff4829fb43f2f115330548e93a9"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "519992041298c6901942b4c56d097de6763eaba4168546ba6212d59255dc0394"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "4539c8202a4bf8ae20b2915707bb54c6327626279b4a93bd49a1ed1a505c64b7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "4539c8202a4bf8ae20b2915707bb54c6327626279b4a93bd49a1ed1a505c64b7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "2be5bcab07a0b61ee0b1c1d769fc15e943b087b19f3b443a7553c044e67b2196"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "2be5bcab07a0b61ee0b1c1d769fc15e943b087b19f3b443a7553c044e67b2196"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/llm_function_call.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "8c42cff006c823d15a20df1cfd8efe9242345857113aae151b8ff4a4e1f19f9e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/llm_input.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "fb8bb2a2d91ba47a93eb9e275f97d0d150168d467b7159149f422ebdd1900e86"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/llm_input_yolo.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "580e7f6533fdcd35845eefb1261874f020ee1531299b4f2b45a0809727a1f13a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/llm_raw_response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "32c07d47d0e71a9854280fa9d182b0e4122d37b5bcaceb51df612afd44fad8a6"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "9983374497bb38b3a89cc547839c31fe2d632ff1a15de1cf1b3b9b50f9bde427"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/python_decision.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f2487f00d28ced252dea13764f3c1999eb78ecedecaf9f42e07d6f3bc35c7daa"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/question.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b16da9ff5b20f08672ffa63e0d00248678bf8a1c7505d3595b972f6cce6cda5c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/rag_http.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e1ccd5b320fa0e350ab28da983f1661ccad10c690f4f0ca9048e416b438e73c6"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "5d474df408f1d3e62ff12e2efc1b6a2c4e6c5bc3a0e4e3af80421dfce5bfcec0"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "0d1d4499b178fb12ff68b3527856d501c6a6b9fade52861000e0c468aaae91cb"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T134039+0900_qwen-missing.json",
+      "role": "R2 이전 실물 카메라 기준 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "e42e214c8c578ab5b36f8a8deb15ca412d3a92896c14402558cf544fa741bc2f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "39571e8db53c972fab1b0f37b12f1b70ec10d4f4b40f7fd76a72c4dbb5b30627"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "2be5bcab07a0b61ee0b1c1d769fc15e943b087b19f3b443a7553c044e67b2196"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e6bdbf39a1485671a5e17727c82f324dfbba634fdc5176f2da44f7e186778b39"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/startup.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ed68dfc1c21f674fc2e149dc18d7dfea59aaea9d8db7f199be731323bbf0a210"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/missing/yolo_scan.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "580e7f6533fdcd35845eefb1261874f020ee1531299b4f2b45a0809727a1f13a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_container.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "43382f0ab924c7df7dbdddc42c3cf6f872f804fea26c18254b830590285eb8b3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_container_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "eaaebc53e2871f68daea364ab76cd3af766d8a1bfcc4c44ffbd39498f36b4b89"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_health.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_health_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_health_after_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/model_health_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/models.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "38c59b2f9b2b4aef9fddeb025a05bfeeef1a5ab6609ccf150f085a1c303a058c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "950c9b0f27c9ba7f2b5ccf06bec8033772020fddd4fb367e3129a6a7a420ef77"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "cb54ff4b5d30325fb5282f35b740ca186ad7821cfad51b23315807a02b1b4f75"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c208e2907fff4f949ee68d9378f1664b75332fc5e743c7216bdfda0080cae2d7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3026b129e99534b692c75d67c68593095319ef90842292488c7c69d13d08a2ee"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "7f81dc91ccc01c4464816975fb66ae5ef49415b3a70fe52ce11873de290212f7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/llm_function_call.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b0285d1ebf0a3669abb095c3714120c2a7fe47da4ac744551f62fdbf523955ef"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/llm_input.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "d02c02d44a9361c3c20a48744c4de93ee0f591aad14b5a98fbd23379511caec6"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/llm_input_yolo.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "315a2918c3040c57436d1be5bab198e16040e92af3e170b872aac95f1291a60d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/llm_raw_response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3f4d461c1c0238171a4c26a6c6168a003b65a57b873bb178d6ea201605b5f88b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "7adfc6a8af64f741c25d3a6217c141c4efe13dc4628c517397aa7265d1608976"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/python_decision.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c0f097238081fd5dced6d89b38932841c105859c70e0a3f87aa19eae50e68b9a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/question.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "58915d686ba3b658ba4b166d4220ee7e3899dadcef3e6e89268ca8f91677bfbb"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/rag_http.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "aa9f4e2d2d4f7bb507e5ad120c3df59122895f3b5f6a4ea1b88f596db66dc221"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "9398ba4b47c3d188618d953ab595af0b1679d381bdcefdbffaf5920609b8997a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "4d8c04ab2fbff28cbf892fcde65e6728204baaed969987fd502d94e5c63dd9ab"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T134039+0900_qwen-normal.json",
+      "role": "R2 이전 실물 카메라 기준 결과",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "4a7a1e838c407d8627102262dd65cfccf925d12dcbc99e4c37e7fa8ff89224fc"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a6770a18cc10ed79c7a87e4df800e5fd8520129db467b70b5bfdacf18221635b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "7f81dc91ccc01c4464816975fb66ae5ef49415b3a70fe52ce11873de290212f7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "4377d28dcc1a25addded9fea374452ffae07aafa4b1e6cdc53c90464de154404"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/startup.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "616fbe59a4cca1921f41493bd5fe5868e83d89bd355e2fb1ad74d926b7e5644d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/normal/yolo_scan.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "6c8253df87761ff706d3c8dc298d079cb2957d3d11be429ef5cd3eac6f6a50c6"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/run_camera_return.py",
+      "handoff_path": null,
+      "role": "이전 테스트 러너",
+      "included_in_e2_commits": false,
+      "decision": "현재 R2 실행 도구와 중복되는 이전 스냅샷",
+      "original_sha256": "10211ebdeeff62e4840d52105876b2d5fe4ebda18ee394e9d0eb42f7a168353f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/summary.md",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/r2-camera-return-summary.md",
+      "role": "현장 원본 실행 보고서",
+      "included_in_e2_commits": false,
+      "decision": "새 상대 링크를 갖는 통합 보고서로 대체, 원본 로컬 보관",
+      "original_sha256": "dcfc053319290dc3bbb82135cc27749e06878bb87aafa8f8accf5cea1843fa20"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/camera_return_test/20261209T134039+0900_qwen/verification.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/prior-camera/20261209T134039+0900_qwen-verification.json",
+      "role": "이전 두 케이스의 스캔 및 DB 비교",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "1b53a4584114e3b130359d545d8345fd4798b3f689e7ccdab565a9c41a30660d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/camera_occupancy_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/git_status_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/missing/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "38a33e81a6257fc9008c6b72d79f2e703ca6ac85d0647d98ad4e437ac90fd9df"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/missing/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f67124a8e7dd3e37ef85e17cd3e363e3eb5b5318603ca5eb80e8d6f74d32caa2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/missing/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/model_container.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "5d7e9e6c7d1783548fad12adea76d74e4b812045007387223bc5333a334dbaed"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/model_health.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/model_health_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/models.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f09fc2208782cacf4aec4a602edf67d6f4407f1c6303b3f0130dc522836f19dc"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f575153548b175296edcee0c6bb31a05f91ad3307ece078ae6ca02a96a1e1745"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f2f308d2f5f187f1bb4693880230139a6affa47ab7c0aa7c1635bbf16867857b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f2f308d2f5f187f1bb4693880230139a6affa47ab7c0aa7c1635bbf16867857b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/app_decision.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "876106f010b6e48bb28172aaa6ae6fee35193bd4a5760bbb566f6c6da4e90b2e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/llm_call.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134537+0900/normal-llm-call.json",
+      "role": "초기 Qwen 원래 함수와 인자",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "b5e537df829210bf7a2ecb93b2e6dcc3174337ffddd8bcf396f6d907d1001df2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/llm_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a77927485f0d63c83ed4d1c5531582b66622801bc2f5e2950b406844ac6bb27a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/llm_response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "67027b5791309731e0abc5b573649ac4a280af0b45fcf177ae30aaca458b0712"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/return_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "92ff749d2c297969b972ab06a3543f479c3c983efce7aae6ab0ec7c53e912c9d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/yolo.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "90f6ba6b2198aeea6328af164ade6c790b424d2ad1ab35e2aa4cb66487ca2109"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/attempts/c0000000000000000000000000009002-d23320a2/yolo.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134537+0900/normal-yolo.json",
+      "role": "초기 실물 검출 수량과 좌표",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "fa572a4a0d5842372e8bb8ec7fdc37a06cd55cdb11196751c7f537c7831709ab"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c46cca279c755269d17d30495921e7aa77129cb499afbf0d66d95a80bfe61ad3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c46cca279c755269d17d30495921e7aa77129cb499afbf0d66d95a80bfe61ad3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/http_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "6b102c2a856cc607b282c2803901126afe5ada5915268f195884c727dbd5a7db"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/http_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134537+0900/normal-app-response.json",
+      "role": "초기 HTTP 거절 증빙",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "0d795a98d3439eff43c6db7c153ac19da322a0b8385cd083bc8c81931f497e9d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "38a33e81a6257fc9008c6b72d79f2e703ca6ac85d0647d98ad4e437ac90fd9df"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134537+0900/normal-result.json",
+      "role": "R2 초기 정상 실물 시험, Qwen 무게 오판",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "105c3f5dcc26d7f10aec7aea0d08d538aa058f10fc82542de4b8d796562419e1"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "56eca5af3f5f7bead2eb55b25d295949664f33ac0257e61cce14b2eb96c1da89"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c46cca279c755269d17d30495921e7aa77129cb499afbf0d66d95a80bfe61ad3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/server.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "9a3f374ac9d6139ae76112163a07496d2de83a22be21a287d549f617482309f8"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/normal/startup_database.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a398595d6f9d6a60e0a0a2fab4538b5073ab1e17d82d1a823e869abbd09b5737"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/preexisting_check_materials.diff",
+      "handoff_path": null,
+      "role": "R2 이전 변경 분리 근거",
+      "included_in_e2_commits": false,
+      "decision": "팀원 변경이 포함된 로컬 패치, 감사에만 사용",
+      "original_sha256": "f905bd9795a86e6e8c2205ab4a635991cadc45cd2710d23334ffcfb16a009d62"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/source_before.sha256",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "dc96344e346b767e6668d85206c94e6474a78e0b7c0c10b9d59ecbed6379bbf5"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134537+0900/synthetic_guard_checks.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/synthetic-guard-checks.json",
+      "role": "실물과 별도로 수행한 앱 차단 검사",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "db6483892fe6aaf19e756538d74d82788caeb8ea700903e02b3b46e75176c1ad"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/camera_occupancy_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/diagnostic_model_replays.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "97f0c3d66f65e2ad453fb0f714a06e49bf11aef6897117e5ee4900cd28fe7929"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/earlier_normal_attempt.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "73ad7217157fa879301d9b069b7c1dd1a95a6616359591b7c39c9b0056ac92dd"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/executed_source.sha256",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "174fef7d4bc7d5c70b73fb5634270c65679fc6a7e5c320db22354b6df2220ea8"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/git_status_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/missing/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "38a33e81a6257fc9008c6b72d79f2e703ca6ac85d0647d98ad4e437ac90fd9df"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/missing/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "9f94c166c94f2640326cbde7be920d352db1dc7a80c66b52771c5470cd626b34"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/missing/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/model_container.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "5d7e9e6c7d1783548fad12adea76d74e4b812045007387223bc5333a334dbaed"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/model_health.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/model_health_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/models.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f09fc2208782cacf4aec4a602edf67d6f4407f1c6303b3f0130dc522836f19dc"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "d7983ab96a1c8feda9769135027c2fc46351803f868e20e2043922b544d4555e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "088bd168c5927b2f15ca459e50d100fcb07ab8a15e5c4d3d57d9fe50c9948b8e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "d79683cd95ded152ef14fde858f928c209b7ad0a6951d5ace937e587a197e1c3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/app_decision.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "71d1ae26d0c6b9be006b9d9f384f6dc1eaeae9e27693c6cf3d49d2cc8e0532b6"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/llm_call.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134910+0900/normal-llm-call.json",
+      "role": "초기 Qwen 원래 함수와 인자",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "56d4cb7f34d208396410ea939a654d643bd32474b7fe635d94c31ed8e7be48ee"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/llm_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "07699bbfc864e6534995ae6c77c52da886cd176265773bd93ba6995971a90999"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/llm_response.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ff962ad2fe7c83b7353d88749a5fd853607077f720adadf56660db01106d8204"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/return_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "6e462e342d6356b6f1d2ea6322c3d64125a8d46d5ca8be29ede397e73851dfc1"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/yolo.jpg",
+      "handoff_path": null,
+      "role": "실물 검출 또는 촬영 사본",
+      "included_in_e2_commits": false,
+      "decision": "최종 검증 사진을 대표 증빙으로 선별",
+      "original_sha256": "b71e692869ac42d1fa009aa4029f34cbd29c735fd77636e4b8d9bb5f4bc3a150"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/attempts/c0000000000000000000000000009002-1f66023a/yolo.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134910+0900/normal-yolo.json",
+      "role": "초기 실물 검출 수량과 좌표",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "065e99234c153f6fc64f409062962a59ed40d73530207a3e5cfb9fe06d36c385"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/db_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b70b0f471181600dde6358cba2c67b6cb98aabd23c8016b367a6b5f2bfd3e89d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/db_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b70b0f471181600dde6358cba2c67b6cb98aabd23c8016b367a6b5f2bfd3e89d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/http_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ec54d2e741507060077ee18aacca1c5ee77e0e75f5a573e0bae8454811e17817"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/http_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134910+0900/normal-app-response.json",
+      "role": "초기 HTTP 거절 증빙",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "5ffa1b8202522fff9a004d47f6420273a1423043ac0478bfedfa00a3da4b17ce"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "38a33e81a6257fc9008c6b72d79f2e703ca6ac85d0647d98ad4e437ac90fd9df"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/preliminary/20261209T134910+0900/normal-result.json",
+      "role": "R2 초기 정상 실물 시험, Qwen 무게 오판",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "be80f5da6aa1a4d427bc19a8a6a1d07d6fda9ceca60acee43467f5cc70e39398"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3f8da9a652fb30c7d425b387d7e30bd0a5ed2765b9b27a02e9bc4ce25d96dde9"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "b70b0f471181600dde6358cba2c67b6cb98aabd23c8016b367a6b5f2bfd3e89d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/server.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "1406b5bd36b78d93b5be1de71e33945bd953a510e83ddebb522d7118943c3411"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/sqlite_trace.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/normal/startup_database.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "19033670e1ad14ece883294c60f5aa9889a0d3f61ec7ac6f3b427de98a548274"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/preexisting_check_materials.diff",
+      "handoff_path": null,
+      "role": "R2 이전 변경 분리 근거",
+      "included_in_e2_commits": false,
+      "decision": "팀원 변경이 포함된 로컬 패치, 감사에만 사용",
+      "original_sha256": "f905bd9795a86e6e8c2205ab4a635991cadc45cd2710d23334ffcfb16a009d62"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T134910+0900/source_before.sha256",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "dc96344e346b767e6668d85206c94e6474a78e0b7c0c10b9d59ecbed6379bbf5"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/camera_occupancy_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/camera_occupancy_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/executed_source.sha256",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/executed-source.sha256",
+      "role": "실물 실행 당시 로컬 코드와 평가 자료의 SHA-256",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "ba2258d02fbdf59bbd5ba2c160907856c82ba59af15c030fd7f56893a62bfd81"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/git_status_after.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3bdf90e9ffc74023045cc10a4e392c7f40e0ea83a4b5129eae8b35e71d9841d2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/git_status_before.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c94d855b5039053fe90691c806d10366d43e16c2daeec2098d93ba980ddfccf7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "62343d4694cf475200552bdc0b2a14f02861cd5c7562869870ca51b89f5669e3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "58070c952f04ff05de84a2529e2a818ab4e96e74cbdee18ffc19555bffcbe4e9"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "29f29c5a620bcd24e9ec750f334b28d7157ca5d042b4ae17543c9994aa53342c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/app_decision.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/app-decision.json",
+      "role": "Python 최종 판정과 스캔 연계",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "a3290bac0afb6d91a36755eeff2d11c7f84c18033ed8ccaab1a087d1c3da26c2"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/llm_call.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/llm-call.json",
+      "role": "Qwen 파싱 결과 및 누락 오판 표시",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "4e3429bd214dd8438b95e4c55890ced9c30f47184005d9bd1aad49adebe32e1f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/llm_request.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/llm-request.json",
+      "role": "실제 Qwen 요청과 도구 스키마",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "163099c82f6ec9f10fa1e8741a51f9f9bba2bc7e320c6046cfe1eed1d08ebe5d"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/llm_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/llm-response.json",
+      "role": "Qwen 원본 응답",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "f34c462c15897b7f271f7d021f348e938561b5417cf2e2e8017f691c51d7b7c4"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/return_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ca16f66fa078672b79439df62ab83775c94ef923c342e03a42734cf74fe7ddcb"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/yolo.jpg",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/yolo.jpg",
+      "role": "앱이 출력한 실물 검출 사진",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "0c068eec20c6f655d23d415b265337b4b9f7f44e89b6cfa4a019143897c674a7"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/attempts/c0000000000000000000000000009002-b4d63978/yolo.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/yolo.json",
+      "role": "카메라 클래스·신뢰도·좌표와 안정화 수량",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "f344bd6e5c8e365925fd5ffeec0e8c2ba5ee781e58a6ae5e5e5eeeaa8c9a7312"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/db_after.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/db-after.json",
+      "role": "SQL 반납 후 상태",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "a041d6a68d4d51fda4292d686f54dbc81d9ea5803b9c39ae4616353f88144a9c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/db_before.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/db-before.json",
+      "role": "SQL 반납 전 상태",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "a041d6a68d4d51fda4292d686f54dbc81d9ea5803b9c39ae4616353f88144a9c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/http_request.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/http-request.json",
+      "role": "동일 반납 요청 비교",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "ef9f3586819a8766f9aa471324cc19e7574bd366af4612e4de005a035fc1a2ac"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/http_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/http-response.json",
+      "role": "앱 최종 HTTP 판정",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "d5a17576b88be6bde5f5ab87d07c6016b9ac2c39f730fd0c358dfc48bf2f4b60"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "38a33e81a6257fc9008c6b72d79f2e703ca6ac85d0647d98ad4e437ac90fd9df"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/case-result.json",
+      "role": "R2 실물 최종 케이스 판정",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "c919d64e6c119c43c2e03cfaa267d17d2922a3d5a66d9d4372fabc314e589ff0"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "36f4552aec26036138865289e2241dfdb1fe48365c2576f1ca5a716d86d43316"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a041d6a68d4d51fda4292d686f54dbc81d9ea5803b9c39ae4616353f88144a9c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/server.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a17eb0f7fe2b2c9ac5a7a9a4c74a493ce84ba75d2ace850c31e5b5af54a7265b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/sqlite_trace.jsonl",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/sql-writes.json",
+      "role": "실제 SQL 쓰기 목록 및 수",
+      "included_in_e2_commits": true,
+      "decision": "SQL 쓰기와 커밋 여부를 추출",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/missing/startup_database.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/missing/startup-database.json",
+      "role": "격리 SQLite 실제 연결 확인",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "a2c42c362c5cc2ec514d11e85d0ee628be084be7c604921aff91d9f3500f8dbc"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_container.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/model-runtime.json",
+      "role": "실물 검증 시 서버 설정과 모델",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "5d7e9e6c7d1783548fad12adea76d74e4b812045007387223bc5333a334dbaed"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_container_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "5d7e9e6c7d1783548fad12adea76d74e4b812045007387223bc5333a334dbaed"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_health.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_health_after.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/model-health-after.json",
+      "role": "기존 서버의 실물 실행 후 상태",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_health_after_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/model_health_status.txt",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/models.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f09fc2208782cacf4aec4a602edf67d6f4407f1c6303b3f0130dc522836f19dc"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/app.log",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "3a14304edb5ec5c8703ef50d67f9c61bd4cfb5205fe2783c4544374e09a21a19"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/app_status_after.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "f7d04ac71008afbf9a18e42f8b7e526530c490115f581116173f396762836328"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/app_status_before.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "91fe6b684d9651f53e2202ae1769a80332b4a244c0f59f88d2182cd0e0b1f99b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/app_decision.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/app-decision.json",
+      "role": "Python 최종 판정과 스캔 연계",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "e6144703cca8ffed054d34a4aa8de354b93bc54f2a0ee00a070828fa91db749b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/llm_call.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/llm-call.json",
+      "role": "Qwen 파싱 결과 및 누락 오판 표시",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "fbc55becc975319f7cc8574f58ea2223c9087545bb2b31b3cc3d2fca513c25e5"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/llm_request.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/llm-request.json",
+      "role": "실제 Qwen 요청과 도구 스키마",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "13313b56a17da4a3509d67fb2357d84018e71fdbb555d13d2092c953dafb229a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/llm_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/llm-response.json",
+      "role": "Qwen 원본 응답",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "557d901626e1f27c90f5accf4c3d12f532c71f33552af7468411f3d28915c6fa"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/return_request.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "ddac034803556c0e5d0f0e3a5ec19a360862d5f152fc046d3688b51cd815f464"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/yolo.jpg",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/yolo.jpg",
+      "role": "앱이 출력한 실물 검출 사진",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "6daa753a8979f62d35eebdd1f25398280dfba129a104b02b830c37f29cb5dd3c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/attempts/c0000000000000000000000000009002-3d8f95a2/yolo.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/yolo.json",
+      "role": "카메라 클래스·신뢰도·좌표와 안정화 수량",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "98115820f833ddea897c0629a42ffc327086d602909c9a7b9198a6a1257b28f4"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/db_after.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/db-after.json",
+      "role": "SQL 반납 후 상태",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "74d39deaac924a3b605c5c65b30febd99ebbdb4cea47495ebbf658ccb967e225"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/db_before.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/db-before.json",
+      "role": "SQL 반납 전 상태",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "1914260fea122f3f331707034dfc71bd4ebecd70d652a175dda4c02b0e3b3f0b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/http_request.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/http-request.json",
+      "role": "동일 반납 요청 비교",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "ac5ad642f8ec5f6c6b18295f5ee213a186322d2f4d302d617db8df29502d5a0e"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/http_response.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/http-response.json",
+      "role": "앱 최종 HTTP 판정",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "24d2d92e3ecae295b8480e9a988dfb115ae76f848fbc96576684dbd5102a7eb3"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/loans.sqlite3",
+      "handoff_path": null,
+      "role": "테스트 SQLite 바이너리",
+      "included_in_e2_commits": false,
+      "decision": "로컬에 보존. 허용된 필드의 SQL 사본만 공유",
+      "original_sha256": "8a330a7afbe5ea18d035588b4f46cba280a7b6f30f2b1e6b9ee06668f40252ee"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/result.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/case-result.json",
+      "role": "R2 실물 최종 케이스 판정",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "15fe7c752c3597cdc1f1f8cc1f4232143f39de06881f0507feca18ca2e8cf18b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/scan_samples.jsonl",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "a1c4f94558678cbd62f687d54c04e15bc19fc90e6efad6d3fa8ff8afb3fa7406"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/seed.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "1914260fea122f3f331707034dfc71bd4ebecd70d652a175dda4c02b0e3b3f0b"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/server.json",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "7c484e26b211c3ebd5c353e4c28dc9fc42c4bc322d141fba40a70689323abb22"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/sqlite_trace.jsonl",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/sql-writes.json",
+      "role": "실제 SQL 쓰기 목록 및 수",
+      "included_in_e2_commits": true,
+      "decision": "SQL 쓰기와 커밋 여부를 추출",
+      "original_sha256": "b22797e52a865096a74bca2446a3c4cb773bc3eb9766b8ff5b4f80890cc1a47a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/normal/startup_database.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal/startup-database.json",
+      "role": "격리 SQLite 실제 연결 확인",
+      "included_in_e2_commits": true,
+      "decision": "검토에 필요한 필드만 남긴 사본",
+      "original_sha256": "aa5dd415d7f1964ad303ad4d0e266b7f6c40b585e1637c7a25c90f6f0d5a6f71"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/preexisting_check_materials.diff",
+      "handoff_path": null,
+      "role": "R2 이전 변경 분리 근거",
+      "included_in_e2_commits": false,
+      "decision": "팀원 변경이 포함된 로컬 패치, 감사에만 사용",
+      "original_sha256": "f905bd9795a86e6e8c2205ab4a635991cadc45cd2710d23334ffcfb16a009d62"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/source_before.sha256",
+      "handoff_path": null,
+      "role": "현장 실행 원본 및 중간 검증 기록",
+      "included_in_e2_commits": false,
+      "decision": "환경 경로·사용자 필드·로그 중복을 줄이기 위해 원본 로컬 보관",
+      "original_sha256": "dc96344e346b767e6668d85206c94e6474a78e0b7c0c10b9d59ecbed6379bbf5"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/summary.md",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/r2-camera-return-summary.md",
+      "role": "현장 원본 실행 보고서",
+      "included_in_e2_commits": false,
+      "decision": "새 상대 링크를 갖는 통합 보고서로 대체, 원본 로컬 보관",
+      "original_sha256": "b238257a2768e59f7fec87cf14e19f711c7e6a629f267dd0ef00131a9f1c75c4"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/verification.json",
+      "handoff_path": "evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/verification.json",
+      "role": "최종 실제 스캔·DB·오판 교차 검증",
+      "included_in_e2_commits": true,
+      "decision": "원본 바이트 유지",
+      "original_sha256": "b1a67e9dfc9aa29f7b6218da692d5601fa57071ae496339eeb6a030894fda58f"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/runner/eval_set.jsonl",
+      "handoff_path": "evaluation/labmate_jetson/runner/eval_set.jsonl",
+      "role": "Jetson 평가 재현 자료",
+      "included_in_e2_commits": true,
+      "decision": "ZIP 내부 파일과 SHA-256 및 내용 일치, 원본 경로 유지",
+      "original_sha256": "ffb9bd874764a43abc47064af8b3bb5828091ad05b8ae9c8613634997eac390c"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/runner/jetson_eval_labmate.py",
+      "handoff_path": "evaluation/labmate_jetson/runner/jetson_eval_labmate.py",
+      "role": "Jetson 평가 재현 자료",
+      "included_in_e2_commits": true,
+      "decision": "ZIP 내부 파일과 SHA-256 및 내용 일치, 원본 경로 유지",
+      "original_sha256": "13832fd6a4d004c92cc1e1e4e793ab0a7f521d8b833a26089932218fee53bc18"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/runner/labmate_tool_schema.json",
+      "handoff_path": "evaluation/labmate_jetson/runner/labmate_tool_schema.json",
+      "role": "Jetson 평가 재현 자료",
+      "included_in_e2_commits": true,
+      "decision": "ZIP 내부 파일과 SHA-256 및 내용 일치, 원본 경로 유지",
+      "original_sha256": "5d738460cb6c3ac5c76839600600a6717fec50edad69ca2014cb326c4e6cc88a"
+    },
+    {
+      "original_path": "evaluation/labmate_jetson/runner/r2_camera_return.py",
+      "handoff_path": "evaluation/labmate_jetson/runner/r2_camera_return.py",
+      "role": "R2 SQLite 시드, 실제 앱 HTTP 실행 및 판정",
+      "included_in_e2_commits": true,
+      "decision": "원본 경로 유지",
+      "original_sha256": "d2996079ba61248d5fd922bf64d864927766a27725a54a09612fb432b997e67a"
+    },
+    {
+      "original_path": "labmate_jetson_info_20261208_155630.txt",
+      "handoff_path": null,
+      "role": "기존 UI·카메라 보조 또는 Jetson 환경 수집 자료",
+      "included_in_e2_commits": false,
+      "decision": "E2 작업 범위 외, 원래 위치 유지",
+      "original_sha256": "537986ad623b326524749f96fef2058812c228bfae29746b8452c3677e1cc6cf"
+    },
+    {
+      "original_path": "loan_system/loan.py",
+      "handoff_path": "loan_system/loan.py",
+      "role": "R2 선행 의존성",
+      "included_in_e2_commits": false,
+      "decision": "선행 브랜치 및 main에 이미 포함된 공유 파일, 이번 E2 변경 없음",
+      "original_sha256": "707f12291e94454c8489d7a08987be4be1c62d1fdbcdf9d91853e19c36890c48"
+    },
+    {
+      "original_path": "models/Qwen3-0.6B-Q8_0.gguf",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+    },
+    {
+      "original_path": "models/circuitcoach-yolo26n.engine",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "a6eb988b82a40dc4330f6634f31dd9d9ea723544df58af8569a344ef5193c14e"
+    },
+    {
+      "original_path": "models/circuitcoach-yolo26n.pt",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "4c0a8949130adbe5af94c4ac04ee479b7ba7969206cb089b24201bc113f981f7"
+    },
+    {
+      "original_path": "models/eesob.engine",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "5cf88953ea960406a64c70376132f920b2e9e54296f5c287b78ef07e5cc94d31"
+    },
+    {
+      "original_path": "models/eesob.pt",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "5aae87ef7e46c41119c7e9c847bdea21234e3924eb1cef14004b12a542cb5ed5"
+    },
+    {
+      "original_path": "models/qwen3-0.6b-labmate-Q8_0.gguf",
+      "handoff_path": null,
+      "role": "Jetson 모델 가중치 또는 엔진",
+      "included_in_e2_commits": false,
+      "decision": "대용량 모델은 Jetson 원래 위치에 보관",
+      "original_sha256": "9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a"
+    },
+    {
+      "original_path": "requirements.txt",
+      "handoff_path": "requirements.txt",
+      "role": "R2 선행 의존성",
+      "included_in_e2_commits": false,
+      "decision": "선행 브랜치 및 main에 이미 포함된 공유 파일, 이번 E2 변경 없음",
+      "original_sha256": "401bee9a40fbb92c55611328fd726a057a3b1d8f0112213c56804a4b9b4c9ffd"
+    },
+    {
+      "original_path": "start_server.sh",
+      "handoff_path": "start_server.sh",
+      "role": "Jetson GGUF 서버 실행",
+      "included_in_e2_commits": true,
+      "decision": "기존 실행 스크립트의 모델 기준 경로를 checkout 위치로 조정",
+      "original_sha256": "3f67c86beecf68369b3b2f532a19896927d6fb99ac5d861c861a884005f910d9"
+    },
+    {
+      "original_path": "vision/web_camera.py",
+      "handoff_path": "vision/web_camera.py",
+      "role": "R2 선행 의존성",
+      "included_in_e2_commits": false,
+      "decision": "선행 브랜치 및 main에 이미 포함된 공유 파일, 이번 E2 변경 없음",
+      "original_sha256": "53696e8725b86c4c7d5d45c878821347f09c8ba9ffa737df4d71b58ce323f037"
+    }
+  ]
+}

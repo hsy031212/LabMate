@@ -1,0 +1,47 @@
+{
+  "scenario": "normal",
+  "actual_camera_evidence_verified": true,
+  "yolo": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "expected_function": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "actual_function": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "llm_correct": true,
+  "llm_success_on_shortage": false,
+  "app_response": {
+    "http_status": 200,
+    "body": {
+      "message": "반납 2개를 저장했습니다."
+    }
+  },
+  "db_behavior_pass": true,
+  "sql_write_count": 4,
+  "outstanding_before": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "outstanding_after": {
+    "arduino_uno": 0,
+    "breadboard": 0
+  },
+  "history_before": 0,
+  "history_after": 2,
+  "weight_validation": "not_performed"
+}

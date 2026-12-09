@@ -1,16 +1,16 @@
 # 과제 요구사항 및 평가 기준 매핑
 
-출처: 「지능형 IoT 통신시스템 2026 기말 프로젝트 안내」(2026-11-18), pp. 5~11, 13~16. 이 표는 과제 요구사항을 기록한 것이며 이번 초기 구축의 추가 구현 지시가 아닙니다. 현재는 폴더·문서만 준비되어 있습니다.
+「지능형 IoT 통신시스템 2026 기말 프로젝트 안내」(2026-11-18) pp. 5~11, 13~16의 요구사항을 정리했습니다. E2와 R2의 실측 및 재현 절차는 [팀원 인계 가이드](e2-handoff-and-hardware-integration.md)에 있습니다.
 
 ## 필수 요구사항
 
 | 코드 | 안내의 요구사항 요약 | LabMate 계획·위치 | 향후 증빙 | 현재 상태 |
 | --- | --- | --- | --- | --- |
-| R1 | Jetson 온디바이스 LLM과 Function Calling, 클라우드 LLM 추론 불인정 | agent, models | 네트워크 차단 동작·호출 로그 | 미구현 |
-| R2 | 별도 딥러닝 전문가 모델을 Jetson에서 추론하고 결과를 LLM 판단에 연결 | vision → agent | 인식 결과가 판단·호출에 반영된 코드·로그 | 미구현 |
+| R1 | Jetson 온디바이스 LLM과 Function Calling, 클라우드 LLM 추론 불인정 | agent, models | 네트워크 차단 동작·호출 로그 | Jetson Qwen 함수 호출 검증 |
+| R2 | 별도 딥러닝 전문가 모델을 Jetson에서 추론하고 결과를 LLM 판단에 연결 | vision → agent | 인식 결과가 판단·호출에 반영된 코드·로그 | 카메라 전용 정상·누락 실물 검증 |
 | R3 | 실제 센서 1종 이상, 카메라·마이크 인정 | hardware, firmware, vision | 구성도·실제 입력 시연 | 구성 미정 |
 | R4 | 실제 액추에이터 1종 이상, 화면 출력만으로 충족 불가 | firmware, hardware | LED·부저 등 실제 동작 시연 | 구성 미정 |
-| R5 | 팀 커스텀 데이터로 Colab LLM 튜닝 후 GGUF 변환·Jetson 배포 | data, training, models, evaluation | 노트북·샘플·같은 테스트셋 전후 비교 | 학습 미수행 |
+| R5 | 팀 커스텀 데이터로 Colab LLM 튜닝 후 GGUF 변환·Jetson 배포 | data, training, models, evaluation | 노트북·샘플·같은 테스트셋 전후 비교 | 튜닝 GGUF Jetson 배포·평가, 학습 원본 인계 자료 확인 필요 |
 | R6 | 강좌 기술의 적용 위치·방법 명시 | 본 문서·최종 보고서 | 강좌 매핑표·적용 이유 | 틀 작성 |
 
 전문가 모델의 추가 학습은 선택이며 R5의 LLM 파인튜닝을 대체하지 않습니다.
@@ -20,7 +20,7 @@
 | 코드 | 배점 | 준비할 근거 | 현재 상태 |
 | --- | --- | --- | --- |
 | E1 시스템 구현 | 25 | 전체 루프, 최적화, FP32/FP16/INT8 지연·전체 시간·메모리 | 미측정·미구현 |
-| E2 커스텀 데이터 Fine-tuning | 25 | 데이터 품질·분할, Colab 과정, 같은 테스트셋 튜닝 전후 정량 비교 | 미수행 |
+| E2 커스텀 데이터 Fine-tuning | 25 | 데이터 품질·분할, Colab 과정, 같은 테스트셋 튜닝 전후 정량 비교 | Jetson 54/192 → 164/192, 노트북·분할 원본 확인 필요 |
 | E3 라이브 시연 | 10 | 안정적인 시나리오, Jetson 온디바이스 증빙 | 미수행 |
 | E4 강좌 활용 | 10 | 기술 적용 위치·이유·효과 (우수 기준: 3가지 이상) | 아래 계획 틀만 작성 |
 | E5 최종 보고서 | 10 | 필수 내용, 한계·실패·개선 근거 | 미작성 |
@@ -38,7 +38,7 @@
 | Serial 통신 Lab.1 | Jetson↔Arduino | 센서 수신·장치 명령/응답 | 방식 미확정 |
 | MQTT Lab.2 | 선택적 PC 모니터링·알림 | 필요성 판단 후 적용 위치 기록 | 채택 미정 |
 | Function Calling I | agent의 모델·센서·장치 연동 | 도구 출력이 판단·동작에 연결되는 로그 | 미설계 |
-| Function Calling II / Fine-tuning | training의 Colab LLM 튜닝·GGUF | 튜닝 전후 비교·엣지 재검증 | 미수행 |
+| Function Calling II / Fine-tuning | training의 Colab LLM 튜닝·GGUF | 튜닝 전후 비교·엣지 재검증 | 동일 192문항 Jetson 비교 |
 | ONNX·TensorRT / PTQ·QAT | vision 최적화 | 정밀도별 정확도·지연의 실제 비교 | 적용 미정 |
 | AIoT 성능·병목 분석 | evaluation | LLM 속도·루프 지연·메모리·전력과 선택 근거 | 미측정 |
 

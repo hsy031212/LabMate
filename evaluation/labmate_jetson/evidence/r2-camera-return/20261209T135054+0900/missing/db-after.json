@@ -1,0 +1,27 @@
+{
+  "loans": [
+    {
+      "loan_id": "r2-test-arduino_uno",
+      "item": "arduino_uno",
+      "quantity": 1,
+      "returned": 0,
+      "outstanding": 1,
+      "last_returned_on": null
+    },
+    {
+      "loan_id": "r2-test-breadboard",
+      "item": "breadboard",
+      "quantity": 1,
+      "returned": 0,
+      "outstanding": 1,
+      "last_returned_on": null
+    }
+  ],
+  "history": [],
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreign_keys": []
+}

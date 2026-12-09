@@ -1,0 +1,16 @@
+{
+  "scan_id": "3386f887054b4014a5e88114a3150c0a",
+  "weight_validation": "not_performed",
+  "approved": true,
+  "loan_check_reached": true,
+  "missing_at_model_input": {},
+  "final_frame_sequence": 479,
+  "final_yolo_counts": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "missing_at_final_check": {},
+  "receipt": {
+    "message": "반납 2개를 저장했습니다."
+  }
+}

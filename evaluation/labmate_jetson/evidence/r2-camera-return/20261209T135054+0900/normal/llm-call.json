@@ -1,0 +1,25 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_success",
+        "arguments": "{\"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}"
+      },
+      "id": "S5gaoFPrK2WEHoEiubZfKAFfDb0xJhPK"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": true,
+  "success_emitted_on_shortage": false
+}

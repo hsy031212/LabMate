@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-09T13:52:16.068+09:00",
+  "body": {
+    "action": "return",
+    "items": {
+      "arduino_uno": 1,
+      "breadboard": 1
+    },
+    "user_command": "Arduino Uno 1개와 브레드보드 1개를 반납할게.",
+    "scan_id": "b238390344304a1681a565646e872ee1"
+  }
+}

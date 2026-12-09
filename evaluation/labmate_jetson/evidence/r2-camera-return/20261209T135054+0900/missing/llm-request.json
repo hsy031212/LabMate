@@ -1,0 +1,86 @@
+{
+  "model": "labmate-qwen3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "너는 LabMate 실습 물품 반납을 판단한다. 이 요청은 격리된 camera_only 테스트의 decision 단계다.\nreturn_request.items는 사용자가 요청한 전체 품목과 수량이다. yolo는 최신 프레임의 실제 객체 검출이고, yolo_counts는 같은 스캔의 최근 5프레임에서 안정화한 품목별 수량이다. yolo_counts에서 키가 없으면 0개로 본다.\n요청한 품목 중 감지 수량이 부족하면 return_failure(reason=\"missing_item\", items=부족한 품목별 부족 수량)을 호출한다.\n감지 수량을 충족해도 rental_db의 요청 품목별 user_rented(본인 미반납 수량)가 부족하면 return_failure(reason=\"no_rental_record\", items=부족한 품목별 부족 수량)을 호출한다.\n두 조건을 모두 충족하면 return_success(items=요청 전체 품목 및 수량)를 호출한다.\n무게 검증 미수행. 로드셀이 연결되기 전이므로 이 테스트에서 weight와 weight_db는 판단에서 제외한다.\n사용자 요청의 품목과 수량을 바꾸지 말고, 답변 텍스트 없이 함수 하나를 호출한다."
+    },
+    {
+      "role": "user",
+      "content": "{\"stage\": \"decision\", \"user_command\": \"Arduino Uno 1개와 브레드보드 1개를 반납할게.\", \"rag_result\": null, \"yolo\": [{\"name\": \"arduino_uno\", \"class\": 4, \"confidence\": 0.86328125, \"box\": {\"x1\": 190.25, \"y1\": 171.6875, \"x2\": 280.6875, \"y2\": 277.875}}], \"rental_db\": {\"arduino_uno\": {\"user_rented\": 1}, \"breadboard\": {\"user_rented\": 1}}, \"weight_validation\": \"not_performed\", \"test_mode\": \"r2_camera_only\", \"return_request\": {\"action\": \"return\", \"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}, \"scan_id\": \"b238390344304a1681a565646e872ee1\", \"frame_sequence\": 441, \"yolo_counts\": {\"arduino_uno\": 1}, \"yolo_confidence_threshold\": 0.4}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_success",
+        "description": "카메라 수량 및 본인 미반납 수량이 충족된 테스트 반납 제안.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "object",
+              "description": "EESOB 클래스명: 양의 정수 수량. 확인 불가능한 물품은 키로 만들지 않는다.",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "return_failure",
+        "description": "카메라 수량 또는 본인 미반납 수량이 충족되지 않은 테스트 반납 제안.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "rag_unavailable",
+                "unsupported_item",
+                "sensor_error",
+                "no_detection",
+                "low_confidence",
+                "wrong_item",
+                "missing_item",
+                "extra_item",
+                "weight_mismatch",
+                "out_of_stock",
+                "no_rental_record",
+                "db_error"
+              ]
+            },
+            "items": {
+              "type": "object",
+              "description": "EESOB 클래스명: 양의 정수 수량. 확인 불가능한 물품은 키로 만들지 않는다.",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "required": [
+            "reason",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "seed": 0,
+  "stream": false,
+  "max_tokens": 256
+}

@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-09T04:13:14.419851274Z",
+  "args": [
+    "-m",
+    "/models/qwen3-0.6b-labmate-Q8_0.gguf",
+    "--alias",
+    "labmate-qwen3",
+    "--jinja",
+    "--reasoning-budget",
+    "0",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080"
+  ]
+}

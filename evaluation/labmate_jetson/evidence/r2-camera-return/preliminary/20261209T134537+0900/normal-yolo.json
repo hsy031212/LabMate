@@ -1,0 +1,34 @@
+{
+  "scan_id": "e08831335a8e42aeb601c88a2f28d229",
+  "frame_sequence": 545,
+  "captured_monotonic": 8197.126399036,
+  "yolo": [
+    {
+      "name": "breadboard",
+      "class": 7,
+      "confidence": 0.884765625,
+      "box": {
+        "x1": 328.65625,
+        "y1": 176.03125,
+        "x2": 410.4375,
+        "y2": 287.4375
+      }
+    },
+    {
+      "name": "arduino_uno",
+      "class": 4,
+      "confidence": 0.8759765625,
+      "box": {
+        "x1": 190.15625,
+        "y1": 171.25,
+        "x2": 280.28125,
+        "y2": 277.28125
+      }
+    }
+  ],
+  "counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "confidence_threshold": 0.4
+}

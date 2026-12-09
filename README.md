@@ -13,6 +13,8 @@ Python 진입점은 `agent/rag.py`, 전용 LLM 서버 스크립트는 `start_ser
 
 현재는 수업 자료 질의, 질문 시 카메라 준비물 확인, SQLite 물품 대여·반납을 실행할 수 있습니다. 프로젝트 구성은 「지능형 IoT 통신시스템 2026 기말 프로젝트 안내」를 기준으로 합니다.
 
+E2 평가 결과, R2 카메라–Qwen 반납 재현, 로드셀 도착 후 통합 순서는 [팀원 인계 가이드](docs/e2-handoff-and-hardware-integration.md)를 참고하세요.
+
 ## 목적과 계획 중인 구조
 
 Jetson Orin Nano의 LLM이 자연어 요청, 실습 준비물, 대여 기록, YOLO 물품 인식 결과와 로드셀 측정값을 종합해 판단하고 Function Calling으로 Arduino에 연결된 장치를 제어하는 구상입니다.

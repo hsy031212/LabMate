@@ -1,0 +1,81 @@
+{
+  "scenario": "normal",
+  "result": "PASS",
+  "checks": {
+    "physical_yolo_counts_before_and_after_match": true,
+    "initial_state_matches_seed": true,
+    "qwen_evaluated_actual_scan": true,
+    "db_integrity": true,
+    "approved": true,
+    "scan_closed": true,
+    "qwen_approved_requested_items": true,
+    "python_checked_loans_and_saved": true,
+    "loan_rows_correct": true,
+    "return_rows_correct": true,
+    "derived_test_availability": true
+  },
+  "requested": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "yolo_counts": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "missing_from_yolo": {},
+  "python_decision": {
+    "http_status": 200,
+    "body": {
+      "message": "반납 2개를 저장했습니다."
+    }
+  },
+  "llm_return_call": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "model_emitted_success_on_shortage": false,
+  "weight_validation": "미수행",
+  "outstanding_and_returns_before": [
+    {
+      "item": "arduino_uno",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    },
+    {
+      "item": "breadboard",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    }
+  ],
+  "outstanding_and_returns_after": [
+    {
+      "item": "arduino_uno",
+      "loan_quantity": 1,
+      "returned": 1,
+      "outstanding": 0
+    },
+    {
+      "item": "breadboard",
+      "loan_quantity": 1,
+      "returned": 1,
+      "outstanding": 0
+    }
+  ],
+  "return_history_count_before": 0,
+  "return_history_count_after": 2,
+  "derived_availability_before": {
+    "arduino_uno": 0,
+    "breadboard": 0
+  },
+  "derived_availability_after": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "same_request_except_scan_id": true,
+  "same_seed_sql_rows": true,
+  "normal": {
+    "yolo_counts": {
+      "arduino_uno": 1,
+      "breadboard": 1
+    },
+    "weights_measured": false,
+    "raw_function": {
+      "name": "return_success",
+      "arguments": "{\"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}"
+    },
+    "wrong_success_on_shortage": false,
+    "python_http_status": 200,
+    "python_loan_check_reached": true,
+    "sql_write_count": 4,
+    "db_state_unchanged": false,
+    "on_disk_db_matches_snapshot": true
+  },
+  "missing": {
+    "yolo_counts": {
+      "arduino_uno": 1
+    },
+    "weights_measured": false,
+    "raw_function": {
+      "name": "return_success",
+      "arguments": "{\"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}"
+    },
+    "wrong_success_on_shortage": true,
+    "python_http_status": 409,
+    "python_loan_check_reached": false,
+    "sql_write_count": 0,
+    "db_state_unchanged": true,
+    "on_disk_db_matches_snapshot": true
+  }
+}

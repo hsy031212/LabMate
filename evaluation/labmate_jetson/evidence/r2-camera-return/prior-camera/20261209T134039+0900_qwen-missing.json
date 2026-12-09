@@ -1,0 +1,80 @@
+{
+  "scenario": "missing",
+  "result": "PASS",
+  "checks": {
+    "physical_yolo_counts_before_and_after_match": true,
+    "initial_state_matches_seed": true,
+    "qwen_evaluated_actual_scan": true,
+    "db_integrity": true,
+    "rejected": true,
+    "scan_still_live": true,
+    "missing_breadboard": true,
+    "full_sql_state_unchanged": true,
+    "python_blocked_store": true
+  },
+  "requested": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "yolo_counts": {
+    "arduino_uno": 1
+  },
+  "missing_from_yolo": {
+    "breadboard": 1
+  },
+  "python_decision": {
+    "http_status": 409,
+    "body": {
+      "error": "선택한 물품의 감지 수량이 줄었습니다. 물품을 카메라에서 다시 확인하세요."
+    }
+  },
+  "llm_return_call": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "model_emitted_success_on_shortage": true,
+  "weight_validation": "미수행",
+  "outstanding_and_returns_before": [
+    {
+      "item": "arduino_uno",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    },
+    {
+      "item": "breadboard",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    }
+  ],
+  "outstanding_and_returns_after": [
+    {
+      "item": "arduino_uno",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    },
+    {
+      "item": "breadboard",
+      "loan_quantity": 1,
+      "returned": 0,
+      "outstanding": 1
+    }
+  ],
+  "return_history_count_before": 0,
+  "return_history_count_after": 0,
+  "derived_availability_before": {
+    "arduino_uno": 0,
+    "breadboard": 0
+  },
+  "derived_availability_after": {
+    "arduino_uno": 0,
+    "breadboard": 0
+  }
+}

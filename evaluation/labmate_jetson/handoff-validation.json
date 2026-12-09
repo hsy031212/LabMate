@@ -1,0 +1,82 @@
+{
+  "physical_camera_rerun": false,
+  "current_jetson_smoke": {
+    "execution_id": "20261209T050244364929Z",
+    "overall": [
+      4,
+      5
+    ],
+    "false_approvals": 1,
+    "dataset_sha256": "ffb9bd874764a43abc47064af8b3bb5828091ad05b8ae9c8613634997eac390c",
+    "tool_schema_sha256": "5d738460cb6c3ac5c76839600600a6717fec50edad69ca2014cb326c4e6cc88a",
+    "model_sha256": "9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a",
+    "input_indices": [
+      1,
+      10,
+      25,
+      6,
+      7
+    ],
+    "mismatch_indices": [
+      6
+    ]
+  },
+  "synthetic_sqlite_regression": {
+    "valid_approval": {
+      "http_status": 200,
+      "sql_write_count": 4,
+      "return_history_count": 2,
+      "unchanged": false,
+      "existing_loan_check_reached": true
+    },
+    "model_approves_missing_camera_item": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "model_failure": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "no_call": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "malformed_arguments": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "different_requested_quantity": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "model_unavailable": {
+      "http_status": 409,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": false
+    },
+    "missing_loan": {
+      "http_status": 400,
+      "sql_write_count": 0,
+      "return_history_count": 0,
+      "unchanged": true,
+      "existing_loan_check_reached": true
+    }
+  }
+}

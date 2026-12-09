@@ -1,0 +1,42 @@
+{
+  "loans": [
+    {
+      "loan_id": "r2-test-arduino_uno",
+      "item": "arduino_uno",
+      "quantity": 1,
+      "returned": 1,
+      "outstanding": 0,
+      "last_returned_on": "2026-12-09"
+    },
+    {
+      "loan_id": "r2-test-breadboard",
+      "item": "breadboard",
+      "quantity": 1,
+      "returned": 1,
+      "outstanding": 0,
+      "last_returned_on": "2026-12-09"
+    }
+  ],
+  "history": [
+    {
+      "return_id": 1,
+      "loan_id": "r2-test-arduino_uno",
+      "quantity": 1,
+      "returned_on": "2026-12-09",
+      "item": "arduino_uno"
+    },
+    {
+      "return_id": 2,
+      "loan_id": "r2-test-breadboard",
+      "quantity": 1,
+      "returned_on": "2026-12-09",
+      "item": "breadboard"
+    }
+  ],
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreign_keys": []
+}

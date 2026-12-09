@@ -1,0 +1,13 @@
+{
+  "identical_sql_seed_and_pre_return_rows": true,
+  "same_return_payload_except_scan_id": true,
+  "on_disk_sqlite_matches_final_evidence": true,
+  "results_passed": true,
+  "sql_writes": {
+    "normal": {
+      "update": 2,
+      "insert": 2
+    },
+    "missing": {}
+  }
+}

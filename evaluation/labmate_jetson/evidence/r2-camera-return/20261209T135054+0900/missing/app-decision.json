@@ -1,0 +1,18 @@
+{
+  "scan_id": "b238390344304a1681a565646e872ee1",
+  "weight_validation": "not_performed",
+  "approved": false,
+  "loan_check_reached": false,
+  "missing_at_model_input": {
+    "breadboard": 1
+  },
+  "final_frame_sequence": 463,
+  "final_yolo_counts": {
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {
+    "breadboard": 1
+  },
+  "error": "선택한 물품의 감지 수량이 줄었습니다. 물품을 카메라에서 다시 확인하세요.",
+  "error_type": "LoanConflict"
+}

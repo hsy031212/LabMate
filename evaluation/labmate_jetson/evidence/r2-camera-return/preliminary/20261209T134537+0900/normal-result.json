@@ -1,0 +1,48 @@
+{
+  "scenario": "normal",
+  "actual_camera_evidence_verified": true,
+  "yolo": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "expected_function": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "actual_function": [
+    "return_failure",
+    {
+      "reason": "weight_mismatch",
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "llm_correct": false,
+  "llm_success_on_shortage": false,
+  "app_response": {
+    "http_status": 409,
+    "body": {
+      "error": "Qwen이 요청 전체에 일치하는 반납 성공을 제안하지 않았습니다."
+    }
+  },
+  "db_behavior_pass": false,
+  "sql_write_count": 0,
+  "outstanding_before": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "outstanding_after": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "history_before": 0,
+  "history_after": 0,
+  "weight_validation": "not_performed"
+}

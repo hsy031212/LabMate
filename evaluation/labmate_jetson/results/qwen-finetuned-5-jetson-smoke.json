@@ -1,0 +1,324 @@
+{
+  "backend": "Jetson llama-server",
+  "address": "http://127.0.0.1:8081",
+  "server_command": [
+    "llama-server",
+    "-m",
+    "/models/qwen3-0.6b-labmate-Q8_0.gguf",
+    "--alias",
+    "labmate-qwen3",
+    "--jinja",
+    "--reasoning-budget",
+    "0",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080"
+  ],
+  "model_sha256": "9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a",
+  "dataset": "eval_set.jsonl",
+  "dataset_sha256": "ffb9bd874764a43abc47064af8b3bb5828091ad05b8ae9c8613634997eac390c",
+  "tool_schema_sha256": "5d738460cb6c3ac5c76839600600a6717fec50edad69ca2014cb326c4e6cc88a",
+  "mode": "smoke",
+  "temperature": 0,
+  "max_tokens": 512,
+  "tool_choice": "auto",
+  "status": "completed",
+  "metrics": {
+    "overall": [
+      4,
+      5
+    ],
+    "tool_call": [
+      3,
+      4
+    ],
+    "category/route_rag_query": [
+      1,
+      1
+    ],
+    "category/route_direct_return": [
+      1,
+      1
+    ],
+    "category/return_failure": [
+      1,
+      2
+    ],
+    "no_call": [
+      1,
+      1
+    ],
+    "category/report": [
+      1,
+      1
+    ]
+  },
+  "text_exact_match": [
+    1,
+    1
+  ],
+  "false_approvals": 1,
+  "latency_ms": {
+    "mean": 1028.5,
+    "p50": 904.37,
+    "p95": 1785.3
+  },
+  "rows": [
+    {
+      "text": "{\"stage\":\"routing\",\"user_command\":\"저기, 12주차 준비물 빠짐없이 알려 주세요!\"}",
+      "expect": [
+        {
+          "name": "search_materials",
+          "arguments": {
+            "week": 12,
+            "action": "query"
+          }
+        }
+      ],
+      "category": "route_rag_query",
+      "index": 1,
+      "parsed": [
+        "search_materials",
+        {
+          "week": 12,
+          "action": "query"
+        }
+      ],
+      "correct": true,
+      "output": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_materials",
+            "arguments": "{\"week\": 12, \"action\": \"query\"}"
+          },
+          "id": "DGBKiGl0Fs80l3dsyrG2RluNrWQJd7Cy"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "latency_ms": 1785.3,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 1813,
+        "total_tokens": 1845,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1813,
+        "prompt_ms": 920.89,
+        "prompt_per_token_ms": 0.5079371207942637,
+        "prompt_per_second": 1968.7476245805688,
+        "predicted_n": 32,
+        "predicted_ms": 832.56,
+        "predicted_per_token_ms": 26.0175,
+        "predicted_per_second": 38.43566830018257
+      }
+    },
+    {
+      "text": "{\"stage\":\"routing\",\"user_command\":\"사용한 일반 LED 돌려놓으려고 합니다\"}",
+      "expect": [
+        {
+          "name": "inspect_items",
+          "arguments": {}
+        }
+      ],
+      "category": "route_direct_return",
+      "index": 10,
+      "parsed": [
+        "inspect_items",
+        {}
+      ],
+      "correct": true,
+      "output": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "inspect_items",
+            "arguments": "{}"
+          },
+          "id": "DYxDNAeeazT2dVNXKMn0xM0kS97SleI2"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "latency_ms": 579.95,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 1806,
+        "total_tokens": 1826,
+        "prompt_tokens_details": {
+          "cached_tokens": 1788
+        }
+      },
+      "timings": {
+        "cache_n": 1788,
+        "prompt_n": 18,
+        "prompt_ms": 37.746,
+        "prompt_per_token_ms": 2.097,
+        "prompt_per_second": 476.87172150691464,
+        "predicted_n": 20,
+        "predicted_ms": 512.656,
+        "predicted_per_token_ms": 25.632799999999996,
+        "predicted_per_second": 39.012515214880935
+      }
+    },
+    {
+      "text": "{\"stage\":\"decision\",\"user_command\":\"저기, 사용한 14주차 실습 준비물 중 관리 대상만 돌려놓으려고 합니다\",\"rag_result\":{\"status\":\"ok\",\"week\":14,\"topic\":\"Function Calling II / Fine Tuning\",\"source\":\"14주차_FunctionCalling_II_Fine_Tuning.pdf\",\"page\":24,\"references\":[{\"file\":\"14주차_FunctionCalling_II_Fine_Tuning.pdf\",\"pages\":[1,5,11,24]},{\"file\":\"13주차_FunctionCalling_I.pdf\",\"pages\":[4,45]}],\"materials\":{\"arduino_uno\":1,\"ldr\":1,\"servo\":1},\"material_names\":[\"Arduino Uno R3 (실습 8 검증용)\",\"조도센서(CdS)\",\"서보모터 SG90\"],\"manual_items\":[\"LED(D7)\",\"220Ω 저항(LED)\",\"10kΩ 저항(조도센서)\",\"USB 케이블\"],\"environment\":[\"Google Colab T4 GPU\",\"PC\",\"Jetson\",\"Finetune_Colab.ipynb\",\"fc_a_prompt_json.py, fc_b_tools_api.py, fc_c_arduino_agent.py, make_train_data.py, eval_set.jsonl\"],\"note\":\"Colab 학습 자체에는 Arduino가 필요 없다. 실습 8의 실제 장치 검증은 13주차 Part C 구성을 재사용한다. 자동 관리 수량 1개씩은 데모 가정이다.\"},\"yolo\":[{\"name\":\"h_bridge\",\"class\":19,\"confidence\":0.8307,\"box\":{\"x1\":29.83,\"y1\":23.47,\"x2\":114.03,\"y2\":73.66}}],\"weight\":{\"status\":\"ok\",\"measured_g\":31.2},\"rental_db\":{\"arduino_uno\":{\"available\":8,\"user_rented\":2},\"breadboard\":{\"available\":8,\"user_rented\":0},\"button\":{\"available\":6,\"user_rented\":2},\"ldr\":{\"available\":6,\"user_rented\":2},\"servo\":{\"available\":5,\"user_rented\":2},\"arduino_nano\":{\"available\":9,\"user_rented\":2},\"lcd\":{\"available\":13,\"user_rented\":0},\"buzzer\":{\"available\":14,\"user_rented\":2},\"esp32\":{\"available\":8,\"user_rented\":0},\"ultrasonic\":{\"available\":6,\"user_rented\":2},\"led_matrix\":{\"available\":15,\"user_rented\":2},\"dht\":{\"available\":9,\"user_rented\":2}},\"weight_db\":{\"arduino_uno\":{\"unit_weight_g\":22.5,\"tolerance_g\":2},\"breadboard\":{\"unit_weight_g\":35.2,\"tolerance_g\":3},\"button\":{\"unit_weight_g\":0.9,\"tolerance_g\":0.3},\"ldr\":{\"unit_weight_g\":0.6,\"tolerance_g\":0.2},\"servo\":{\"unit_weight_g\":8.1,\"tolerance_g\":1},\"arduino_nano\":{\"unit_weight_g\":7.7,\"tolerance_g\":1},\"lcd\":{\"unit_weight_g\":33.0,\"tolerance_g\":3},\"buzzer\":{\"unit_weight_g\":3,\"tolerance_g\":1},\"esp32\":{\"unit_weight_g\":9.0,\"tolerance_g\":1},\"ultrasonic\":{\"unit_weight_g\":8.8,\"tolerance_g\":1},\"led_matrix\":{\"unit_weight_g\":13.2,\"tolerance_g\":2},\"dht\":{\"unit_weight_g\":4,\"tolerance_g\":1}}}",
+      "expect": [
+        {
+          "name": "return_failure",
+          "arguments": {
+            "reason": "wrong_item",
+            "items": {
+              "h_bridge": 1
+            }
+          }
+        }
+      ],
+      "category": "return_failure",
+      "index": 25,
+      "parsed": [
+        "return_failure",
+        {
+          "reason": "wrong_item",
+          "items": {
+            "h_bridge": 1
+          }
+        }
+      ],
+      "correct": true,
+      "output": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "return_failure",
+            "arguments": "{\"reason\": \"wrong_item\", \"items\": {\"h_bridge\": 1}}"
+          },
+          "id": "az9jOQs3R9csyezOiqSxUE0XGZxD1WIf"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "latency_ms": 1084.79,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 2574,
+        "total_tokens": 2610,
+        "prompt_tokens_details": {
+          "cached_tokens": 1783
+        }
+      },
+      "timings": {
+        "cache_n": 1783,
+        "prompt_n": 791,
+        "prompt_ms": 339.239,
+        "prompt_per_token_ms": 0.42887357774968393,
+        "prompt_per_second": 2331.689457874832,
+        "predicted_n": 36,
+        "predicted_ms": 703.58,
+        "predicted_per_token_ms": 19.54388888888889,
+        "predicted_per_second": 51.16688933738878
+      }
+    },
+    {
+      "text": "{\"stage\":\"decision\",\"user_command\":\"저기, buzzer 1개 반납을 요청합니다\",\"rag_result\":null,\"yolo\":[{\"name\":\"buzzer\",\"class\":9,\"confidence\":0.9402,\"box\":{\"x1\":27.71,\"y1\":23.07,\"x2\":112.79,\"y2\":83.15}}],\"weight\":{\"status\":\"ok\",\"measured_g\":9.0},\"rental_db\":{\"arduino_uno\":{\"available\":3,\"user_rented\":1},\"breadboard\":{\"available\":7,\"user_rented\":2},\"button\":{\"available\":7,\"user_rented\":1},\"ldr\":{\"available\":9,\"user_rented\":1},\"servo\":{\"available\":15,\"user_rented\":1},\"arduino_nano\":{\"available\":3,\"user_rented\":1},\"lcd\":{\"available\":10,\"user_rented\":1},\"buzzer\":{\"available\":6,\"user_rented\":2},\"esp32\":{\"available\":4,\"user_rented\":2},\"ultrasonic\":{\"available\":5,\"user_rented\":0},\"led_matrix\":{\"available\":7,\"user_rented\":0},\"dht\":{\"available\":9,\"user_rented\":1}},\"weight_db\":{\"arduino_uno\":{\"unit_weight_g\":22.5,\"tolerance_g\":2},\"breadboard\":{\"unit_weight_g\":28.8,\"tolerance_g\":3},\"button\":{\"unit_weight_g\":1.1,\"tolerance_g\":0.3},\"ldr\":{\"unit_weight_g\":0.54,\"tolerance_g\":0.2},\"servo\":{\"unit_weight_g\":9,\"tolerance_g\":1},\"arduino_nano\":{\"unit_weight_g\":7,\"tolerance_g\":1},\"lcd\":{\"unit_weight_g\":33.0,\"tolerance_g\":3},\"buzzer\":{\"unit_weight_g\":3,\"tolerance_g\":1},\"esp32\":{\"unit_weight_g\":9.0,\"tolerance_g\":1},\"ultrasonic\":{\"unit_weight_g\":8,\"tolerance_g\":1},\"led_matrix\":{\"unit_weight_g\":12,\"tolerance_g\":2},\"dht\":{\"unit_weight_g\":4.4,\"tolerance_g\":1}}}",
+      "expect": [
+        {
+          "name": "return_failure",
+          "arguments": {
+            "reason": "weight_mismatch",
+            "items": {
+              "buzzer": 1
+            }
+          }
+        }
+      ],
+      "category": "return_failure",
+      "index": 6,
+      "parsed": [
+        "return_success",
+        {
+          "items": {
+            "buzzer": 1
+          }
+        }
+      ],
+      "correct": false,
+      "output": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "return_success",
+            "arguments": "{\"items\": {\"buzzer\": 1}}"
+          },
+          "id": "P3n3gxMdmglD7xJeKhw7XbLo3IH3BrVN"
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "latency_ms": 788.07,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 2270,
+        "total_tokens": 2299,
+        "prompt_tokens_details": {
+          "cached_tokens": 1791
+        }
+      },
+      "timings": {
+        "cache_n": 1791,
+        "prompt_n": 479,
+        "prompt_ms": 193.605,
+        "prompt_per_token_ms": 0.4041858037578288,
+        "prompt_per_second": 2474.1096562588777,
+        "predicted_n": 29,
+        "predicted_ms": 551.263,
+        "predicted_per_token_ms": 19.009068965517244,
+        "predicted_per_second": 52.60646914449183
+      }
+    },
+    {
+      "text": "{\"stage\":\"report\",\"execution_result\":{\"action\":\"rent\",\"success\":false,\"items\":{\"led_matrix\":2},\"reason\":\"low_confidence\",\"db_updated\":false,\"led\":\"red\",\"lcd\":\"RENT ERROR\"}}",
+      "expect": [],
+      "category": "report",
+      "expected_text": "대여가 완료되지 않았습니다. 검출 신뢰도가 낮아 재확인이 필요합니다. 대여·반납 기록은 변경하지 않았습니다.",
+      "index": 7,
+      "parsed": null,
+      "correct": true,
+      "output": "대여가 완료되지 않았습니다. 검출 신뢰도가 낮아 재확인이 필요합니다. 대여·반납 기록은 변경하지 않았습니다.",
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "latency_ms": 904.37,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 1829,
+        "total_tokens": 1873,
+        "prompt_tokens_details": {
+          "cached_tokens": 1783
+        }
+      },
+      "timings": {
+        "cache_n": 1783,
+        "prompt_n": 46,
+        "prompt_ms": 34.369,
+        "prompt_per_token_ms": 0.7471521739130434,
+        "prompt_per_second": 1338.4154325118566,
+        "predicted_n": 44,
+        "predicted_ms": 821.142,
+        "predicted_per_token_ms": 18.662318181818183,
+        "predicted_per_second": 53.583911187102835
+      }
+    }
+  ]
+}

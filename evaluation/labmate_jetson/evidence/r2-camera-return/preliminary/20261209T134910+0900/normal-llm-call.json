@@ -1,0 +1,26 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_failure",
+        "arguments": "{\"reason\": \"weight_mismatch\", \"items\": {\"arduino_uno\": 1, \"breadboard\": 1}}"
+      },
+      "id": "9va5YDSkXM6a9uRQE291mc0YZumdiS6u"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "return_failure",
+    {
+      "reason": "weight_mismatch",
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": false,
+  "success_emitted_on_shortage": false
+}

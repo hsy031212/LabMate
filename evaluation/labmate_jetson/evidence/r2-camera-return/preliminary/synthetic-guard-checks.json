@@ -1,0 +1,41 @@
+{
+  "physical_camera": false,
+  "cases": {
+    "model_failure": {
+      "http_status": 409,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": false
+    },
+    "no_call": {
+      "http_status": 409,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": false
+    },
+    "malformed_arguments": {
+      "http_status": 409,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": false
+    },
+    "different_quantities": {
+      "http_status": 409,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": false
+    },
+    "model_unavailable": {
+      "http_status": 409,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": false
+    },
+    "missing_loan": {
+      "http_status": 400,
+      "db_unchanged": true,
+      "sql_write_count": 0,
+      "existing_loan_check_reached": true
+    }
+  }
+}

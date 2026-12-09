@@ -1,0 +1,22 @@
+{
+  "sql_write_count": 4,
+  "writes": [
+    {
+      "at": "2026-12-09T13:51:31.456+09:00",
+      "sql": "UPDATE loans SET returned = 1, last_returned_on = '2026-12-09' WHERE loan_id = 'r2-test-arduino_uno'"
+    },
+    {
+      "at": "2026-12-09T13:51:31.457+09:00",
+      "sql": "UPDATE loans SET returned = 1, last_returned_on = '2026-12-09' WHERE loan_id = 'r2-test-breadboard'"
+    },
+    {
+      "at": "2026-12-09T13:51:31.457+09:00",
+      "sql": "INSERT INTO loan_returns (loan_id, quantity, returned_on) VALUES ('r2-test-arduino_uno', 1, '2026-12-09')"
+    },
+    {
+      "at": "2026-12-09T13:51:31.457+09:00",
+      "sql": "INSERT INTO loan_returns (loan_id, quantity, returned_on) VALUES ('r2-test-breadboard', 1, '2026-12-09')"
+    }
+  ],
+  "commit_observed": true
+}
