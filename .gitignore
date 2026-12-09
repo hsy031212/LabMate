@@ -33,6 +33,11 @@
 /training/runs/
 /evaluation/outputs/
 /evaluation/raw/
+/evaluation/labmate_jetson/camera_return_test/
+/evaluation/labmate_jetson/r2_camera_llm_return_test/
+/evaluation/labmate_jetson/*_full_*.json
+/evaluation/labmate_jetson/*_smoke_*.json
+/evaluation/labmate_jetson/*.partial.jsonl
 /runs/
 /outputs/
 /artifacts/
