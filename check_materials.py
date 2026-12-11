@@ -5,6 +5,7 @@ import hashlib
 from collections import Counter, deque
 from fcntl import LOCK_EX, flock
 import json
+import os
 from pathlib import Path
 import re
 from shutil import copyfile, copyfileobj, which
@@ -338,7 +339,7 @@ def answer_question(question, server, pages, get_classes):
 
 class Session:
     """한 카메라와 질문 작업 큐를 모든 브라우저가 공유한다."""
-    def __init__(self, args):
+    def __init__(self, args, r2_return=None):
         self.args = args
         self.ready = Condition()
         self.stop = Event()
@@ -347,6 +348,9 @@ class Session:
         self.frame, self.frame_sequence, self.frame_time = None, 0, 0.0
         self.overlay = None
         self.scan_jpeg = None
+        self.r2_return = r2_return
+        self.r2_scan = None
+        self.r2_pending = False
         self.inference_running = False
         self.loan_operations = {}
         self.classes = None
@@ -358,10 +362,11 @@ class Session:
 
     def submit(self, question):
         with self.ready:
-            if self.data['busy'] or self.data['loan_busy']:
+            if self.data['busy'] or self.data['loan_busy'] or self.r2_pending:
                 return False
             self.overlay = None
             self.scan_jpeg = None
+            self.r2_scan = None
             self.loan_operations.clear()
             self.data.update(question=question, answer='', items=[], sources=[], report={},
                              comparison=None, mode='chat', busy=True, error='', scan=None)
@@ -404,6 +409,24 @@ class Session:
                     self.ready.notify_all()
                 self.jobs.task_done()
 
+    @staticmethod
+    def require_detected(items, available):
+        from loan_system.loan import LoanConflict
+
+        if any(n > available.get(name, 0) for name, n in items.items()):
+            raise LoanConflict('선택한 물품의 감지 수량이 줄었습니다. 물품을 카메라에서 다시 확인하세요.')
+
+    def current_r2_scan(self, scan):
+        from loan_system.loan import LoanConflict
+
+        evidence = self.r2_scan
+        if (scan is not self.data['scan'] or not scan['live'] or not scan['ready']
+                or evidence is None or evidence['scan_id'] != scan['id']
+                or self.data['camera_state'] != 'running' or self.data['detector_state'] != 'ready'
+                or time.monotonic() - evidence['captured_monotonic'] > 3):
+            raise LoanConflict('현재 스캔의 최신 카메라 검출을 확인하세요.')
+        return evidence
+
     def record_loan(self, store, payload):
         from loan_system.loan import LoanConflict, today
 
@@ -421,6 +444,13 @@ class Session:
         if not all(isinstance(value, str) for value in details.values()):
             raise ValueError('대여·반납 정보를 확인하세요.')
 
+        r2 = self.r2_return if action == 'return' else None
+        weights = r2.weights if r2 is not None else None
+        if r2 is not None and 'user_command' in payload:
+            user_command = payload['user_command']
+            if not isinstance(user_command, str) or not 1 <= len(user_command.strip()) <= 2000:
+                raise ValueError('반납 요청 문장을 1~2000자로 입력하세요.')
+        attempt = None
         with self.ready:
             scan = self.data['scan']
             if scan is None or scan['id'] != payload.get('scan_id'):
@@ -430,32 +460,97 @@ class Session:
                 if previous != payload:
                     raise LoanConflict('이 요청은 이미 처리되었습니다.')
                 return receipt
-            if self.data['loan_busy']:
+            if self.data['loan_busy'] or self.r2_pending:
                 raise LoanConflict('다른 대여·반납 요청을 처리 중입니다.')
             if not scan['live'] or not scan['ready']:
                 raise LoanConflict('실시간 감지 결과를 확인한 뒤 다시 시도하세요.')
-            available = {item['name']: item['quantity'] for item in scan['items']}
-            if any(n > available.get(name, 0) for name, n in items.items()):
-                raise LoanConflict('선택한 물품의 감지 수량이 줄었습니다. 물품을 카메라에서 다시 확인하세요.')
-            self.data['loan_busy'] = True
+            if r2 is None:
+                available = {item['name']: item['quantity'] for item in scan['items']}
+                self.require_detected(items, available)
+                self.data['loan_busy'] = True
+            else:
+                evidence = self.current_r2_scan(scan)
+                inspection_started = time.monotonic()
+                self.r2_pending = True
 
         try:
+            before_write = None
+            if r2 is not None:
+                weight = None
+                if weights is not None:
+                    weight = weights.evaluate(items, after=inspection_started, wait=True)
+                    with self.ready:
+                        evidence = self.current_r2_scan(scan)
+                attempt = r2.begin(payload, evidence, weight)
+                r2.judge(attempt, store, payload, evidence, self.args.conf, weight)
+                judged_at = time.monotonic()
+                if weight is not None and weight['status'] == 'passed':
+                    attempt.outcome['weight_at_final_check'] = weights.evaluate(items, after=judged_at, wait=True)
+                with self.ready:
+                    self.ready.wait_for(lambda: self.stop.is_set() or not scan['live']
+                                        or (self.r2_scan and self.r2_scan['captured_monotonic'] > judged_at),
+                                        timeout=3)
+                    latest = self.current_r2_scan(scan)
+                    if self.stop.is_set() or latest['captured_monotonic'] <= judged_at:
+                        raise LoanConflict('Qwen 판단 후 새 카메라 검출을 받지 못했습니다.')
+                    available = {item['name']: item['quantity'] for item in scan['items']}
+                    attempt.outcome.update(
+                        final_frame_sequence=latest['frame_sequence'], final_yolo_counts=available,
+                        missing_at_final_check={name: n - available.get(name, 0)
+                                                for name, n in items.items() if n > available.get(name, 0)},
+                    )
+                    self.require_detected(items, available)
+                    self.require_detected(items, Counter(obj['name'] for obj in latest['yolo']))
+                    if available != evidence['counts']:
+                        raise LoanConflict('Qwen 판단 중 감지 수량이 바뀌었습니다. 다시 확인하세요.')
+                    if weight is not None:
+                        self.require_detected(items, Counter(obj['name'] for obj in evidence['yolo']))
+                        weights.require_pass(weight)
+                        weights.require_pass(attempt.outcome['weight_at_final_check'])
+                    if not attempt.approved:
+                        raise LoanConflict('Qwen이 요청 전체에 일치하는 반납 성공을 제안하지 않았습니다.')
+                    self.data['loan_busy'] = True
+                if weights is not None:
+                    def verify_at_write():
+                        with self.ready:
+                            if self.stop.is_set():
+                                raise LoanConflict('반납 검수가 종료되었습니다.')
+                            self.current_r2_scan(scan)
+                            current_weight = weights.evaluate(items, after=judged_at)
+                            attempt.outcome['weight_before_write'] = current_weight
+                            weights.require_pass(current_weight)
+
+                    before_write = verify_at_write
             if action == 'borrow':
                 store.register(**details, borrowed_on=today().isoformat(), items=items.items(),
                                detected_items=available)
             else:
-                store.record_detected_returns(**details, items=items.items())
+                if attempt is not None:
+                    attempt.outcome['loan_check_reached'] = True
+                store.record_detected_returns(**details, items=items.items(), before_write=before_write)
             label = '대여' if action == 'borrow' else '반납'
             receipt = dict(message=f'{label} {sum(items.values())}개를 저장했습니다.')
             with self.ready:
                 scan['live'] = False
                 self.overlay = None
                 self.loan_operations[operation] = (payload, receipt)
+            if attempt is not None:
+                attempt.outcome.update(approved=True, receipt=receipt)
             return receipt
+        except Exception as exc:
+            if attempt is not None:
+                attempt.outcome.update(error=str(exc), error_type=type(exc).__name__)
+            raise
         finally:
             with self.ready:
                 self.data['loan_busy'] = False
+                self.r2_pending = False
                 self.ready.notify_all()
+            if attempt is not None:
+                try:
+                    attempt.finish()
+                except OSError as exc:
+                    print(f'R2 판정 기록 오류: {exc}', file=sys.stderr)
 
     def stream(self):
         previous = 0
@@ -563,6 +658,14 @@ def run_detector(args, session):
                 ok, snapshot = cv2.imencode('.jpg', annotate(frame, boxes), [cv2.IMWRITE_JPEG_QUALITY, 80])
                 if not ok:
                     raise RuntimeError('감지 결과 이미지 변환 실패')
+                if session.r2_return is not None:
+                    raw = detection.boxes
+                    objects = [
+                        {'name': detection.names[label], 'class': label, 'confidence': confidence,
+                         'box': dict(zip(('x1', 'y1', 'x2', 'y2'), coords))}
+                        for coords, label, confidence in zip(
+                            raw.xyxy.tolist(), raw.cls.int().tolist(), raw.conf.tolist())
+                    ]
             first_comparison = None
             with session.ready:
                 session.inference_running = False
@@ -576,6 +679,12 @@ def run_detector(args, session):
                         for name, n in sorted(confirmed.items()) if n
                     ])
                     session.scan_jpeg = snapshot.tobytes()
+                    if session.r2_return is not None:
+                        session.r2_scan = dict(
+                            scan_id=scan['id'], frame_sequence=previous, captured_monotonic=captured,
+                            yolo=objects, counts={name: n for name, n in confirmed.items() if n},
+                            confidence_threshold=args.conf, jpeg=session.scan_jpeg,
+                        )
                     if session.data['items']:
                         comparison = compare(session.data['items'], confirmed)
                         if session.data['comparison'] is None:
@@ -800,6 +909,8 @@ def create_app(session, loan_store=None):
     app = Flask(__name__)
     app.config['MAX_CONTENT_LENGTH'] = 16384
     store = loan_store if loan_store is not None else LoanStore()
+    if session.r2_return is not None and store.path != session.r2_return.db_path:
+        raise ValueError('R2 반납에 설정된 SQLite 저장소와 일치하지 않습니다.')
 
     @app.get('/')
     def index():
@@ -863,9 +974,17 @@ def main():
                         help='YOLO 추론 장치. LLM은 별도 서버의 실행 설정을 사용함')
     parser.add_argument('--conf', type=float, default=0.4)
     parser.add_argument('--list-only', action='store_true', help='선택한 모델 기준의 준비물 답변을 카메라 없이 확인')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--r2-camera-test-dir', type=Path, help='격리된 R2 카메라 반납 시나리오 디렉터리')
+    mode.add_argument('--r2-weight', action='store_true', help='카메라와 무게를 모두 확인하는 R2 반납')
+    mode.add_argument('--r2-weight-test-dir', type=Path, help='격리된 카메라·무게 R2 반납 시나리오 디렉터리')
     args = parser.parse_args()
-    if not 0 < args.conf <= 1 or args.camera < 0 or not 1 <= args.port <= 65535:
-        parser.error('conf: 0 초과~1, camera: 0 이상, port: 1~65535')
+    test_dir = args.r2_camera_test_dir or args.r2_weight_test_dir
+    require_weight = args.r2_weight or args.r2_weight_test_dir is not None
+    if not 0 < args.conf <= 1 or args.camera < 0 or not (0 if test_dir else 1) <= args.port <= 65535:
+        parser.error('conf: 0 초과~1, camera: 0 이상, port: 1~65535 (R2에서는 자동 포트 0 허용)')
+    if (test_dir and args.host != '127.0.0.1') or ((test_dir or require_weight) and args.list_only):
+        parser.error('R2는 전체 프레임 카메라 앱에서 실행하세요. R2 테스트는 루프백을 사용하세요.')
     try:
         if args.list_only:
             question = args.question or input('질문: ').strip()
@@ -877,8 +996,18 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         from werkzeug.serving import make_server
-        session = Session(args)
-        with make_server(args.host, args.port, create_app(session), threaded=True) as server:
+        r2 = store = None
+        if test_dir or require_weight:
+            from agent.return_decision import R2Return
+
+            r2 = R2Return(test_dir, args.server, require_weight=require_weight)
+            store = r2.open_store()
+        session = Session(args, r2_return=r2)
+        with make_server(args.host, args.port, create_app(session, loan_store=store), threaded=True) as server:
+            if test_dir is not None:
+                from agent.return_decision import write_json
+
+                write_json(r2.directory / 'server.json', dict(port=server.server_port, pid=os.getpid()))
             server.timeout = .5
             workers = [Thread(target=run_camera, args=(args, session), daemon=True),
                        Thread(target=run_detector, args=(args, session), daemon=True),
@@ -889,7 +1018,7 @@ def main():
                 worker.start()
             if args.question:
                 session.submit(args.question)
-            print(f'브라우저: http://{args.host}:{args.port} (VS Code Ports에서 {args.port} 전달) / 종료: Ctrl+C', flush=True)
+            print(f'브라우저: http://{args.host}:{server.server_port} (VS Code Ports에서 {server.server_port} 전달) / 종료: Ctrl+C', flush=True)
             try:
                 while not session.stop.is_set():
                     server.handle_request()

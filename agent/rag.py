@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-ROOT = Path.home() / 'LabMate'
+ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'labmate-qwen3'
 MAX_CONTEXT_CHARS = 5000
 

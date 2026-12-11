@@ -31,8 +31,19 @@
 **/weights/
 /training/outputs/
 /training/runs/
+/benchmarks/yolo_tensorrt/runs/
+/benchmarks/yolo_tensorrt/calibration/
+/benchmarks/yolo_tensorrt/validation/
+/benchmarks/yolo_tensorrt/inputs/
+/benchmarks/yolo_tensorrt/references/
+/benchmarks/yolo_tensorrt/.*.lock
 /evaluation/outputs/
 /evaluation/raw/
+/evaluation/labmate_jetson/camera_return_test/
+/evaluation/labmate_jetson/r2_camera_llm_return_test/
+/evaluation/labmate_jetson/*_full_*.json
+/evaluation/labmate_jetson/*_smoke_*.json
+/evaluation/labmate_jetson/*.partial.jsonl
 /runs/
 /outputs/
 /artifacts/
@@ -43,7 +54,7 @@
 *.7z
 
 # Environments, caches and build products
-.venv/
+.venv
 venv/
 env/
 .conda/

@@ -74,11 +74,10 @@ Python이 질문의 주차를 추출해 해당 PDF만 검색한다. 주차를 �
 cd ~/LabMate
 ```
 
-모든 코드의 기준 경로는 `$HOME/LabMate`다. 모델은 `$HOME/LabMate/models`,
-수업 PDF는 `$HOME/LabMate/documents`를 사용한다.
+모델은 체크아웃의 `models/`, 수업 PDF는 `documents/`를 사용한다.
 기본 모델은 Hugging Face 공식 [Qwen/Qwen3-0.6B-GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF)의
 `Qwen3-0.6B-Q8_0.gguf`다. Arduino 파인튜닝 모델이 아닌 공식 범용 모델을 사용한다.
-실제 파일은 `$HOME/LabMate/models/Qwen3-0.6B-Q8_0.gguf`에 둔다.
+실제 파일은 `models/Qwen3-0.6B-Q8_0.gguf`에 둔다.
 
 새 환경에서 같은 파일을 받는 명령:
 
@@ -100,7 +99,7 @@ python -m pip install -r requirements.txt
 ```
 
 PDF용 `pypdf`, 검색용 `rank-bm25`를 포함한 모든 Python 의존성은
-`$HOME/LabMate/requirements.txt` 하나에서 관리한다. 새 패키지도 이 파일에 추가한다.
+저장소 루트의 `requirements.txt`에서 관리한다. 새 패키지도 이 파일에 추가한다.
 Jetson용 torch/torchvision은 해당 JetPack에 맞는 CUDA 빌드를 먼저 준비하고,
 일반 PyPI 빌드로 교체하지 않는다. 이미 설치된 동일 버전 패키지는 재사용한다.
 GGUF 추론은 Docker 서버가 담당하므로 llama-cpp-python이나 OpenAI SDK가 필요 없다.

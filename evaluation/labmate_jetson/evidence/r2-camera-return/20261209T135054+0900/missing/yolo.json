@@ -1,0 +1,22 @@
+{
+  "scan_id": "b238390344304a1681a565646e872ee1",
+  "frame_sequence": 441,
+  "captured_monotonic": 8437.222474557,
+  "yolo": [
+    {
+      "name": "arduino_uno",
+      "class": 4,
+      "confidence": 0.86328125,
+      "box": {
+        "x1": 190.25,
+        "y1": 171.6875,
+        "x2": 280.6875,
+        "y2": 277.875
+      }
+    }
+  ],
+  "counts": {
+    "arduino_uno": 1
+  },
+  "confidence_threshold": 0.4
+}

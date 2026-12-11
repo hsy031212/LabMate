@@ -125,6 +125,15 @@ def normalize_name(name):
     return re.sub(r"[\s_-]+", "", name).casefold()
 
 
+DETECTED_ITEM_ALIASES = {normalize_name(alias): normalize_name(name)
+                         for name, names in KOREAN_NAMES.items() for alias in names}
+
+
+def detected_item_key(name):
+    key = normalize_name(name)
+    return DETECTED_ITEM_ALIASES.get(key, key)
+
+
 def parse_borrow_items(text):
 
     aliases = {}
@@ -338,19 +347,13 @@ class LoanStore:
         with self._locked() as db:
             return self._apply_returns(db, self._read(db), requested, today())
 
-    def record_detected_returns(self, *, group, student_id, items):
+    def record_detected_returns(self, *, group, student_id, items, before_write=None):
         group = positive_int(group, "조 번호")
         student_id = required_text(student_id, "학번", 32)
-        aliases = {normalize_name(alias): normalize_name(name)
-                   for name, names in KOREAN_NAMES.items() for alias in names}
-
-        def item_key(name):
-            key = normalize_name(name)
-            return aliases.get(key, key)
 
         pending = Counter()
         for name, quantity in items:
-            pending[item_key(name)] += positive_int(quantity, "반납 수량")
+            pending[detected_item_key(name)] += positive_int(quantity, "반납 수량")
         if not pending:
             raise ValueError("반납할 물품을 선택하세요.")
 
@@ -363,17 +366,17 @@ class LoanStore:
                     continue
                 if loan.borrowed_on and loan.borrowed_on > returned_on:
                     continue
-                key = item_key(loan.item)
+                key = detected_item_key(loan.item)
                 quantity = min(loan.remaining, pending[key])
                 if quantity:
                     requested[loan.loan_id] = (quantity, str(loan.returned))
                     pending[key] -= quantity
             if any(pending.values()):
                 raise ValueError("해당 조·학번의 미반납 수량보다 많거나 일치하는 대여 기록이 없습니다.")
-            return self._apply_returns(db, loans, requested, returned_on)
+            return self._apply_returns(db, loans, requested, returned_on, before_write=before_write)
 
     @staticmethod
-    def _apply_returns(db, loans, requested, returned_on):
+    def _apply_returns(db, loans, requested, returned_on, *, before_write=None):
         updated_loans = []
         for loan in loans:
             if loan.loan_id not in requested:
@@ -388,6 +391,8 @@ class LoanStore:
             updated_loans.append(replace(loan, returned=loan.returned + quantity, last_returned_on=returned_on))
         if len(updated_loans) != len(requested):
             raise LookupError("해당 대여 기록을 찾을 수 없습니다.")
+        if before_write is not None:
+            before_write()
         db.executemany("UPDATE loans SET returned = ?, last_returned_on = ? WHERE loan_id = ?",
                        ((loan.returned, returned_on.isoformat(), loan.loan_id) for loan in updated_loans))
         db.executemany("INSERT INTO loan_returns (loan_id, quantity, returned_on) VALUES (?, ?, ?)",
