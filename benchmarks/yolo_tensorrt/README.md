@@ -42,14 +42,14 @@ DATASET="$PWD/training/runs/return-components/dataset"
 다음 명령은 촬영 원본과 검토한 라벨을 준비한 후 실행합니다. 작은 YOLO26n을 별도 전문가로 학습합니다. 예제는 확보한 CircuitCoach YOLO26n 체크포인트로 시작합니다. GPU 여건에 맞춰 분리된 학습 환경에서 훈련하고, 엔진은 발표에 쓰는 Jetson에서 생성합니다.
 
 ```bash
-.venv/bin/python training/return_components.py prepare "$DATASET"
 .venv/bin/python training/return_components.py train "$DATASET" \
   --weights models/circuitcoach-yolo26n.pt --epochs 60 --batch 2 --device 0
 ```
 
-`prepare`는 실제 라벨과 파일 수, 묶음 분리, 이미지 해시, 정규화 좌표를 검사하고 `data.yaml`과 `test_manifest.json`을 생성합니다. 출력 경로는 학습 콘솔에서 확인합니다.
+`train`은 `train`·`val`의 라벨과 묶음을 검사한 뒤 학습합니다. 별도 촬영한 INT8 보정·최종 평가 세트가 준비되면 `prepare`로 네 세트의 묶음 분리, 이미지 해시와 정규화 좌표를 검사하고 `test_manifest.json`을 생성합니다. 출력 경로는 학습 콘솔에서 확인합니다.
 
 ```bash
+.venv/bin/python training/return_components.py prepare "$DATASET"
 WEIGHTS="$(dirname "$DATASET")/train/return-components/weights/best.pt"
 TIMING_IMAGE=$(find "$DATASET/images/train" -type f -name '*.jpg' -print -quit)
 TEST_IMAGE=$(find "$DATASET/images/test" -type f -name '*.jpg' -print -quit)

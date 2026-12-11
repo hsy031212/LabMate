@@ -81,10 +81,10 @@ def read_counts(path):
     return counts
 
 
-def prepare(dataset):
+def prepare(dataset, *, training_only=False):
     hashes, groups, coverage = {}, {}, {}
     holdout = []
-    for split in SPLITS:
+    for split in ("train", "val") if training_only else SPLITS:
         directory = dataset / "images" / split
         paths = sorted(file for file in directory.rglob("*") if file.suffix.lower() in VIEW_SIZES and file.is_file())
         if not paths:
@@ -116,16 +116,20 @@ def prepare(dataset):
             raise ValueError(f"{split} 검토 라벨에 빠진 클래스 {sorted(set(CLASSES) - totals.keys())}.")
         coverage[split] = {"images": len(paths), "objects": dict(totals)}
     names = "\n".join(f"  {index}: {name}" for index, name in enumerate(CLASSES))
-    yaml = f"path: {json.dumps(str(dataset))}\ntrain: images/train\nval: images/val\ntest: images/test\nnames:\n{names}\n"
+    yaml = f"path: {json.dumps(str(dataset))}\ntrain: images/train\nval: images/val\n"
+    if not training_only:
+        yaml += "test: images/test\n"
+    yaml += f"names:\n{names}\n"
     configuration = dataset / "data.yaml"
     write_atomic(configuration, yaml.encode())
-    save_json(dataset / "test_manifest.json", {"coverage": coverage, "images": holdout})
+    if not training_only:
+        save_json(dataset / "test_manifest.json", {"coverage": coverage, "images": holdout})
     print(json.dumps(coverage, ensure_ascii=False, indent=2), flush=True)
     return configuration
 
 
 def train(args):
-    configuration = prepare(args.dataset)
+    configuration = prepare(args.dataset, training_only=True)
     weights = args.weights.resolve(strict=True)
     from ultralytics import YOLO
 
@@ -133,7 +137,7 @@ def train(args):
     model.train(
         data=str(configuration), imgsz=640, device=args.device, epochs=args.epochs,
         batch=args.batch, workers=0, seed=42, project=str(args.dataset.parent / "train"),
-        name="return-components", exist_ok=False,
+        amp=False, plots=False, name="return-components", exist_ok=False,
     )
 
 
