@@ -13,7 +13,7 @@ from werkzeug.serving import make_server
 os.environ.setdefault("YOLO_AUTOINSTALL", "false")
 os.environ.setdefault("YOLO_OFFLINE", "true")
 
-MODELS = Path.home() / "LabMate" / "models"
+MODELS = Path(__file__).resolve().parents[1] / "models"
 DEFAULT_MODEL = "eesob.pt"
 
 

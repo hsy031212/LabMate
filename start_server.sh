@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # LabMate 전용 서버. 기존 fc_llm/8080은 건드리지 않는다.
 set -euo pipefail
-ROOT="$HOME/LabMate"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 IMAGE=ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04
 NAME=labmate_llm
 PORT="${LABMATE_LLM_PORT:-8081}"
