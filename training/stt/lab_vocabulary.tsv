@@ -1,0 +1,103 @@
+term_id	kind	ko	en	scope	priority	source	catalog	eesob_related	notes
+arduino_uno	hardware	아두이노 우노	Arduino Uno R3	vision_candidate	P0	W11:p5,p12; W12:p4,p5; W13:p42,p45	listed	arduino_uno	호환 보드는 후보에 포함. R3 개정판이나 CH340 여부는 수동 확인
+breadboard	part	브레드보드	breadboard	vision_candidate	P0	W11:p5,p8,p42	listed	breadboard	보드 개수 후보. 결선과 재질은 별도 확인
+servo_motor	part	서보모터	servo motor / SG90	vision_candidate	P0	W11:p39,p41,p54; W13:p42,p45; W14:p24,p25	listed	servo	SG90은 실습 규격. servo 라벨로 규격과 각도 동작을 확정할 수 없음
+tact_switch	part	택트 스위치	tactile push-button switch	vision_candidate	P1	W11:p5,p6,p7; W12:p4,p15	listed	button|switch	후순위. button과 switch 라벨을 실물 영상에서 비교
+cds_photoresistor	part	CdS 조도센서	CdS photoresistor / light-dependent resistor (LDR)	vision_candidate	P1	W11:p39,p40,p41; W13:p42,p45; W14:p25	listed	ldr	후순위. 일반 조도센서 표현은 센서 종류를 확정하지 않음
+speaker	part	스피커	speaker	vision_candidate	P1	W15:p6	listed	speaker	후순위. 자석 대체 후보로 쓰인 실물의 적합성은 수동 확인
+arduino	device_family	아두이노	Arduino	stt_rag	P0	W11:p5,p12; W15:p6	detail	—	계열명. 우노나 나노로 추측하지 않음
+arduino_nano_33_ble	hardware	아두이노 나노 33 BLE	Arduino Nano 33 BLE	manual	P1	W15:p6,p16	listed	arduino_nano	개정판 없는 표현은 보드 계열로 유지. 일반 나노와 구분
+arduino_nano_33_ble_rev2	hardware	아두이노 나노 33 BLE 리비전 2	Arduino Nano 33 BLE Rev2	manual	P1	W15:p6,p16	detail	arduino_nano	기존 계열 항목을 세분화. 보드 뒷면이나 포장으로 확인
+jetson_orin_nano	hardware	젯슨 오린 나노	Jetson Orin Nano	manual	P1	W11:p5; W12:p4; W15:p6,p7	listed	—	실습 공용 장비. 대여 품목으로 등록됐는지는 별도 확인
+personal_pc	hardware	개인 PC	personal computer / PC	manual	P2	W11:p5,p17; W12:p4,p16; W15:p7	new	—	개발·접속 장비
+smartphone	hardware	스마트폰	smartphone	manual	P2	W12:p4,p33; W15:p34,p46	new	—	앱 확인용 예시 장비
+led	part	발광 다이오드	light-emitting diode (LED)	manual	P1	W11:p5,p6,p7; W12:p4; W13:p42,p45	listed	led_matrix	단일 LED의 대응 라벨 없음. LED 매트릭스와 구분
+rgb_led	part	RGB LED	RGB light-emitting diode	stt_rag	P1	W15:p6,p16,p29	new	led_matrix	Nano 보드의 내장 소자. 별도 대여품으로 카운트하지 않음
+led_builtin	part	내장 LED	built-in LED / LED_BUILTIN	stt_rag	P1	W15:p16,p33	new	led_matrix	주황 LED와 보드의 전원·RGB LED를 구별
+usb_data_cable	part	USB 데이터 케이블	USB data cable	manual	P1	W11:p5,p12; W15:p6,p7	listed	—	단자 외관만으로 데이터 기능을 확정할 수 없음
+micro_usb_data_cable	spec	마이크로 USB 데이터 케이블	Micro-USB data cable	manual	P1	W15:p6,p7	detail	—	유형 속성. 충전 전용과 구분
+bluetooth_dongle	part	블루투스 USB 동글	Bluetooth USB dongle	manual	P1	W15:p6,p7,p21	new	bluetooth	내장 어댑터가 없을 때의 대안. 포괄 라벨에 따라 판정하지 않음
+power_bank	part	보조 배터리	power bank	manual	P1	W15:p6	new	lipo	선택적 전원. 리튬 폴리머 전지 라벨과 구분
+magnet	part	자석	magnet	manual	P1	W15:p6,p17,p28,p50	listed	—	지자기 실험에 사용
+earbud_case	part	이어폰 케이스	earbud case	manual	P1	W15:p6	new	—	스피커와 함께 자석의 대안으로 제시. 자성은 기능 확인
+usb_uart_bridge	part	USB-UART 변환 칩	USB-to-UART bridge / CH340 / CH341	manual	P2	W11:p5,p12	detail	—	호환 우노의 속성. 정품 문서 예시의 ATmega16U2와 구분
+imu_9dof	part	9축 관성측정장치	9-DoF inertial measurement unit (IMU)	stt_rag	P1	W15:p6,p16,p17,p27	listed	—	내장 센서. 외관 개수 대신 보드 명세와 센서 출력 확인
+lsm9ds1	part	LSM9DS1	LSM9DS1	stt_rag	P2	W15:p6,p16,p17,p23	new	—	Rev1의 센서 칩
+bmi270	part	BMI270	BMI270	stt_rag	P2	W15:p6,p16,p17,p23	new	—	Rev2의 가속도·자이로 센서 칩
+bmm150	part	BMM150	BMM150	stt_rag	P2	W15:p6,p16,p17,p23	new	—	Rev2의 지자기 센서 칩
+accelerometer	concept	가속도 센서	accelerometer	stt_rag	P1	W15:p17,p18,p27	new	—	내장 IMU의 구성 요소
+gyroscope	concept	자이로 센서	gyroscope	stt_rag	P1	W15:p17,p27,p43,p50	new	—	각속도 측정
+magnetometer	concept	지자기 센서	magnetometer	stt_rag	P1	W15:p17,p27,p43,p50	new	—	조도센서와 별도 개념
+ble_mcu	part	nRF52840 마이크로컨트롤러	Nordic nRF52840 microcontroller	stt_rag	P2	W15:p7,p16,p23	new	—	보드 내장 사양. 바깥 준비물과 구분
+buzzer	part	부저	buzzer	stt_rag	P1	W13:p42,p46; W14:p25,p26	new	buzzer	Lab.3 범위 밖 요청 예시. EESOB에 라벨은 있으나 이번 검수 후보에서 제외
+temperature_sensor	part	온도센서	temperature sensor	stt_rag	P2	W13:p42	new	—	범위 밖 예시. Jetson 자체 온도 조회와 외부 센서를 구분
+serial_uart	concept	시리얼 통신	serial communication / UART	stt_rag	P1	W11:p2,p10,p11; W12:p4	na	—	UART 프레임 표기 8N1 포함
+baud_rate	concept	보율	baud rate	stt_rag	P2	W11:p11,p61; W15:p28	na	—	문서의 통신 속도. 대여 수량과 숫자 문맥 분리
+serial_device	concept	시리얼 포트	serial port / ttyACM / ttyUSB	stt_rag	P1	W11:p12,p26,p27; W13:p45; W15:p7	na	—	장치 파일명은 기술 질문에서만 사용
+serial_ack	concept	명령 확인 응답	acknowledgement / ACK	stt_rag	P1	W11:p13,p35; W12:p15; W13:p42; W14:p27	na	—	실행 확인 신호. 사용자의 대여 승인과 별개
+serial_protocol	concept	시리얼 명령과 이벤트	serial commands and events	stt_rag	P2	W11:p13,p29,p45,p62; W13:p42	na	—	ON/OFF/LIGHT/SERVO와 READY/ERR/BTN 등은 문서·로그 검색용
+debouncing	concept	디바운싱	debouncing	stt_rag	P2	W11:p16,p30,p65	na	—	스위치 채터링 제거
+voltage_divider	concept	전압 분배	voltage divider	stt_rag	P2	W11:p40,p41	na	—	조도 측정 회로의 동작 원리
+adc	concept	아날로그 디지털 변환기	analog-to-digital converter (ADC)	stt_rag	P2	W11:p40	na	—	analogRead와 구별해 원문 표기 보존
+servo_pulse	concept	서보 제어 펄스 폭	servo control pulse width	stt_rag	P2	W11:p41,p54	na	—	PWM 핀 표기는 W11:p8,p42. 속도 제어 기능의 근거로 쓰지 않음
+polarity	concept	극성	polarity / anode / cathode	stt_rag	P1	W11:p6,p8	na	—	애노드·캐소드와 핀 방향 확인에 사용
+ground	concept	접지	ground (GND)	stt_rag	P1	W11:p6,p7,p41; W13:p45	na	—	5V 전원과 구분
+moving_average	concept	이동평균	moving average (MA)	stt_rag	P2	W11:p49,p50,p53	na	—	센서값 평활화
+exponential_moving_average	concept	지수이동평균	exponential moving average (EMA)	stt_rag	P2	W11:p49,p50,p52	na	—	MA와 별도 방법
+hysteresis	concept	히스테리시스	hysteresis	stt_rag	P2	W11:p51,p52	na	—	켜짐·꺼짐 임계값 구분
+rtt	concept	왕복 시간	round-trip time (RTT)	stt_rag	P2	W11:p58,p60; W12:p34,p38	na	—	Whisper 전사 시간과 구분
+sketch_upload	practice	스케치 컴파일과 업로드	Arduino sketch compilation and upload	stt_rag	P1	W11:p29,p31,p32; W13:p45; W15:p23,p26	na	—	준비물 조회와 구별되는 실습 표현
+serial_monitor	practice	시리얼 모니터	serial monitor	stt_rag	P1	W15:p3,p7,p28	na	—	센서 출력 확인
+mqtt	concept	MQTT	MQTT / Message Queuing Telemetry Transport	stt_rag	P1	W12:p3,p6; W15:p47	na	—	엠큐티티. 부품명이 아닌 통신 방식
+mqtt_broker	concept	MQTT 브로커	MQTT broker / HiveMQ	stt_rag	P1	W12:p4,p8,p13	na	—	메시지를 중계하는 서버
+mqtt_client	concept	MQTT 클라이언트	MQTT client	stt_rag	P2	W12:p8,p25,p33	na	—	브라우저 클라이언트와 브리지 모두 가능
+mqtt_publish	concept	발행	publish	stt_rag	P1	W12:p7,p8,p27; W15:p47	na	—	구독과 구분
+mqtt_subscribe	concept	구독	subscribe	stt_rag	P1	W12:p7,p8,p26; W15:p37	na	—	MQTT와 BLE Notify의 구독은 문맥 유지
+mqtt_topic	concept	토픽	topic	stt_rag	P1	W12:p8,p9,p14	na	—	슬래시 계층·와일드카드 규칙은 기술 질문용
+mqtt_payload	concept	페이로드	payload	stt_rag	P2	W12:p8,p14,p23	na	—	메시지 본문
+mqtt_qos	concept	전달 서비스 품질	quality of service (QoS)	stt_rag	P2	W12:p10	na	—	전달 수준 0·1·2
+mqtt_retain	concept	보존 메시지	retained message	stt_rag	P2	W12:p11,p14	na	—	마지막 상태 메시지 보존
+mqtt_lwt	concept	비정상 종료 통지	Last Will and Testament (LWT)	stt_rag	P2	W12:p12,p15,p37	na	—	보존 메시지와 다른 기능
+mqtt_bridge	concept	시리얼 MQTT 브리지	Serial–MQTT bridge	stt_rag	P1	W12:p4,p20,p24	na	—	Jetson의 통신 변환 프로그램
+websocket	concept	웹소켓	WebSocket / HiveMQ WebSocket Client	stt_rag	P2	W12:p5,p25,p33; W15:p47	na	—	브라우저 연결 방식
+llm	concept	대규모 언어 모델	large language model (LLM)	stt_rag	P1	W13:p2,p8,p9	na	—	STT 모델과 별개
+edge_inference	concept	온디바이스 추론	on-device inference / edge inference	stt_rag	P2	W13:p3,p25,p32; W14:p6,p18	na	—	수업의 Jetson 실행 맥락
+function_calling	concept	함수 호출	function calling / tool calling	stt_rag	P1	W13:p2,p8,p10,p11; W14:p2	na	—	LLM의 도구 실행 요청과 프로그램의 실행을 구분
+json_schema	concept	JSON 스키마	JSON Schema	stt_rag	P2	W13:p11,p12,p21	na	—	도구 인자의 형식
+agent_loop	concept	에이전트 루프	agent loop	stt_rag	P2	W13:p37,p38,p40	na	—	도구 결과를 대화에 붙여 반복
+human_confirmation	practice	사람 확인 단계	human-in-the-loop (HITL)	stt_rag	P1	W13:p13,p57; W14:p27,p33	na	—	과제의 액추에이터 확인과 LabMate의 질문 확인은 각각 적용 예
+prompt	concept	프롬프트	prompt / system prompt	stt_rag	P2	W13:p8,p21,p34	na	—	수업의 LLM system prompt와 Whisper initial_prompt는 별도
+model_format	concept	GGUF 모델 파일	GGUF / llama.cpp	stt_rag	P2	W13:p8,p16,p29; W14:p18	na	—	LLM 실행 형식
+quantization	concept	양자화	quantization / Q8_0	stt_rag	P2	W13:p8,p25; W14:p6,p18	na	—	수업의 LLM 모델 설정. Vision 최적화 결과를 뜻하지 않음
+fine_tuning	concept	파인튜닝	fine-tuning	stt_rag	P1	W13:p8,p58; W14:p3,p7	na	—	LLM 수업 주제. 이번 STT 작업에는 학습 없음
+lora	concept	저랭크 어댑테이션	low-rank adaptation (LoRA)	stt_rag	P2	W13:p8; W14:p7,p16	na	—	14주차는 Qwen3의 LoRA와 FunctionGemma의 전체 학습 비교
+eval_set	concept	평가 문항 세트	evaluation set / eval_set.jsonl	stt_rag	P2	W13:p48,p49; W14:p9,p21,p22	na	—	동일 문항과 별도 평가 자료 사용 근거
+colab	concept	코랩	Google Colab	stt_rag	P2	W14:p1,p6,p10,p11	na	—	수업의 학습 환경
+qwen3	concept	큐웬3	Qwen3	stt_rag	P2	W13:p12,p25,p46; W14:p7,p22	na	—	모델 크기는 별도 속성
+functiongemma	concept	펑션젬마	FunctionGemma	stt_rag	P2	W13:p12,p25,p41; W14:p7,p22	na	—	LLM 모델명
+ble	concept	블루투스 저전력 통신	Bluetooth Low Energy (BLE)	stt_rag	P1	W15:p1,p8,p10	na	—	비엘이. 장비 목록에는 동글과 보드를 별도로 표시
+ble_roles	concept	주변장치와 중앙장치	peripheral and central	stt_rag	P1	W15:p7,p11,p12	na	—	실습에서는 Nano가 주변장치이고 Jetson이 중앙장치
+ble_advertising	concept	광고 패킷과 스캔	advertising and scan	stt_rag	P1	W15:p10,p11,p31	na	—	장치 알림과 탐색. 부품 재검수 요청과 구분
+gatt	concept	일반 속성 프로파일	Generic Attribute Profile (GATT)	stt_rag	P1	W15:p12,p32	na	—	서비스·특성 계층
+gatt_attribute	concept	GATT 서비스와 특성	GATT service and characteristic	stt_rag	P2	W15:p12,p13,p14	na	—	서비스와 데이터 칸을 구분
+uuid	concept	범용 고유 식별자	universally unique identifier (UUID)	stt_rag	P2	W15:p13,p32	na	—	BLE 식별자. LabMate 부품 ID와 구분
+gatt_operations	concept	GATT 읽기·쓰기·알림	GATT Read / Write / Notify / Indicate	stt_rag	P1	W15:p14,p33,p37	na	—	Indicate는 수신 확인이 포함되는 동작
+att_mtu	concept	최대 전송 단위	ATT maximum transmission unit (ATT_MTU)	stt_rag	P2	W15:p15	na	—	수업 기본 23바이트와 20바이트 값 구분
+rssi	concept	수신 신호 세기 지표	received signal strength indicator (RSSI)	stt_rag	P2	W15:p31,p49	na	—	단위 dBm. 부품 수량과 관련 없음
+ble_software	concept	BLE 라이브러리와 스택	bleak / ArduinoBLE / BlueZ	stt_rag	P2	W15:p7,p21,p22,p23	na	—	Jetson과 Arduino 측 라이브러리 구분
+ble_gateway	concept	BLE 게이트웨이	BLE-to-MQTT gateway	stt_rag	P1	W15:p9,p47	na	—	선택 실습. 팀 기능의 구현을 뜻하지 않음
+orientation	concept	자세와 회전각	orientation / roll / pitch / yaw	stt_rag	P1	W15:p18,p42,p46	na	—	롤·피치·요. 수량과 각도 단위를 구분
+sensor_fusion	concept	센서 융합	sensor fusion	stt_rag	P2	W15:p42,p43,p52	na	—	IMU 데이터를 결합해 자세 추정
+complementary_filter	concept	상보 필터	complementary filter	stt_rag	P2	W15:p43	na	—	센서 융합 방법
+packet_loss	concept	수신율과 패킷 손실률	reception rate and packet loss rate	stt_rag	P2	W15:p37,p38,p49	na	—	수업의 수신 성능 지표
+closed_loop	concept	폐루프 제어	closed-loop control	stt_rag	P2	W15:p39,p40,p41	na	—	수신·판단·제어
+wiring_check	practice	배선과 연결 확인	wiring and connection check	stt_rag	P1	W11:p9,p26,p43; W12:p5; W13:p45; W15:p26	na	—	외관 존재 확인·동작 확인을 구분
+led_control	practice	LED 켜기·끄기·점멸	turn LED on/off / blink	stt_rag	P1	W11:p3,p34,p62; W12:p15,p27; W13:p46	na	—	수업 제어 표현. LabMate의 대여·반납으로 해석하지 않음
+servo_angle	practice	서보 각도 제어	servo angle control	stt_rag	P1	W11:p54,p56; W13:p42,p46,p57; W14:p25,p27	na	—	각도나 범위를 음성 보정에서 바꾸지 않음
+light_measurement	practice	조도 측정	light level measurement	stt_rag	P1	W11:p39,p47,p48; W13:p2,p42	na	—	조도값 조회와 조도센서 재고를 구분
+evidence_capture	practice	실행 결과·화면 기록	result logging and screenshot capture	stt_rag	P2	W12:p28,p29,p35; W13:p6; W15:p4,p5	na	—	수업의 증빙 절차
+materials_lookup	command	실습 준비물 조회	lab materials lookup	stt_rag	P0	LabMate:agent/README.md; W11:p5; W15:p6	na	—	목록·재료·뭐 챙겨 등. 주차와 PDF 페이지는 별도 필드
+borrow	command	대여	borrow / checkout	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	빌리다의 요청과 가능 여부 문의를 구분
+return	command	반납	return / check-in	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	돌려주다의 문맥과 반납 의도 확인
+quantity_check	command	수량 확인	quantity check	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	필요 수량·감지 수량·대여 잔량을 구분
+reinspect	command	재검수	reinspection / rescan	stt_rag	P0	LabMate:agent/README.md; docs/LabMate_Development_Report.md#이력-stt-평가	na	—	다시 봐·다시 찍어·재확인은 대상과 직전 맥락 확인

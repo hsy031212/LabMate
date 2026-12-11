@@ -1,0 +1,25 @@
+{
+  "download_base": "https://github.com/hsy031212/LabMate/releases/download/training-data-2026-12-11",
+  "assets": {
+    "labmate-qwen-jetson-q8_0.zip": {
+      "bytes": 639459111,
+      "sha256": "79f5f8648f1d1824ef02eed5f3d45dc6835978859590c797063be5b3ba498497"
+    },
+    "labmate-yolo-calibration-data.zip": {
+      "bytes": 42342651,
+      "sha256": "23a7f03abe8fc0a5f0c754e74c7606e5e7532c1126505b22a8e035d5e3b700a2"
+    },
+    "labmate-yolo-return-checkpoints.zip": {
+      "bytes": 29119822,
+      "sha256": "40baba85c8b06cf8ac072da4160ce058e8e1093167d35619240720eb09869788"
+    },
+    "labmate-yolo-return-data.zip": {
+      "bytes": 21435688,
+      "sha256": "90dfb0172782699ed2cd68384c04cf71df62b2726b203a181275ef59b2af39e0"
+    },
+    "labmate-qwen-original-training.zip": {
+      "bytes": 342820,
+      "sha256": "c380e24ae5d7127976c34378edeb48dc3924ee46e613325c9dcb45269258848f"
+    }
+  }
+}

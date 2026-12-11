@@ -10,6 +10,7 @@ Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확�
 | 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
 | 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |
 | 시험 결과와 과제 기준 | [평가 결과](evaluation/README.md) · [요구사항](docs/requirements_mapping.md) |
+| Qwen·YOLO 데이터와 Colab 추가 학습 | [모델 학습 자료](training/README.md) |
 | 네 가지 반납 구성품 촬영·학습·양자화 | [모델 학습과 벤치마크](benchmarks/yolo_tensorrt/README.md) |
 
 ## Jetson에서 실행
@@ -29,10 +30,10 @@ VS Code Remote SSH의 **포트** 탭에서 5002를 전달하고 전달된 주소
 
 - C270 → EESOB → 로컬 Qwen → Python 승인 조건 → SQLite를 Uno·브레드보드로 시연했습니다. 가상 무게 정상, 무게 초과, 브레드보드 누락의 승인과 차단을 확인했습니다.
 - 실측 HX711은 센서 입력 수신기와 보정값이 필요합니다. LED·부저의 실물 출력, 적재 단계별 검수, 신규 네 클래스의 학습은 시연 가이드에서 남은 통합 항목을 확인합니다.
-- 수업용 Qwen 학습 노트북, 데이터 분할, 변환 원본은 제출 전에 확보해야 합니다. [E2 학습 자료](training/README.md)
+- Qwen 원본 학습·검증 분할과 Colab 노트북, YOLO 반납 구성품 학습 자료를 확보했습니다. [모델 학습 자료](training/README.md)
 
 ## GitHub 협업
 
 [hsy031212/LabMate](https://github.com/hsy031212/LabMate)의 `main`은 팀의 통합 기준입니다. 각자 본인 계정으로 기능 브랜치에 변경을 올리고 `main` 대상 PR에서 검토합니다. 보고서·발표자료의 기여율은 팀이 실제 수행한 소스, 하드웨어, 평가와 문서 작업을 바탕으로 합의합니다.
 
-가중치, 엔진, 촬영 원본, 실험 폴더, 운영 DB는 로컬 또는 팀이 정한 저장 공간에서 관리합니다. 저장소에는 소스, 재현 절차와 검증에 필요한 평가 자료를 올립니다.
+학습과 평가에 필요한 공개용 가중치 및 촬영 데이터는 [학습 자료 릴리스](https://github.com/hsy031212/LabMate/releases/tag/training-data-2026-12-11)에서 받습니다. 장치별 엔진, 운영 DB, 개인 음성 녹음은 팀의 로컬 환경에서 관리합니다.
