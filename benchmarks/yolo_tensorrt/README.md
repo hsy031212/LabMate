@@ -61,4 +61,18 @@ TEST_IMAGE=$(find "$DATASET/images/test" -type f -name '*.jpg' -print -quit)
 
 한 ONNX에서 3종 엔진을 생성하고, PTQ는 카메라 구도를 대표하는 별도 보정 묶음으로 수행합니다. 결과는 벤치마크의 `runs/` 아래 `summary.csv`, `validation/summary.csv`, `validation/*.jsonl`, `logs/`에 저장합니다. 수량 점수와 오검출을 먼저 보고 실제 엔진을 고릅니다. 앱에 넣을 때는 검증한 클래스 메타데이터를 엔진과 함께 사용하고 기존 EESOB 출력과 분리해 품목별 수량을 합칩니다. [NVIDIA TensorRT 양자화](https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html)
 
+파일럿에서 학습 이미지를 보정에 재사용하려면 `prepare --calibration-from-train`과 `--calibration-dir "$DATASET/images/train"`을 사용합니다. 고정 타이밍 입력은 `val`, 수량 평가는 별도 `test`에서 가져옵니다.
+
 기존 500장·60장 재현은 Jetson의 원본 이미지와 기존 기준 실행 폴더가 있을 때 `capture_int8_images.py --verify`, `benchmark.py --captured-int8`로 실행합니다. 수업 USB·HDMI 등의 실제 사용 여부는 [시연 가이드](../../docs/e2-handoff-and-hardware-integration.md)의 반납 목록과 맞춥니다.
+
+## 네 구성품 파일럿
+
+2026-12-11 Jetson에서 네 구성품의 사진 9장으로 20에폭을 학습했습니다. 학습 중 검증은 혼합 1장, INT8 PTQ는 학습 사진 9장, 별도 비교는 물품이 있는 두 배치와 빈 트레이 5장으로 했습니다. 비교에는 입력 640×640, confidence 0.40, 외부 NMS IoU 0.70을 적용했습니다.
+
+| 정밀도 | GPU 중앙값 | GPU p95 대표값 | 엔진 크기 | 물품 장면 완전 일치 | 빈 트레이 오검출 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FP32 | 11.41 ms | 14.92 ms | 12,743,964 B | 0/2 | 0/5 |
+| FP16 | 6.80 ms | 10.84 ms | 8,539,244 B | 0/2 | 0/5 |
+| INT8 | 5.73 ms | 9.72 ms | 4,638,172 B | 0/2 | 0/5 |
+
+세 엔진의 검출이 모두 0개였고, 원본 `best.pt`도 같은 confidence에서 물품을 검출하지 못했습니다. 다음 학습에는 두 케이블을 함께 놓은 장면, 상자와 본체의 다른 면, 실제 검수 거리, 빈 장면과 비슷한 물품을 여러 촬영 묶음으로 보강합니다. 운영 모델은 여러 묶음에서 물품 수량과 반납 차단 기준을 통과한 결과로 선택합니다.

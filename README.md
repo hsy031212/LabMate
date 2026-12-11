@@ -21,6 +21,8 @@ LABMATE_MODEL=qwen3-0.6b-labmate-Q8_0.gguf bash start_server.sh start
 .venv/bin/python check_materials.py --camera 0 --model eesob.engine --port 5002
 ```
 
+같은 GGUF로 만든 기존 `labmate_llm` 컨테이너가 정지 상태면 `docker start labmate_llm`으로 서버를 시작할 수 있습니다. `curl -fsS http://127.0.0.1:8081/health`로 준비 상태를 확인합니다.
+
 VS Code Remote SSH의 **포트** 탭에서 5002를 전달하고 전달된 주소를 엽니다. Qwen과 무게를 함께 사용하는 R2는 [시연 가이드](docs/e2-handoff-and-hardware-integration.md)의 격리 실행으로 확인합니다. 독립 대여 관리 화면은 `.venv/bin/python loan_system/loan.py`로 실행합니다. [SQLite 사용법](data/README.md)
 
 ## 구현 상태

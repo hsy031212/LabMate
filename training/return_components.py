@@ -81,10 +81,14 @@ def read_counts(path):
     return counts
 
 
-def prepare(dataset, *, training_only=False):
+def prepare(dataset, *, training_only=False, calibration_from_train=False):
     hashes, groups, coverage = {}, {}, {}
     holdout = []
-    for split in ("train", "val") if training_only else SPLITS:
+    splits = ("train", "val") if training_only else SPLITS
+    for split in splits:
+        if split == "calibration" and calibration_from_train:
+            coverage[split] = {"images": coverage["train"]["images"], "source": "images/train"}
+            continue
         directory = dataset / "images" / split
         paths = sorted(file for file in directory.rglob("*") if file.suffix.lower() in VIEW_SIZES and file.is_file())
         if not paths:
@@ -154,6 +158,8 @@ def main():
     camera.add_argument("--preview-port", type=int, default=5012)
     validate = commands.add_parser("prepare", help="검토 라벨·묶음·해시 검수 후 학습 설정 생성")
     validate.add_argument("dataset", type=Path)
+    validate.add_argument("--calibration-from-train", action="store_true",
+                          help="파일럿 INT8 보정에 학습 이미지를 사용")
     training = commands.add_parser("train", help="검토한 구성품 사진으로 YOLO 검출기를 학습")
     training.add_argument("dataset", type=Path)
     training.add_argument("--weights", type=Path, default=BENCHMARK.parents[1] / "models/circuitcoach-yolo26n.pt")
@@ -172,7 +178,7 @@ def main():
                 parser.error("--batch와 --epochs는 1 이상이어야 합니다.")
             train(args)
         else:
-            prepare(args.dataset)
+            prepare(args.dataset, calibration_from_train=args.calibration_from_train)
     except (OSError, EOFError, RuntimeError, ValueError) as exc:
         parser.exit(1, f"오류 {exc}\n")
 
