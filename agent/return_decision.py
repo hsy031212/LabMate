@@ -17,6 +17,7 @@ from loan_system.loan import DB_PATH, LoanStore, PROJECT_ROOT, detected_item_key
 TEST_ROOT = PROJECT_ROOT / "evaluation/labmate_jetson/r2_camera_llm_return_test"
 SCHEMA_PATH = TEST_ROOT.parent / "runner/labmate_tool_schema.json"
 WEIGHT_VALIDATION = "not_performed"
+TOOL_PREFIX = {"borrow": "rent", "return": "return"}
 CAMERA_ONLY = """
 너는 LabMate 실습 물품 반납을 판단한다. 이 요청은 격리된 camera_only 테스트의 decision 단계다.
 return_request.items는 사용자가 요청한 전체 품목과 수량이다. yolo는 최신 프레임의 실제 객체 검출이고, yolo_counts는 같은 스캔의 최근 5프레임에서 안정화한 품목별 수량이다. yolo_counts에서 키가 없으면 0개로 본다.
@@ -82,6 +83,8 @@ class R2Attempt:
 
 
 class R2Return:
+    supported_actions = ("return",)
+
     def __init__(self, directory, server, *, require_weight=False):
         self.db_path = DB_PATH
         if directory is not None:
@@ -98,8 +101,9 @@ class R2Return:
         self.server = server.rstrip("/")
         self.weights = ReturnWeights(self.db_path.parent) if require_weight else None
         config = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.tools = [tool for tool in config["tools"]
-                      if tool["function"]["name"] in {"return_success", "return_failure"}]
+        names = {f"{TOOL_PREFIX[action]}_{result}" for action in self.supported_actions
+                 for result in ("success", "failure")}
+        self.tools = [tool for tool in config["tools"] if tool["function"]["name"] in names]
         descriptions = {
             "return_success": "카메라 수량 및 본인 미반납 수량이 충족된 테스트 반납 제안.",
             "return_failure": "카메라 수량 또는 본인 미반납 수량이 충족되지 않은 테스트 반납 제안.",
@@ -111,7 +115,8 @@ class R2Return:
             }
         for tool in self.tools:
             function = tool["function"]
-            function["description"] = descriptions[function["name"]]
+            if function["name"] in descriptions:
+                function["description"] = descriptions[function["name"]]
 
     def open_store(self):
         if self.directory is None:
@@ -159,50 +164,79 @@ class R2Return:
         })
         if weight is not None:
             attempt.outcome["weight_at_model_input"] = weight
-        attempt.log("return_request.json", {"at": timestamp(), "weight_validation": status, "body": payload})
+        prefix = TOOL_PREFIX[payload.get("action", "return")]
+        attempt.log(f"{prefix}_request.json", {"at": timestamp(), "weight_validation": status, "body": payload})
         attempt.log("yolo.json", {key: value for key, value in scan.items() if key != "jpeg"})
         return attempt
 
+    def return_camera_counts(self, payload, scan, *, raw=False):
+        return Counter(obj["name"] for obj in scan["yolo"]) if raw else scan["counts"]
+
+    def camera_input(self, payload, scan, weight):
+        return (WEIGHTED if weight is not None else CAMERA_ONLY), {"yolo_counts": scan["counts"]}
+
+    def request_tools(self, items, action="return"):
+        prefix = TOOL_PREFIX[action] + "_"
+        return [tool for tool in self.tools if tool["function"]["name"].startswith(prefix)]
+
+    def transaction_context(self, store, payload):
+        return self.camera_context(store, payload["group"], payload["student_id"], payload["items"])
+
+    def require_stock(self, store, payload):
+        pass
+
+    def evaluate_return_weight(self, payload, scan, *, after, wait=False):
+        return self.weights.evaluate(payload["items"], after=after, wait=wait)
+
     def judge(self, attempt, store, payload, scan, confidence, weight):
+        action = payload.get("action", "return")
+        prefix = TOOL_PREFIX[action]
+        success_tool = f"{prefix}_success"
+        label = "대여" if action == "borrow" else "반납"
         items = payload["items"]
         description = ", ".join(f"{name} {quantity}개" for name, quantity in items.items())
+        prompt, camera_fields = self.camera_input(payload, scan, weight)
         data = {
             "stage": "decision",
-            "user_command": payload.get("user_command", f"{description}를 반납합니다."),
+            "user_command": payload.get("user_command", f"{description} {label}합니다."),
             "rag_result": None,
             "yolo": scan["yolo"],
-            "rental_db": self.camera_context(store, payload["group"], payload["student_id"], items),
+            "rental_db": self.transaction_context(store, payload),
             "weight_validation": attempt.outcome["weight_validation"],
             "test_mode": "r2_weight" if weight is not None else "r2_camera_only",
-            "return_request": {"action": "return", "items": items},
+            f"{prefix}_request": {"action": action, "items": items},
             "scan_id": scan["scan_id"],
             "frame_sequence": scan["frame_sequence"],
-            "yolo_counts": scan["counts"],
+            **camera_fields,
             "yolo_confidence_threshold": confidence,
         }
+        if "input_source" in payload:
+            data["input_source"] = payload["input_source"]
         if self.directory is None:
             data.pop("test_mode")
         if weight is not None:
             data["weight_db"] = self.weights.reference_data(items)
             data["weight"] = {
-                "status": "ok" if weight["status"] in {"passed", "weight_mismatch"} else "error",
+                "status": "ok" if weight["status"] == "passed" else weight["status"],
                 "measured_g": weight.get("measured_g"),
                 "expected_g": weight.get("expected_g"), "min_g": weight.get("min_g"), "max_g": weight.get("max_g"),
             }
+            if "individual" in weight:
+                data["weight"]["individual"] = weight["individual"]
         request = {
             "model": rag.MODEL,
             "messages": [
-                {"role": "system", "content": WEIGHTED if weight is not None else CAMERA_ONLY},
+                {"role": "system", "content": prompt},
                 {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
             ],
-            "tools": self.tools, "tool_choice": "auto", "temperature": 0, "seed": 0,
+            "tools": self.request_tools(items, action), "tool_choice": "auto", "temperature": 0, "seed": 0,
             "stream": False, "max_tokens": 256,
         }
         attempt.log("llm_request.json", request)
         message, call, error = {}, None, None
         try:
             response = rag.request_json(self.server + "/v1/chat/completions", request)
-        except (RuntimeError, ValueError) as exc:
+        except (OSError, RuntimeError, ValueError) as exc:
             error = str(exc)
         else:
             attempt.log("llm_response.json", response)
@@ -216,20 +250,21 @@ class R2Return:
         if not isinstance(message, dict):
             message = {}
         attempt.approved = (
-            call == ["return_success", {"items": items}]
+            call == [success_tool, {"items": items}]
             and all(type(n) is int for n in call[1]["items"].values())
         )
-        shortage = {name: quantity - scan["counts"].get(name, 0)
-                    for name, quantity in items.items() if quantity > scan["counts"].get(name, 0)}
+        available = self.return_camera_counts(payload, scan)
+        shortage = {name: quantity - available.get(name, 0)
+                    for name, quantity in items.items() if quantity > available.get(name, 0)}
         raw_calls = message.get("tool_calls")
         raw_content = message.get("content")
         emitted_success = (
             any(isinstance(raw, dict) and isinstance(raw.get("function"), dict)
-                and raw["function"].get("name") == "return_success" for raw in raw_calls)
+                and raw["function"].get("name") == success_tool for raw in raw_calls)
             if isinstance(raw_calls, list) else False
         )
         emitted_success = emitted_success or (
-            isinstance(raw_content, str) and "<tool_call>" in raw_content and "return_success" in raw_content
+            isinstance(raw_content, str) and "<tool_call>" in raw_content and success_tool in raw_content
         )
         attempt.log("llm_call.json", {
             "tool_calls": raw_calls, "content": raw_content, "parsed": call, "error": error,

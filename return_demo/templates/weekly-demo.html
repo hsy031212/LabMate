@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root { color-scheme: dark; --background: #10181d; --panel: #17242b; --line: #30414a; --text: #edf4f6;
+      --muted: #b0c0c8; --green: #98efbd; --red: #ffb8bf; --amber: #f3d08d; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 15px/1.5 system-ui,sans-serif; }
+    main { max-width: 1420px; margin: auto; padding: 25px 21px 40px; }
+    h1,h2,h3,p { margin: 0; }
+    h1 { font-size: clamp(24px,3vw,37px); line-height: 1.19; letter-spacing: -.04em; }
+    h2 { font-size: 17px; letter-spacing: -.015em; }
+    h3 { font-size: .88rem; color: var(--muted); }
+    .brand { color: var(--green); font-size: .87rem; font-weight: 750; margin-bottom: 3px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .devices,.actions,.speech { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .devices .status { padding: 4px 9px; border: 1px solid var(--line); border-radius: 18px; white-space: nowrap; }
+    .status,.note { color: var(--muted); font-size: .86rem; }
+    [data-tone=ok] { color: var(--green); }
+    [data-tone=warn] { color: var(--amber); }
+    [data-tone=error],#feedback { color: var(--red); }
+    button,input { color: var(--text); background: #23343e; border: 1px solid var(--line); border-radius: 8px;
+      min-height: 38px; font: inherit; padding: 7px 11px; }
+    button { font-weight: 680; cursor: pointer; white-space: nowrap; }
+    button:disabled { opacity: .51; cursor: default; }
+    button[aria-pressed=true] { border-color: #6eac8c; color: var(--green); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .primary { background: var(--green); color: #11291d; border-color: var(--green); }
+    .panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .pad { padding: 14px 16px; }
+    .request { margin: 17px 0 13px; }
+    .speech { margin-top: 8px; }
+    .utterance { flex: 1 1 340px; display: flex; gap: 7px; }
+    .utterance input { flex: 1; min-width: 0; background: var(--background); }
+    .request-detail { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+    #feedback { margin-bottom: 10px; }
+    .layout { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: start; gap: 13px; }
+    .column { display: grid; gap: 13px; min-width: 0; }
+    .video { position: relative; background: #0a1115; }
+    .video img { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; min-height: 130px; }
+    .video[data-select=true] { cursor: crosshair; touch-action: none; }
+    #region-box { position: absolute; pointer-events: none; border: 2px dashed var(--green); background: #98efbd1a; }
+    .camera-controls { align-items: start; }
+    .weight-value { font-size: 32px; line-height: 1.16; font-weight: 750; color: var(--green); font-variant-numeric: tabular-nums; }
+    .weight-value small { font-size: 17px; }
+    #video-hint { margin-top: 6px; color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 0; margin: 9px 0 0; list-style: none; }
+    .item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 9px;
+      min-height: 52px; padding: 9px 11px; border: 1px solid #6d414a; border-radius: 11px;
+      background: #30232c; color: #f3e4ea; transition: color .15s, background .15s, border-color .15s; }
+    .item strong { font-weight: 700; }
+    .item-status { color: var(--red); font-size: .81rem; font-weight: 680; white-space: nowrap; }
+    .item[data-state=confirmed] { background: #1b352b; border-color: #428260; color: #e6f9ed; }
+    .item[data-state=confirmed] .item-status { color: var(--green); }
+    .item[data-state=weighing] { background: #3a3025; border-color: #856b42; }
+    .item[data-state=weighing] .item-status { color: var(--amber); }
+    .item[data-state=excluded] { background: #202d35; border-color: var(--line); color: var(--muted); }
+    .item[data-state=excluded] .item-status { color: var(--muted); }
+    .kit-heading { margin-top: 12px; }
+    .kit-grid .item { min-height: 43px; padding: 7px 10px; font-size: .88rem; }
+    .excluded-item { margin-top: 8px; min-height: 38px; padding: 6px 10px; font-size: .86rem; }
+    .accumulated { list-style: none; padding: 0; margin: 6px 0 0; }
+    .accumulated li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+    .total { color: var(--green); font-weight: 690; }
+    .verdict { display: flex; gap: 13px; align-items: center; margin-top: 11px; padding: 13px; border-radius: 11px; }
+    .verdict[data-kind=approved] { background: #1e3f31; border: 1px solid #52a97d; color: var(--green); }
+    .verdict[data-kind=rejected] { background: #3c2830; border: 1px solid #b16472; color: var(--red); }
+    .verdict.pulse[data-kind=approved] { animation: approve .4s ease-out; }
+    .verdict.pulse[data-kind=rejected] { animation: reject .42s ease-out; }
+    .verdict-symbol { display: grid; place-items: center; flex: 0 0 35px; height: 35px; border: 1px solid currentColor;
+      border-radius: 50%; font-size: 21px; font-weight: 780; }
+    .verdict strong { display: block; font-size: 1.08rem; }
+    .verdict p { color: var(--text); font-size: .9rem; }
+    .trace { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+    .trace summary { cursor: pointer; font-size: .88rem; font-weight: 680; }
+    .trace dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 5px 10px;
+      margin: 7px 0 0; font-size: .84rem; }
+    .trace dt { color: var(--muted); }
+    .trace dd { margin: 0; overflow-wrap: anywhere; }
+    @keyframes approve { from { opacity: .4; transform: translateY(7px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes reject { 0% { opacity: .4; transform: translateX(0); } 30% { transform: translateX(-6px); }
+      55% { transform: translateX(5px); } 80% { transform: translateX(-2px); } 100% { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }
+    @media (max-width: 850px) { .layout { grid-template-columns: minmax(0,1fr); } }
+    @media (max-width: 560px) { main { padding: 15px 10px 30px; } .page-head,.camera-controls { flex-direction: column; align-items: start; }
+      .pad { padding: 11px 12px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="bar page-head">
+    <div><p class="brand">LabMate</p><h1>{{ week_label }} 통합 대여·반납</h1></div>
+    <div class="devices" aria-label="장치 상태">
+      <span class="status" id="camera">카메라 연결 중</span>
+      <span class="status" id="detector">검출 모델 준비 중</span>
+      <span class="status" id="scale-status">저울 연결 중</span>
+    </div>
+  </header>
+
+  <section class="panel pad request" aria-labelledby="request-title">
+    <h2 id="request-title">대여·반납 요청</h2>
+    <div class="speech">
+      <button type="button" id="listen" disabled>마이크 녹음</button>
+      <form id="utterance-form" class="utterance">
+        <input id="utterance" aria-label="대여·반납 요청 문장" placeholder="USB 케이블 한 개를 반납합니다." required maxlength="2000">
+        <button type="submit" id="apply-text" disabled>문장 적용</button>
+      </form>
+    </div>
+    <div class="request-detail"><span class="status" id="voice-status">Whisper 모델 로딩 중</span><span class="note" id="requested"></span></div>
+  </section>
+  <p id="feedback" role="alert" hidden></p>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="camera-title">
+      <div class="bar pad"><h2 id="camera-title">실시간 검수 영상</h2><span class="status" id="fps"></span></div>
+      <div class="video" id="video">
+        <img id="preview" data-source="{{ url_for('preview') }}" width="800" height="450" alt="C270 검수대 영상" draggable="false">
+        <div id="region-box" hidden></div>
+      </div>
+      <div class="bar camera-controls pad">
+        <div>
+          <p class="note">상판 실측 무게</p>
+          <div class="weight-value"><span id="grams">—</span> <small>g</small></div>
+        </div>
+        <div>
+          <div class="actions">
+            <button type="button" id="tare" disabled>빈 상판 영점 잡기</button>
+            <button type="button" id="select-region" aria-pressed="false">검수 영역 선택</button>
+            <button type="button" id="full-region">전체 영상</button>
+          </div>
+          <p class="note" id="video-hint" hidden>영상에서 저울 상판 범위를 드래그하세요.</p>
+        </div>
+      </div>
+      <p class="status pad" id="inspection-status" role="status">대여 또는 반납을 먼저 요청하세요.</p>
+    </section>
+
+    <div class="column">
+      <section class="panel pad" aria-labelledby="parts-title">
+        <h2 id="parts-title">반납 품목</h2>
+        <ul class="grid">
+          {% for item, name in return_items.items() %}
+          <li class="item" data-return-item="{{ item }}"><strong>{{ name }}</strong><span class="item-status">미확인</span></li>
+          {% endfor %}
+        </ul>
+        <div id="kit-details">
+          <h3 class="kit-heading">키트 구성품</h3>
+          <ul class="grid kit-grid">
+            {% for item, name in kit_parts.items() %}
+            <li class="item" data-kit-part="{{ item }}"><strong>{{ name }}</strong><span class="item-status">미확인</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% if usb_reference_pending %}
+        <div class="item excluded-item" data-state="excluded"><strong>USB 케이블</strong><span class="item-status">기준 무게 미측정</span></div>
+        {% endif %}
+      </section>
+
+      <section class="panel pad" aria-labelledby="accumulated-title">
+        <div class="bar"><h2 id="accumulated-title">누적 반납 품목</h2><strong class="total" id="total">0개</strong></div>
+        <ul class="accumulated" id="accumulated"></ul>
+      </section>
+
+      <section class="panel pad" aria-label="대여·반납 판정">
+        <div class="bar">
+          <div><div class="status" id="outstanding">미반납 물품 —</div><div class="status" id="ledger"></div>
+            <div class="status" id="progress"></div></div>
+          <button type="button" class="primary" id="return" disabled>검수하고 반납</button>
+        </div>
+        <div class="verdict" id="verdict" role="status" aria-live="polite" hidden>
+          <span class="verdict-symbol" id="verdict-symbol" aria-hidden="true"></span>
+          <div><strong id="verdict-title"></strong><p id="verdict-message"></p></div>
+        </div>
+        <details class="trace" id="model-trace" hidden open>
+          <summary>판정 근거와 함수 호출</summary>
+          <dl>
+            <dt>요청 문장</dt><dd id="trace-input"></dd>
+            <dt>YOLO 수량</dt><dd id="trace-camera"></dd>
+            <dt>HX711 무게</dt><dd id="trace-weight"></dd>
+            <dt>Qwen 제안</dt><dd><code id="trace-tool"></code></dd>
+            <dt>DB 저장</dt><dd id="trace-db"></dd>
+          </dl>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+const names = {{ return_items | tojson }};
+const kitItem = {{ kit_item | tojson }};
+const byId = id => document.getElementById(id);
+const returnCards = [...document.querySelectorAll('[data-return-item]')];
+const partCards = [...document.querySelectorAll('[data-kit-part]')];
+const video = byId('video');
+const preview = byId('preview');
+let lastState = null;
+let previousTranscript = '';
+let displayedResult = null;
+let sending = false;
+let selection = false;
+let drag = null;
+let previewSequence = '';
+let previewUrl = null;
+
+function status(id, content, tone = '') {
+  const el = byId(id);
+  el.textContent = content;
+  el.dataset.tone = tone;
+}
+function feedback(message) {
+  byId('feedback').hidden = !message;
+  byId('feedback').textContent = message || '';
+}
+function drawRegion(region) {
+  const [left, top, right, bottom] = region;
+  const box = byId('region-box');
+  Object.assign(box.style, {left: left * 100 + '%', top: top * 100 + '%',
+    width: (right - left) * 100 + '%', height: (bottom - top) * 100 + '%'});
+  box.hidden = !drag && left === 0 && top === 0 && right === 1 && bottom === 1;
+}
+function setSelection(on) {
+  selection = on;
+  video.dataset.select = on;
+  byId('video-hint').hidden = !on;
+  byId('select-region').setAttribute('aria-pressed', String(on));
+}
+function mark(card, confirmed, pending = false) {
+  card.dataset.state = confirmed ? 'confirmed' : pending ? 'weighing' : 'missing';
+  card.querySelector('.item-status').textContent = confirmed ? '확인됨' : pending ? '무게 확인 중' : '미확인';
+}
+function showVerdict(result) {
+  const box = byId('verdict');
+  byId('model-trace').hidden = box.hidden = !result;
+  if (!result || displayedResult === result.operation) return;
+  displayedResult = result.operation;
+  const label = result.action === 'borrow' ? '대여' : '반납';
+  box.dataset.kind = result.ok ? 'approved' : 'rejected';
+  byId('verdict-symbol').textContent = result.ok ? '✓' : '!';
+  byId('verdict-title').textContent = label + (result.ok ? ' 가능' : ' 불가');
+  byId('verdict-message').textContent = result.message;
+  const inputs = result.model_input;
+  const text = inputs?.user_command ?? result.input;
+  const source = inputs?.input_source ?? result.input_source;
+  byId('trace-input').textContent = [source, text].filter(Boolean).join(' · ');
+  const counts = inputs?.return_camera_counts ?? inputs?.rent_camera_counts ?? {};
+  byId('trace-camera').textContent = inputs ? (Object.entries(counts)
+    .map(([name, count]) => names[name] + ' ' + count + '개').join(' · ') || '확인 수량 없음') : 'Qwen 호출 전 종료';
+  const weights = Object.entries(inputs?.weight?.individual ?? {});
+  const measured = weights.map(([name, row]) => `${names[name]} ${row.measured_g.toFixed(2)} g ` +
+    `(${row.min_g.toFixed(2)}–${row.max_g.toFixed(2)} g, ${row.status === 'passed' ? '통과' : '불일치'})`);
+  byId('trace-weight').textContent = inputs ? (measured.join(' · ') || '개별 계량 기록 없음') : 'Qwen 호출 전 종료';
+  const call = result.tool?.parsed;
+  byId('trace-tool').textContent = call ? call[0] + ' ' + JSON.stringify(call[1]) : (result.tool?.error || '호출 기록 없음');
+  byId('trace-db').textContent = result.ok ? 'SQLite 저장 완료' : '저장 차단';
+  box.classList.remove('pulse');
+  void box.offsetWidth;
+  box.classList.add('pulse');
+}
+function update(state) {
+  lastState = state;
+  const {scale, inspection} = state;
+  const label = state.action === 'borrow' ? '대여' : '반납';
+  const recording = ['starting','recording','transcribing'].includes(state.voice_status);
+  const locked = sending || state.running || recording;
+  status('camera', state.camera === 'running' ? '카메라 연결됨' : state.camera_message,
+    state.camera === 'running' ? 'ok' : state.camera === 'error' ? 'error' : 'warn');
+  status('detector', state.detector === 'ready' ? '검출 모델 준비됨' : state.detector_message,
+    state.scan_ready ? 'ok' : state.detector === 'error' ? 'error' : 'warn');
+  status('scale-status', scale.message, scale.tared ? 'ok' : scale.connected ? 'warn' : 'error');
+  status('fps', state.fps ? state.fps.toFixed(1) + ' fps' : '');
+  byId('grams').textContent = scale.grams === null ? '—' : scale.grams.toFixed(2);
+  status('voice-status', (state.input_source ? state.input_source + ' · ' : '') + state.voice_message,
+    recording ? 'warn' : state.voice_status === 'error' ? 'error' : '');
+  if (previousTranscript !== state.transcript) {
+    byId('utterance').value = state.transcript;
+    previousTranscript = state.transcript;
+  }
+  byId('requested').textContent = state.requested ? label + ' · ' + Object.keys(state.requested).map(name => names[name]).join(' · ') : '';
+  byId('listen').disabled = locked || !['ready','error'].includes(state.voice_status);
+  byId('apply-text').disabled = locked;
+  byId('tare').disabled = locked || !state.requested || !scale.connected || scale.pending;
+  byId('select-region').disabled = byId('full-region').disabled = locked;
+  byId('return').textContent = '검수하고 ' + label;
+  byId('return').disabled = locked || !state.requested || Boolean(state.result?.ok);
+  byId('parts-title').textContent = label + ' 품목';
+  byId('accumulated-title').textContent = '누적 ' + label + ' 품목';
+  if (!drag) drawRegion(state.region);
+
+  const instructions = {
+    tare: '빈 상판에서 영점을 잡으세요.',
+    request: '대여 또는 반납을 먼저 요청하세요.',
+    empty: '검수할 상판을 비워 주세요.',
+    ready: '물품을 하나씩 올리세요.',
+    settling: '무게가 안정될 때까지 기다려 주세요.',
+    checking: '물품과 기준 무게를 확인 중입니다.',
+    confirmed: '확인됐습니다. 물품을 내려 주세요.',
+    already: '이미 확인된 품목입니다. 물품을 내려 주세요.',
+    remove: '상판에서 물품을 내려 주세요.',
+    sensor: '저울의 최신 무게를 기다리는 중입니다.',
+    evidence_error: '개별 검수 기록을 저장하지 못했습니다.'
+  };
+  const phase = !state.requested ? 'request' : !scale.tared ? 'tare' : inspection.status;
+  status('inspection-status', instructions[phase], ['ready','remove','confirmed','already'].includes(phase) ? 'ok' : 'warn');
+
+  for (const card of returnCards) {
+    const name = card.dataset.returnItem;
+    card.hidden = Boolean(state.requested && !Object.hasOwn(state.requested, name));
+    mark(card, Boolean(inspection.confirmed[name]), inspection.pending.includes(name));
+  }
+  byId('kit-details').hidden = Boolean(state.requested && !Object.hasOwn(state.requested, kitItem));
+  for (const card of partCards) mark(card, Boolean(inspection.parts[card.dataset.kitPart]));
+  const accumulated = Object.entries(inspection.confirmed);
+  byId('total').textContent = accumulated.reduce((total, [,record]) => total + record.quantity, 0) + '개';
+  const list = byId('accumulated');
+  const rows = accumulated.map(([name, record]) => {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    const quantity = document.createElement('strong');
+    label.textContent = names[name];
+    quantity.textContent = record.quantity + '개';
+    row.append(label, quantity);
+    return row;
+  });
+  list.replaceChildren(...rows);
+  const stock = Object.values(state.available).reduce((total, count) => total + count, 0);
+  byId('outstanding').textContent = '대여 가능 ' + stock + '개 · 미반납 ' + state.outstanding + '개';
+  byId('ledger').textContent = state.ledger === 'borrow' ? '신규 대여 장부' : '기존 대여 시연 장부';
+  status('progress', state.running ? '개별 검수 기록으로 ' + label + ' 판정 중' : '', state.running ? 'warn' : '');
+  showVerdict(state.running ? null : state.result);
+}
+
+async function refresh() {
+  const response = await fetch('/api/state', {cache: 'no-store'});
+  if (!response.ok) throw new Error('Jetson의 시연 서버에 연결하지 못했습니다.');
+  update(await response.json());
+}
+async function send(action, body = {}) {
+  if (sending) return;
+  sending = true;
+  feedback('');
+  if (lastState) update(lastState);
+  try {
+    const response = await fetch('/api/' + action, {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    if (!response.ok) throw new Error((await response.json()).error || '요청을 처리하지 못했습니다.');
+  } catch (error) {
+    feedback(error.message);
+  } finally {
+    sending = false;
+    await refresh().catch(error => feedback(error.message));
+  }
+}
+function point(event) {
+  const area = video.getBoundingClientRect();
+  const clamp = value => Math.min(1, Math.max(0, value));
+  return [clamp((event.clientX - area.left) / area.width), clamp((event.clientY - area.top) / area.height)];
+}
+function selectionBounds(a, b) {
+  return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+}
+video.addEventListener('pointerdown', event => {
+  if (!selection || sending || lastState?.running) return;
+  drag = point(event);
+  video.setPointerCapture(event.pointerId);
+  drawRegion(selectionBounds(drag, drag));
+});
+video.addEventListener('pointermove', event => {
+  if (drag) drawRegion(selectionBounds(drag, point(event)));
+});
+video.addEventListener('pointerup', event => {
+  if (!drag) return;
+  const region = selectionBounds(drag, point(event));
+  drag = null;
+  setSelection(false);
+  send('region', {region});
+});
+video.addEventListener('pointercancel', () => {
+  drag = null;
+  setSelection(false);
+  if (lastState) drawRegion(lastState.region);
+});
+byId('tare').onclick = () => send('tare');
+byId('listen').onclick = () => send('listen');
+byId('utterance-form').onsubmit = event => {
+  event.preventDefault();
+  send('utterance', {text: byId('utterance').value});
+};
+byId('return').onclick = () => send(lastState.action);
+byId('select-region').onclick = () => setSelection(!selection);
+byId('full-region').onclick = () => {
+  setSelection(false);
+  send('region', {region: [0,0,1,1]});
+};
+async function pollPreview() {
+  if (document.hidden) {
+    setTimeout(pollPreview, 250);
+    return;
+  }
+  const started = performance.now();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1500);
+  let interval = 100;
+  let nextUrl = null;
+  try {
+    const response = await fetch(preview.dataset.source + '?after=' + previewSequence,
+      {cache: 'no-store', signal: controller.signal});
+    if (response.status === 204) return;
+    if (!response.ok) throw new Error('영상 프레임 응답 오류');
+    nextUrl = URL.createObjectURL(await response.blob());
+    const frame = new Image();
+    frame.src = nextUrl;
+    await frame.decode();
+    preview.src = nextUrl;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = nextUrl;
+    nextUrl = null;
+    previewSequence = response.headers.get('X-Frame-Sequence') || '';
+  } catch {
+    interval = 250;
+  } finally {
+    if (nextUrl) URL.revokeObjectURL(nextUrl);
+    clearTimeout(timeout);
+    setTimeout(pollPreview, Math.max(0, interval - (performance.now() - started)));
+  }
+}
+
+async function poll() {
+  try {
+    if (!sending) await refresh();
+  } catch (error) {
+    feedback(error.message);
+  } finally {
+    setTimeout(poll, 450);
+  }
+}
+poll();
+pollPreview();
+</script>
+</body>
+</html>

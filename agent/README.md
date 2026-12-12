@@ -128,7 +128,7 @@ bash start_server.sh start
 
 - 컨테이너: `labmate_llm`, 모델 별칭: `labmate-qwen3`.
 - 주소: `http://127.0.0.1:8081`. 기존 `fc_llm`/8080은 사용하거나 종료하지 않는다.
-- 컨텍스트 8192, Qwen3 thinking 비활성화, GPU offload 요청 `-ngl 99`.
+- 컨텍스트는 8192이며 Qwen3 thinking을 비활성화합니다. GPU offload는 `-ngl 99`로 요청하고 프롬프트 RAM 캐시는 `--cache-ram 0`으로 끕니다.
 - 기존 전용 컨테이너가 있으면 자동 삭제하지 않는다. 로그 확인 또는 stop 후 다시 시작한다.
 - 기존 LLM도 실행 중이면 GPU 메모리를 경쟁할 수 있다. 기존 서버를 자동 중단하지 않는다.
 

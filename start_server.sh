@@ -30,7 +30,7 @@ docker run -d --name "$NAME" --runtime=nvidia \
   --label labmate.root="$ROOT" -p "127.0.0.1:$PORT:8080" \
   -v "$ROOT/models:/models:ro" -v "$ROOT/.cache/llama:/root/.cache" \
   "$IMAGE" llama-server -m "/models/${MODEL_PATH#"$ROOT/models/"}" \
-  --alias labmate-qwen3 --jinja --reasoning-budget 0 -c 8192 -np 1 -ngl 99 \
+  --alias labmate-qwen3 --jinja --reasoning-budget 0 -c 8192 -np 1 -ngl 99 --cache-ram 0 \
   --host 0.0.0.0 --port 8080
 
 echo "LabMate 시작 중: http://127.0.0.1:$PORT / 로그: bash start_server.sh logs"

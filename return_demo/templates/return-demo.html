@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabMate · 물품 반납 시연</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1614; --surface: #14221f; --raised: #1c2c28; --line: #2c423b;
+      --strong: #eff7f1; --muted: #a8bcb1; --green: #8fe7b1; --amber: #ffd380; --red: #ffada4;
+      font: 16px/1.5 system-ui, "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--strong); }
+    main { width: min(1248px, 100%); margin: auto; padding: 36px 36px 56px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.85rem, 3vw, 2.75rem); line-height: 1.1; letter-spacing: -.045em; }
+    h2 { font-size: 1.08rem; letter-spacing: -.02em; }
+    small, .muted { color: var(--muted); }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 25px; }
+    .brand { color: var(--green); font-size: .9rem; font-weight: 750; margin-bottom: 8px; }
+    .tag { border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; font-size: .82rem; color: var(--muted); }
+    .inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .input { min-width: 0; padding: 12px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+    .input strong { display: block; font-size: .86rem; }
+    .input small { display: flex; align-items: baseline; gap: 7px; margin-top: 4px; overflow-wrap: anywhere; }
+    .input small::before { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .ok { color: var(--green); }
+    .warn { color: var(--amber); }
+    .error { color: var(--red); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+    .column { display: grid; gap: 18px; min-width: 0; }
+    .panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .pad { padding: 17px 19px; }
+    .split { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .video { display: grid; place-items: center; background: #070e0c; aspect-ratio: 4 / 3; }
+    .video img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .measure { align-items: stretch; }
+    .measure > div { flex: 1; min-width: 0; }
+    .measure > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+    .grams { font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1.2; font-weight: 720; letter-spacing: -.05em; color: var(--green); font-variant-numeric: tabular-nums; }
+    .grams span { font-size: 1rem; letter-spacing: 0; }
+    .measure strong:not(.grams) { display: block; overflow-wrap: anywhere; }
+    .case-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+    button, input { font: inherit; }
+    button { min-height: 40px; padding: 8px 11px; background: var(--raised); color: var(--strong); border: 1px solid var(--line); border-radius: 7px; font-weight: 640; cursor: pointer; }
+    button:hover:enabled { border-color: var(--green); }
+    button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    button:disabled { opacity: .54; cursor: default; }
+    .case-list button { padding-inline: 5px; font-size: .81rem; overflow-wrap: anywhere; }
+    .case-list button[aria-pressed="true"] { color: var(--green); border-color: #54866c; background: #233f31; }
+    .instruction { border-top: 1px solid var(--line); padding-top: 11px; font-size: .9rem; }
+    .phrase { margin-top: 5px; color: var(--green); font-size: .88rem; }
+    .controls { margin-top: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .transcript { margin-top: 12px; }
+    .transcript label { display: block; font-size: .83rem; margin-bottom: 5px; }
+    form { display: flex; align-items: stretch; gap: 7px; }
+    input { min-width: 0; flex: 1; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--strong); background: var(--bg); }
+    .submit { width: 100%; margin-top: 13px; background: var(--green); border-color: var(--green); color: #0b2317; }
+    .message { margin-top: 8px; font-size: .83rem; overflow-wrap: anywhere; }
+    .result { margin-top: 8px; font-weight: 680; overflow-wrap: anywhere; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 15px; margin: 12px 0 0; font-size: .87rem; }
+    dt { color: var(--muted); }
+    dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    details { margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 650; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .88rem; text-align: left; }
+    th, td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 550; }
+    td:last-child { white-space: normal; min-width: 155px; }
+    @media (max-width: 800px) {
+      main { padding: 24px 18px 36px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .tag { display: none; }
+      .inputs { gap: 5px; }
+      .input { padding: 9px 7px; }
+      .pad { padding: 14px; }
+      .split { gap: 7px; }
+      .measure > div + div { padding-left: 9px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="brand">LabMate</p><h1>물품 반납 시연</h1></div>
+    <p class="tag">시연용 대여 기록</p>
+  </header>
+
+  <section class="inputs" aria-label="장치 상태">
+    <div class="input"><strong>카메라</strong><small id="camera" class="warn">연결 중</small></div>
+    <div class="input"><strong>마이크</strong><small id="microphone" class="warn">연결 중</small></div>
+    <div class="input"><strong>HX711 저울</strong><small id="scale-status" class="warn">연결 중</small></div>
+  </section>
+
+  <div class="grid">
+    <div class="column">
+      <section class="panel" aria-labelledby="camera-title">
+        <div class="pad split"><h2 id="camera-title">실시간 검수 영상</h2><small id="fps">—</small></div>
+        <div class="video"><img src="{{ url_for('stream') }}" alt="Jetson에 연결된 C270 카메라 영상"></div>
+        <div class="pad split measure">
+          <div><small>실측 무게</small><p class="grams"><b id="grams">—</b> <span>g</span></p><small id="stability">영점 설정 대기</small></div>
+          <div><small>카메라 감지</small><strong id="detected">스캔 대기</strong><small id="raw">RAW —</small></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="panel pad" aria-labelledby="setup-title">
+        <h2 id="setup-title">시연 순서</h2>
+        <nav class="case-list" aria-label="시연 선택">
+          {% for case in cases %}
+          <button type="button" data-case="{{ case.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" disabled>
+            {{ case.order }}. {{ case.title }}
+          </button>
+          {% endfor %}
+        </nav>
+        <p id="instruction" class="instruction">{{ cases[0].instruction }}</p>
+        <p id="phrase" class="phrase">“{{ cases[0].phrase }}”</p>
+        <div class="controls">
+          <button type="button" id="tare" disabled>빈 상판 영점 잡기</button>
+          <button type="button" id="listen" disabled>마이크 녹음</button>
+        </div>
+        <div class="transcript">
+          <label for="utterance">반납 요청 문장</label>
+          <form id="transcript-form">
+            <input id="utterance" placeholder="녹음 결과가 여기에 표시됩니다" maxlength="2000" required>
+            <button type="submit" id="apply-text" disabled>문장 적용</button>
+          </form>
+        </div>
+        <p class="message muted" id="voice-progress" role="status">마이크 준비 중</p>
+        <button type="button" id="return" class="submit" disabled>검수하고 반납</button>
+        <p class="message error" id="alert" role="alert" hidden></p>
+      </section>
+
+      <section class="panel pad" aria-labelledby="result-title">
+        <h2 id="result-title">반납 결과</h2>
+        <p class="result muted" id="result" role="status">반납 요청을 기다리고 있습니다.</p>
+        <dl>
+          <dt>미반납 수량</dt><dd id="outstanding">—</dd>
+          <dt>검수 무게</dt><dd id="weight-evidence">—</dd>
+          <dt>Qwen 도구 호출</dt><dd id="tool-result">—</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <details class="panel pad">
+    <summary>중량 기준표</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">품목</th><th scope="col">기준값</th><th scope="col">검수 허용 범위</th><th scope="col">기록 근거</th></tr></thead>
+        <tbody>
+          {% for item, ref in profile.weight_db.items() %}
+          {% set origin = profile.reference_origin[item] %}
+          <tr>
+            <td>{{ origin.label }}</td>
+            <td>{{ '%.2f' | format(ref.unit_weight_g) }} g</td>
+            <td>{{ '%.2f' | format(ref.unit_weight_g - ref.tolerance_g) }}–{{ '%.2f' | format(ref.unit_weight_g + ref.tolerance_g) }} g</td>
+            <td>{{ origin.source }} · {{ origin.condition }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</main>
+<script>
+  const refs = {{ profile.reference_origin | tojson }};
+  const byId = id => document.getElementById(id);
+  const text = (id, value) => {
+    const target = byId(id);
+    if (target.textContent !== value) target.textContent = value;
+  };
+  const status = (id, value, tone) => {
+    text(id, value);
+    byId(id).className = tone;
+  };
+  const caseButtons = [...document.querySelectorAll('[data-case]')];
+  const field = byId('utterance');
+  let previousCase, previousTranscript, sending = false;
+
+  function notify(message) {
+    text('alert', message);
+    byId('alert').hidden = !message;
+  }
+
+  function update(s) {
+    const {scale, result} = s;
+    const recording = ['starting', 'recording', 'transcribing'].includes(s.voice_status);
+    const locked = s.running || recording || sending;
+    status('camera', s.detector === 'error' ? s.detector_message : s.camera_message,
+      s.camera === 'error' || s.detector === 'error' ? 'error' : s.scan_ready ? 'ok' : 'warn');
+    status('microphone', {ready: '준비됨', starting: '녹음 준비 중', recording: '녹음 중 · 지금 말하세요',
+      transcribing: '전사 중', error: '마이크 오류', loading: 'Whisper 로딩 중'}[s.voice_status],
+      s.voice_status === 'ready' ? 'ok' : s.voice_status === 'error' ? 'error' : 'warn');
+    status('scale-status', scale.message, scale.tared ? 'ok' : scale.connected ? 'warn' : 'error');
+    text('fps', s.fps ? s.fps.toFixed(1) + ' fps' : '—');
+    text('grams', scale.grams == null ? '—' : scale.grams.toFixed(2));
+    text('stability', scale.pending ? '영점 설정 중' : scale.tared ? (scale.stable ? '안정' : '값 안정 대기') : '영점 설정 대기');
+    text('raw', scale.raw == null ? 'RAW —' : 'RAW ' + scale.raw);
+    text('detected', s.scan_ready ? (s.preview_detected.map(item => (refs[item.name]?.label || item.name)
+      + ' ' + item.quantity + '개').join(' · ') || '감지된 물품 없음') : '스캔 대기');
+    text('instruction', s.case.instruction);
+    text('phrase', '“' + s.case.phrase + '”');
+    text('voice-progress', (s.input_source ? s.input_source + ' · ' : '') + s.voice_message);
+    if (previousCase !== s.case.key || previousTranscript !== s.transcript) {
+      field.value = s.transcript;
+      previousCase = s.case.key;
+      previousTranscript = s.transcript;
+    }
+    for (const button of caseButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.case === s.case.key));
+      button.disabled = locked;
+    }
+    byId('tare').disabled = locked || !scale.connected || scale.pending;
+    byId('listen').disabled = locked || !['ready', 'error'].includes(s.voice_status);
+    byId('apply-text').disabled = locked;
+    byId('return').disabled = locked || !scale.tared || !scale.stable || !s.scan_ready || !s.requested;
+    const resultText = s.running ? '카메라·무게·Qwen 검수 중' :
+      result ? (result.ok ? '승인' : '차단') + ' · ' + result.message : '반납 요청을 기다리고 있습니다.';
+    text('result', resultText);
+    byId('result').className = 'result ' + (s.running ? 'warn' : result ? (result.ok ? 'ok' : 'error') : 'muted');
+    text('outstanding', result && result.before != null && result.after != null
+      ? result.before + '개 → ' + result.after + '개' : s.outstanding + '개');
+    const weight = result?.decision?.weight_at_model_input;
+    text('weight-evidence', weight?.measured_g != null
+      ? weight.measured_g.toFixed(2) + ' g / ' + weight.min_g.toFixed(2) + '–' + weight.max_g.toFixed(2) + ' g'
+      : '—');
+    const call = result?.tool?.parsed;
+    text('tool-result', call ? call[0] + (call[1]?.reason ? ' · ' + call[1].reason : '') : '—');
+  }
+
+  async function refresh() {
+    const response = await fetch('/api/state', {cache: 'no-store'});
+    if (!response.ok) throw new Error('Jetson 시연 서버 상태를 확인하세요.');
+    update(await response.json());
+  }
+
+  async function send(action, body = {}) {
+    if (sending) return;
+    sending = true;
+    notify('');
+    try {
+      const response = await fetch('/api/' + action, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || '요청을 처리하지 못했습니다.');
+    } catch (error) {
+      notify(error.message);
+    } finally {
+      sending = false;
+      refresh().catch(error => notify(error.message));
+    }
+  }
+
+  for (const button of caseButtons) button.onclick = () => send('case', {key: button.dataset.case});
+  byId('tare').onclick = () => send('tare');
+  byId('listen').onclick = () => send('listen');
+  byId('return').onclick = () => {
+    if (field.value !== previousTranscript) {
+      notify('수정한 문장을 먼저 적용하세요.');
+      return;
+    }
+    send('return');
+  };
+  byId('transcript-form').onsubmit = event => {
+    event.preventDefault();
+    send('utterance', {text: field.value});
+  };
+  async function poll() {
+    try { await refresh(); } catch (error) { notify(error.message); }
+    window.setTimeout(poll, 500);
+  }
+  poll();
+</script>
+</body>
+</html>

@@ -308,7 +308,7 @@ class LoanStore:
             return self._read(db)
 
     def register(self, *, group, borrower, student_id, phone, borrowed_on, due_on, items,
-                 detected_items=None):
+                 detected_items=None, before_write=None):
         group = positive_int(group, "조 번호")
         borrower = required_text(borrower, "대여자 이름", 50)
         student_id = required_text(student_id, "학번", 32)
@@ -332,6 +332,8 @@ class LoanStore:
         added = [Loan(uuid4().hex, group, borrower, student_id, phone, item, quantity, 0,
                       borrowed_on, due_on, None) for item, quantity in quantities.items()]
         with self._locked() as db:
+            if before_write is not None:
+                before_write()
             self._insert(db, added)
         return added
 

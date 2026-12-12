@@ -7,6 +7,8 @@ Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확�
 | 필요한 일 | 열어볼 파일 |
 | --- | --- |
 | Jetson 설치와 모델 준비 | [설치 안내](agent/README.md) · [모델 출처](docs/model_sources.md) |
+| C270·마이크·HX711 실시간 반납 | [실물 반납 시연](return_demo/README.md) |
+| 11–14주차 최종 시연과 과제 증빙 | [최종 시연 가이드](docs/final-demo.md) |
 | 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
 | 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |
 | 시험 결과와 과제 기준 | [평가 결과](evaluation/README.md) · [요구사항](docs/requirements_mapping.md) |
@@ -28,7 +30,7 @@ VS Code Remote SSH의 **포트** 탭에서 5002를 전달하고 전달된 주소
 ## 구현 상태
 
 - C270 → EESOB → 로컬 Qwen → Python 승인 조건 → SQLite를 Uno·브레드보드로 시연했습니다. 가상 무게 정상, 무게 초과, 브레드보드 누락의 승인과 차단을 확인했습니다.
-- 실측 HX711은 센서 입력 수신기와 보정값이 필요합니다. LED·부저의 실물 출력, 적재 단계별 검수, 신규 네 클래스의 학습은 시연 가이드에서 남은 통합 항목을 확인합니다.
+- 실물 반납 시연은 C270 카메라·마이크와 Uno의 HX711 실측값을 R2에서 함께 사용합니다. [실물 반납 시연](return_demo/README.md)
 - 수업용 Qwen 학습 노트북, 데이터 분할, 변환 원본은 제출 전에 확보해야 합니다. [E2 학습 자료](training/README.md)
 
 ## GitHub 협업

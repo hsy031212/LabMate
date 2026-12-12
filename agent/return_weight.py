@@ -18,6 +18,7 @@ FAILURES = {
     "sensor_unstable": "현재 검수에서 안정된 무게를 확보하지 못했습니다.",
     "sensor_invalid": "무게 센서의 샘플 형식 또는 측정 시각을 확인하세요.",
     "weight_mismatch": "실측 무게가 요청 품목의 허용 범위를 벗어났습니다.",
+    "item_weight_missing": "개별 무게 확인이 필요한 반납 품목이 있습니다.",
 }
 
 
@@ -61,6 +62,14 @@ class ReturnWeights:
         return {name: {"unit_weight_g": float(grams), "tolerance_g": float(tolerance)}
                 for name, (grams, tolerance) in self.references.items() if name in items}
 
+    def compare_item(self, name, measured_g):
+        expected, tolerance = self.references[name]
+        lower, upper = expected - tolerance, expected + tolerance
+        measured = measured_g if isinstance(measured_g, Decimal) else number(measured_g)
+        return {"status": "passed" if lower <= measured <= upper else "weight_mismatch",
+                "measured_g": float(measured), "expected_g": float(expected),
+                "min_g": float(lower), "max_g": float(upper)}
+
     def read_stable(self, after):
         try:
             if not self.sample_path.is_file():
@@ -84,7 +93,9 @@ class ReturnWeights:
             return {"status": "sensor_invalid"}
 
         oldest_allowed = max(after, now - self.max_age)
-        evidence = {"sampled_monotonic": times[-1], "sample_age_s": now - times[-1]}
+        evidence = {"first_sampled_monotonic": times[0], "sampled_monotonic": times[-1],
+                    "latest_g": float(values[-1]),
+                    "sample_age_s": now - times[-1]}
         if times[-1] < oldest_allowed:
             return {**evidence, "status": "sensor_stale"}
         span = max(values) - min(values)

@@ -339,12 +339,16 @@ def answer_question(question, server, pages, get_classes):
 
 class Session:
     """한 카메라와 질문 작업 큐를 모든 브라우저가 공유한다."""
+    preview_max_age = .25
+    preview_width = None
+    preview_quality = 80
+
     def __init__(self, args, r2_return=None):
         self.args = args
         self.ready = Condition()
         self.stop = Event()
         self.jobs = Queue(maxsize=1)
-        self.jpeg, self.sequence = None, 0
+        self.jpeg, self.sequence, self.jpeg_time = None, 0, 0.0
         self.frame, self.frame_sequence, self.frame_time = None, 0, 0.0
         self.overlay = None
         self.scan_jpeg = None
@@ -359,6 +363,19 @@ class Session:
                          camera_message='카메라 연결 중', fps=0.0, model=args.model, device='', backend='',
                          detector_state='loading', detector_message='모델 준비 중',
                          scan=None, loan_busy=False)
+
+    def predict_frame(self, model, frame, device):
+        return model.predict(frame.copy(), device=device, conf=self.args.conf, classes=None, verbose=False,
+                             agnostic_nms=True, save=False)[0]
+
+    def update_overlay(self, captured, boxes, confirmed):
+        self.overlay = [(captured, box) for box in boxes]
+
+    def preview_boxes(self, captured):
+        return [box for seen, box in self.overlay or () if captured - seen < self.preview_max_age]
+
+    def update_r2_scan(self, evidence):
+        self.r2_scan = evidence
 
     def submit(self, question):
         with self.ready:
@@ -444,12 +461,14 @@ class Session:
         if not all(isinstance(value, str) for value in details.values()):
             raise ValueError('대여·반납 정보를 확인하세요.')
 
-        r2 = self.r2_return if action == 'return' else None
+        r2 = self.r2_return
+        if r2 is not None and action not in r2.supported_actions:
+            r2 = None
         weights = r2.weights if r2 is not None else None
         if r2 is not None and 'user_command' in payload:
             user_command = payload['user_command']
             if not isinstance(user_command, str) or not 1 <= len(user_command.strip()) <= 2000:
-                raise ValueError('반납 요청 문장을 1~2000자로 입력하세요.')
+                raise ValueError('대여·반납 요청 문장을 1~2000자로 입력하세요.')
         attempt = None
         with self.ready:
             scan = self.data['scan']
@@ -478,14 +497,14 @@ class Session:
             if r2 is not None:
                 weight = None
                 if weights is not None:
-                    weight = weights.evaluate(items, after=inspection_started, wait=True)
+                    weight = r2.evaluate_return_weight(payload, evidence, after=inspection_started, wait=True)
                     with self.ready:
                         evidence = self.current_r2_scan(scan)
                 attempt = r2.begin(payload, evidence, weight)
                 r2.judge(attempt, store, payload, evidence, self.args.conf, weight)
                 judged_at = time.monotonic()
                 if weight is not None and weight['status'] == 'passed':
-                    attempt.outcome['weight_at_final_check'] = weights.evaluate(items, after=judged_at, wait=True)
+                    attempt.outcome['weight_at_final_check'] = r2.evaluate_return_weight(payload, evidence, after=judged_at, wait=True)
                 with self.ready:
                     self.ready.wait_for(lambda: self.stop.is_set() or not scan['live']
                                         or (self.r2_scan and self.r2_scan['captured_monotonic'] > judged_at),
@@ -493,40 +512,43 @@ class Session:
                     latest = self.current_r2_scan(scan)
                     if self.stop.is_set() or latest['captured_monotonic'] <= judged_at:
                         raise LoanConflict('Qwen 판단 후 새 카메라 검출을 받지 못했습니다.')
-                    available = {item['name']: item['quantity'] for item in scan['items']}
+                    available = r2.return_camera_counts(payload, latest)
                     attempt.outcome.update(
-                        final_frame_sequence=latest['frame_sequence'], final_yolo_counts=available,
+                        final_frame_sequence=latest['frame_sequence'], final_yolo_counts=latest['counts'],
                         missing_at_final_check={name: n - available.get(name, 0)
                                                 for name, n in items.items() if n > available.get(name, 0)},
                     )
                     self.require_detected(items, available)
-                    self.require_detected(items, Counter(obj['name'] for obj in latest['yolo']))
-                    if available != evidence['counts']:
+                    self.require_detected(items, r2.return_camera_counts(payload, latest, raw=True))
+                    if available != r2.return_camera_counts(payload, evidence):
                         raise LoanConflict('Qwen 판단 중 감지 수량이 바뀌었습니다. 다시 확인하세요.')
                     if weight is not None:
-                        self.require_detected(items, Counter(obj['name'] for obj in evidence['yolo']))
+                        self.require_detected(items, r2.return_camera_counts(payload, evidence, raw=True))
                         weights.require_pass(weight)
                         weights.require_pass(attempt.outcome['weight_at_final_check'])
+                    r2.require_stock(store, payload)
                     if not attempt.approved:
-                        raise LoanConflict('Qwen이 요청 전체에 일치하는 반납 성공을 제안하지 않았습니다.')
+                        label = '대여' if action == 'borrow' else '반납'
+                        raise LoanConflict(f'Qwen이 요청 전체에 일치하는 {label} 성공을 제안하지 않았습니다.')
                     self.data['loan_busy'] = True
                 if weights is not None:
                     def verify_at_write():
                         with self.ready:
                             if self.stop.is_set():
-                                raise LoanConflict('반납 검수가 종료되었습니다.')
-                            self.current_r2_scan(scan)
-                            current_weight = weights.evaluate(items, after=judged_at)
+                                raise LoanConflict('대여·반납 검수가 종료되었습니다.')
+                            verified = self.current_r2_scan(scan)
+                            current_weight = r2.evaluate_return_weight(payload, verified, after=judged_at)
                             attempt.outcome['weight_before_write'] = current_weight
                             weights.require_pass(current_weight)
+                        r2.require_stock(store, payload)
 
                     before_write = verify_at_write
+            if attempt is not None:
+                attempt.outcome['loan_check_reached'] = True
             if action == 'borrow':
                 store.register(**details, borrowed_on=today().isoformat(), items=items.items(),
-                               detected_items=available)
+                               detected_items=available, before_write=before_write)
             else:
-                if attempt is not None:
-                    attempt.outcome['loan_check_reached'] = True
                 store.record_detected_returns(**details, items=items.items(), before_write=before_write)
             label = '대여' if action == 'borrow' else '반납'
             receipt = dict(message=f'{label} {sum(items.values())}개를 저장했습니다.')
@@ -574,6 +596,10 @@ def run_camera(args, session):
         camera = cv2.VideoCapture(args.camera, cv2.CAP_V4L2)
         if not camera.isOpened():
             raise RuntimeError('웹캠 연결·권한·다른 프로그램의 점유 여부를 확인하세요.')
+        if getattr(args, 'camera_720p', False):
+            camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+            camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+            camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
         camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
         published = deque(maxlen=30)
         with session.ready:
@@ -586,17 +612,24 @@ def run_camera(args, session):
             with session.ready:
                 session.frame, session.frame_time = frame, captured
                 session.frame_sequence += 1
-                overlay = session.overlay
+                overlay = session.preview_boxes(captured)
                 session.ready.notify_all()
-            if overlay and captured - overlay[0] < .25:
-                frame = annotate(frame, overlay[1])
-            ok, jpeg = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
+            preview = frame
+            height, width = frame.shape[:2]
+            if session.preview_width and width > session.preview_width:
+                scale = session.preview_width / width
+                preview = cv2.resize(frame, (session.preview_width, round(height * scale)), interpolation=cv2.INTER_AREA)
+                overlay = [(name, [round(value * scale) for value in bounds], confidence)
+                           for name, bounds, confidence in overlay]
+            if overlay:
+                preview = annotate(preview, overlay)
+            ok, jpeg = cv2.imencode('.jpg', preview, [cv2.IMWRITE_JPEG_QUALITY, session.preview_quality])
             if not ok:
                 raise RuntimeError('JPEG 영상 변환 실패')
             published.append(time.monotonic())
             span = published[-1] - published[0]
             with session.ready:
-                session.jpeg = jpeg.tobytes()
+                session.jpeg, session.jpeg_time = jpeg.tobytes(), captured
                 session.sequence += 1
                 session.data['fps'] = round((len(published) - 1) / span, 1) if span > 0 else 0.0
                 session.ready.notify_all()
@@ -613,7 +646,7 @@ def run_camera(args, session):
             camera.release()
 
 
-def run_detector(args, session):
+def run_detector(args, session, *, loader=None):
     try:
         import cv2
         import torch
@@ -624,7 +657,7 @@ def run_detector(args, session):
         backend = 'PyTorch' if device == 'cpu' else 'TensorRT'
         with session.ready:
             session.data.update(device=device, backend=backend, detector_message=f'{backend} 모델 준비 중')
-        model = load_inference_model(args.model, device)
+        model = load_inference_model(args.model, device) if loader is None else loader(device)
         with session.ready:
             session.classes = model_classes(model)
             model_name = Path(args.model).name if device == 'cpu' else Path(args.model).with_suffix('.engine').name
@@ -649,8 +682,7 @@ def run_detector(args, session):
                 history.clear()
                 last_scan = scan
             with torch.inference_mode():
-                detection = model.predict(frame.copy(), device=device, conf=args.conf, verbose=False,
-                                          agnostic_nms=True, save=False)[0]
+                detection = session.predict_frame(model, frame, device)
             boxes = detection_boxes(detection)
             history.append(Counter(name for name, _, _ in boxes))
             confirmed = stable_counts(history) if len(history) == history.maxlen else None
@@ -672,7 +704,7 @@ def run_detector(args, session):
                 session.ready.notify_all()
                 if scan is not session.data['scan'] or not scan['live'] or session.data['loan_busy']:
                     continue
-                session.overlay = (captured, boxes) if boxes else None
+                session.update_overlay(captured, boxes, confirmed)
                 if confirmed is not None:
                     scan.update(ready=True, items=[
                         dict(name=name, quantity=n, color=color_hex(name))
@@ -680,11 +712,11 @@ def run_detector(args, session):
                     ])
                     session.scan_jpeg = snapshot.tobytes()
                     if session.r2_return is not None:
-                        session.r2_scan = dict(
+                        session.update_r2_scan(dict(
                             scan_id=scan['id'], frame_sequence=previous, captured_monotonic=captured,
                             yolo=objects, counts={name: n for name, n in confirmed.items() if n},
                             confidence_threshold=args.conf, jpeg=session.scan_jpeg,
-                        )
+                        ))
                     if session.data['items']:
                         comparison = compare(session.data['items'], confirmed)
                         if session.data['comparison'] is None:
