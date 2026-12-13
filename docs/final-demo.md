@@ -1,6 +1,6 @@
 # LabMate 최종 시연 가이드
 
-2026-12-12 KST 기준입니다. `feature/final-demo`는 Jetson에서 실행하는 **11–14주차 통합 대여·반납 시연**을 담고 있습니다. 주차별 탭 없이 품목별로 검수하고, 한 번 확인된 품목은 상판에서 내려도 이번 요청에 한 개로 기록합니다.
+이 문서는 Jetson에서 실행하는 **11–14주차 통합 대여·반납 시연(5019)**을 다룹니다. 주차별 탭 없이 품목별로 검수하고, 한 번 확인된 품목은 상판에서 내려도 이번 요청에 한 개로 기록합니다. [최종 발표용 5020 실행](../README.md#최종-발표-시연--5020)
 
 ## 실행 파일과 입력 흐름
 
@@ -59,7 +59,7 @@ cf1f962c9c35798cfe97114b9ea84ea43e531eebe90d50c76994978002d81457  reinforced/bes
 검증 환경은 Jetson Orin Nano, Jetson Linux R36.4.4, Python 3.10, TensorRT 10.3, Ultralytics 8.4.198입니다. NVIDIA Docker runtime과 JetPack에 맞는 PyTorch가 필요합니다. 마이크는 ALSA의 `arecord`를 사용합니다.
 
 ```bash
-git clone --branch feature/final-demo --single-branch https://github.com/hsy031212/LabMate.git LabMate-final-demo
+git clone --branch feature/final-validation-2026-12-13 --single-branch https://github.com/hsy031212/LabMate.git LabMate-final-demo
 cd LabMate-final-demo
 python3.10 -m venv .venv
 source .venv/bin/activate

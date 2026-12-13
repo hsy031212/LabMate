@@ -1,6 +1,27 @@
 # LabMate
 
-Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확인하고 SQLite에 대여·반납을 기록합니다.
+Jetson Orin Nano에서 C270 카메라·마이크, HX711 저울과 로컬 Qwen으로 실습 물품을 확인하고 SQLite에 대여·반납을 기록합니다.
+
+## 최종 발표 시연 · 5020
+
+`feature/final-validation-2026-12-13`은 2026년 12월 13일 Jetson에서 검증한 발표용 소스 `83b386d`를 담고 있습니다.
+
+```bash
+git clone --branch feature/final-validation-2026-12-13 --single-branch https://github.com/hsy031212/LabMate.git LabMate-5020
+cd LabMate-5020
+```
+
+Python 환경과 모델을 준비하고 C270과 Uno를 연결합니다. [5020 설치 및 모델 준비](return_demo/README.md#jetson에서-5020-준비)
+
+```bash
+bash scripts/run-transaction-models.sh
+curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/health
+./run_return_demo.sh --function-calling --weight-db return_demo/weight-db.json
+```
+
+Jetson의 브라우저에서 <http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭에서 `5020`을 전달합니다. 화면에서 카메라와 Uno 상태를 확인하고, 상판을 비운 상태에서 저울 영점을 맞춥니다. [시연 순서와 화면 안내](return_demo/README.md#최종-발표-시연--labmate-실습-물품-대여반납)
+
+12월 13일 실물 시험에서 정상 거래는 10/10건이 승인됐습니다. 비정상 거래는 수량 오류 5건과 무게 오류 5건이 승인되어 시험 장부에 저장됐습니다. 발표 시연에는 실행마다 생성되는 시연용 SQLite 장부를 사용합니다. [최종 검증 결과](docs/LabMate_Development_Report.md#1-제출-후보와-우선-확인-결과)
 
 ## 어디서 시작하나요?
 
@@ -14,7 +35,7 @@ Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확�
 | 동결 버전의 실험 결과와 과제 대응 | [통합 개발 기록](docs/LabMate_Development_Report.md) |
 | 네 가지 반납 구성품 촬영·학습·양자화 | [모델 학습과 벤치마크](benchmarks/yolo_tensorrt/README.md) |
 
-## Jetson에서 실행
+## 준비물 조회·카메라 대시보드 · 5002
 
 Python 환경은 [설치 안내](agent/README.md)에 따라 준비합니다. 이 저장소의 `models/`에 EESOB 엔진과 팀 튜닝 GGUF를, `documents/`에 수업 자료를 둡니다. 카메라 번호는 C270이 연결된 장치에 맞춥니다.
 

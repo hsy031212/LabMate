@@ -4,15 +4,17 @@ Jetson에서 C270 영상과 한국어 음성, Uno의 HX711 실측값을 받아 R
 
 ## 최종 발표 시연 · LabMate 실습 물품 대여·반납
 
+저장소 루트에서 모델 서버와 앱을 차례로 실행합니다. [Jetson 준비](#jetson에서-5020-준비)
+
 ```bash
-cd ~/LabMate-final-demo
 bash scripts/run-transaction-models.sh
-./run_return_demo.sh --function-calling
+curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/health
+./run_return_demo.sh --function-calling --weight-db return_demo/weight-db.json
 ```
 
 <http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭으로 `5020`을 전달합니다. 카메라·마이크·Uno를 사용하는 다른 시연을 종료하고 이 화면을 실행합니다.
 
-발표용 거래 모델은 `models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf`에 둡니다. llama.cpp 모델 ID는 `labmate-qwen3-loans`입니다. `8082`는 거래 모델 두 개와 준비물 조회 모델을 등록합니다. 조회용 GGUF는 `models/qwen3-0.6b-labmate-Q8_0.gguf` 또는 `models/Qwen3-0.6B-Q8_0.gguf`에 두거나 `LABMATE_MODEL`에 파일명을 지정합니다. 거래 서버에 조회 모델이 없으면 `8081`을 사용합니다. `--server`로 별도 조회 서버를 지정할 수 있습니다.
+거래 모델 ID는 `labmate-qwen3-loans`입니다. `8082`는 거래 모델 두 개와 준비물 조회 모델을 등록합니다. 거래 서버에 조회 모델이 없으면 `8081`을 사용합니다. `--server`로 별도 조회 서버를 지정할 수 있습니다.
 
 **시연 설정**에서 다음 요청에 사용할 대여·반납 판정 모델을 선택합니다. `8082`는 한 번에 모델 하나를 로드하고, 30초 동안 요청이 없으면 해당 모델의 메모리를 반환합니다. 모델을 전환하거나 대기 후 첫 요청을 보내면 로딩 시간이 추가됩니다.
 
@@ -28,7 +30,27 @@ Uno LCD는 시작할 때 `LabMate`를 표시합니다. 거래 시 모델에 `Loa
 
 `11주차 물품 빌릴게`는 RAG 준비물 목록을 거래 모델에 함께 보냅니다. `11주차 필요한 물품 알려줘`는 기존 RAG의 답변을 표시합니다. `문 닫아줘`는 서보 0도 함수를 호출합니다. 승인된 거래는 이 실행에 생성한 시연 SQLite에 기록합니다. 기존 장부를 사용하려면 `--loan-db /경로/loans.sqlite3`를 지정합니다.
 
-함수 호출 시연은 시작할 때 `~/function_calling_mat/need_files/data/weight_db.json`에서 품목별 `unit_weight_g`, `tolerance_g`, `source`를 읽습니다. 다른 파일을 쓰려면 `--weight-db /경로/weight_db.json`을 지정합니다. Uno의 LED는 D7(초록)·D6(빨강), LCD는 SDA A4·SCL A5, 서보는 D9에 연결합니다. [함수 호출용 스케치](../hardware/labmate_loan/labmate_loan.ino)
+위 명령은 12월 13일 검증에서 사용한 품목별 기준 무게와 허용 오차를 읽습니다. 검수대나 물품 구성이 바뀌면 해당 장비의 기준 JSON을 `--weight-db`에 지정합니다. [검증용 중량 기준표](weight-db.json)
+
+### Jetson에서 5020 준비
+
+검증 환경은 Jetson Orin Nano의 JetPack 6.2.1 계열, Python 3.10, NVIDIA Docker runtime입니다. C270과 Uno는 USB로 연결합니다. C270 카메라의 기본 번호는 `0`이고 마이크 기본값은 `plughw:CARD=WEBCAM,DEV=0`입니다. 다른 장치를 쓸 때는 `--camera`, `--mic`, `--serial-port`를 지정합니다.
+
+```bash
+python3.10 -m venv .venv
+.venv/bin/python -m pip install --no-deps --index-url https://pypi.jetson-ai-lab.io/jp6/cu126 torch==2.8.0 torchvision==0.23.0
+.venv/bin/python -m pip install -r requirements.txt pywhispercpp==1.5.1
+```
+
+| 저장소 루트 기준 경로 | 파일 준비 |
+| --- | --- |
+| `models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf` | 실제 발표에 사용한 팀 Epoch 3 가중치를 팀 보관본에서 복사합니다. SHA-256은 `4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978`입니다. |
+| `models/Qwen3-1.7B-Q4_K_M.gguf` | `8082`의 비교 모델입니다. 팀이 검증한 GGUF를 같은 파일명으로 둡니다. |
+| `models/qwen3-0.6b-labmate-Q8_0.gguf` | 준비물 조회용 GGUF입니다. `models/Qwen3-0.6B-Q8_0.gguf` 또는 `LABMATE_MODEL`로 파일명을 지정할 수 있습니다. |
+| `models/eesob.engine`, `models/return-components-fp16.engine` | 카메라용 TensorRT FP16 엔진입니다. [가중치 받기 및 Jetson에서 변환](../docs/final-demo.md#jetson에서-준비하고-실행하기) |
+| `models/whisper/ggml-base-q8_0.bin` | 검증에 사용한 한국어 전사 모델입니다. SHA-256은 `c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9`입니다. [Whisper.cpp 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base-q8_0.bin) |
+
+Uno에 발표용 스케치를 올립니다. HX711은 DOUT D4·SCK D5, LED는 D7(초록)·D6(빨강), LCD는 SDA A4·SCL A5, 서보는 D9에 연결합니다. 검증 때 사용한 스케치 라이브러리는 `HX711 Arduino Library@0.7.5`, `hd44780@1.3.2`, `Servo@1.3.0`입니다. [Uno 스케치](../hardware/labmate_loan/labmate_loan.ino)
 
 ### 학습 검토 로그
 
@@ -41,10 +63,10 @@ Uno LCD는 시작할 때 `LabMate`를 표시합니다. 거래 시 모델에 `Loa
 함수 호출 앱의 실행 경로와 Qwen을 사용해 품목별 1개·2개 대여와 반납을 재현합니다. 테스트는 임시 장부에 별도 대여자를 만들고 Qwen 응답, 저장 결과, 미반납 수량을 확인합니다. 보유 수량 초과, 다른 사람의 대여 기록, 무게 불일치, 감지 누락·초과도 검증합니다.
 
 ```bash
-cd ~/LabMate-final-demo
 mkdir -p evaluation/outputs
 set -o pipefail
-.venv/bin/python -B -u -m return_demo.fc.evaluate | tee evaluation/outputs/transaction-test.jsonl
+.venv/bin/python -B -u -m return_demo.fc.evaluate --weight-db return_demo/weight-db.json \
+  | tee evaluation/outputs/transaction-test.jsonl
 ```
 
 `--items usb_cable breadboard_medium --omit-negatives`를 붙이면 두 품목의 정상 대여·반납만 실행합니다. `--captures`에 품목 키별 `grams` 기록이 있는 JSON을 지정하면 1개 시나리오에 실측값을 사용합니다. 카메라 박스와 Arduino는 테스트에서 재현합니다. 실물 확인 시에는 상판 중앙에 한 종류만 놓고 검출 수량과 안정 무게를 확인합니다. 복수 실물이 없는 품목의 2개 거래는 재현 결과로 기록합니다.
@@ -54,7 +76,6 @@ set -o pipefail
 모델 설치, 장치 준비, 리허설과 과제 기준은 [최종 시연 가이드](../docs/final-demo.md)를 참고하세요.
 
 ```bash
-cd ~/LabMate-final-demo
 docker start labmate_llm  # Qwen 서버가 멈춘 경우
 ./run_return_demo.sh --weekly
 ```
@@ -76,7 +97,6 @@ Jetson에서 <http://127.0.0.1:5019>를 엽니다. VS Code Remote SSH에서는 *
 ## Jetson에서 실행
 
 ```bash
-cd ~/LabMate-final-demo
 docker start labmate_llm  # 기존 Qwen 서버가 정지했을 때 실행
 curl -fsS http://127.0.0.1:8081/health
 ./run_return_demo.sh
@@ -94,7 +114,6 @@ Jetson에서는 <http://127.0.0.1:5018>을 엽니다. VS Code Remote SSH에서 �
 2. 같은 `ss` 명령의 출력에서 `5018` 리스너가 사라지면 아래 명령으로 새 회차를 시작합니다. 앞 회차가 실행 중이면 스크립트는 그 회차의 주소를 표시합니다.
 
    ```bash
-   cd ~/LabMate-final-demo
    ./run_return_demo.sh
    ```
 

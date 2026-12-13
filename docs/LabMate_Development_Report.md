@@ -1,6 +1,6 @@
 # LabMate 통합 개발 기록
 
-2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 기존 STT 개발·독립 평가 기록과 원문 부록을 뒤에 보존합니다.
+2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 원본 측정 파일과 영상의 링크는 팀이 보관하는 Jetson 작업 폴더를 기준으로 합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020)
 
 - [제출 후보와 우선 확인 결과](#1-제출-후보와-우선-확인-결과)
 - [시스템 구성](#2-프로젝트-개요와-최종-시스템-구성) · [설계 변경과 A·B·C·D](#3-개발-과정과-기술-선정)
@@ -12,7 +12,7 @@
 
 ## 1. 제출 후보와 우선 확인 결과
 
-평가 기준일은 **2026-12-13 KST**입니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `LabMate-final-validation`의 `feature/final-validation-2026-12-13` **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본의 기준 커밋은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`이며 후속 소스 변경을 포함했습니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. 원격 `feature/final-demo`는 조회 당시 `9f5eed2`였으며, 고정 브랜치와 현재 Epoch 3용 Colab 패키지의 제출 저장소 포함 여부는 별도 확인할 항목입니다. [작업본 파일 지문](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt)
+평가 기준일은 **2026-12-13 KST**입니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `feature/final-validation-2026-12-13`의 **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`에 후속 소스 변경을 적용한 버전입니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. Epoch 3 가중치와 Colab 패키지는 팀 보관본에서 확보합니다. [작업본 파일 지문](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt)
 
 **제출 전 최우선은 잘못된 승인입니다.** 외부 경로를 차단한 Jetson의 실물 시험에서 정상 10건은 모두 승인됐고, 비정상 15건에서는 수량 오류 5건과 무게 오류 5건이 승인되어 시험용 SQLite에 저장됐습니다. 같은 조건에서 C270 음성 대여 1건도 저장을 확인했습니다. 함께 진행한 모의 입력 25건에서도 비정상 10/15건의 오승인·오저장을 확인했습니다. 이전 실물 로그의 브레드보드 2개는 가능한 합산 허용 상한이 **145.94 g**이었는데 **152.77 g**에서 승인·저장, **138.26 g**에서 거절됐습니다. [실물 25건 장부 대조](../evaluation/raw/final-2026-12-13/physical-offline-02/physical-receipts.csv) · [음성 실물 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/voice-live.json) · [격리 재생 시험](../evaluation/raw/final-2026-12-13/offline-02/transaction-summary.json) · [이전 무게 범위 재계산](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/reanalysis.json)
 
