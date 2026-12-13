@@ -11,7 +11,7 @@ Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확�
 | 11–14주차 최종 시연과 과제 증빙 | [최종 시연 가이드](docs/final-demo.md) |
 | 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
 | 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |
-| 시험 결과와 과제 기준 | [평가 결과](evaluation/README.md) · [요구사항](docs/requirements_mapping.md) |
+| 동결 버전의 실험 결과와 과제 대응 | [통합 개발 기록](docs/LabMate_Development_Report.md) |
 | 네 가지 반납 구성품 촬영·학습·양자화 | [모델 학습과 벤치마크](benchmarks/yolo_tensorrt/README.md) |
 
 ## Jetson에서 실행
