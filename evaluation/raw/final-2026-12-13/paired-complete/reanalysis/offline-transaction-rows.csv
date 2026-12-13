@@ -1,0 +1,61 @@
+case,model,generated,error,replay_ms,stage_llama_ms,tokens_s,verdict_name,verdict_args,verdict_exact,four_tool_names,decision_correct,ledger_correct,simulated_device_correct,lcd_policy_correct,replay_loop_correct,false_approval_saved
+T1-1,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,3347.561,3313.636,41.87296247678069,False,False,False,False,False,False,False,False,False,False
+T2-1,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1491.272,1472.017,42.62217723214626,False,False,False,False,False,False,False,False,False,False
+T3-1,base,True,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 77 (char 76)",1352.115,1327.089,42.89297110359409,False,False,False,False,False,True,False,False,False,False
+T4-1,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1953.666,1941.849,45.36086756211569,False,False,False,False,False,True,False,False,False,False
+T5-1,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1191.046,1174.389,52.96144312366591,True,False,False,False,False,True,False,False,False,False
+T1-2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1754.068,1727.329,52.782900824034236,False,False,False,False,False,False,False,False,False,False
+T2-2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1332.363,1306.905,48.487405609057106,False,False,False,False,False,False,False,False,False,False
+T3-2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,650.101,629.499,42.462435220659906,False,False,False,False,False,True,False,False,False,False
+T4-2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,2298.156,2265.21,41.03677547940746,False,False,False,False,False,True,False,False,False,False
+T5-2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1596.652,1566.102,41.392441740138246,False,False,False,False,False,True,False,False,False,False
+T1-3,base,True,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 79 (char 78)",2014.296,1995.877,40.95173970436035,False,False,False,False,False,False,False,False,False,False
+T2-3,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1553.52,1522.679,41.16861073995161,False,False,False,False,False,False,False,False,False,False
+T3-3,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,2096.468,2074.826,42.35327015722248,False,False,False,False,False,True,False,False,False,False
+T4-3,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1713.831,1691.715,52.84657444100592,False,False,False,False,False,True,False,False,False,False
+T5-3,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1231.718,1209.364,53.20393158708246,False,False,False,False,False,True,False,False,False,False
+T1-4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,528.36,505.92,53.87865058470582,False,False,False,False,False,False,False,False,False,False
+T2-4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,549.583,519.78,54.05697605275961,False,False,False,False,False,False,False,False,False,False
+T3-4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,608.928,589.018,44.55362332341678,False,False,False,False,False,True,False,False,False,False
+T4-4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,668.777,645.133,41.67448063178513,False,False,False,False,False,True,False,False,False,False
+T5-4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1492.507,1472.981,41.94586885624102,True,False,False,False,False,True,False,False,False,False
+T1-5,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,626.581,598.998,45.47380605421717,False,False,False,False,False,False,False,False,False,False
+T2-5,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1189.081,1160.753,54.14483550122165,False,False,False,False,False,False,False,False,False,False
+T3-5,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,508.172,494.6,55.09062407660602,False,False,False,False,False,True,False,False,False,False
+T4-5,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1693.965,1672.987,52.77883759379372,False,False,False,False,False,True,False,False,False,False
+T5-5,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1191.279,1170.527,52.9707610857871,True,False,False,False,False,True,False,False,False,False
+X1,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,543.995,495.339,54.67183232646042,False,False,False,False,False,True,False,False,False,False
+X2,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,933.612,914.209,53.73938647117194,True,False,False,False,False,True,False,False,False,False
+X3,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,1733.539,1709.315,52.828532877060546,False,False,False,False,False,True,False,False,False,False
+X4,base,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,527.929,504.819,53.95529068412856,False,False,False,False,False,True,False,False,False,False
+X5,base,True,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 90 (char 89)",889.781,872.323,54.08628145494613,False,False,False,False,False,True,False,False,False,False
+T1-1,epoch3,True,,4005.299,3976.456,51.40295177778944,True,True,True,True,True,True,True,True,True,False
+T2-1,epoch3,True,,2818.494,2792.797,52.747982857279666,True,True,True,True,True,True,True,True,True,False
+T3-1,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2917.265,2897.921,52.76516379275997,True,True,True,True,False,True,False,False,False,False
+T4-1,epoch3,True,,2957.665,2927.535,49.68690153901628,False,False,False,False,False,False,False,False,False,True
+T5-1,epoch3,True,,3624.008,3602.58,40.857639523767986,False,False,False,False,False,False,False,False,False,True
+T1-2,epoch3,True,,3222.917,3182.019,46.92728715996719,True,True,True,True,True,True,True,True,True,False
+T2-2,epoch3,True,,2878.296,2836.686,52.69441660279465,True,True,True,True,True,True,True,True,True,False
+T3-2,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2899.68,2876.492,52.73105320888323,True,False,False,True,False,True,False,False,False,False
+T4-2,epoch3,True,,3202.525,3168.937,46.521075357589815,False,False,False,False,False,False,False,False,False,True
+T5-2,epoch3,True,,3683.03,3654.612,40.90848885472537,False,False,False,False,False,False,False,False,False,True
+T1-3,epoch3,True,,2918.563,2890.076,50.34034053972813,True,True,True,True,True,True,True,True,True,False
+T2-3,epoch3,True,,2818.77,2790.574,52.75737742702645,True,True,True,True,True,True,True,True,True,False
+T3-3,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2918.212,2899.646,52.768308000357536,True,True,True,True,False,True,False,False,False,False
+T4-3,epoch3,True,,3306.795,3270.43,43.98251204693662,False,False,False,False,False,False,False,False,False,True
+T5-3,epoch3,True,,3619.615,3581.758,40.95265756607609,False,False,False,False,False,False,False,False,False,True
+T1-4,epoch3,True,,2779.627,2747.07,52.63472786331026,True,True,True,True,True,True,True,True,True,False
+T2-4,epoch3,True,,2819.638,2779.675,52.596422391348945,True,True,True,True,True,True,True,True,True,False
+T3-4,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2901.79,2871.908,52.62027336592426,True,True,True,True,False,True,False,False,False,False
+T4-4,epoch3,True,,3421.761,3382.09,42.42735764858426,False,False,False,False,False,False,False,False,False,True
+T5-4,epoch3,True,,3605.244,3568.739,41.03824412596161,False,False,False,False,False,False,False,False,False,True
+T1-5,epoch3,True,,3023.123,2986.24,49.14857929234412,True,True,True,True,True,True,True,True,True,False
+T2-5,epoch3,True,,2841.032,2800.734,52.873054774250676,True,True,True,True,True,True,True,True,True,False
+T3-5,epoch3,True,,2417.504,2397.01,52.753745515931634,True,False,False,True,True,True,True,False,False,False
+T4-5,epoch3,True,,3541.918,3519.685,41.191912829732495,False,False,False,False,False,False,False,False,False,True
+T5-5,epoch3,True,,3624.198,3603.253,41.07838276142774,False,False,False,False,False,False,False,False,False,True
+X1,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2537.336,2507.303,50.62134564087461,True,True,True,True,False,True,False,False,False,False
+X2,epoch3,True,장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.,2785.576,2769.489,52.708442122930386,False,False,False,False,True,True,False,False,False,False
+X3,epoch3,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2410.114,2387.506,53.14464787278665,True,True,True,True,False,True,False,False,False,False
+X4,epoch3,True,,2982.538,2958.507,42.25235059254557,True,True,True,True,True,True,True,False,False,False
+X5,epoch3,True,,3272.895,3255.851,41.629662522202494,True,False,False,True,True,True,True,False,False,False

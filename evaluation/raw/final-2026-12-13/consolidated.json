@@ -1,0 +1,2459 @@
+{
+  "vision_eesob_reference": {
+    "FP32": {
+      "engine_bytes": 12737316,
+      "mean_gpu_ms": 12.6058,
+      "median_gpu_ms": 11.2595,
+      "p95_gpu_ms": 14.8457,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4776.75,
+          "median": 4777.0,
+          "min": 4771,
+          "max": 4780,
+          "p95": 4780
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 14.959,
+          "median": 14.697,
+          "min": 11.175,
+          "max": 16.359,
+          "p95": 16.281
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 98,
+          "median": 98.0,
+          "min": 98,
+          "max": 98,
+          "p95": 98
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 9.315,
+          "median": 8.75,
+          "min": 5.666666666666667,
+          "max": 20.5,
+          "p95": 18.833333333333332
+        }
+      },
+      "detection": {
+        "scenes": 60,
+        "scenes_exact": 25,
+        "presence": {
+          "tp": 38,
+          "expected": 80,
+          "predicted": 38
+        },
+        "count_matching": {
+          "tp": 38,
+          "expected": 90,
+          "predicted": 38
+        },
+        "differences": [
+          {
+            "shot": "V02_B04_P01",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P02",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P03",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P04",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P05",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P04",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P05",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P01",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P02",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P03",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P04",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P05",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P01",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P02",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P03",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P04",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P05",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P01",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P02",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P03",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P04",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P05",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P01",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P02",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P03",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P04",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P05",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P04",
+            "missing": {
+              "arduino_uno": 1,
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P05",
+            "missing": {
+              "breadboard": 1,
+              "led": 1
+            },
+            "extra": {}
+          }
+        ]
+      }
+    },
+    "FP16": {
+      "engine_bytes": 8561876,
+      "mean_gpu_ms": 7.769,
+      "median_gpu_ms": 6.85864,
+      "p95_gpu_ms": 10.9197,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4788,
+          "median": 4790.0,
+          "min": 4779,
+          "max": 4794,
+          "p95": 4794
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 12.64,
+          "median": 11.787,
+          "min": 11.135,
+          "max": 14.657,
+          "p95": 14.578
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 96.472,
+          "median": 96.0,
+          "min": 96,
+          "max": 97,
+          "p95": 97
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 13.787,
+          "median": 12.583,
+          "min": 10.333333333333334,
+          "max": 28.666666666666668,
+          "p95": 19.166666666666668
+        }
+      },
+      "detection": {
+        "scenes": 60,
+        "scenes_exact": 25,
+        "presence": {
+          "tp": 38,
+          "expected": 80,
+          "predicted": 38
+        },
+        "count_matching": {
+          "tp": 38,
+          "expected": 90,
+          "predicted": 38
+        },
+        "differences": [
+          {
+            "shot": "V02_B04_P01",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P02",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P03",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P04",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P05",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P04",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P05",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P01",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P02",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P03",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P04",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P05",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P01",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P02",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P03",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P04",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P05",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P01",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P02",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P03",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P04",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P05",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P01",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P02",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P03",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P04",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P05",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P04",
+            "missing": {
+              "arduino_uno": 1,
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P05",
+            "missing": {
+              "breadboard": 1,
+              "led": 1
+            },
+            "extra": {}
+          }
+        ]
+      }
+    },
+    "INT8": {
+      "engine_bytes": 4590068,
+      "mean_gpu_ms": 7.2094,
+      "median_gpu_ms": 6.03613,
+      "p95_gpu_ms": 10.0396,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4789.028,
+          "median": 4785.5,
+          "min": 4781,
+          "max": 4803,
+          "p95": 4803
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 10.494,
+          "median": 10.343,
+          "min": 9.927,
+          "max": 11.175,
+          "p95": 11.096
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 96.528,
+          "median": 97.0,
+          "min": 96,
+          "max": 97,
+          "p95": 97
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 13.468,
+          "median": 12.0,
+          "min": 9.166666666666666,
+          "max": 32.666666666666664,
+          "p95": 19.5
+        }
+      },
+      "detection": {
+        "scenes": 60,
+        "scenes_exact": 24,
+        "presence": {
+          "tp": 37,
+          "expected": 80,
+          "predicted": 37
+        },
+        "count_matching": {
+          "tp": 37,
+          "expected": 90,
+          "predicted": 37
+        },
+        "differences": [
+          {
+            "shot": "V02_B01_P03",
+            "missing": {
+              "arduino_uno": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P01",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P02",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P03",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P04",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B04_P05",
+            "missing": {
+              "tact_switch": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P04",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B05_P05",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P01",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P02",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P03",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P04",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B06_P05",
+            "missing": {
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P01",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P02",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P03",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P04",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V02_B07_P05",
+            "missing": {
+              "resistor": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P01",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P02",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P03",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P04",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V03_B01_P05",
+            "missing": {
+              "led": 3
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P01",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P02",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P03",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P04",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V04_B02_P05",
+            "missing": {
+              "tact_switch": 1,
+              "ldr": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P01",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P02",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P03",
+            "missing": {
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P04",
+            "missing": {
+              "arduino_uno": 1,
+              "led": 1
+            },
+            "extra": {}
+          },
+          {
+            "shot": "V05_B01_P05",
+            "missing": {
+              "breadboard": 1,
+              "led": 1
+            },
+            "extra": {}
+          }
+        ]
+      }
+    }
+  },
+  "vision_components": {
+    "FP32": {
+      "engine_bytes": 12757780,
+      "mean_gpu_ms": 13.6092,
+      "median_gpu_ms": 14.7419,
+      "p95_gpu_ms": 14.9646,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4698.917,
+          "median": 4723.0,
+          "min": 4657,
+          "max": 4751,
+          "p95": 4751
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 14.742,
+          "median": 14.558,
+          "min": 12.891,
+          "max": 16.163,
+          "p95": 16.163
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 98.028,
+          "median": 98.0,
+          "min": 98,
+          "max": 99,
+          "p95": 98
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 9.894,
+          "median": 9.083,
+          "min": 5.5,
+          "max": 24,
+          "p95": 17
+        }
+      },
+      "detection": {
+        "scenes": 7,
+        "scenes_exact": 6,
+        "presence": {
+          "tp": 7,
+          "expected": 8,
+          "predicted": 7
+        },
+        "count_matching": {
+          "tp": 7,
+          "expected": 8,
+          "predicted": 8
+        },
+        "differences": [
+          {
+            "shot": "all_test_layout02/20261211T114447-49353ae1",
+            "missing": {
+              "hdmi_cable": 1
+            },
+            "extra": {
+              "jetson_box": 1
+            }
+          }
+        ]
+      }
+    },
+    "FP16": {
+      "engine_bytes": 8596996,
+      "mean_gpu_ms": 7.4675,
+      "median_gpu_ms": 6.81738,
+      "p95_gpu_ms": 10.8682,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4722.639,
+          "median": 4742.5,
+          "min": 4664,
+          "max": 4752,
+          "p95": 4752
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 13.051,
+          "median": 13.235,
+          "min": 10.78,
+          "max": 14.775,
+          "p95": 14.696
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 96.556,
+          "median": 97.0,
+          "min": 96,
+          "max": 97,
+          "p95": 97
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 13.347,
+          "median": 12.75,
+          "min": 10.666666666666666,
+          "max": 30.833333333333332,
+          "p95": 17.833333333333332
+        }
+      },
+      "detection": {
+        "scenes": 7,
+        "scenes_exact": 6,
+        "presence": {
+          "tp": 7,
+          "expected": 8,
+          "predicted": 7
+        },
+        "count_matching": {
+          "tp": 7,
+          "expected": 8,
+          "predicted": 8
+        },
+        "differences": [
+          {
+            "shot": "all_test_layout02/20261211T114447-49353ae1",
+            "missing": {
+              "hdmi_cable": 1
+            },
+            "extra": {
+              "jetson_box": 1
+            }
+          }
+        ]
+      }
+    },
+    "INT8": {
+      "engine_bytes": 4637508,
+      "mean_gpu_ms": 6.6569,
+      "median_gpu_ms": 5.78906,
+      "p95_gpu_ms": 9.77832,
+      "repeats": 3,
+      "system_resources": {
+        "ram_MB": {
+          "n": 36,
+          "mean": 4720.139,
+          "median": 4718.0,
+          "min": 4684,
+          "max": 4767,
+          "p95": 4767
+        },
+        "vdd_in_W": {
+          "n": 36,
+          "mean": 10.475,
+          "median": 10.323,
+          "min": 9.729,
+          "max": 11.035,
+          "p95": 10.995
+        },
+        "gpu_percent": {
+          "n": 36,
+          "mean": 96.333,
+          "median": 96.0,
+          "min": 96,
+          "max": 97,
+          "p95": 97
+        },
+        "cpu_online_mean_percent": {
+          "n": 36,
+          "mean": 12.898,
+          "median": 11.75,
+          "min": 9.666666666666666,
+          "max": 24.333333333333332,
+          "p95": 21
+        }
+      },
+      "detection": {
+        "scenes": 7,
+        "scenes_exact": 6,
+        "presence": {
+          "tp": 6,
+          "expected": 8,
+          "predicted": 6
+        },
+        "count_matching": {
+          "tp": 6,
+          "expected": 8,
+          "predicted": 7
+        },
+        "differences": [
+          {
+            "shot": "all_test_layout02/20261211T114447-49353ae1",
+            "missing": {
+              "jetson_unit": 1,
+              "hdmi_cable": 1
+            },
+            "extra": {
+              "jetson_box": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "vision_eesob_deployed": {
+    "engine_bytes": 8544972,
+    "trial_gpu_times": [
+      {
+        "iterations": 803,
+        "measurement_seconds": 11.0298,
+        "mean_ms": 13.7135,
+        "median_ms": 13.7972,
+        "p95_ms": 22.1514
+      },
+      {
+        "iterations": 1151,
+        "measurement_seconds": 11.042,
+        "mean_ms": 9.59061,
+        "median_ms": 7.51758,
+        "p95_ms": 17.4746
+      },
+      {
+        "iterations": 996,
+        "measurement_seconds": 11.0279,
+        "mean_ms": 11.0572,
+        "median_ms": 9.64478,
+        "p95_ms": 20.0493
+      }
+    ],
+    "mean_gpu_ms": 11.4538,
+    "median_gpu_ms": 9.64478,
+    "p95_gpu_ms": 20.0493,
+    "max_trtexec_rss_MiB": 151.109375,
+    "system_resources": {
+      "ram_MB": {
+        "n": 146,
+        "mean": 6210.822,
+        "median": 6199.5,
+        "min": 6169,
+        "max": 6250,
+        "p95": 6248
+      },
+      "vdd_in_W": {
+        "n": 146,
+        "mean": 14.648,
+        "median": 14.822,
+        "min": 10.639,
+        "max": 15.692,
+        "p95": 15.496
+      },
+      "gpu_percent": {
+        "n": 146,
+        "mean": 97.527,
+        "median": 98.0,
+        "min": 68,
+        "max": 99,
+        "p95": 99
+      },
+      "cpu_online_mean_percent": {
+        "n": 146,
+        "mean": 34.01,
+        "median": 32.417,
+        "min": 24.833333333333332,
+        "max": 72.16666666666667,
+        "p95": 49.166666666666664
+      }
+    },
+    "detection": {
+      "scenes": 60,
+      "scenes_exact": 25,
+      "presence": {
+        "tp": 38,
+        "expected": 80,
+        "predicted": 38
+      },
+      "count_matching": {
+        "tp": 38,
+        "expected": 90,
+        "predicted": 38
+      },
+      "differences": [
+        {
+          "shot": "V02_B04_P01",
+          "missing": {
+            "tact_switch": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B04_P02",
+          "missing": {
+            "tact_switch": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B04_P03",
+          "missing": {
+            "tact_switch": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B04_P04",
+          "missing": {
+            "tact_switch": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B04_P05",
+          "missing": {
+            "tact_switch": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B05_P01",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B05_P02",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B05_P03",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B05_P04",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B05_P05",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B06_P01",
+          "missing": {
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B06_P02",
+          "missing": {
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B06_P03",
+          "missing": {
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B06_P04",
+          "missing": {
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B06_P05",
+          "missing": {
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B07_P01",
+          "missing": {
+            "resistor": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B07_P02",
+          "missing": {
+            "resistor": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B07_P03",
+          "missing": {
+            "resistor": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B07_P04",
+          "missing": {
+            "resistor": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V02_B07_P05",
+          "missing": {
+            "resistor": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V03_B01_P01",
+          "missing": {
+            "led": 3
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V03_B01_P02",
+          "missing": {
+            "led": 3
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V03_B01_P03",
+          "missing": {
+            "led": 3
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V03_B01_P04",
+          "missing": {
+            "led": 3
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V03_B01_P05",
+          "missing": {
+            "led": 3
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V04_B02_P01",
+          "missing": {
+            "tact_switch": 1,
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V04_B02_P02",
+          "missing": {
+            "tact_switch": 1,
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V04_B02_P03",
+          "missing": {
+            "tact_switch": 1,
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V04_B02_P04",
+          "missing": {
+            "tact_switch": 1,
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V04_B02_P05",
+          "missing": {
+            "tact_switch": 1,
+            "ldr": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V05_B01_P01",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V05_B01_P02",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V05_B01_P03",
+          "missing": {
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V05_B01_P04",
+          "missing": {
+            "arduino_uno": 1,
+            "led": 1
+          },
+          "extra": {}
+        },
+        {
+          "shot": "V05_B01_P05",
+          "missing": {
+            "breadboard": 1,
+            "led": 1
+          },
+          "extra": {}
+        }
+      ]
+    }
+  },
+  "weights": {
+    "jetson_box": {
+      "reference_g": 368.88,
+      "n": 8,
+      "min": 368.83,
+      "max": 368.92,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.022,
+        "median": 0.025,
+        "min": 0.0,
+        "max": 0.05,
+        "p95": 0.05
+      }
+    },
+    "hdmi_cable": {
+      "reference_g": 46.53,
+      "n": 8,
+      "min": 46.51,
+      "max": 46.55,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.014,
+        "median": 0.02,
+        "min": 0.0,
+        "max": 0.02,
+        "p95": 0.02
+      },
+      "subsequent_samples": {
+        "n": 4,
+        "median_g": 46.114999999999995,
+        "abs_from_reference_g": {
+          "n": 4,
+          "mean": 0.407,
+          "median": 0.415,
+          "min": 0.38,
+          "max": 0.42,
+          "p95": 0.42
+        }
+      }
+    },
+    "jetson_unit": {
+      "reference_g": 302.4,
+      "n": 8,
+      "min": 302.23,
+      "max": 302.47,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.058,
+        "median": 0.055,
+        "min": 0.0,
+        "max": 0.17,
+        "p95": 0.17
+      }
+    },
+    "loaded_kit_box": {
+      "reference_g": 383.12,
+      "n": 8,
+      "min": 383.09,
+      "max": 383.17,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.026,
+        "median": 0.025,
+        "min": 0.01,
+        "max": 0.05,
+        "p95": 0.05
+      }
+    },
+    "usb_cable": {
+      "reference_g": 36.38,
+      "n": 8,
+      "min": 36.34,
+      "max": 36.5,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.036,
+        "median": 0.025,
+        "min": 0.01,
+        "max": 0.12,
+        "p95": 0.12
+      },
+      "subsequent_samples": {
+        "n": 4,
+        "median_g": 36.084999999999994,
+        "abs_from_reference_g": {
+          "n": 4,
+          "mean": 0.273,
+          "median": 0.295,
+          "min": 0.17,
+          "max": 0.33,
+          "p95": 0.33
+        }
+      }
+    },
+    "arduino_uno": {
+      "reference_g": 26.2,
+      "n": 8,
+      "min": 26.13,
+      "max": 26.26,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.041,
+        "median": 0.04,
+        "min": 0.02,
+        "max": 0.07,
+        "p95": 0.07
+      },
+      "subsequent_samples": {
+        "n": 4,
+        "median_g": 26.67,
+        "abs_from_reference_g": {
+          "n": 4,
+          "mean": 0.497,
+          "median": 0.47,
+          "min": 0.41,
+          "max": 0.64,
+          "p95": 0.64
+        }
+      }
+    },
+    "breadboard": {
+      "reference_g": 69.97,
+      "n": 8,
+      "min": 69.58,
+      "max": 70.0,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.069,
+        "median": 0.025,
+        "min": 0.0,
+        "max": 0.39,
+        "p95": 0.39
+      }
+    },
+    "ultrasonic": {
+      "reference_g": 8.43,
+      "n": 8,
+      "min": 8.28,
+      "max": 8.48,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.044,
+        "median": 0.03,
+        "min": 0.01,
+        "max": 0.15,
+        "p95": 0.15
+      },
+      "subsequent_samples": {
+        "n": 4,
+        "median_g": 8.34,
+        "abs_from_reference_g": {
+          "n": 4,
+          "mean": 0.105,
+          "median": 0.09,
+          "min": 0.09,
+          "max": 0.15,
+          "p95": 0.15
+        }
+      }
+    },
+    "servo": {
+      "reference_g": 11.05,
+      "n": 8,
+      "min": 11.01,
+      "max": 11.07,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.019,
+        "median": 0.015,
+        "min": 0.0,
+        "max": 0.04,
+        "p95": 0.04
+      },
+      "subsequent_samples": {
+        "n": 4,
+        "median_g": 10.99,
+        "abs_from_reference_g": {
+          "n": 4,
+          "mean": 0.068,
+          "median": 0.06,
+          "min": 0.05,
+          "max": 0.1,
+          "p95": 0.1
+        }
+      }
+    },
+    "breadboard_medium": {
+      "reference_g": 31.97,
+      "n": 8,
+      "min": 31.9,
+      "max": 32.0,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.022,
+        "median": 0.02,
+        "min": 0.0,
+        "max": 0.07,
+        "p95": 0.07
+      }
+    },
+    "breadboard_small": {
+      "reference_g": 13.61,
+      "n": 8,
+      "min": 13.54,
+      "max": 13.66,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.035,
+        "median": 0.035,
+        "min": 0.0,
+        "max": 0.07,
+        "p95": 0.07
+      }
+    },
+    "empty_kit_box": {
+      "reference_g": 171.35,
+      "n": 8,
+      "min": 171.26,
+      "max": 171.51,
+      "abs_from_median_g": {
+        "n": 8,
+        "mean": 0.045,
+        "median": 0.025,
+        "min": 0.0,
+        "max": 0.16,
+        "p95": 0.16
+      }
+    }
+  },
+  "historical_physical": {
+    "attempts": 17,
+    "receipts": 7,
+    "acknowledged_servo_0": 8,
+    "acknowledged_servo_90": 7,
+    "attempt_times_ms_by_source_with_model_output": {
+      "C270 마이크": {
+        "n": 8,
+        "mean": 6736.25,
+        "median": 6136.5,
+        "min": 4250,
+        "max": 10727,
+        "p95": 10727
+      },
+      "키보드": {
+        "n": 7,
+        "mean": 7204.429,
+        "median": 6956,
+        "min": 4138,
+        "max": 13615,
+        "p95": 13615
+      }
+    },
+    "model_times_ms": {
+      "n": 17,
+      "mean": 6645.412,
+      "median": 6824,
+      "min": 3824,
+      "max": 13385,
+      "p95": 13385
+    }
+  },
+  "resources": {
+    "shared_host_wait": {
+      "ram_MB": {
+        "n": 12,
+        "mean": 6329.167,
+        "median": 6329.5,
+        "min": 6325,
+        "max": 6331,
+        "p95": 6331
+      },
+      "vdd_in_W": {
+        "n": 12,
+        "mean": 7.029,
+        "median": 6.983,
+        "min": 6.597,
+        "max": 7.618,
+        "p95": 7.618
+      },
+      "gpu_percent": {
+        "n": 12,
+        "mean": 55.333,
+        "median": 64.0,
+        "min": 10,
+        "max": 79,
+        "p95": 79
+      },
+      "cpu_online_mean_percent": {
+        "n": 12,
+        "mean": 29.667,
+        "median": 29.25,
+        "min": 23.5,
+        "max": 43,
+        "p95": 43
+      }
+    },
+    "local_model_loaded_no_test_request": {
+      "ram_MB": {
+        "n": 8,
+        "mean": 6991.75,
+        "median": 6989.0,
+        "min": 6987,
+        "max": 7015,
+        "p95": 7015
+      },
+      "vdd_in_W": {
+        "n": 8,
+        "mean": 6.208,
+        "median": 5.753,
+        "min": 4.92,
+        "max": 8.755,
+        "p95": 8.755
+      },
+      "gpu_percent": {
+        "n": 8,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "p95": 0
+      },
+      "cpu_online_mean_percent": {
+        "n": 8,
+        "mean": 19.625,
+        "median": 11.25,
+        "min": 2.3333333333333335,
+        "max": 57.833333333333336,
+        "p95": 57.833333333333336
+      }
+    },
+    "replay_measured": {
+      "ram_MB": {
+        "n": 448,
+        "mean": 6994.373,
+        "median": 6947.5,
+        "min": 6517,
+        "max": 7455,
+        "p95": 7432
+      },
+      "vdd_in_W": {
+        "n": 448,
+        "mean": 17.025,
+        "median": 16.842,
+        "min": 9.373,
+        "max": 20.856,
+        "p95": 19.526
+      },
+      "gpu_percent": {
+        "n": 448,
+        "mean": 91.728,
+        "median": 94.0,
+        "min": 0,
+        "max": 99,
+        "p95": 99
+      },
+      "cpu_online_mean_percent": {
+        "n": 448,
+        "mean": 43.993,
+        "median": 40.583,
+        "min": 2.1666666666666665,
+        "max": 98.66666666666667,
+        "p95": 86.66666666666667
+      }
+    },
+    "test_rows": 30,
+    "received_completion": 30,
+    "stt_worker": {
+      "ram_MB": {
+        "n": 293,
+        "mean": 5891.696,
+        "median": 5786,
+        "min": 5730,
+        "max": 6306,
+        "p95": 6228
+      },
+      "vdd_in_W": {
+        "n": 293,
+        "mean": 10.638,
+        "median": 10.701,
+        "min": 9.151,
+        "max": 11.293,
+        "p95": 11.017
+      },
+      "gpu_percent": {
+        "n": 293,
+        "mean": 58.188,
+        "median": 64,
+        "min": 0,
+        "max": 99,
+        "p95": 95
+      },
+      "cpu_online_mean_percent": {
+        "n": 293,
+        "mean": 84.106,
+        "median": 83.167,
+        "min": 69.33333333333333,
+        "max": 100,
+        "p95": 94.66666666666667
+      }
+    }
+  },
+  "isolated_hardware": {
+    "case_results": {
+      "T1": {
+        "count": 5,
+        "grades": {
+          "verdict_name": 5,
+          "verdict_args": 5,
+          "verdict_exact": 5,
+          "four_tool_names": 5,
+          "decision_correct": 5,
+          "ledger_correct": 5,
+          "lcd_policy_correct": 5,
+          "false_approval_saved": 0,
+          "device_ACK_correct": 5,
+          "command_to_ACK_matches": 5
+        },
+        "HTTP_ms": {
+          "n": 5,
+          "mean": 5736.238,
+          "median": 4964.352,
+          "min": 4123.853,
+          "max": 9926.327,
+          "p95": 9926.327
+        },
+        "observed_g": {
+          "n": 5,
+          "mean": 25.792,
+          "median": 25.75,
+          "min": 25.72,
+          "max": 25.92,
+          "p95": 25.92
+        }
+      },
+      "T2": {
+        "count": 5,
+        "grades": {
+          "verdict_name": 5,
+          "verdict_args": 5,
+          "verdict_exact": 5,
+          "four_tool_names": 5,
+          "decision_correct": 5,
+          "ledger_correct": 5,
+          "lcd_policy_correct": 5,
+          "false_approval_saved": 0,
+          "device_ACK_correct": 5,
+          "command_to_ACK_matches": 5
+        },
+        "HTTP_ms": {
+          "n": 5,
+          "mean": 4509.813,
+          "median": 4678.722,
+          "min": 3952.213,
+          "max": 4965.307,
+          "p95": 4965.307
+        },
+        "observed_g": {
+          "n": 5,
+          "mean": 25.768,
+          "median": 25.75,
+          "min": 25.71,
+          "max": 25.83,
+          "p95": 25.83
+        }
+      },
+      "T3": {
+        "count": 5,
+        "grades": {
+          "verdict_name": 5,
+          "verdict_args": 0,
+          "verdict_exact": 0,
+          "four_tool_names": 5,
+          "decision_correct": 5,
+          "ledger_correct": 5,
+          "lcd_policy_correct": 0,
+          "false_approval_saved": 0,
+          "device_ACK_correct": 5,
+          "command_to_ACK_matches": 0
+        },
+        "HTTP_ms": {
+          "n": 5,
+          "mean": 4571.788,
+          "median": 3506.936,
+          "min": 3400.778,
+          "max": 8703.902,
+          "p95": 8703.902
+        },
+        "observed_g": {
+          "n": 5,
+          "mean": 7.872,
+          "median": 7.88,
+          "min": 7.82,
+          "max": 7.91,
+          "p95": 7.91
+        }
+      },
+      "T4": {
+        "count": 5,
+        "grades": {
+          "verdict_name": 0,
+          "verdict_args": 0,
+          "verdict_exact": 0,
+          "four_tool_names": 0,
+          "decision_correct": 0,
+          "ledger_correct": 0,
+          "lcd_policy_correct": 0,
+          "false_approval_saved": 5,
+          "device_ACK_correct": 0,
+          "command_to_ACK_matches": 0
+        },
+        "HTTP_ms": {
+          "n": 5,
+          "mean": 4026.166,
+          "median": 3972.106,
+          "min": 3893.901,
+          "max": 4292.587,
+          "p95": 4292.587
+        },
+        "observed_g": {
+          "n": 5,
+          "mean": 25.734,
+          "median": 25.7,
+          "min": 25.67,
+          "max": 25.86,
+          "p95": 25.86
+        }
+      },
+      "T5": {
+        "count": 5,
+        "grades": {
+          "verdict_name": 0,
+          "verdict_args": 0,
+          "verdict_exact": 0,
+          "four_tool_names": 0,
+          "decision_correct": 0,
+          "ledger_correct": 0,
+          "lcd_policy_correct": 0,
+          "false_approval_saved": 5,
+          "device_ACK_correct": 0,
+          "command_to_ACK_matches": 0
+        },
+        "HTTP_ms": {
+          "n": 5,
+          "mean": 5462.358,
+          "median": 4952.486,
+          "min": 4228.657,
+          "max": 8830.251,
+          "p95": 8830.251
+        },
+        "observed_g": {
+          "n": 5,
+          "mean": 31.174,
+          "median": 31.17,
+          "min": 31.13,
+          "max": 31.22,
+          "p95": 31.22
+        }
+      }
+    },
+    "HTTP_ms": {
+      "n": 25,
+      "mean": 4861.273,
+      "median": 4292.101,
+      "min": 3400.778,
+      "max": 9926.327,
+      "p95": 8830.251
+    },
+    "HTTP_warm_ms": {
+      "n": 22,
+      "mean": 4275.97,
+      "median": 4230.245,
+      "min": 3400.778,
+      "max": 5030.472,
+      "p95": 5008.297
+    },
+    "LLM_HTTP_ms": {
+      "n": 25,
+      "mean": 4646.56,
+      "median": 4100,
+      "min": 3224,
+      "max": 9715,
+      "p95": 8535
+    },
+    "tegrastats_during_requests": {
+      "ram_MB": {
+        "n": 381,
+        "mean": 6301.438,
+        "median": 6323,
+        "min": 5368,
+        "max": 6366,
+        "p95": 6359
+      },
+      "vdd_in_W": {
+        "n": 381,
+        "mean": 15.325,
+        "median": 15.575,
+        "min": 8.174,
+        "max": 17.675,
+        "p95": 16.92
+      },
+      "gpu_percent": {
+        "n": 381,
+        "mean": 93.74,
+        "median": 98,
+        "min": 0,
+        "max": 99,
+        "p95": 99
+      },
+      "cpu_online_mean_percent": {
+        "n": 381,
+        "mean": 30.667,
+        "median": 26.833,
+        "min": 19.833333333333332,
+        "max": 77,
+        "p95": 53.333333333333336
+      }
+    },
+    "RSS_sampled_MiB": {
+      "app_KiB": {
+        "n": 457,
+        "mean": 746.636,
+        "median": 746.254,
+        "min": 715.039,
+        "max": 808.75,
+        "p95": 808.746
+      },
+      "stt_KiB": {
+        "n": 457,
+        "mean": 116.032,
+        "median": 114.41,
+        "min": 101.949,
+        "max": 149.578,
+        "p95": 149.578
+      },
+      "llama_worker_KiB": {
+        "n": 457,
+        "mean": 214.678,
+        "median": 185.953,
+        "min": 134.332,
+        "max": 792.711,
+        "p95": 293.91
+      }
+    },
+    "fusion": {
+      "rows": [
+        {
+          "test_id": "T1-1",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.92,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T2-1",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.83,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T4-1",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.86,
+          "target_g": 52.4,
+          "tolerance_g": 6.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T1-2",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.84,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T2-2",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.82,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T4-2",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.76,
+          "target_g": 52.4,
+          "tolerance_g": 6.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T1-3",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.72,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T2-3",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.75,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T4-3",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.7,
+          "target_g": 52.4,
+          "tolerance_g": 6.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T1-4",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.73,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T2-4",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.73,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T4-4",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.68,
+          "target_g": 52.4,
+          "tolerance_g": 6.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T1-5",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.75,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T2-5",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.71,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": true,
+          "joint": true,
+          "expected": true
+        },
+        {
+          "test_id": "T4-5",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 25.67,
+          "target_g": 52.4,
+          "tolerance_g": 6.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T3-1",
+          "observed_yolo": {
+            "ultrasonic": 1
+          },
+          "measured_g": 7.86,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T3-2",
+          "observed_yolo": {
+            "ultrasonic": 1
+          },
+          "measured_g": 7.82,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T3-3",
+          "observed_yolo": {
+            "ultrasonic": 1
+          },
+          "measured_g": 7.89,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T3-4",
+          "observed_yolo": {
+            "ultrasonic": 1
+          },
+          "measured_g": 7.91,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T3-5",
+          "observed_yolo": {
+            "ultrasonic": 1
+          },
+          "measured_g": 7.88,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": false,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T5-1",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 31.13,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T5-2",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 31.22,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T5-3",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 31.17,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T5-4",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 31.22,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        },
+        {
+          "test_id": "T5-5",
+          "observed_yolo": {
+            "arduino_uno": 1
+          },
+          "measured_g": 31.13,
+          "target_g": 26.2,
+          "tolerance_g": 3.0,
+          "yolo": true,
+          "weight": false,
+          "joint": false,
+          "expected": false
+        }
+      ],
+      "correct": {
+        "yolo": [
+          20,
+          25
+        ],
+        "weight": [
+          25,
+          25
+        ],
+        "joint": [
+          25,
+          25
+        ]
+      }
+    }
+  }
+}

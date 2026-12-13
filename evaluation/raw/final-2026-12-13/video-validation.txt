@@ -1,0 +1,20 @@
+Analyzing file:///home/hansungai/LabMate-final-validation/evaluation/raw/final-2026-12-13/LabMate_Backup_Demo_Updated.mp4
+Opening in BLOCKING MODE 
+Done discovering file:///home/hansungai/LabMate-final-validation/evaluation/raw/final-2026-12-13/LabMate_Backup_Demo_Updated.mp4
+
+Properties:
+  Duration: 0:01:00.000000000
+  Seekable: yes
+  Live: no
+  container #0: Quicktime
+    video #1: H.264 (Constrained Baseline Profile)
+      Stream ID: a392f9ab3079234d2f84fd9bd659bd88e137d31b6ac2a71137ee7f478fd241dc/001
+      Width: 1280
+      Height: 720
+      Depth: 24
+      Frame rate: 20/1
+      Pixel aspect ratio: 1/1
+      Interlaced: false
+      Bitrate: 1825052
+      Max bitrate: 3584000
+

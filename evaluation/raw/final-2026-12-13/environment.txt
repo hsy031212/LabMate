@@ -1,0 +1,14 @@
+Linux 5.15.148-tegra aarch64 GNU/Linux
+NV Power Mode: MAXN_SUPER
+2
+Python 3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]
+Name: ultralytics
+Version: 8.4.198
+Name: opencv-python
+Version: 4.11.0.86
+Name: torch
+Version: 2.8.0
+Name: pyserial
+Version: 3.5
+Name: pywhispercpp
+Version: 1.5.1

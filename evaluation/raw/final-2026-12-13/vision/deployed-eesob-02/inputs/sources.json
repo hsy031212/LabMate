@@ -1,0 +1,36 @@
+{
+  "timing": {
+    "file": "inputs/timing.jpg",
+    "source_file": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385/validation/images/V04_B01_P01.jpg",
+    "source": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385/validation/images/V04_B01_P01.jpg",
+    "sha256": "2784605073754c2ae2ff3ec6d93131bba59e0e7185dad0558d1f60f82a738a23",
+    "original_hw": [
+      720,
+      1280
+    ],
+    "gain": 0.5,
+    "top_left": [
+      140,
+      0
+    ],
+    "preprocessed": "inputs/timing.npy",
+    "preprocessed_sha256": "f228d812571337167970c460269cc79ccfbfb414b5b6f498afec566dda01623e"
+  },
+  "check": {
+    "file": "inputs/check.jpg",
+    "source_file": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385/validation/images/V04_B01_P02.jpg",
+    "source": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385/validation/images/V04_B01_P02.jpg",
+    "sha256": "ab3ad292d30a4d0f588e6cb8466493e7b341e511d0a7aa2ad9f74737e8fee423",
+    "original_hw": [
+      720,
+      1280
+    ],
+    "gain": 0.5,
+    "top_left": [
+      140,
+      0
+    ],
+    "preprocessed": "inputs/check.npy",
+    "preprocessed_sha256": "0ec9f2b8d9875c0a0da313d43555c35198d564dbb1dfbe44c6a8aef04d86d4c5"
+  }
+}

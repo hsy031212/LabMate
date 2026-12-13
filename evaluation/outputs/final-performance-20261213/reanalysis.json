@@ -1,0 +1,685 @@
+{
+  "legacy_qwen": {
+    "01_Jetson_기본모델_192문항": {
+      "source": "/home/hansungai/LabMate/evaluation/labmate_jetson/01_Jetson_기본모델_192문항.json",
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "n": 192,
+      "exact": 54,
+      "tool_n": 144,
+      "tool_name": 51,
+      "tool_arguments": 46,
+      "tool_exact": 46,
+      "no_call_exact": 8,
+      "false_approval": 1,
+      "failure_n": 32,
+      "text_exact_original": [
+        0,
+        48
+      ],
+      "latency_ms": {
+        "n": 192,
+        "min": 441.08,
+        "median": 772.75,
+        "mean": 842.307,
+        "max": 2264.34,
+        "p95": 1327.89
+      },
+      "generation_tps": {
+        "n": 192,
+        "min": 36.3403455058349,
+        "median": 52.99494671572987,
+        "mean": 49.863,
+        "max": 55.03350164412586,
+        "p95": 54.487097625554455
+      }
+    },
+    "02_Jetson_튜닝모델_192문항": {
+      "source": "/home/hansungai/LabMate/evaluation/labmate_jetson/02_Jetson_튜닝모델_192문항.json",
+      "model_sha256": "9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a",
+      "n": 192,
+      "exact": 164,
+      "tool_n": 144,
+      "tool_name": 119,
+      "tool_arguments": 116,
+      "tool_exact": 116,
+      "no_call_exact": 48,
+      "false_approval": 18,
+      "failure_n": 32,
+      "text_exact_original": [
+        41,
+        48
+      ],
+      "latency_ms": {
+        "n": 192,
+        "min": 316.65,
+        "median": 894.1949999999999,
+        "mean": 1214.951,
+        "max": 6273.32,
+        "p95": 4646.47
+      },
+      "generation_tps": {
+        "n": 192,
+        "min": 35.56677885021496,
+        "median": 51.37167115003923,
+        "mean": 47.645,
+        "max": 55.75379125780553,
+        "p95": 55.13287021722351
+      }
+    }
+  },
+  "yolo": [
+    {
+      "model": "CircuitCoach",
+      "run": "20261210_153637_KST_27385",
+      "precision": "FP32",
+      "n_scenes": 60,
+      "exact": 12,
+      "occupied_scenes": 55,
+      "occupied_exact": 7,
+      "engine_sha256": "1a692d1d7cc375dce523c34d65f004d67147c8888bdf8debbef9c67aa87da1fb",
+      "engine_bytes": 12860220,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 12.9219,
+      "median_of_run_p95_ms": 15.6416,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385"
+    },
+    {
+      "model": "CircuitCoach",
+      "run": "20261210_153637_KST_27385",
+      "precision": "FP16",
+      "n_scenes": 60,
+      "exact": 12,
+      "occupied_scenes": 55,
+      "occupied_exact": 7,
+      "engine_sha256": "fdd2f239c95684e58584f0171cb194935e93f4f2c578ad935daf68cd86d26155",
+      "engine_bytes": 8627276,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 7.44336,
+      "median_of_run_p95_ms": 11.5635,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385"
+    },
+    {
+      "model": "CircuitCoach",
+      "run": "20261210_153637_KST_27385",
+      "precision": "INT8",
+      "n_scenes": 60,
+      "exact": 11,
+      "occupied_scenes": 55,
+      "occupied_exact": 6,
+      "engine_sha256": "5bc1481c246c5dabb789c246a3135c306035c1c1cc7fa1ceeb34cda9cab6832b",
+      "engine_bytes": 4670172,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 6.00977,
+      "median_of_run_p95_ms": 10.5801,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate/benchmarks/yolo_tensorrt/runs/20261210_153637_KST_27385"
+    },
+    {
+      "model": "EESOB",
+      "run": "20261211_122102_KST_14283",
+      "precision": "FP32",
+      "n_scenes": 60,
+      "exact": 25,
+      "occupied_scenes": 55,
+      "occupied_exact": 20,
+      "engine_sha256": "9ddc40a45682eefa46b9f9ce0d1e4622cdc1e2aa5337ed97aa9a1e894153989d",
+      "engine_bytes": 12737316,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 11.2595,
+      "median_of_run_p95_ms": 14.8457,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_122102_KST_14283"
+    },
+    {
+      "model": "EESOB",
+      "run": "20261211_122102_KST_14283",
+      "precision": "FP16",
+      "n_scenes": 60,
+      "exact": 25,
+      "occupied_scenes": 55,
+      "occupied_exact": 20,
+      "engine_sha256": "0024e30eca8f7438495f62a55384d3b88033a109cf1a714786772a79182c20e7",
+      "engine_bytes": 8561876,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 6.85864,
+      "median_of_run_p95_ms": 10.9197,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_122102_KST_14283"
+    },
+    {
+      "model": "EESOB",
+      "run": "20261211_122102_KST_14283",
+      "precision": "INT8",
+      "n_scenes": 60,
+      "exact": 24,
+      "occupied_scenes": 55,
+      "occupied_exact": 19,
+      "engine_sha256": "95cd5d8179b195ecd68368bfac746039b133d39f1f6287e878b63131bf678b62",
+      "engine_bytes": 4590068,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 6.03613,
+      "median_of_run_p95_ms": 10.0396,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_122102_KST_14283"
+    },
+    {
+      "model": "Four-class pilot",
+      "run": "20261211_114411_KST_11591",
+      "precision": "FP32",
+      "n_scenes": 1,
+      "exact": 0,
+      "occupied_scenes": 1,
+      "occupied_exact": 0,
+      "engine_sha256": "4f80dac4cd83e83b42b46312c876f7faad0f0939ab1952030529f9b110f227c4",
+      "engine_bytes": 12743964,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 11.4116,
+      "median_of_run_p95_ms": 14.918,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_114411_KST_11591"
+    },
+    {
+      "model": "Four-class pilot",
+      "run": "20261211_114411_KST_11591",
+      "precision": "FP16",
+      "n_scenes": 1,
+      "exact": 0,
+      "occupied_scenes": 1,
+      "occupied_exact": 0,
+      "engine_sha256": "be50c63c5e419861efa2d89ab56e14152c2ae0b7d119117073e9f78a4e8612e7",
+      "engine_bytes": 8539244,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 6.80078,
+      "median_of_run_p95_ms": 10.8428,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_114411_KST_11591"
+    },
+    {
+      "model": "Four-class pilot",
+      "run": "20261211_114411_KST_11591",
+      "precision": "INT8",
+      "n_scenes": 1,
+      "exact": 0,
+      "occupied_scenes": 1,
+      "occupied_exact": 0,
+      "engine_sha256": "b9b6b26c881ffd62013e1db53f47d5f689fe7f0cd9f22187d04a81bc491745c5",
+      "engine_bytes": 4638172,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 5.72656,
+      "median_of_run_p95_ms": 9.72192,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_114411_KST_11591"
+    },
+    {
+      "model": "Four-class reinforced",
+      "run": "20261211_141940_KST_22864",
+      "precision": "FP32",
+      "n_scenes": 7,
+      "exact": 6,
+      "occupied_scenes": 2,
+      "occupied_exact": 1,
+      "engine_sha256": "87abc38fcf43e8be3203ca7a56299d053cfdda612fbd453402be0a6b537eb3db",
+      "engine_bytes": 12757780,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 14.7419,
+      "median_of_run_p95_ms": 14.9646,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_141940_KST_22864"
+    },
+    {
+      "model": "Four-class reinforced",
+      "run": "20261211_141940_KST_22864",
+      "precision": "FP16",
+      "n_scenes": 7,
+      "exact": 6,
+      "occupied_scenes": 2,
+      "occupied_exact": 1,
+      "engine_sha256": "6dc4be4e703aa82705535aeae8dcd2212a16a73ca701cf5f15633463b677ccd1",
+      "engine_bytes": 8596996,
+      "same_plan_as_deployed_engine": true,
+      "median_of_run_medians_ms": 6.81738,
+      "median_of_run_p95_ms": 10.8682,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_141940_KST_22864"
+    },
+    {
+      "model": "Four-class reinforced",
+      "run": "20261211_141940_KST_22864",
+      "precision": "INT8",
+      "n_scenes": 7,
+      "exact": 6,
+      "occupied_scenes": 2,
+      "occupied_exact": 1,
+      "engine_sha256": "abd33c2d0f92c3508832d9f6be3b6987e380418299b7af153a1c36f45fedbc32",
+      "engine_bytes": 4637508,
+      "same_plan_as_deployed_engine": false,
+      "median_of_run_medians_ms": 5.78906,
+      "median_of_run_p95_ms": 9.77832,
+      "runs": 3,
+      "source_dir": "/home/hansungai/LabMate-submission/benchmarks/yolo_tensorrt/runs/20261211_141940_KST_22864"
+    }
+  ],
+  "scale_calibration": {
+    "empty_bottle_samples": {
+      "n": 6,
+      "min": -0.05,
+      "median": -0.03,
+      "mean": -0.022,
+      "max": 0.03,
+      "p95": 0.03,
+      "nominal_g": 0,
+      "bias_g": -0.0217,
+      "mae_g": 0.0317,
+      "stdev_g": 0.0271
+    },
+    "full_bottle_samples_before_calibration": {
+      "n": 9,
+      "min": 499.23,
+      "median": 499.28,
+      "mean": 499.293,
+      "max": 499.38,
+      "p95": 499.38,
+      "nominal_g": 500,
+      "bias_g": -0.7067,
+      "mae_g": 0.7067,
+      "stdev_g": 0.0579
+    },
+    "full_bottle_samples_after_calibration": {
+      "n": 7,
+      "min": 499.97,
+      "median": 500.02,
+      "mean": 500.003,
+      "max": 500.04,
+      "p95": 500.04,
+      "nominal_g": 500,
+      "bias_g": 0.0029,
+      "mae_g": 0.0286,
+      "stdev_g": 0.0315
+    },
+    "bare_platform_samples_after_tare": {
+      "n": 7,
+      "min": -0.21,
+      "median": -0.11,
+      "mean": -0.129,
+      "max": -0.06,
+      "p95": -0.06,
+      "nominal_g": 0,
+      "bias_g": -0.1286,
+      "mae_g": 0.1286,
+      "stdev_g": 0.0564
+    }
+  },
+  "deployed_run": {
+    "source": "../LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-211906-_vchub9m/transactions/training",
+    "count": 17,
+    "by_source": {
+      "C270 마이크": 10,
+      "키보드": 7
+    },
+    "by_verdict": {
+      "transaction_success": 7,
+      "no_verdict": 2,
+      "transaction_failure": 8
+    },
+    "with_device_ack": 15,
+    "sqlite_saves": 7,
+    "errors": 2,
+    "app_ms": {
+      "n": 17,
+      "min": 3830,
+      "median": 6956,
+      "mean": 6796.529,
+      "max": 13615,
+      "p95": 13615
+    },
+    "llm_ms": {
+      "n": 17,
+      "min": 3824,
+      "median": 6824,
+      "mean": 6645.412,
+      "max": 13385,
+      "p95": 13385
+    },
+    "breadboard_pair": [
+      {
+        "attempt_id": "37f889630a4c4878b6dd6b625784f685",
+        "grams": 138.26,
+        "allowed_ranges_g": [
+          [
+            133.94,
+            145.94
+          ],
+          [
+            95.94,
+            107.94
+          ],
+          [
+            77.58,
+            89.58
+          ],
+          [
+            57.94,
+            69.94
+          ],
+          [
+            39.58,
+            51.58
+          ],
+          [
+            21.22,
+            33.22
+          ]
+        ],
+        "weight_in_range": true,
+        "approved": false,
+        "saved": false,
+        "sqlite_receipt": null,
+        "led": "LED_PINS R=1 G=0 LCD=1",
+        "lcd": "OK LCD DISPLAY",
+        "servo": "OK SERVO 0",
+        "source": "../LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-211906-_vchub9m/transactions/training/37f889630a4c4878b6dd6b625784f685.json"
+      },
+      {
+        "attempt_id": "e2e4152a58c2485abfae1f580b202a0c",
+        "grams": 152.77,
+        "allowed_ranges_g": [
+          [
+            133.94,
+            145.94
+          ],
+          [
+            95.94,
+            107.94
+          ],
+          [
+            77.58,
+            89.58
+          ],
+          [
+            57.94,
+            69.94
+          ],
+          [
+            39.58,
+            51.58
+          ],
+          [
+            21.22,
+            33.22
+          ]
+        ],
+        "weight_in_range": false,
+        "approved": true,
+        "saved": true,
+        "sqlite_receipt": {
+          "name": "transaction_success",
+          "arguments": {
+            "action": "return",
+            "processed_items": [
+              {
+                "item": "breadboard",
+                "quantity": 2
+              }
+            ],
+            "missing_items": [],
+            "extra_items": [],
+            "reason": "items_weight_and_loan_match"
+          }
+        },
+        "led": "LED_PINS R=0 G=1 LCD=1",
+        "lcd": "OK LCD DISPLAY",
+        "servo": "OK SERVO 90",
+        "source": "../LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-211906-_vchub9m/transactions/training/e2e4152a58c2485abfae1f580b202a0c.json"
+      }
+    ]
+  },
+  "transaction_split": {
+    "source": "/home/hansungai/function_calling_mat/need_files/colab_inputs.zip",
+    "train.jsonl": {
+      "rows": 1843,
+      "unique_inputs": 1843,
+      "sha256": "046a93d8bc471944a40939d2a322c6bb35684f7d14aac22eb8f01a48d2e17469"
+    },
+    "validation.jsonl": {
+      "rows": 209,
+      "unique_inputs": 209,
+      "sha256": "eecf58e8ee4f35a9ce3266bf807784465ab7d15ce5821165332ad7c0a3899114"
+    },
+    "train_validation_input_overlap": 0
+  },
+  "idle_system": {
+    "ram_mb": {
+      "n": 29,
+      "min": 5454,
+      "median": 5468,
+      "mean": 5467.655,
+      "max": 5477,
+      "p95": 5475
+    },
+    "swap_mb": {
+      "n": 29,
+      "min": 3375,
+      "median": 3378,
+      "mean": 3376.966,
+      "max": 3378,
+      "p95": 3378
+    },
+    "vdd_in_mw": {
+      "n": 29,
+      "min": 6574,
+      "median": 6672,
+      "mean": 6684.31,
+      "max": 6864,
+      "p95": 6801
+    }
+  },
+  "paired_offline": {
+    "base": {
+      "attempts": 30,
+      "generated": 11,
+      "paired_generated": 11,
+      "paired_metrics": {
+        "verdict_name": 1,
+        "verdict_args": 0,
+        "verdict_exact": 0,
+        "four_tool_names": 0,
+        "replay_loop_correct": 0
+      },
+      "paired_replay_ms": {
+        "n": 11,
+        "min": 872.136,
+        "median": 2199.969,
+        "mean": 2491.479,
+        "max": 4476.408,
+        "p95": 4476.408
+      },
+      "errors": {
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 4,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 5,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 79 (char 78)": 1,
+        "대여·반납 처리 중 오류가 발생했습니다.": 1,
+        "Remote end closed connection without response": 18
+      }
+    },
+    "epoch3": {
+      "attempts": 30,
+      "generated": 30,
+      "paired_generated": 11,
+      "paired_metrics": {
+        "verdict_name": 7,
+        "verdict_args": 6,
+        "verdict_exact": 6,
+        "four_tool_names": 7,
+        "replay_loop_correct": 5
+      },
+      "paired_replay_ms": {
+        "n": 11,
+        "min": 3484.805,
+        "median": 4282.862,
+        "mean": 4279.41,
+        "max": 5029.237,
+        "p95": 5029.237
+      },
+      "errors": {
+        "none": 23,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.": 6,
+        "장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.": 1
+      }
+    },
+    "telemetry": {
+      "labmate-qwen3-loans": {
+        "ram_mb": {
+          "n": 460,
+          "min": 6517,
+          "median": 6987.0,
+          "mean": 6994.311,
+          "max": 7455,
+          "p95": 7432
+        },
+        "swap_mb": {
+          "n": 460,
+          "min": 3131,
+          "median": 3772.0,
+          "mean": 3651.185,
+          "max": 3810,
+          "p95": 3810
+        },
+        "vdd_in_mw": {
+          "n": 460,
+          "min": 4801,
+          "median": 16842.0,
+          "mean": 16733.224,
+          "max": 20856,
+          "p95": 19488
+        }
+      },
+      "labmate-qwen3-base": {
+        "ram_mb": {
+          "n": 120,
+          "min": 6286,
+          "median": 6366.0,
+          "mean": 6543.3,
+          "max": 7260,
+          "p95": 7259
+        },
+        "swap_mb": {
+          "n": 120,
+          "min": 3444,
+          "median": 3464.0,
+          "mean": 3539.308,
+          "max": 3810,
+          "p95": 3809
+        },
+        "vdd_in_mw": {
+          "n": 120,
+          "min": 7182,
+          "median": 16842.0,
+          "mean": 16120.658,
+          "max": 19488,
+          "p95": 19090
+        }
+      }
+    }
+  },
+  "physical_offline": {
+    "cases": 25,
+    "source": "evaluation/raw/final-2026-12-13/physical-offline-02",
+    "by_test": {
+      "T1": {
+        "n": 5,
+        "verdict_name": 5,
+        "verdict_args": 5,
+        "verdict_exact": 5,
+        "four_tool_names": 5,
+        "decision_correct": 5,
+        "ledger_correct": 5,
+        "lcd_policy_correct": 5,
+        "device_ACK_correct": 5,
+        "command_to_ACK_matches": 5
+      },
+      "T2": {
+        "n": 5,
+        "verdict_name": 5,
+        "verdict_args": 5,
+        "verdict_exact": 5,
+        "four_tool_names": 5,
+        "decision_correct": 5,
+        "ledger_correct": 5,
+        "lcd_policy_correct": 5,
+        "device_ACK_correct": 5,
+        "command_to_ACK_matches": 5
+      },
+      "T3": {
+        "n": 5,
+        "verdict_name": 5,
+        "four_tool_names": 5,
+        "decision_correct": 5,
+        "ledger_correct": 5,
+        "device_ACK_correct": 5
+      },
+      "T4": {
+        "n": 5,
+        "false_approval_saved": 5
+      },
+      "T5": {
+        "n": 5,
+        "false_approval_saved": 5
+      }
+    },
+    "rule_scores": {
+      "yolo_approval": 20,
+      "weight_approval": 25,
+      "fusion_approval": 25
+    },
+    "sqlite_receipts": 20,
+    "app_http_ms": {
+      "n": 25,
+      "min": 3400.778,
+      "median": 4292.101,
+      "mean": 4861.273,
+      "max": 9926.327,
+      "p95": 8830.251
+    },
+    "telemetry": {
+      "ram_mb": {
+        "n": 468,
+        "min": 5368,
+        "median": 6324.5,
+        "mean": 6306.276,
+        "max": 6366,
+        "p95": 6359
+      },
+      "swap_mb": {
+        "n": 468,
+        "min": 3065,
+        "median": 3303.0,
+        "mean": 3359.229,
+        "max": 3502,
+        "p95": 3501
+      },
+      "vdd_in_mw": {
+        "n": 468,
+        "min": 8174,
+        "median": 15496.0,
+        "mean": 15282.083,
+        "max": 17753,
+        "p95": 16881
+      }
+    },
+    "voice_case": {
+      "voice_timing": {
+        "backend": "whisper.cpp",
+        "audio_ms": 5250,
+        "worker_wait_ms": 0,
+        "decode_ms": 2981,
+        "after_recording_ms": 3291
+      },
+      "transcription_to_result_ms": 8501.551,
+      "transcription_start_to_result_ms": 11516.504,
+      "sqlite_receipt": true
+    }
+  }
+}

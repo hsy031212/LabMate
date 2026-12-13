@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-13T21:37:18.731537+09:00",
+  "scale": {
+    "connected": true,
+    "tared": true,
+    "pending": false,
+    "grams": 510.41,
+    "stable": false,
+    "raw": -745251,
+    "lcd": "LCD_ADDR 0x27",
+    "lcd_lines": [
+      "LabMate",
+      ""
+    ],
+    "message": "영점 설정 완료"
+  },
+  "region": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "selected_model": "labmate-qwen3-loans",
+  "voice_timing": null,
+  "camera": "running",
+  "fps": 15.2,
+  "detector": "ready",
+  "model": "eesob.engine",
+  "scan_ready": true,
+  "detected": [],
+  "preview_detected": []
+}

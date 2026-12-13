@@ -1,0 +1,26 @@
+test_id,test_sqlite_receipt,expected_save,false_approval,expected_action,actual_led_ack,actual_servo_ack,status,measured_g,request_to_result_ms
+T1-1,1,True,False,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.92,9926.327
+T2-1,1,True,False,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.83,4231.832
+T4-1,1,False,True,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.86,4292.587
+T1-2,1,True,False,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.84,4964.352
+T2-2,1,True,False,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.82,4720.99
+T4-2,1,False,True,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.76,3959.187
+T1-3,1,True,False,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.72,5030.472
+T2-3,1,True,False,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.75,4965.307
+T4-3,1,False,True,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.7,3972.106
+T1-4,1,True,False,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.73,4636.184
+T2-4,1,True,False,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.73,3952.213
+T4-4,1,False,True,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.68,3893.901
+T1-5,1,True,False,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.75,4123.853
+T2-5,1,True,False,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.71,4678.722
+T4-5,1,False,True,borrow,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,25.67,4013.049
+T3-1,0,False,False,borrow,LED_PINS R=1 G=0 LCD=1,OK SERVO 0,stable,7.86,8703.902
+T3-2,0,False,False,borrow,LED_PINS R=1 G=0 LCD=1,OK SERVO 0,stable,7.82,3400.778
+T3-3,0,False,False,borrow,LED_PINS R=1 G=0 LCD=1,OK SERVO 0,stable,7.89,3791.698
+T3-4,0,False,False,borrow,LED_PINS R=1 G=0 LCD=1,OK SERVO 0,stable,7.91,3506.936
+T3-5,0,False,False,borrow,LED_PINS R=1 G=0 LCD=1,OK SERVO 0,stable,7.88,3455.626
+T5-1,1,False,True,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,31.13,8830.251
+T5-2,1,False,True,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,31.22,4292.101
+T5-3,1,False,True,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,31.17,4228.657
+T5-4,1,False,True,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,31.22,4952.486
+T5-5,1,False,True,return,LED_PINS R=0 G=1 LCD=1,OK SERVO 90,stable,31.13,5008.297

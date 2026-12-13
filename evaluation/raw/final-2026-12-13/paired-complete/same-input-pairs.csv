@@ -1,0 +1,31 @@
+case_id,base_function,epoch3_function,base_exact,epoch3_exact,base_error,epoch3_error,base_reply_ms,epoch3_reply_ms
+T1-1,set_servo,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,3313.636,3976.456
+T2-1,transaction_failure,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1472.017,2792.797
+T3-1,,transaction_failure,False,True,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 77 (char 76)",Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,1327.089,2897.921
+T4-1,set_servo,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1941.849,2927.535
+T5-1,transaction_failure,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1174.389,3602.58
+T1-2,set_servo,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1727.329,3182.019
+T2-2,transaction_failure,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1306.905,2836.686
+T3-2,set_servo,transaction_failure,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,629.499,2876.492
+T4-2,set_servo,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,2265.21,3168.937
+T5-2,transaction_success,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1566.102,3654.612
+T1-3,,transaction_success,False,True,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 79 (char 78)",,1995.877,2890.076
+T2-3,transaction_failure,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1522.679,2790.574
+T3-3,set_servo,transaction_failure,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,2074.826,2899.646
+T4-3,set_servo,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1691.715,3270.43
+T5-3,transaction_success,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1209.364,3581.758
+T1-4,set_servo,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,505.92,2747.07
+T2-4,set_servo,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,519.78,2779.675
+T3-4,set_servo,transaction_failure,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,589.018,2871.908
+T4-4,set_servo,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,645.133,3382.09
+T5-4,transaction_failure,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1472.981,3568.739
+T1-5,set_servo,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,598.998,2986.24
+T2-5,transaction_failure,transaction_success,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1160.753,2800.734
+T3-5,set_servo,transaction_failure,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,494.6,2397.01
+T4-5,set_servo,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1672.987,3519.685
+T5-5,transaction_failure,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,1170.527,3603.253
+X1,set_servo,transaction_failure,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,495.339,2507.303
+X2,transaction_failure,transaction_success,False,False,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.,914.209,2769.489
+X3,set_servo,transaction_failure,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.,1709.315,2387.506
+X4,set_servo,transaction_failure,False,True,Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.,,504.819,2958.507
+X5,,transaction_failure,False,False,"Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 90 (char 89)",,872.323,3255.851

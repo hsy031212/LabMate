@@ -1,0 +1,44 @@
+{
+  "tensorrt": "10.3.0",
+  "aux_streams": 0,
+  "tensors": [
+    {
+      "name": "images",
+      "mode": "input",
+      "shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "dtype": "float32",
+      "format": "TensorFormat.LINEAR"
+    },
+    {
+      "name": "output0",
+      "mode": "output",
+      "shape": [
+        1,
+        52,
+        8400
+      ],
+      "dtype": "float32",
+      "format": "TensorFormat.LINEAR"
+    }
+  ],
+  "inputs": {
+    "timing": {
+      "file": "inputs/timing_float32.bin",
+      "sha256": "c8927b4f9b42bcb37e0e99b0f9e8620bc3148f24e96b9172d7b0070341f5c69d",
+      "conversion": "float32 NCHW -> float32 linear NCHW"
+    },
+    "check": {
+      "file": "inputs/check_float32.bin",
+      "sha256": "f4ce9f002a7dc2256834e7154aebc84e25a7ae2782f1d09611b996dd5b0b9cce",
+      "conversion": "float32 NCHW -> float32 linear NCHW"
+    }
+  },
+  "layer_count": 261,
+  "layers_by_io_format": {},
+  "inspector_scope": "Layer I/O formats can show mixing, but do not establish kernel math or accumulator type."
+}

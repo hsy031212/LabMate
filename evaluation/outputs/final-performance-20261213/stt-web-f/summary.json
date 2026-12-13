@@ -1,0 +1,43 @@
+{
+  "worker": {
+    "ready": true,
+    "device": "cpu",
+    "backend": "whisper.cpp"
+  },
+  "load_ms": 661,
+  "peak_worker_rss_mib": 235.6,
+  "checkpoint_sha256": "c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9",
+  "worker_sha256": "c88dde38ff7e012388ca94cc8dc2da14375c526afb68115b7e5a09bfcb7f7a9d",
+  "groups": {
+    "a": {
+      "clips": 12,
+      "errors": 0,
+      "edits": 23,
+      "reference_chars": 145,
+      "cer_percent": 15.862068965517242,
+      "audio_seconds": 52.625,
+      "median_decode_ms": 3469.5,
+      "max_decode_ms": 7563
+    },
+    "c": {
+      "clips": 12,
+      "errors": 0,
+      "edits": 27,
+      "reference_chars": 145,
+      "cer_percent": 18.620689655172413,
+      "audio_seconds": 51.25,
+      "median_decode_ms": 3563.0,
+      "max_decode_ms": 5796
+    },
+    "all": {
+      "clips": 24,
+      "errors": 0,
+      "edits": 50,
+      "reference_chars": 290,
+      "cer_percent": 17.24137931034483,
+      "audio_seconds": 103.875,
+      "median_decode_ms": 3539.5,
+      "max_decode_ms": 7563
+    }
+  }
+}

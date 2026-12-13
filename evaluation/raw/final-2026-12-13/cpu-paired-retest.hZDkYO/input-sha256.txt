@@ -1,0 +1,4 @@
+9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  ../LabMate/models/Qwen3-0.6B-Q8_0.gguf
+4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978  ../LabMate-final-demo/models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf
+e4e750f546473074c18c4d1fe5a7220767ffba8f83fefd910d0384d90d0af87a  /home/hansungai/LabMate-final-validation/evaluation/raw/final-2026-12-13/weight-db.json
+55ea8c41b8fcb253d4eee16a5a95f83a3c4348a3395ce397ea550f09dfcd0056  /home/hansungai/LabMate-final-validation/evaluation/raw/final-2026-12-13/scale-captures-20261213.json

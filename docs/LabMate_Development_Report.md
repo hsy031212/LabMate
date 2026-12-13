@@ -1,6 +1,6 @@
 # LabMate 통합 개발 기록
 
-2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 원본 측정 파일과 영상의 링크는 팀이 보관하는 Jetson 작업 폴더를 기준으로 합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020)
+2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 최종 평가에서 생성한 측정 파일과 영상은 이 브랜치에서 확인할 수 있습니다. 이전 개발 이력의 일부 출처는 팀의 Jetson 보관본을 참조합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020)
 
 - [제출 후보와 우선 확인 결과](#1-제출-후보와-우선-확인-결과)
 - [시스템 구성](#2-프로젝트-개요와-최종-시스템-구성) · [설계 변경과 A·B·C·D](#3-개발-과정과-기술-선정)
@@ -12,9 +12,9 @@
 
 ## 1. 제출 후보와 우선 확인 결과
 
-평가 기준일은 **2026-12-13 KST**입니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `feature/final-validation-2026-12-13`의 **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`에 후속 소스 변경을 적용한 버전입니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. Epoch 3 가중치와 Colab 패키지는 팀 보관본에서 확보합니다. [작업본 파일 지문](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt)
+평가 기준일은 **2026-12-13 KST**입니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `feature/final-validation-2026-12-13`의 **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`에 후속 소스 변경을 적용한 버전입니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. Epoch 3 가중치와 Colab 패키지는 팀 보관본에서 확보합니다. [작업본 파일 지문](../evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt)
 
-**제출 전 최우선은 잘못된 승인입니다.** 외부 경로를 차단한 Jetson의 실물 시험에서 정상 10건은 모두 승인됐고, 비정상 15건에서는 수량 오류 5건과 무게 오류 5건이 승인되어 시험용 SQLite에 저장됐습니다. 같은 조건에서 C270 음성 대여 1건도 저장을 확인했습니다. 함께 진행한 모의 입력 25건에서도 비정상 10/15건의 오승인·오저장을 확인했습니다. 이전 실물 로그의 브레드보드 2개는 가능한 합산 허용 상한이 **145.94 g**이었는데 **152.77 g**에서 승인·저장, **138.26 g**에서 거절됐습니다. [실물 25건 장부 대조](../evaluation/raw/final-2026-12-13/physical-offline-02/physical-receipts.csv) · [음성 실물 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/voice-live.json) · [격리 재생 시험](../evaluation/raw/final-2026-12-13/offline-02/transaction-summary.json) · [이전 무게 범위 재계산](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/reanalysis.json)
+**제출 전 최우선은 잘못된 승인입니다.** 외부 경로를 차단한 Jetson의 실물 시험에서 정상 10건은 모두 승인됐고, 비정상 15건에서는 수량 오류 5건과 무게 오류 5건이 승인되어 시험용 SQLite에 저장됐습니다. 같은 조건에서 C270 음성 대여 1건도 저장을 확인했습니다. 함께 진행한 모의 입력 25건에서도 비정상 10/15건의 오승인·오저장을 확인했습니다. 이전 실물 로그의 브레드보드 2개는 가능한 합산 허용 상한이 **145.94 g**이었는데 **152.77 g**에서 승인·저장, **138.26 g**에서 거절됐습니다. [실물 25건 장부 대조](../evaluation/raw/final-2026-12-13/physical-offline-02/physical-receipts.csv) · [음성 실물 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/voice-live.json) · [격리 재생 시험](../evaluation/raw/final-2026-12-13/offline-02/transaction-summary.json) · [이전 무게 범위 재계산](../evaluation/outputs/final-performance-20261213/reanalysis.json)
 
 **이미 측정한 항목은 그대로 인용합니다.** 12/08 독립 STT, 192문항 초기 LLM 비교, FP32·FP16·INT8 비교, 보정 로그는 원본을 재집계했습니다. 12/13의 현행 Whisper·Epoch 3·EESOB FP16은 각각 별도의 수치로 인용합니다. 기말 안내 PDF의 pp. 5–11 및 13–14를 확인했습니다. 별도 제목의 최종 실험 계획 파일은 작업공간·Drive 검색에서 찾지 못해, 사용자 요청에 열거된 실험 항목과 안내문을 기준으로 아래 표를 작성했습니다. [기말 안내 원문](../../LabMate/지능형IoT통신시스템_2026_기말프로젝트_안내.pdf)
 
@@ -30,8 +30,8 @@
 | 소스·로그 이력 | `LabMate-demo-archive`의 `fdab29f` 및 로그 보존 커밋 `d6fe0bf`, 초기 R2 인계 `abb8caa`, R2 제출 후보 `194310f`, 중간 대여 실행 `0482c31` |
 | 독립 STT | `LabMate-speech-korean-stt` `065c3c4`. F 측정 `dfbeee5`, 점수 기록 `72ad967` |
 | 학습 원본 | `LabMate-training-handoff` `2dec65c`, 검증용 원본·릴리스 목록. 최신 거래 학습 `function_calling_mat/need_files`의 Colab·JSONL·ZIP |
-| 12/13 검증 실행 | `LabMate-final-validation/evaluation/raw/final-2026-12-13/` 아래 `paired-complete`에 LLM 전후 비교, `offline-02`에 초기 재생, `physical-offline-02`에 실물 거래. 같은 폴더에 `stt`, `vision`, `live`, `model-and-inputs.sha256` |
-| 이번 재집계 | `LabMate-final-demo/evaluation/outputs/final-performance-20261213/` 아래 `reanalysis.json`, `*-rows.csv`, `yolo-*.csv`, `stt-web-f`, `collector-smoke`, 테스트·컴파일 로그 |
+| 12/13 검증 실행 | [`evaluation/raw/final-2026-12-13/`](../evaluation/raw/final-2026-12-13/) 아래 `paired-complete`에 LLM 전후 비교, `offline-02`에 초기 재생, `physical-offline-02`에 실물 거래. 같은 폴더에 `stt`, `vision`, `live`, `model-and-inputs.sha256` |
+| 이번 재집계 | [`evaluation/outputs/final-performance-20261213/`](../evaluation/outputs/final-performance-20261213/) 아래 `reanalysis.json`, `*-rows.csv`, `yolo-*.csv`, `stt-web-f`, `collector-smoke`, 테스트·컴파일 로그 |
 
 ## 2. 프로젝트 개요와 최종 시스템 구성
 
@@ -65,7 +65,7 @@ flowchart LR
 | 음성 | C270 ALSA 16 kHz 모노 PCM16, `pywhispercpp 1.5.1`, CPU `ggml-base-q8_0.bin` `c577b9a8…`, 한국어·실습 프롬프트·반복 구절시 재전사 | 현행 웹 재생 24건과 일치. 12/08 S2는 `base.pt` CPU FP32. Q5_1·PyTorch는 파일 조건에 따른 대체 경로 |
 | 저울/장부 | `weight_db.json` `e4e750f5…`, 최신 샘플 4초, 안정화 최대 6초, 샘플 4개 범위 ≤1.5 g. SQLite 거래 ID와 동일 영수증 재사용 | 현재 실행 명령에서 지정한 장부 경로까지 확인. 제품 계정과 섞이지 않게 재현용 DB를 사용 |
 
-전체 SHA-256, 모델·설정·Colab 파일 경로는 아래 원본에 있습니다. [검증용 해시](../evaluation/raw/final-2026-12-13/model-and-inputs.sha256) · [실행 컨테이너 마운트](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/container-mounts.txt) · [router 설정](../return_demo/fc/transaction-models.ini)
+전체 SHA-256, 모델·설정·Colab 파일 경로는 아래 원본에 있습니다. [검증용 해시](../evaluation/raw/final-2026-12-13/model-and-inputs.sha256) · [실행 컨테이너 마운트](../evaluation/outputs/final-performance-20261213/container-mounts.txt) · [router 설정](../return_demo/fc/transaction-models.ini)
 
 ### Function Calling 계약과 장치 경계
 
@@ -114,7 +114,7 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 
 ## 4. Vision 정량 결과
 
-표의 GPU 값은 `trtexec`의 **회차별 중앙값·p95를 각각 세 회의 중앙값**으로 요약했습니다. batch 1, 640×640, 고정 입력, 단일 스트림, 회차 약 11초, 수량 평가 conf 0.40 / NMS IoU 0.70입니다. 정답 수량은 사진 전체의 클래스별 카운트가 모두 같을 때 일치입니다. TensorRT FP16/INT8 모드는 적용 가능한 층을 사용하고 INT8 PTQ에는 fallback 층이 있습니다. GPU compute 시간과 앱의 전처리·후처리·영상 주기를 각각 기록합니다. [회차별 수치](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/yolo-timing-runs.csv) · [원본 위치와 집계](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/yolo-comparison.csv) · [NVIDIA TensorRT 벤치마크 용어](https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/benchmarking.html)
+표의 GPU 값은 `trtexec`의 **회차별 중앙값·p95를 각각 세 회의 중앙값**으로 요약했습니다. batch 1, 640×640, 고정 입력, 단일 스트림, 회차 약 11초, 수량 평가 conf 0.40 / NMS IoU 0.70입니다. 정답 수량은 사진 전체의 클래스별 카운트가 모두 같을 때 일치입니다. TensorRT FP16/INT8 모드는 적용 가능한 층을 사용하고 INT8 PTQ에는 fallback 층이 있습니다. GPU compute 시간과 앱의 전처리·후처리·영상 주기를 각각 기록합니다. [회차별 수치](../evaluation/outputs/final-performance-20261213/yolo-timing-runs.csv) · [원본 위치와 집계](../evaluation/outputs/final-performance-20261213/yolo-comparison.csv) · [NVIDIA TensorRT 벤치마크 용어](https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/benchmarking.html)
 
 | 모델·정밀도 | 수량 일치 | GPU 중앙값 (ms) | GPU p95 (ms) | 엔진 (MB, 10⁶ B) |
 | --- | ---: | ---: | ---: | ---: |
@@ -160,7 +160,7 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 | HTTP 지연 중앙값 / p95 | 772.75 / 1,327.89 ms | 894.20 / 4,646.47 ms |
 | 서버 토큰 생성 중앙값 | 52.99 tok/s | 51.37 tok/s |
 
-초기 튜닝의 전체 점수는 라우팅·무호출을 포함합니다. 기대 실패 32건에서 오승인이 늘어 전체 점수와 함께 제시합니다. 초기 튜닝 5건 스모크는 4/5(오승인 1)로 기능 확인에 사용합니다. 공개 후보 FunctionGemma 270M은 수업 후보·실험 로그 참고용입니다. 동일 최신 계약 아래에서 Qwen을 대체할 정량 근거는 현재 자료에서 확인하지 못했습니다. [재집계 행](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/legacy-qwen-rows.csv) · [Qwen3 공식 모델 카드](https://huggingface.co/Qwen/Qwen3-0.6B)
+초기 튜닝의 전체 점수는 라우팅·무호출을 포함합니다. 기대 실패 32건에서 오승인이 늘어 전체 점수와 함께 제시합니다. 초기 튜닝 5건 스모크는 4/5(오승인 1)로 기능 확인에 사용합니다. 공개 후보 FunctionGemma 270M은 수업 후보·실험 로그 참고용입니다. 동일 최신 계약 아래에서 Qwen을 대체할 정량 근거는 현재 자료에서 확인하지 못했습니다. [재집계 행](../evaluation/outputs/final-performance-20261213/legacy-qwen-rows.csv) · [Qwen3 공식 모델 카드](https://huggingface.co/Qwen/Qwen3-0.6B)
 
 수업 Function Calling 자료의 FunctionGemma·Qwen3 0.6B/1.7B 비교와 12/01 홈 폴더의 `stats_fg-ft_s*.log`, `stats_q06-ft_s*.log`는 테그라 로그입니다. 동일 LabMate 스키마·입력과 성능 산출의 연결 기록이 확인된 192문항 및 30문항만 모델 KPI로 사용합니다. 최신 거래 스키마의 노트북은 실제 입력·출력 예시로 보존했습니다. [수업 모델 비교](../../function_calling_mat/LLM_Function_Calling_Lab3.md) · [팀 모델 입출력 노트북](<../../LabMate-final-demo/LLM 입출력 형태.ipynb>)
 
@@ -207,7 +207,7 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 고정 워커를 동일 기준표와 대조한 채점은 핵심 **51/62**, 문장 **14/24**, 품목 **18/18**, 주차·수량 각 **8/10**, 의도 **17/24**였습니다. C270 실사용 상태에 남은 한 음성 요청은 녹음 **5.250 s**, 디코딩 **3.405 s**, 녹음 종료→전사 **3.410 s**였습니다. 원본 청취는 아직 팀 확인 항목입니다. [채점표와 자동 기록](../evaluation/raw/final-2026-12-13/stt/deployment-score.json)
 
-현재 웹의 CER은 CLI S2보다 2.07%p 높게 관측됐고 최대 RSS는 약 573.7 MiB 작았습니다. 프롬프트·런타임·부하가 함께 변했으므로 이 차이를 양자화 단독 효과로 사용하지 않습니다. f08의 `네 대` 수량과 f11의 `다시 세어`가 여전히 깨지고, C f02에는 `while.`이 끼었습니다. 사람의 음원 청취는 REFERENCE/STT 오류를 구별할 후속 확인입니다. 기존 STT 인계의 전사 확인 후 사용자 제출 요구와 달리 현행 5020 녹음 종료는 거래를 자동 진행합니다. 오인식으로 장부를 바꾸는 실패가 가능한 경로이므로 같은 명령을 입력과 음성으로 함께 검증합니다. [현행 전사 JSONL·시트](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/stt-web-f/) · [고정 워커 교차 실행](../evaluation/raw/final-2026-12-13/stt/summary.json) · [기존 독립 F 원자료](../../LabMate-speech-korean-stt/tmp/stt/lab-final/profiles.bwD4RI/)
+현재 웹의 CER은 CLI S2보다 2.07%p 높게 관측됐고 최대 RSS는 약 573.7 MiB 작았습니다. 프롬프트·런타임·부하가 함께 변했으므로 이 차이를 양자화 단독 효과로 사용하지 않습니다. f08의 `네 대` 수량과 f11의 `다시 세어`가 여전히 깨지고, C f02에는 `while.`이 끼었습니다. 사람의 음원 청취는 REFERENCE/STT 오류를 구별할 후속 확인입니다. 기존 STT 인계의 전사 확인 후 사용자 제출 요구와 달리 현행 5020 녹음 종료는 거래를 자동 진행합니다. 오인식으로 장부를 바꾸는 실패가 가능한 경로이므로 같은 명령을 입력과 음성으로 함께 검증합니다. [현행 전사 JSONL·시트](../evaluation/outputs/final-performance-20261213/stt-web-f/) · [고정 워커 교차 실행](../evaluation/raw/final-2026-12-13/stt/summary.json) · [기존 독립 F 원자료](../../LabMate-speech-korean-stt/tmp/stt/lab-final/profiles.bwD4RI/)
 
 ## 7. 센서·하드웨어와 물리·재생 평가
 
@@ -260,7 +260,7 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 보조 집계에서 에너지 근사는 거래 활성 448표본 구간의 **17.03 W × 약 112 s ≈ 1,907 J**입니다. 그 창의 CPU 평균 44.0%, GPU 평균 91.7%, RAM 피크 7,455 MB입니다. 위 표의 460표본은 로드 후 대기 초도 포함합니다. 별도 프로세스의 CPU STT 전사 293표본 창은 VDD_IN 평균 10.64 W/피크 11.29 W, RAM 피크 6,306 MB였습니다. [표본 창이 기록된 원본](../evaluation/raw/final-2026-12-13/consolidated.json)
 
-실험 장비 입력 레일 VDD_IN은 Jetson 시스템 지표입니다. 배터리·전원 전체와 외부 전원 장치의 소비전력은 별도 측정 범위입니다. 실제 요청 데이터만으로는 STT·카메라 추론·Arduino 물리 이동의 개별 시간 경계를 동시에 복원할 수 없습니다. [초기 카메라 검증](../../LabMate/evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/verification.json) · [초기 R2 실험 원본](../../LabMate-e2-handoff/evaluation/labmate_jetson/r2_camera_llm_return_test/20261210T163424+0900-r2-demo-vlA7o4/) · [R2 4건](../../LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/20261211-submission-qwen.0m3CeE/verification.json) · [R2 차단 8건](../../LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/20261211-submission-guard.ODl1xc/verification.json) · [실물 17건 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/active-transactions.csv) · [전력 재분석 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/offline-tegrastats.csv) · [tegrastats 단위](https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html)
+실험 장비 입력 레일 VDD_IN은 Jetson 시스템 지표입니다. 배터리·전원 전체와 외부 전원 장치의 소비전력은 별도 측정 범위입니다. 실제 요청 데이터만으로는 STT·카메라 추론·Arduino 물리 이동의 개별 시간 경계를 동시에 복원할 수 없습니다. [초기 카메라 검증](../../LabMate/evaluation/labmate_jetson/r2_camera_llm_return_test/20261209T135054+0900/verification.json) · [초기 R2 실험 원본](../../LabMate-e2-handoff/evaluation/labmate_jetson/r2_camera_llm_return_test/20261210T163424+0900-r2-demo-vlA7o4/) · [R2 4건](../../LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/20261211-submission-qwen.0m3CeE/verification.json) · [R2 차단 8건](../../LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/20261211-submission-guard.ODl1xc/verification.json) · [실물 17건 CSV](../evaluation/outputs/final-performance-20261213/active-transactions.csv) · [전력 재분석 CSV](../evaluation/outputs/final-performance-20261213/offline-tegrastats.csv) · [tegrastats 단위](https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html)
 
 ### 센서 융합 효과와 한계
 
@@ -270,7 +270,7 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 12/11의 실물 세 건은 원박스 단독 **369.24 g**, 원박스+HDMI **416.66 g**, HDMI를 요청한 빈 상판 **0.12 g**입니다. 그 세 건의 YOLO·무게·결합 규칙은 각각 **3/3**이었고 두 센서 결합이 더 좋은 구분을 만드는 실물 사례는 별도 수집이 필요합니다. [12/11 물리 입력 세 행](../evaluation/raw/final-2026-12-13/live/legacy-fusion-cases.json)
 
-**12/13 격리 실물 25건의 같은 입력**을 독립 재채점한 결과 YOLO만 **20/25**, 무게만 **25/25**, 규칙 결합 **25/25**였습니다. UNO를 요청한 오품목 입력은 초음파 7.82–7.91 g으로 UNO 허용 범위와 겹치지 않아 이 실물 배치에서는 저울만으로도 거절할 수 있었습니다. 결합의 실물 효과는 검출이 같은 과중 5건에 나타났습니다. 유사 질량·가림에서의 효과는 앞 26건의 통제 입력 수치로 제시하고 물리 반복을 추가합니다. 실제 Qwen의 승인/거절 일치는 같은 실물 25건에서 **15/25**, 판정 사유·인자까지 정확한 것은 **10/25**였습니다. [실물 센서별 동일 행 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/physical-offline-trials.csv)
+**12/13 격리 실물 25건의 같은 입력**을 독립 재채점한 결과 YOLO만 **20/25**, 무게만 **25/25**, 규칙 결합 **25/25**였습니다. UNO를 요청한 오품목 입력은 초음파 7.82–7.91 g으로 UNO 허용 범위와 겹치지 않아 이 실물 배치에서는 저울만으로도 거절할 수 있었습니다. 결합의 실물 효과는 검출이 같은 과중 5건에 나타났습니다. 유사 질량·가림에서의 효과는 앞 26건의 통제 입력 수치로 제시하고 물리 반복을 추가합니다. 실제 Qwen의 승인/거절 일치는 같은 실물 25건에서 **15/25**, 판정 사유·인자까지 정확한 것은 **10/25**였습니다. [실물 센서별 동일 행 CSV](../evaluation/outputs/final-performance-20261213/physical-offline-trials.csv)
 
 ### 외부 경로를 격리한 실물 25건
 
@@ -292,12 +292,12 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 T5 다섯 건의 Uno 로그에는 초록 LED·`Return Approved`·90°가 남았고, 시도의 물리 상태에 대한 팀원 구술은 빨강 LED·`Weight Mismatch`·문 닫힘이었습니다. 서로 다른 관찰을 함께 보존했으며 해당 다섯 건의 물리 움직임은 개별 영상으로 확인하지 못했습니다. 추가 물품을 바꾼 **61.49 g** 시험도 카메라에서 Uno 1개만 검출됐고, 반납이 승인돼 별도 SQLite 영수증과 초록 LED·`Return Approved`·90° ACK가 남았습니다. 하중을 바꾼 추가 시험은 25건 집계 밖입니다. [팀원 관찰 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/operator-observations.json) · [61.49 g 추가 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/wrong-mass-recheck.jsonl) · [추가 배치 프레임](../evaluation/raw/final-2026-12-13/physical-offline-02/photos/T5-R1.jpg)
 
-실물 거래의 개별 요청 구간 381표본에서 CPU 평균은 **30.7%**, GPU 평균은 **93.7%**였습니다. 거래 사이 대기를 포함해 세 블록을 연결한 468표본의 RAM 평균/피크는 **6,306/6,366 MB**, VDD_IN 평균/피크는 **15.28/17.75 W**였습니다. 같은 실험에서 0.5초 단위 `ps`로 조회한 앱·STT·llama.cpp 작업자의 RSS는 별도에 있습니다. [블록별 자원 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/physical-offline-tegrastats.csv) · [실물 tegrastats 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/tegrastats.log) · [프로세스 RSS 샘플](../evaluation/raw/final-2026-12-13/physical-offline-02/process-memory.jsonl)
+실물 거래의 개별 요청 구간 381표본에서 CPU 평균은 **30.7%**, GPU 평균은 **93.7%**였습니다. 거래 사이 대기를 포함해 세 블록을 연결한 468표본의 RAM 평균/피크는 **6,306/6,366 MB**, VDD_IN 평균/피크는 **15.28/17.75 W**였습니다. 같은 실험에서 0.5초 단위 `ps`로 조회한 앱·STT·llama.cpp 작업자의 RSS는 별도에 있습니다. [블록별 자원 CSV](../evaluation/outputs/final-performance-20261213/physical-offline-tegrastats.csv) · [실물 tegrastats 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/tegrastats.log) · [프로세스 RSS 샘플](../evaluation/raw/final-2026-12-13/physical-offline-02/process-memory.jsonl)
 
 ### 코드 검증과 남은 실패 사례
 
-- 기존 STT 오디오·어휘 회귀 **15/15** 통과. 동결 소스의 Uno 빌드 성공, flash **15,568/32,256 B**, 정적 RAM **1,126/2,048 B**. 실행 중인 보드에 업로드는 하지 않았습니다. 5020 수집기 스모크는 `/api/state` 12표본, tegrastats 15표본, 읽기 오류 0건이며 새 거래를 보내지 않았습니다. [STT 테스트 로그](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/stt-tests.txt) · [Uno 컴파일 로그](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/arduino-compile.txt) · [수집기 스모크](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/collector-smoke/)
-- 12/12 `need_files` 시제품 회귀를 현재 공유 계약 파일과 함께 재실행한 결과 **12개 테스트에서 실패 어설션 8, 오류 1**을 기록했습니다(한 테스트의 borrow/return 하위 실패 각 1개 포함). 이전 레거시 계약의 결과이므로 5020 통과율에 포함하지 않습니다. 이전 스냅샷으로 재현할 때 실행 경로와 Python 계약 파일 지문을 함께 고정합니다. [시제품 회귀 원출력](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/legacy-need-files-tests.txt)
+- 기존 STT 오디오·어휘 회귀 **15/15** 통과. 동결 소스의 Uno 빌드 성공, flash **15,568/32,256 B**, 정적 RAM **1,126/2,048 B**. 실행 중인 보드에 업로드는 하지 않았습니다. 5020 수집기 스모크는 `/api/state` 12표본, tegrastats 15표본, 읽기 오류 0건이며 새 거래를 보내지 않았습니다. [STT 테스트 로그](../evaluation/outputs/final-performance-20261213/stt-tests.txt) · [Uno 컴파일 로그](../evaluation/outputs/final-performance-20261213/arduino-compile.txt) · [수집기 스모크](../evaluation/outputs/final-performance-20261213/collector-smoke/)
+- 12/12 `need_files` 시제품 회귀를 현재 공유 계약 파일과 함께 재실행한 결과 **12개 테스트에서 실패 어설션 8, 오류 1**을 기록했습니다(한 테스트의 borrow/return 하위 실패 각 1개 포함). 이전 레거시 계약의 결과이므로 5020 통과율에 포함하지 않습니다. 이전 스냅샷으로 재현할 때 실행 경로와 Python 계약 파일 지문을 함께 고정합니다. [시제품 회귀 원출력](../evaluation/outputs/final-performance-20261213/legacy-need-files-tests.txt)
 - 비정상 수량·무게의 승인과 LCD 문구 불일치는 제출에 직접 영향을 줍니다. 예를 들어 격리 30건 중 LCD 형식 오류 6건, 대여수량 초과로 저장 중단 1건이었습니다. 이전 52건 비교의 **30/52**나 1.7B의 두 사례는 계약·가중치가 바뀌기 전의 개발 근거입니다. 팀이 정책 변경을 승인할 때까지 현재 설정으로 오류율과 위험 범위를 기록합니다. [기존 52건](../../LabMate-final-demo/evaluation/outputs/transaction-baseline.jsonl) · [원인별 기록](../../function_calling_mat/need_files/LabMate_5020_Notion.md)
 - 실제 17건 중 음성 `정무, 반납할게요`처럼 전사와 물품 해석이 변형된 사례, `while.` 접두, 정상 범위의 오거절, DB 저장 뒤 장치 ACK까지 간 오승인이 있습니다. 설계상 가능한 개선은 전사 확인/취소, 무게·수량과 대여 장부의 독립 대조, 승인-출력 장애 처리, 정확한 고의 오류 및 유사 질량 사례의 추가 검수입니다. [팀 원본 로그](../evaluation/raw/final-2026-12-13/live/)
 - 12/11 화면 녹화 두 건은 167.58초·154.20초의 구버전입니다. 원박스+HDMI 과배치 거절, 원박스 단독 저장, 빈 상판에서 HDMI 요청 거절을 프레임으로 대조했습니다. 기존 실물 화면과 12/13의 DB·Uno·격리 증거를 묶은 **60초 백업 영상**도 확인했습니다(1280×720, 20 fps, 1,200프레임). 현행 5020의 실제 서보·LED 동작과 차단 상태를 동시에 보여주는 현장 영상은 팀이 촬영합니다. [기존 화면 녹화](../../LabMate/Video/) · [프레임 확인표](../evaluation/raw/final-2026-12-13/live/video-selected.jpg) · [60초 백업](../evaluation/raw/final-2026-12-13/LabMate_Backup_Demo.mp4)
@@ -469,6 +469,12 @@ P0-01/02/03/04/07의 같은 `inspection` JSON에서 순서나 조건을 바꾸�
 ## 12. 재현, 출처와 통합 후 문서 목록
 
 ### 자동 실험 재현 명령
+
+이 저장소의 루트에서 아래 명령을 실행하면 공개한 최종 평가 파일의 SHA-256을 확인할 수 있습니다. 당시 모델과 장비의 경로를 담은 기존 해시 파일은 실험 원본으로 보존합니다. [배포 증빙 목록](../evaluation/raw/final-2026-12-13/github-evidence.sha256)
+
+```bash
+sha256sum -c evaluation/raw/final-2026-12-13/github-evidence.sha256
+```
 
 실물 오프라인 재현은 별도 시험용 SQLite를 지정합니다. 시연 중인 화면·카메라·Uno를 사용하는 프로세스와 동시에 시작하면 포트와 장치가 겹칩니다. `LABMATE_EVAL_LIVE=1`로 연 오프라인 실행에 대해 팀원이 배치를 확인하고, `normal`·`wrong-item`·`wrong-mass`를 순서대로 실행합니다. 마이크 한 건은 `observe_voice`를 실행한 상태에서 5020의 녹음 버튼을 사용합니다. [실물 실행 파일](../evaluation/final_validation/run_offline.sh) · [실물 시험 러너](../evaluation/final_validation/measure_physical.py) · [음성 관측](../evaluation/final_validation/observe_voice.py)
 

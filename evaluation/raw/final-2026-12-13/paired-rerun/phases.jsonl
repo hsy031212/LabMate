@@ -1,0 +1,3 @@
+{"at": "2026-12-13T22:02:11.162+09:00", "phase": "idle_start"}
+{"at": "2026-12-13T22:02:15.166+09:00", "phase": "model_start", "model": "labmate-qwen3-base"}
+{"at": "2026-12-13T22:02:20.796+09:00", "phase": "model_loaded_idle", "model": "labmate-qwen3-base"}

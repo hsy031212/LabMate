@@ -1,0 +1,26 @@
+Software part of jetson-stats 4.3.2 - (c) 2024, Raffaello Bonghi
+Model: [1mNVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super[0m - Jetpack [1m6.2.1[0m [L4T [1m36.4.4[0m]
+[92m[1mNV Power Mode[0m[0m[[1m2[0m]: [1mMAXN_SUPER[0m
+[92m[1mSerial Number:[0m[0m [XXX Show with: jetson_release -s XXX]
+[92m[1mHardware:[0m[0m
+ - [1m699-level Part Number[0m: 699-13767-0005-300 P.1
+ - [1mP-Number[0m: p3767-0005
+ - [1mModule[0m: NVIDIA Jetson Orin Nano (Developer kit)
+ - [1mSoC[0m: tegra234
+ - [1mCUDA Arch BIN[0m: 8.7
+[92m[1mPlatform:[0m[0m
+ - [1mMachine[0m: aarch64
+ - [1mSystem[0m: Linux
+ - [1mDistribution[0m: Ubuntu 22.04 Jammy Jellyfish
+ - [1mRelease[0m: 5.15.148-tegra
+ - [1mPython[0m: 3.10.12
+[92m[1mjtop:[0m[0m
+ - [1mVersion[0m: 4.3.2
+ - [1mService[0m: [92mActive[0m
+[92m[1mLibraries:[0m[0m
+ - [1mCUDA[0m: 12.6.68
+ - [1mcuDNN[0m: 9.3.0.75
+ - [1mTensorRT[0m: 10.3.0.30
+ - [1mVPI[0m: 3.2.4
+ - [1mVulkan[0m: 1.3.204
+ - [1mOpenCV[0m: 4.5.4 - with CUDA: [91mNO[0m

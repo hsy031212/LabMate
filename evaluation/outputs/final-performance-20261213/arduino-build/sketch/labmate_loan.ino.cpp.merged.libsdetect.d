@@ -1,0 +1,23 @@
+labmate_loan.ino.cpp.o: \
+ /home/hansungai/LabMate-final-demo/evaluation/outputs/final-performance-20261213/arduino-build/sketch/labmate_loan.ino.cpp.merged \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/binary.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/WCharacter.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/WString.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/HardwareSerial.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Stream.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Print.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Printable.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/USBAPI.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard/pins_arduino.h \
+ /home/hansungai/LabMate-final-demo/evaluation/outputs/final-performance-20261213/arduino-build/sketch/LabMateHx711.h \
+ /home/hansungai/Arduino/libraries/HX711_Arduino_Library/src/HX711.h \
+ /home/hansungai/Arduino/libraries/Servo/src/Servo.h \
+ /home/hansungai/Arduino/libraries/Servo/src/avr/ServoTimers.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/Wire/src/Wire.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Stream.h \
+ /home/hansungai/Arduino/libraries/hd44780/hd44780.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Print.h \
+ /home/hansungai/Arduino/libraries/hd44780/hd44780ioClass/hd44780_I2Cexp.h \
+ /home/hansungai/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/new

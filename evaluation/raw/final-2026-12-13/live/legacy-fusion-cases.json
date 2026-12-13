@@ -1,0 +1,75 @@
+[
+  {
+    "source": "/home/hansungai/LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/live-20261211-223134-plxcwa42/demo/attempts/ca41837edd844f21b73424c8e1590fbb-fdf2c96a",
+    "yolo": {
+      "jetson_box": 1
+    },
+    "expected_approval": true,
+    "weight_at_model_input": {
+      "expected_g": 368.88,
+      "tolerance_g": 7.38,
+      "min_g": 361.5,
+      "max_g": 376.26,
+      "sample_after_monotonic": 43782.547979033,
+      "sampled_monotonic": 43784.162566808,
+      "sample_age_s": 0.009842720995948184,
+      "status": "passed",
+      "measured_g": 369.24,
+      "sample_span_g": 0.09
+    },
+    "weight_validation": "passed",
+    "final_yolo_counts": {
+      "jetson_box": 1
+    },
+    "approved": true,
+    "error": null
+  },
+  {
+    "source": "/home/hansungai/LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/live-20261211-223134-plxcwa42/demo/attempts/a0090ae1613e40cca90c1cae406121ea-6502a7ec",
+    "yolo": {
+      "hdmi_cable": 1,
+      "jetson_box": 1
+    },
+    "expected_approval": false,
+    "weight_at_model_input": {
+      "expected_g": 368.88,
+      "tolerance_g": 7.38,
+      "min_g": 361.5,
+      "max_g": 376.26,
+      "sample_after_monotonic": 43827.319202679,
+      "sampled_monotonic": 43829.275144668,
+      "sample_age_s": 0.027571705002628732,
+      "status": "weight_mismatch",
+      "measured_g": 416.66,
+      "sample_span_g": 0.35
+    },
+    "weight_validation": "weight_mismatch",
+    "final_yolo_counts": {
+      "hdmi_cable": 1,
+      "jetson_box": 1
+    },
+    "approved": false,
+    "error": "카메라에서 확인한 품목과 수량이 반납 요청과 일치하지 않습니다."
+  },
+  {
+    "source": "/home/hansungai/LabMate-submission/evaluation/labmate_jetson/r2_camera_llm_return_test/live-20261211-223134-plxcwa42/demo/attempts/73b2130ae75949fe8f7896992885cb09-a913fea8",
+    "yolo": {},
+    "expected_approval": false,
+    "weight_at_model_input": {
+      "expected_g": 46.53,
+      "tolerance_g": 3.0,
+      "min_g": 43.53,
+      "max_g": 49.53,
+      "sample_after_monotonic": 43877.071927411,
+      "sampled_monotonic": 43878.900911851,
+      "sample_age_s": 0.0027025820018025115,
+      "status": "weight_mismatch",
+      "measured_g": 0.12,
+      "sample_span_g": 0.08
+    },
+    "weight_validation": "weight_mismatch",
+    "final_yolo_counts": {},
+    "approved": false,
+    "error": "카메라에서 확인한 품목과 수량이 반납 요청과 일치하지 않습니다."
+  }
+]

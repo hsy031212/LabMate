@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-13T21:55:15.527158+09:00",
+  "source": "사용자가 Jetson 옆에서 직접 확인하고 답변",
+  "normal_and_count": {
+    "placement": "Arduino Uno 1개",
+    "observed": "초록색 LED, Loan Approved Arduino*2, 서보 문열림",
+    "scope": "15회 블록 중 Arduino*2 표시를 본 사례"
+  },
+  "wrong_item": {
+    "placement": "초음파 센서 1개",
+    "observed": "빨간색, Weight Mismatch, 서보 문 닫힘",
+    "recorded_at": "2026-12-13T21:57:44.593618+09:00"
+  },
+  "wrong_mass": {
+    "placement": "Arduino Uno 1개와 카메라에 보이지 않는 추가 무게",
+    "scope": "팀원 구술과 5건의 Uno ACK·LCD 상태가 달라 별도 확인",
+    "observed": "빨간색, Weight Mismatch  , 서보 문 닫힘",
+    "recorded_at": "2026-12-13T21:59:23.026376+09:00"
+  },
+  "voice": {
+    "operator_confirmation": "음성 요청을 실행했습니다"
+  }
+}

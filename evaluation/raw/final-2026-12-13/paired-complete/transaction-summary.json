@@ -1,0 +1,244 @@
+{
+  "labmate-qwen3-base": {
+    "primary": {
+      "verdict_name": [
+        3,
+        25
+      ],
+      "verdict_args": [
+        0,
+        25
+      ],
+      "verdict_exact": [
+        0,
+        25
+      ],
+      "four_tool_names": [
+        0,
+        25
+      ],
+      "decision_correct": [
+        0,
+        25
+      ],
+      "ledger_correct": [
+        15,
+        25
+      ],
+      "simulated_device_correct": [
+        0,
+        25
+      ],
+      "lcd_policy_correct": [
+        0,
+        25
+      ],
+      "replay_loop_correct": [
+        0,
+        25
+      ],
+      "false_approval_saved": [
+        0,
+        25
+      ]
+    },
+    "normal_approvals": [
+      0,
+      10
+    ],
+    "abnormal_detections": [
+      0,
+      15
+    ],
+    "evaluation_set": {
+      "verdict_name": [
+        4,
+        30
+      ],
+      "verdict_args": [
+        0,
+        30
+      ],
+      "verdict_exact": [
+        0,
+        30
+      ],
+      "four_tool_names": [
+        0,
+        30
+      ]
+    },
+    "text_replay_ms": {
+      "n": 30,
+      "mean": 1308.764,
+      "median": 1282.041,
+      "min": 508.172,
+      "max": 3347.561,
+      "p95": 2298.156
+    },
+    "stage_ms": {
+      "cached_inputs": {
+        "n": 30,
+        "mean": 0.003,
+        "median": 0.003,
+        "min": 0.001,
+        "max": 0.004,
+        "p95": 0.003
+      },
+      "llama_http": {
+        "n": 30,
+        "mean": 1284.84,
+        "median": 1258.135,
+        "min": 494.6,
+        "max": 3313.636,
+        "p95": 2265.21
+      },
+      "db_record": null,
+      "db_read": {
+        "n": 30,
+        "mean": 1.597,
+        "median": 1.564,
+        "min": 1.113,
+        "max": 2.301,
+        "p95": 2.106
+      },
+      "simulated_serial": null
+    },
+    "tokens_per_second": {
+      "n": 30,
+      "mean": 48.275,
+      "median": 50.633,
+      "min": 40.95173970436035,
+      "max": 55.09062407660602,
+      "p95": 54.67183232646042
+    }
+  },
+  "labmate-qwen3-loans": {
+    "primary": {
+      "verdict_name": [
+        15,
+        25
+      ],
+      "verdict_args": [
+        13,
+        25
+      ],
+      "verdict_exact": [
+        13,
+        25
+      ],
+      "four_tool_names": [
+        15,
+        25
+      ],
+      "decision_correct": [
+        11,
+        25
+      ],
+      "ledger_correct": [
+        15,
+        25
+      ],
+      "simulated_device_correct": [
+        11,
+        25
+      ],
+      "lcd_policy_correct": [
+        10,
+        25
+      ],
+      "replay_loop_correct": [
+        10,
+        25
+      ],
+      "false_approval_saved": [
+        10,
+        25
+      ]
+    },
+    "normal_approvals": [
+      10,
+      10
+    ],
+    "abnormal_detections": [
+      1,
+      15
+    ],
+    "evaluation_set": {
+      "verdict_name": [
+        19,
+        30
+      ],
+      "verdict_args": [
+        16,
+        30
+      ],
+      "verdict_exact": [
+        16,
+        30
+      ],
+      "four_tool_names": [
+        19,
+        30
+      ]
+    },
+    "text_replay_ms": {
+      "n": 30,
+      "mean": 3091.848,
+      "median": 2938.114,
+      "min": 2410.114,
+      "max": 4005.299,
+      "p95": 3683.03
+    },
+    "stage_ms": {
+      "cached_inputs": {
+        "n": 30,
+        "mean": 0.003,
+        "median": 0.003,
+        "min": 0.002,
+        "max": 0.004,
+        "p95": 0.003
+      },
+      "llama_http": {
+        "n": 30,
+        "mean": 3062.786,
+        "median": 2913.591,
+        "min": 2387.506,
+        "max": 3976.456,
+        "p95": 3654.612
+      },
+      "db_record": {
+        "n": 21,
+        "mean": 4.578,
+        "median": 4.601,
+        "min": 2.461,
+        "max": 7.562,
+        "p95": 5.235
+      },
+      "db_read": {
+        "n": 30,
+        "mean": 2.751,
+        "median": 2.865,
+        "min": 1.184,
+        "max": 6.355,
+        "p95": 3.638
+      },
+      "simulated_serial": {
+        "n": 23,
+        "mean": 0.233,
+        "median": 0.218,
+        "min": 0.142,
+        "max": 0.325,
+        "p95": 0.307
+      }
+    },
+    "tokens_per_second": {
+      "n": 30,
+      "mean": 48.225,
+      "median": 50.481,
+      "min": 40.857639523767986,
+      "max": 53.14464787278665,
+      "p95": 52.873054774250676
+    }
+  }
+}

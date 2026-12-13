@@ -1,0 +1,104 @@
+[
+  {
+    "source": "0b4ea2654c67439cabfe7b6d5f9458b9.json",
+    "operation": "32b8f92098c1426c97f06c35949942a0",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "d1b80bb027e64dabbef3ee60248f54e3.json",
+    "operation": "f930e4c37a394fd8b5e29b49877ca070",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "c4b48282cf50472d91ca5e63236879e4.json",
+    "operation": "379efa0881c74ebe8754885b0c180804",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "acccb8fd76eb43dca977fb74e78e9ba8.json",
+    "operation": "9e7f462352474de99f1f17b282d291dc",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "d44e947e2bd348a3a1c59060878acf37.json",
+    "operation": "b3cb180803143b7a878125acc9f142db",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "06bdcab4c7cf43378c28ef2bc30d843c.json",
+    "operation": "9010c091188e405ab38d3768c252054e",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "df1a9da023974eb0a0b07da59a8d96a6.json",
+    "operation": "8366048ae25fe27fbebba99155d3c738",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "823bb959adc7400586ebdf56f5926294.json",
+    "operation": "063c188adaf764fa4fdc2d8219db113c",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "37f889630a4c4878b6dd6b625784f685.json",
+    "operation": "82ad2d25235df12b9e19a37ed0a36c71",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "e2e4152a58c2485abfae1f580b202a0c.json",
+    "operation": "d4c1b18eb96906b0d0cd0d3caac665a2",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "eaea8d61a77c4dba9813a9d187fc519c.json",
+    "operation": "c0d8d4e5f61e4a41aae230db037d672c",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "bb69eb5402f4496e9ab6c1d2d4f3d8ea.json",
+    "operation": "5d761ac2ee484cbba44c2d9cd53d5c1f",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "d520b293472c471e8298f8f759e2023a.json",
+    "operation": "fb54d9f65db5457595f907e769a4813d",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "f24b116f29ef481896e5887221dce372.json",
+    "operation": "1e429e0a76796054db7c2c1682802e7e",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  },
+  {
+    "source": "348b2b395fbe42218ad72728e22bcaf4.json",
+    "operation": "6b30269695874aaa93b1b99cde9796fd",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "50853858a07a4e738acab50bf42e4ae1.json",
+    "operation": "fe9d140356d547d1b431327d749c2924",
+    "receipt": 0,
+    "logged_ledger_saved": false
+  },
+  {
+    "source": "11ba87efd5a74c17a56e1153836515ce.json",
+    "operation": "db4fae1bc2ad3c21ec299c003c0e6728",
+    "receipt": 1,
+    "logged_ledger_saved": true
+  }
+]

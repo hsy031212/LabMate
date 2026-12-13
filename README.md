@@ -32,7 +32,7 @@ Jetson의 브라우저에서 <http://127.0.0.1:5020>을 엽니다. VS Code Remot
 | 11–14주차 최종 시연과 과제 증빙 | [최종 시연 가이드](docs/final-demo.md) |
 | 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
 | 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |
-| 동결 버전의 실험 결과와 과제 대응 | [통합 개발 기록](docs/LabMate_Development_Report.md) |
+| 동결 버전의 실험 결과와 과제 대응 | [통합 개발 기록](docs/LabMate_Development_Report.md) · [측정 원본](evaluation/raw/final-2026-12-13/) · [재집계 파일](evaluation/outputs/final-performance-20261213/) |
 | 네 가지 반납 구성품 촬영·학습·양자화 | [모델 학습과 벤치마크](benchmarks/yolo_tensorrt/README.md) |
 
 ## 준비물 조회·카메라 대시보드 · 5002

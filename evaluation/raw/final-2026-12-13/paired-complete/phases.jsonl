@@ -1,0 +1,7 @@
+{"at": "2026-12-13T22:08:39.174+09:00", "phase": "idle_start"}
+{"at": "2026-12-13T22:08:43.178+09:00", "phase": "model_start", "model": "labmate-qwen3-base"}
+{"at": "2026-12-13T22:08:49.121+09:00", "phase": "model_loaded_idle", "model": "labmate-qwen3-base"}
+{"at": "2026-12-13T22:09:31.603+09:00", "phase": "model_done", "model": "labmate-qwen3-base"}
+{"at": "2026-12-13T22:09:31.606+09:00", "phase": "model_start", "model": "labmate-qwen3-loans"}
+{"at": "2026-12-13T22:09:34.162+09:00", "phase": "model_loaded_idle", "model": "labmate-qwen3-loans"}
+{"at": "2026-12-13T22:11:10.128+09:00", "phase": "model_done", "model": "labmate-qwen3-loans"}

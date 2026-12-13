@@ -1,0 +1,101 @@
+test_arduino_reject_after_commit_keeps_saved_result (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_borrow_and_return_commit_and_describe (test_need_files_execution.NeedFilesExecutionTest) ... test_commit_id_reuses_receipt_without_new_io (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_door_close_has_one_tool_and_no_ledger_write (test_need_files_execution.NeedFilesExecutionTest) ... ok
+test_explanation_tool_proposal_has_no_effect_and_falls_back (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_late_weight_change_blocks_storage_and_approval (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_missing_arduino_ack_is_unknown (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_missing_extra_weight_and_ledger_failures (test_need_files_execution.NeedFilesExecutionTest) ... ok
+test_old_single_transaction_call_is_rejected_by_current_contract (test_need_files_execution.NeedFilesExecutionTest) ... ERROR
+test_sqlite_error_suppresses_approval_output_and_commands (test_need_files_execution.NeedFilesExecutionTest) ... FAIL
+test_success_proposal_with_python_rejection_has_no_approval_effects (test_need_files_execution.NeedFilesExecutionTest) ... ok
+test_text_calls_get_explanation_without_invented_ids (test_need_files_execution.NeedFilesExecutionTest) ... ok
+
+======================================================================
+ERROR: test_old_single_transaction_call_is_rejected_by_current_contract (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 349, in test_old_single_transaction_call_is_rejected_by_current_contract
+    self.assertEqual(plan["tool_calls"][0]["function"]["name"], "transaction_failure")
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_arduino_reject_after_commit_keeps_saved_result (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 272, in test_arduino_reject_after_commit_keeps_saved_result
+    self.assertEqual(evidence["db_save"], "success")
+AssertionError: 'not_run' != 'success'
+- not_run
++ success
+
+
+======================================================================
+FAIL: test_borrow_and_return_commit_and_describe (test_need_files_execution.NeedFilesExecutionTest) (action='borrow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 205, in test_borrow_and_return_commit_and_describe
+    self.assertEqual(code, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_borrow_and_return_commit_and_describe (test_need_files_execution.NeedFilesExecutionTest) (action='return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 205, in test_borrow_and_return_commit_and_describe
+    self.assertEqual(code, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_commit_id_reuses_receipt_without_new_io (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 317, in test_commit_id_reuses_receipt_without_new_io
+    self.assertEqual(self.run_flow(args)[0], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_explanation_tool_proposal_has_no_effect_and_falls_back (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 342, in test_explanation_tool_proposal_has_no_effect_and_falls_back
+    self.assertEqual(port.writes.count("servo 90"), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_late_weight_change_blocks_storage_and_approval (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 262, in test_late_weight_change_blocks_storage_and_approval
+    self.assertEqual(report["execution_result"]["decision"]["arguments"]["reason"], "weight_mismatch")
+AssertionError: 'items_weight_and_loan_match' != 'weight_mismatch'
+- items_weight_and_loan_match
++ weight_mismatch
+
+
+======================================================================
+FAIL: test_missing_arduino_ack_is_unknown (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 283, in test_missing_arduino_ack_is_unknown
+    self.assertEqual(evidence["db_save"], "success")
+AssertionError: 'not_run' != 'success'
+- not_run
++ success
+
+
+======================================================================
+FAIL: test_sqlite_error_suppresses_approval_output_and_commands (test_need_files_execution.NeedFilesExecutionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-qwen-execution-result/tests/test_need_files_execution.py", line 295, in test_sqlite_error_suppresses_approval_output_and_commands
+    self.assertEqual(evidence["python_validation"], "success")
+AssertionError: 'unknown' != 'success'
+- unknown
++ success
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.241s
+
+FAILED (failures=8, errors=1)
+exit=1

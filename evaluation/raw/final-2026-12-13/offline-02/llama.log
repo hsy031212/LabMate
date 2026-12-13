@@ -1,0 +1,1321 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7619 MiB):
+  Device 0: Orin, compute capability 8.7, VMM: yes, VRAM: 7619 MiB
+build_info: b8708-ae65fbdf3
+system_info: n_threads = 6 (n_threads_batch = 6) / 6 | CUDA : ARCHS = 870 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | FA_ALL_QUANTS = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+Running without SSL
+init: using 5 threads for HTTP server
+srv   load_models: Loaded 0 cached model presets
+srv   load_models: Loaded 1 local model presets from /rag-models
+srv   load_models: Loaded 3 custom model presets from /evidence/presets.ini
+srv   load_models: Available models (4) (*: custom preset)
+srv   load_models:     labmate-qwen3
+srv   load_models:   * labmate-qwen3-1.7b
+srv   load_models:   * labmate-qwen3-base
+srv   load_models:   * labmate-qwen3-loans
+main: starting router server, no model will be loaded in this process
+start: binding port with default address family
+main: router server is listening on http://127.0.0.1:8080
+main: NOTE: router mode is experimental
+main:       it is not recommended to use this mode in untrusted environments
+srv  ensure_model: model name=labmate-qwen3-loans is not loaded, loading...
+srv          load: spawning server instance with name=labmate-qwen3-loans on port 49003
+srv          load: spawning server instance with args:
+srv          load:   /usr/local/bin/llama-server
+srv          load:   --host
+srv          load:   127.0.0.1
+srv          load:   --jinja
+srv          load:   --port
+srv          load:   49003
+srv          load:   --reasoning-budget
+srv          load:   0
+srv          load:   --sleep-idle-seconds
+srv          load:   30
+srv          load:   --alias
+srv          load:   labmate-qwen3-loans
+srv          load:   --batch-size
+srv          load:   256
+srv          load:   --ctx-size
+srv          load:   4096
+srv          load:   --cache-ram
+srv          load:   0
+srv          load:   --model
+srv          load:   /models/labmate-loans.gguf
+srv          load:   --n-gpu-layers
+srv          load:   99
+srv          load:   --parallel
+srv          load:   1
+srv          load:   --ubatch-size
+srv          load:   64
+srv  ensure_model: waiting until model name=labmate-qwen3-loans is fully loaded...
+[49003] ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7619 MiB):
+[49003]   Device 0: Orin, compute capability 8.7, VMM: yes, VRAM: 7619 MiB
+[49003] build_info: b8708-ae65fbdf3
+[49003] system_info: n_threads = 6 (n_threads_batch = 6) / 6 | CUDA : ARCHS = 870 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | FA_ALL_QUANTS = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+[49003] Running without SSL
+[49003] init: using 5 threads for HTTP server
+[49003] start: binding port with default address family
+[49003] main: loading model
+[49003] srv    load_model: loading model '/models/labmate-loans.gguf'
+[49003] common_init_result: fitting params to device memory, for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on
+[49003] llama_params_fit_impl: projected to use 1090 MiB of device memory vs. 554 MiB of free device memory
+[49003] llama_params_fit_impl: cannot meet free memory target of 1024 MiB, need to reduce device memory by 1560 MiB
+[49003] llama_params_fit_impl: context size set by user to 4096 -> no change
+[49003] llama_params_fit: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[49003] llama_params_fit: fitting params to free memory took 0.98 seconds
+[49003] llama_model_load_from_file_impl: using device CUDA0 (Orin) (0000:00:00.0) - 557 MiB free
+[49003] llama_model_loader: loaded meta data with 31 key-value pairs and 310 tensors from /models/labmate-loans.gguf (version GGUF V3 (latest))
+[49003] llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+[49003] llama_model_loader: - kv   0:                       general.architecture str              = qwen3
+[49003] llama_model_loader: - kv   1:                               general.type str              = model
+[49003] llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+[49003] llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+[49003] llama_model_loader: - kv   4:                      general.sampling.temp f32              = 0.600000
+[49003] llama_model_loader: - kv   5:                               general.name str              = Qwen3_Loans_Merged_Epoch3
+[49003] llama_model_loader: - kv   6:                         general.size_label str              = 596M
+[49003] llama_model_loader: - kv   7:                          qwen3.block_count u32              = 28
+[49003] llama_model_loader: - kv   8:                       qwen3.context_length u32              = 40960
+[49003] llama_model_loader: - kv   9:                     qwen3.embedding_length u32              = 1024
+[49003] llama_model_loader: - kv  10:                  qwen3.feed_forward_length u32              = 3072
+[49003] llama_model_loader: - kv  11:                 qwen3.attention.head_count u32              = 16
+[49003] llama_model_loader: - kv  12:              qwen3.attention.head_count_kv u32              = 8
+[49003] llama_model_loader: - kv  13:                       qwen3.rope.freq_base f32              = 1000000.000000
+[49003] llama_model_loader: - kv  14:     qwen3.attention.layer_norm_rms_epsilon f32              = 0.000001
+[49003] llama_model_loader: - kv  15:                 qwen3.attention.key_length u32              = 128
+[49003] llama_model_loader: - kv  16:               qwen3.attention.value_length u32              = 128
+[49003] llama_model_loader: - kv  17:                          general.file_type u32              = 7
+[49003] llama_model_loader: - kv  18:               general.quantization_version u32              = 2
+[49003] llama_model_loader: - kv  19:                       tokenizer.ggml.model str              = gpt2
+[49003] llama_model_loader: - kv  20:                         tokenizer.ggml.pre str              = qwen2
+[49003] llama_model_loader: - kv  21:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+[49003] llama_model_loader: - kv  22:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+[49003] llama_model_loader: - kv  23:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+[49003] llama_model_loader: - kv  24:                tokenizer.ggml.eos_token_id u32              = 151645
+[49003] llama_model_loader: - kv  25:            tokenizer.ggml.padding_token_id u32              = 151643
+[49003] llama_model_loader: - kv  26:               tokenizer.ggml.add_bos_token bool             = false
+[49003] llama_model_loader: - kv  27:               tokenizer.ggml.add_eos_token bool             = false
+[49003] llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+[49003] llama_model_loader: - kv  29:              tokenizer.ggml.normalizer.nfc bool             = true
+[49003] llama_model_loader: - kv  30:                tokenizer.ggml.clean_spaces bool             = false
+[49003] llama_model_loader: - type  f32:  113 tensors
+[49003] llama_model_loader: - type q8_0:  197 tensors
+[49003] print_info: file format = GGUF V3 (latest)
+[49003] print_info: file type   = Q8_0
+[49003] print_info: file size   = 604.15 MiB (8.50 BPW) 
+[49003] load: 0 unused tokens
+[49003] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[49003] load: printing all EOG tokens:
+[49003] load:   - 128247 ('</s>')
+[49003] load:   - 151643 ('<|endoftext|>')
+[49003] load:   - 151645 ('<|im_end|>')
+[49003] load:   - 151662 ('<|fim_pad|>')
+[49003] load:   - 151663 ('<|repo_name|>')
+[49003] load:   - 151664 ('<|file_sep|>')
+[49003] load: special tokens cache size = 27
+[49003] load: token to piece cache size = 0.9311 MB
+[49003] print_info: arch                  = qwen3
+[49003] print_info: vocab_only            = 0
+[49003] print_info: no_alloc              = 0
+[49003] print_info: n_ctx_train           = 40960
+[49003] print_info: n_embd                = 1024
+[49003] print_info: n_embd_inp            = 1024
+[49003] print_info: n_layer               = 28
+[49003] print_info: n_head                = 16
+[49003] print_info: n_head_kv             = 8
+[49003] print_info: n_rot                 = 128
+[49003] print_info: n_swa                 = 0
+[49003] print_info: is_swa_any            = 0
+[49003] print_info: n_embd_head_k         = 128
+[49003] print_info: n_embd_head_v         = 128
+[49003] print_info: n_gqa                 = 2
+[49003] print_info: n_embd_k_gqa          = 1024
+[49003] print_info: n_embd_v_gqa          = 1024
+[49003] print_info: f_norm_eps            = 0.0e+00
+[49003] print_info: f_norm_rms_eps        = 1.0e-06
+[49003] print_info: f_clamp_kqv           = 0.0e+00
+[49003] print_info: f_max_alibi_bias      = 0.0e+00
+[49003] print_info: f_logit_scale         = 0.0e+00
+[49003] print_info: f_attn_scale          = 0.0e+00
+[49003] print_info: n_ff                  = 3072
+[49003] print_info: n_expert              = 0
+[49003] print_info: n_expert_used         = 0
+[49003] print_info: n_expert_groups       = 0
+[49003] print_info: n_group_used          = 0
+[49003] print_info: causal attn           = 1
+[49003] print_info: pooling type          = -1
+[49003] print_info: rope type             = 2
+[49003] print_info: rope scaling          = linear
+[49003] print_info: freq_base_train       = 1000000.0
+[49003] print_info: freq_scale_train      = 1
+[49003] print_info: n_ctx_orig_yarn       = 40960
+[49003] print_info: rope_yarn_log_mul     = 0.0000
+[49003] print_info: rope_finetuned        = unknown
+[49003] print_info: model type            = 0.6B
+[49003] print_info: model params          = 596.05 M
+[49003] print_info: general.name          = Qwen3_Loans_Merged_Epoch3
+[49003] print_info: vocab type            = BPE
+[49003] print_info: n_vocab               = 151936
+[49003] print_info: n_merges              = 151387
+[49003] print_info: BOS token             = 11 ','
+[49003] print_info: EOS token             = 151645 '<|im_end|>'
+[49003] print_info: EOT token             = 151645 '<|im_end|>'
+[49003] print_info: PAD token             = 151643 '<|endoftext|>'
+[49003] print_info: LF token              = 198 'Ċ'
+[49003] print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+[49003] print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+[49003] print_info: FIM MID token         = 151660 '<|fim_middle|>'
+[49003] print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+[49003] print_info: FIM REP token         = 151663 '<|repo_name|>'
+[49003] print_info: FIM SEP token         = 151664 '<|file_sep|>'
+[49003] print_info: EOG token             = 128247 '</s>'
+[49003] print_info: EOG token             = 151643 '<|endoftext|>'
+[49003] print_info: EOG token             = 151645 '<|im_end|>'
+[49003] print_info: EOG token             = 151662 '<|fim_pad|>'
+[49003] print_info: EOG token             = 151663 '<|repo_name|>'
+[49003] print_info: EOG token             = 151664 '<|file_sep|>'
+[49003] print_info: max token length      = 256
+[49003] load_tensors: loading model tensors, this can take a while... (mmap = true, direct_io = false)
+[49003] load_tensors: offloading output layer to GPU
+[49003] load_tensors: offloading 27 repeating layers to GPU
+[49003] load_tensors: offloaded 29/29 layers to GPU
+[49003] load_tensors:   CPU_Mapped model buffer size =   157.65 MiB
+[49003] load_tensors:        CUDA0 model buffer size =   604.15 MiB
+[49003] .............................................................
+[49003] common_init_result: added </s> logit bias = -inf
+[49003] common_init_result: added <|endoftext|> logit bias = -inf
+[49003] common_init_result: added <|im_end|> logit bias = -inf
+[49003] common_init_result: added <|fim_pad|> logit bias = -inf
+[49003] common_init_result: added <|repo_name|> logit bias = -inf
+[49003] common_init_result: added <|file_sep|> logit bias = -inf
+[49003] llama_context: constructing llama_context
+[49003] llama_context: n_seq_max     = 1
+[49003] llama_context: n_ctx         = 4096
+[49003] llama_context: n_ctx_seq     = 4096
+[49003] llama_context: n_batch       = 256
+[49003] llama_context: n_ubatch      = 64
+[49003] llama_context: causal_attn   = 1
+[49003] llama_context: flash_attn    = auto
+[49003] llama_context: kv_unified    = false
+[49003] llama_context: freq_base     = 1000000.0
+[49003] llama_context: freq_scale    = 1
+[49003] llama_context: n_ctx_seq (4096) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+[49003] llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+[49003] llama_kv_cache:      CUDA0 KV buffer size =   448.00 MiB
+[49003] llama_kv_cache: size =  448.00 MiB (  4096 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+[49003] llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128
+[49003] llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128
+[49003] sched_reserve: reserving ...
+[49003] sched_reserve: Flash Attention was auto, set to enabled
+[49003] sched_reserve: resolving fused Gated Delta Net support:
+[49003] sched_reserve: fused Gated Delta Net (autoregressive) enabled
+[49003] sched_reserve: fused Gated Delta Net (chunked) enabled
+[49003] sched_reserve:      CUDA0 compute buffer size =    38.34 MiB
+[49003] sched_reserve:  CUDA_Host compute buffer size =     1.50 MiB
+[49003] sched_reserve: graph nodes  = 987
+[49003] sched_reserve: graph splits = 2
+[49003] sched_reserve: reserve took 23.46 ms, sched copies = 1
+[49003] common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+[49003] srv    load_model: initializing slots, n_slots = 1
+[49003] no implementations specified for speculative decoding
+[49003] slot   load_model: id  0 | task -1 | speculative decoding context not initialized
+[49003] slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+[49003] srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+[49003] srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+[49003] srv          init: init: --clear-idle requires --kv-unified, disabling
+[49003] init: chat template, example_format: '<|im_start|>system
+[49003] You are a helpful assistant<|im_end|>
+[49003] <|im_start|>user
+[49003] Hello<|im_end|>
+[49003] <|im_start|>assistant
+[49003] Hi there<|im_end|>
+[49003] <|im_start|>user
+[49003] How are you?<|im_end|>
+[49003] <|im_start|>assistant
+[49003] '
+[49003] srv          init: init: chat template, thinking = 1
+[49003] main: model loaded
+[49003] main: server is listening on http://127.0.0.1:49003
+[49003] main: starting the main loop...
+[49003] cmd_child_to_router:ready
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  update_slots: all slots are idle
+[49003] srv    operator(): child server monitoring thread started, waiting for EOF on stdin...
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 6
+[49003] slot update_slots: id  0 | task 0 | n_tokens = 0, memory_seq_rm [0, end)
+[49003] slot init_sampler: id  0 | task 0 | init sampler, took 0.01 ms, tokens: text = 6, total = 6
+[49003] slot update_slots: id  0 | task 0 | prompt processing done, n_tokens = 6, batch.n_tokens = 6
+[49003] slot print_timing: id  0 | task 0 | 
+[49003] prompt eval time =      41.02 ms /     6 tokens (    6.84 ms per token,   146.26 tokens per second)
+[49003]        eval time =     220.93 ms /     8 tokens (   27.62 ms per token,    36.21 tokens per second)
+[49003]       total time =     261.96 ms /    14 tokens
+[49003] slot      release: id  0 | task 0 | stop processing: n_tokens = 13, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 37515601566
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 9 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2058
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 0, memory_seq_rm [0, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 256, batch.n_tokens = 256, progress = 0.124393
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 256, memory_seq_rm [256, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 512, batch.n_tokens = 256, progress = 0.248785
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 512, memory_seq_rm [512, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 768, batch.n_tokens = 256, progress = 0.373178
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 768, memory_seq_rm [768, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1024, batch.n_tokens = 256, progress = 0.497570
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 1024, memory_seq_rm [1024, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1280, batch.n_tokens = 256, progress = 0.621963
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 1280, memory_seq_rm [1280, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1536, batch.n_tokens = 256, progress = 0.746356
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 1536, memory_seq_rm [1536, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1792, batch.n_tokens = 256, progress = 0.870748
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 1792, memory_seq_rm [1792, end)
+[49003] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 2048, batch.n_tokens = 256, progress = 0.995141
+[49003] slot update_slots: id  0 | task 9 | n_tokens = 2048, memory_seq_rm [2048, end)
+[49003] slot init_sampler: id  0 | task 9 | init sampler, took 0.49 ms, tokens: text = 2058, total = 2058
+[49003] slot update_slots: id  0 | task 9 | prompt processing done, n_tokens = 2058, batch.n_tokens = 10
+[49003] slot print_timing: id  0 | task 9 | 
+[49003] prompt eval time =    1213.51 ms /  2058 tokens (    0.59 ms per token,  1695.91 tokens per second)
+[49003]        eval time =    3394.48 ms /   140 tokens (   24.25 ms per token,    41.24 tokens per second)
+[49003]       total time =    4607.99 ms /  2198 tokens
+[49003] slot      release: id  0 | task 9 | stop processing: n_tokens = 2197, truncated = 0
+[49003] srv  update_slots: all slots are idle
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.930 (> 0.100 thold), f_keep = 0.878
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 158 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 158 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2073
+[49003] slot update_slots: id  0 | task 158 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 158 | init sampler, took 0.51 ms, tokens: text = 2073, total = 2073
+[49003] slot update_slots: id  0 | task 158 | prompt processing done, n_tokens = 2073, batch.n_tokens = 145
+[49003] slot print_timing: id  0 | task 158 | 
+[49003] prompt eval time =     138.54 ms /   145 tokens (    0.96 ms per token,  1046.59 tokens per second)
+[49003]        eval time =    3171.77 ms /   141 tokens (   22.49 ms per token,    44.45 tokens per second)
+[49003]       total time =    3310.31 ms /   286 tokens
+[49003] slot      release: id  0 | task 158 | stop processing: n_tokens = 2213, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.937 (> 0.100 thold), f_keep = 0.871
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 300 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 300 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2057
+[49003] slot update_slots: id  0 | task 300 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 300 | init sampler, took 0.49 ms, tokens: text = 2057, total = 2057
+[49003] slot update_slots: id  0 | task 300 | prompt processing done, n_tokens = 2057, batch.n_tokens = 129
+[49003] slot print_timing: id  0 | task 300 | 
+[49003] prompt eval time =      99.83 ms /   129 tokens (    0.77 ms per token,  1292.14 tokens per second)
+[49003]        eval time =    3261.24 ms /   147 tokens (   22.19 ms per token,    45.07 tokens per second)
+[49003]       total time =    3361.07 ms /   276 tokens
+[49003] slot      release: id  0 | task 300 | stop processing: n_tokens = 2203, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.939 (> 0.100 thold), f_keep = 0.875
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 448 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 448 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2053
+[49003] slot update_slots: id  0 | task 448 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 448 | init sampler, took 0.58 ms, tokens: text = 2053, total = 2053
+[49003] slot update_slots: id  0 | task 448 | prompt processing done, n_tokens = 2053, batch.n_tokens = 125
+[49003] slot print_timing: id  0 | task 448 | 
+[49003] prompt eval time =      97.77 ms /   125 tokens (    0.78 ms per token,  1278.56 tokens per second)
+[49003]        eval time =    3741.14 ms /   140 tokens (   26.72 ms per token,    37.42 tokens per second)
+[49003]       total time =    3838.91 ms /   265 tokens
+[49003] slot      release: id  0 | task 448 | stop processing: n_tokens = 2192, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.931 (> 0.100 thold), f_keep = 0.880
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 589 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 589 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2070
+[49003] slot update_slots: id  0 | task 589 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 589 | init sampler, took 0.49 ms, tokens: text = 2070, total = 2070
+[49003] slot update_slots: id  0 | task 589 | prompt processing done, n_tokens = 2070, batch.n_tokens = 142
+[49003] slot print_timing: id  0 | task 589 | 
+[49003] prompt eval time =     153.31 ms /   142 tokens (    1.08 ms per token,   926.23 tokens per second)
+[49003]        eval time =    4802.22 ms /   141 tokens (   34.06 ms per token,    29.36 tokens per second)
+[49003]       total time =    4955.53 ms /   283 tokens
+[49003] slot      release: id  0 | task 589 | stop processing: n_tokens = 2210, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.936 (> 0.100 thold), f_keep = 0.872
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 731 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 731 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2060
+[49003] slot update_slots: id  0 | task 731 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 731 | init sampler, took 0.49 ms, tokens: text = 2060, total = 2060
+[49003] slot update_slots: id  0 | task 731 | prompt processing done, n_tokens = 2060, batch.n_tokens = 132
+[49003] slot print_timing: id  0 | task 731 | 
+[49003] prompt eval time =     157.30 ms /   132 tokens (    1.19 ms per token,   839.17 tokens per second)
+[49003]        eval time =    4321.76 ms /   142 tokens (   30.43 ms per token,    32.86 tokens per second)
+[49003]       total time =    4479.05 ms /   274 tokens
+[49003] slot      release: id  0 | task 731 | stop processing: n_tokens = 2201, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.929 (> 0.100 thold), f_keep = 0.876
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 874 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 874 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2076
+[49003] slot update_slots: id  0 | task 874 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 874 | init sampler, took 0.53 ms, tokens: text = 2076, total = 2076
+[49003] slot update_slots: id  0 | task 874 | prompt processing done, n_tokens = 2076, batch.n_tokens = 148
+[49003] slot print_timing: id  0 | task 874 | 
+[49003] prompt eval time =     110.70 ms /   148 tokens (    0.75 ms per token,  1336.89 tokens per second)
+[49003]        eval time =    3599.35 ms /   143 tokens (   25.17 ms per token,    39.73 tokens per second)
+[49003]       total time =    3710.05 ms /   291 tokens
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot      release: id  0 | task 874 | stop processing: n_tokens = 2218, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.869
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1018 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1018 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 1018 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1018 | init sampler, took 0.51 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 1018 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 1018 | 
+[49003] prompt eval time =      88.98 ms /   128 tokens (    0.70 ms per token,  1438.48 tokens per second)
+[49003]        eval time =    4571.85 ms /   146 tokens (   31.31 ms per token,    31.93 tokens per second)
+[49003]       total time =    4660.83 ms /   274 tokens
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot      release: id  0 | task 1018 | stop processing: n_tokens = 2201, truncated = 0
+[49003] srv  update_slots: all slots are idle
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.876
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1165 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1165 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 1165 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1165 | init sampler, took 0.53 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 1165 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 1165 | 
+[49003] prompt eval time =     113.29 ms /   128 tokens (    0.89 ms per token,  1129.83 tokens per second)
+[49003]        eval time =    4600.65 ms /   142 tokens (   32.40 ms per token,    30.87 tokens per second)
+[49003]       total time =    4713.94 ms /   270 tokens
+[49003] slot      release: id  0 | task 1165 | stop processing: n_tokens = 2197, truncated = 0
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] srv  update_slots: all slots are idle
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.930 (> 0.100 thold), f_keep = 0.878
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1308 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1308 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2073
+[49003] slot update_slots: id  0 | task 1308 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1308 | init sampler, took 0.58 ms, tokens: text = 2073, total = 2073
+[49003] slot update_slots: id  0 | task 1308 | prompt processing done, n_tokens = 2073, batch.n_tokens = 145
+[49003] slot print_timing: id  0 | task 1308 | 
+[49003] prompt eval time =     146.86 ms /   145 tokens (    1.01 ms per token,   987.31 tokens per second)
+[49003]        eval time =    4077.33 ms /   143 tokens (   28.51 ms per token,    35.07 tokens per second)
+[49003]       total time =    4224.20 ms /   288 tokens
+[49003] slot      release: id  0 | task 1308 | stop processing: n_tokens = 2215, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.870
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1452 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1452 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 1452 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1452 | init sampler, took 0.49 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 1452 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 1452 | 
+[49003] prompt eval time =      96.01 ms /   128 tokens (    0.75 ms per token,  1333.19 tokens per second)
+[49003]        eval time =    4032.14 ms /   139 tokens (   29.01 ms per token,    34.47 tokens per second)
+[49003]       total time =    4128.15 ms /   267 tokens
+[49003] slot      release: id  0 | task 1452 | stop processing: n_tokens = 2194, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.931 (> 0.100 thold), f_keep = 0.879
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1592 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1592 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2071
+[49003] slot update_slots: id  0 | task 1592 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1592 | init sampler, took 0.49 ms, tokens: text = 2071, total = 2071
+[49003] slot update_slots: id  0 | task 1592 | prompt processing done, n_tokens = 2071, batch.n_tokens = 143
+[49003] slot print_timing: id  0 | task 1592 | 
+[49003] prompt eval time =     144.02 ms /   143 tokens (    1.01 ms per token,   992.89 tokens per second)
+[49003]        eval time =    4006.00 ms /   141 tokens (   28.41 ms per token,    35.20 tokens per second)
+[49003]       total time =    4150.03 ms /   284 tokens
+[49003] slot      release: id  0 | task 1592 | stop processing: n_tokens = 2211, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.872
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1734 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1734 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2055
+[49003] slot update_slots: id  0 | task 1734 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1734 | init sampler, took 1.11 ms, tokens: text = 2055, total = 2055
+[49003] slot update_slots: id  0 | task 1734 | prompt processing done, n_tokens = 2055, batch.n_tokens = 127
+[49003] slot print_timing: id  0 | task 1734 | 
+[49003] prompt eval time =      94.25 ms /   127 tokens (    0.74 ms per token,  1347.55 tokens per second)
+[49003]        eval time =    3527.80 ms /   147 tokens (   24.00 ms per token,    41.67 tokens per second)
+[49003]       total time =    3622.04 ms /   274 tokens
+[49003] slot      release: id  0 | task 1734 | stop processing: n_tokens = 2201, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.940 (> 0.100 thold), f_keep = 0.876
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 1882 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 1882 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2051
+[49003] slot update_slots: id  0 | task 1882 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 1882 | init sampler, took 0.51 ms, tokens: text = 2051, total = 2051
+[49003] slot update_slots: id  0 | task 1882 | prompt processing done, n_tokens = 2051, batch.n_tokens = 123
+[49003] slot print_timing: id  0 | task 1882 | 
+[49003] prompt eval time =      84.55 ms /   123 tokens (    0.69 ms per token,  1454.81 tokens per second)
+[49003]        eval time =    2746.57 ms /   139 tokens (   19.76 ms per token,    50.61 tokens per second)
+[49003]       total time =    2831.12 ms /   262 tokens
+[49003] slot      release: id  0 | task 1882 | stop processing: n_tokens = 2189, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.933 (> 0.100 thold), f_keep = 0.881
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2022 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2022 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2067
+[49003] slot update_slots: id  0 | task 2022 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2022 | init sampler, took 0.49 ms, tokens: text = 2067, total = 2067
+[49003] slot update_slots: id  0 | task 2022 | prompt processing done, n_tokens = 2067, batch.n_tokens = 139
+[49003] slot print_timing: id  0 | task 2022 | 
+[49003] prompt eval time =      87.66 ms /   139 tokens (    0.63 ms per token,  1585.71 tokens per second)
+[49003]        eval time =    3148.91 ms /   141 tokens (   22.33 ms per token,    44.78 tokens per second)
+[49003]       total time =    3236.57 ms /   280 tokens
+[49003] slot      release: id  0 | task 2022 | stop processing: n_tokens = 2207, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.939 (> 0.100 thold), f_keep = 0.874
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2164 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2164 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2054
+[49003] slot update_slots: id  0 | task 2164 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2164 | init sampler, took 0.56 ms, tokens: text = 2054, total = 2054
+[49003] slot update_slots: id  0 | task 2164 | prompt processing done, n_tokens = 2054, batch.n_tokens = 126
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot print_timing: id  0 | task 2164 | 
+[49003] prompt eval time =      87.97 ms /   126 tokens (    0.70 ms per token,  1432.36 tokens per second)
+[49003]        eval time =    3228.99 ms /   139 tokens (   23.23 ms per token,    43.05 tokens per second)
+[49003]       total time =    3316.95 ms /   265 tokens
+[49003] slot      release: id  0 | task 2164 | stop processing: n_tokens = 2192, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.932 (> 0.100 thold), f_keep = 0.880
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2304 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2304 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2068
+[49003] slot update_slots: id  0 | task 2304 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2304 | init sampler, took 0.49 ms, tokens: text = 2068, total = 2068
+[49003] slot update_slots: id  0 | task 2304 | prompt processing done, n_tokens = 2068, batch.n_tokens = 140
+[49003] slot print_timing: id  0 | task 2304 | 
+[49003] prompt eval time =     128.47 ms /   140 tokens (    0.92 ms per token,  1089.77 tokens per second)
+[49003]        eval time =    3679.50 ms /   140 tokens (   26.28 ms per token,    38.05 tokens per second)
+[49003]       total time =    3807.97 ms /   280 tokens
+[49003] slot      release: id  0 | task 2304 | stop processing: n_tokens = 2207, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.939 (> 0.100 thold), f_keep = 0.874
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2445 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2445 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2054
+[49003] slot update_slots: id  0 | task 2445 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2445 | init sampler, took 0.51 ms, tokens: text = 2054, total = 2054
+[49003] slot update_slots: id  0 | task 2445 | prompt processing done, n_tokens = 2054, batch.n_tokens = 126
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot print_timing: id  0 | task 2445 | 
+[49003] prompt eval time =     103.61 ms /   126 tokens (    0.82 ms per token,  1216.16 tokens per second)
+[49003]        eval time =    3756.45 ms /   146 tokens (   25.73 ms per token,    38.87 tokens per second)
+[49003]       total time =    3860.06 ms /   272 tokens
+[49003] slot      release: id  0 | task 2445 | stop processing: n_tokens = 2199, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.941 (> 0.100 thold), f_keep = 0.877
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2592 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2592 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2049
+[49003] slot update_slots: id  0 | task 2592 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2592 | init sampler, took 0.49 ms, tokens: text = 2049, total = 2049
+[49003] slot update_slots: id  0 | task 2592 | prompt processing done, n_tokens = 2049, batch.n_tokens = 121
+[49003] slot print_timing: id  0 | task 2592 | 
+[49003] prompt eval time =     111.90 ms /   121 tokens (    0.92 ms per token,  1081.32 tokens per second)
+[49003]        eval time =    3876.23 ms /   139 tokens (   27.89 ms per token,    35.86 tokens per second)
+[49003]       total time =    3988.13 ms /   260 tokens
+[49003] slot      release: id  0 | task 2592 | stop processing: n_tokens = 2187, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.934 (> 0.100 thold), f_keep = 0.882
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2732 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2732 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2065
+[49003] slot update_slots: id  0 | task 2732 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2732 | init sampler, took 0.53 ms, tokens: text = 2065, total = 2065
+[49003] slot update_slots: id  0 | task 2732 | prompt processing done, n_tokens = 2065, batch.n_tokens = 137
+[49003] slot print_timing: id  0 | task 2732 | 
+[49003] prompt eval time =     168.64 ms /   137 tokens (    1.23 ms per token,   812.39 tokens per second)
+[49003]        eval time =    4411.70 ms /   140 tokens (   31.51 ms per token,    31.73 tokens per second)
+[49003]       total time =    4580.34 ms /   277 tokens
+[49003] slot      release: id  0 | task 2732 | stop processing: n_tokens = 2204, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.875
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 2873 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 2873 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 2873 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 2873 | init sampler, took 0.65 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 2873 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 2873 | 
+[49003] prompt eval time =     123.00 ms /   128 tokens (    0.96 ms per token,  1040.66 tokens per second)
+[49003]        eval time =    3811.53 ms /   141 tokens (   27.03 ms per token,    36.99 tokens per second)
+[49003]       total time =    3934.53 ms /   269 tokens
+[49003] slot      release: id  0 | task 2873 | stop processing: n_tokens = 2196, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.931 (> 0.100 thold), f_keep = 0.878
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3015 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3015 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2071
+[49003] slot update_slots: id  0 | task 3015 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3015 | init sampler, took 0.49 ms, tokens: text = 2071, total = 2071
+[49003] slot update_slots: id  0 | task 3015 | prompt processing done, n_tokens = 2071, batch.n_tokens = 143
+[49003] slot print_timing: id  0 | task 3015 | 
+[49003] prompt eval time =     114.16 ms /   143 tokens (    0.80 ms per token,  1252.66 tokens per second)
+[49003]        eval time =    3516.67 ms /   142 tokens (   24.77 ms per token,    40.38 tokens per second)
+[49003]       total time =    3630.82 ms /   285 tokens
+[49003] slot      release: id  0 | task 3015 | stop processing: n_tokens = 2212, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.872
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3158 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3158 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 3158 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3158 | init sampler, took 0.48 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 3158 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 3158 | 
+[49003] prompt eval time =      73.62 ms /   128 tokens (    0.58 ms per token,  1738.68 tokens per second)
+[49003]        eval time =    2719.34 ms /   121 tokens (   22.47 ms per token,    44.50 tokens per second)
+[49003]       total time =    2792.96 ms /   249 tokens
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot      release: id  0 | task 3158 | stop processing: n_tokens = 2176, truncated = 0
+[49003] srv  update_slots: all slots are idle
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.940 (> 0.100 thold), f_keep = 0.886
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3280 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3280 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2051
+[49003] slot update_slots: id  0 | task 3280 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3280 | init sampler, took 0.52 ms, tokens: text = 2051, total = 2051
+[49003] slot update_slots: id  0 | task 3280 | prompt processing done, n_tokens = 2051, batch.n_tokens = 123
+[49003] slot print_timing: id  0 | task 3280 | 
+[49003] prompt eval time =      83.30 ms /   123 tokens (    0.68 ms per token,  1476.61 tokens per second)
+[49003]        eval time =    3405.02 ms /   141 tokens (   24.15 ms per token,    41.41 tokens per second)
+[49003]       total time =    3488.32 ms /   264 tokens
+[49003] slot      release: id  0 | task 3280 | stop processing: n_tokens = 2191, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.932 (> 0.100 thold), f_keep = 0.880
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3422 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3422 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2069
+[49003] slot update_slots: id  0 | task 3422 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3422 | init sampler, took 0.51 ms, tokens: text = 2069, total = 2069
+[49003] slot update_slots: id  0 | task 3422 | prompt processing done, n_tokens = 2069, batch.n_tokens = 141
+[49003] slot print_timing: id  0 | task 3422 | 
+[49003] prompt eval time =     104.73 ms /   141 tokens (    0.74 ms per token,  1346.33 tokens per second)
+[49003]        eval time =    3775.21 ms /   142 tokens (   26.59 ms per token,    37.61 tokens per second)
+[49003]       total time =    3879.94 ms /   283 tokens
+[49003] slot      release: id  0 | task 3422 | stop processing: n_tokens = 2210, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.953 (> 0.100 thold), f_keep = 0.872
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3565 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3565 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2023
+[49003] slot update_slots: id  0 | task 3565 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3565 | init sampler, took 0.59 ms, tokens: text = 2023, total = 2023
+[49003] slot update_slots: id  0 | task 3565 | prompt processing done, n_tokens = 2023, batch.n_tokens = 95
+[49003] slot print_timing: id  0 | task 3565 | 
+[49003] prompt eval time =     105.51 ms /    95 tokens (    1.11 ms per token,   900.42 tokens per second)
+[49003]        eval time =    2706.42 ms /   121 tokens (   22.37 ms per token,    44.71 tokens per second)
+[49003]       total time =    2811.93 ms /   216 tokens
+[49003] slot      release: id  0 | task 3565 | stop processing: n_tokens = 2143, truncated = 0
+[49003] srv  update_slots: all slots are idle
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.936 (> 0.100 thold), f_keep = 0.900
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3687 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3687 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2059
+[49003] slot update_slots: id  0 | task 3687 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3687 | init sampler, took 0.49 ms, tokens: text = 2059, total = 2059
+[49003] slot update_slots: id  0 | task 3687 | prompt processing done, n_tokens = 2059, batch.n_tokens = 131
+[49003] slot print_timing: id  0 | task 3687 | 
+[49003] prompt eval time =     101.95 ms /   131 tokens (    0.78 ms per token,  1284.97 tokens per second)
+[49003]        eval time =    2713.49 ms /   140 tokens (   19.38 ms per token,    51.59 tokens per second)
+[49003]       total time =    2815.43 ms /   271 tokens
+[49003] slot      release: id  0 | task 3687 | stop processing: n_tokens = 2198, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.877
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3828 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3828 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[49003] slot update_slots: id  0 | task 3828 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3828 | init sampler, took 0.66 ms, tokens: text = 2056, total = 2056
+[49003] slot update_slots: id  0 | task 3828 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[49003] slot print_timing: id  0 | task 3828 | 
+[49003] prompt eval time =      85.47 ms /   128 tokens (    0.67 ms per token,  1497.64 tokens per second)
+[49003]        eval time =    2932.94 ms /   121 tokens (   24.24 ms per token,    41.26 tokens per second)
+[49003]       total time =    3018.40 ms /   249 tokens
+[49003] slot      release: id  0 | task 3828 | stop processing: n_tokens = 2176, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.886
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 3950 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 3950 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2055
+[49003] slot update_slots: id  0 | task 3950 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 3950 | init sampler, took 0.50 ms, tokens: text = 2055, total = 2055
+[49003] slot update_slots: id  0 | task 3950 | prompt processing done, n_tokens = 2055, batch.n_tokens = 127
+[49003] slot print_timing: id  0 | task 3950 | 
+[49003] prompt eval time =      81.76 ms /   127 tokens (    0.64 ms per token,  1553.40 tokens per second)
+[49003]        eval time =    3214.41 ms /   121 tokens (   26.57 ms per token,    37.64 tokens per second)
+[49003]       total time =    3296.17 ms /   248 tokens
+[49003] slot      release: id  0 | task 3950 | stop processing: n_tokens = 2175, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-loans on port 49003
+[49003] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.971 (> 0.100 thold), f_keep = 0.886
+[49003] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[49003] slot launch_slot_: id  0 | task 4072 | processing task, is_child = 0
+[49003] slot update_slots: id  0 | task 4072 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 1985
+[49003] slot update_slots: id  0 | task 4072 | n_tokens = 1928, memory_seq_rm [1928, end)
+[49003] slot init_sampler: id  0 | task 4072 | init sampler, took 0.47 ms, tokens: text = 1985, total = 1985
+[49003] slot update_slots: id  0 | task 4072 | prompt processing done, n_tokens = 1985, batch.n_tokens = 57
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[49003] slot print_timing: id  0 | task 4072 | 
+[49003] prompt eval time =      63.52 ms /    57 tokens (    1.11 ms per token,   897.31 tokens per second)
+[49003]        eval time =    3298.18 ms /   132 tokens (   24.99 ms per token,    40.02 tokens per second)
+[49003]       total time =    3361.71 ms /   189 tokens
+[49003] slot      release: id  0 | task 4072 | stop processing: n_tokens = 2116, truncated = 0
+[49003] srv  update_slots: all slots are idle
+[49003] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  ensure_model: model name=labmate-qwen3-base is not loaded, loading...
+srv    unload_lru: models_max limit reached, removing LRU name=labmate-qwen3-loans
+srv        unload: stopping model instance name=labmate-qwen3-loans
+srv    operator(): stopping model instance name=labmate-qwen3-loans
+[49003] srv    operator(): exit command received, exiting...
+[49003] srv    operator(): operator(): cleaning up before exit...
+[49003] llama_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+[49003] llama_memory_breakdown_print: |   - CUDA0 (Orin)       |  7619 =  212 + (1090 =   604 +     448 +      38) +        6317 |
+[49003] llama_memory_breakdown_print: |   - Host               |                  159 =   157 +       0 +       1                |
+srv    operator(): instance name=labmate-qwen3-loans exited with status 0
+srv          load: spawning server instance with name=labmate-qwen3-base on port 37851
+srv          load: spawning server instance with args:
+srv          load:   /usr/local/bin/llama-server
+srv          load:   --host
+srv          load:   127.0.0.1
+srv          load:   --jinja
+srv          load:   --port
+srv          load:   37851
+srv          load:   --reasoning-budget
+srv          load:   0
+srv          load:   --sleep-idle-seconds
+srv          load:   30
+srv          load:   --alias
+srv          load:   labmate-qwen3-base
+srv          load:   --batch-size
+srv          load:   256
+srv          load:   --ctx-size
+srv          load:   4096
+srv          load:   --cache-ram
+srv          load:   0
+srv          load:   --model
+srv          load:   /models/qwen3-base.gguf
+srv          load:   --n-gpu-layers
+srv          load:   99
+srv          load:   --parallel
+srv          load:   1
+srv          load:   --ubatch-size
+srv          load:   64
+srv  ensure_model: waiting until model name=labmate-qwen3-base is fully loaded...
+[37851] ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7619 MiB):
+[37851]   Device 0: Orin, compute capability 8.7, VMM: yes, VRAM: 7619 MiB
+[37851] build_info: b8708-ae65fbdf3
+[37851] system_info: n_threads = 6 (n_threads_batch = 6) / 6 | CUDA : ARCHS = 870 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | FA_ALL_QUANTS = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+[37851] Running without SSL
+[37851] init: using 5 threads for HTTP server
+[37851] start: binding port with default address family
+[37851] main: loading model
+[37851] srv    load_model: loading model '/models/qwen3-base.gguf'
+[37851] common_init_result: fitting params to device memory, for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on
+[37851] llama_params_fit_impl: projected to use 1090 MiB of device memory vs. 736 MiB of free device memory
+[37851] llama_params_fit_impl: cannot meet free memory target of 1024 MiB, need to reduce device memory by 1377 MiB
+[37851] llama_params_fit_impl: context size set by user to 4096 -> no change
+[37851] llama_params_fit: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[37851] llama_params_fit: fitting params to free memory took 0.83 seconds
+[37851] llama_model_load_from_file_impl: using device CUDA0 (Orin) (0000:00:00.0) - 744 MiB free
+[37851] llama_model_loader: loaded meta data with 28 key-value pairs and 310 tensors from /models/qwen3-base.gguf (version GGUF V3 (latest))
+[37851] llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+[37851] llama_model_loader: - kv   0:                       general.architecture str              = qwen3
+[37851] llama_model_loader: - kv   1:                               general.type str              = model
+[37851] llama_model_loader: - kv   2:                               general.name str              = Qwen3 0.6B Instruct
+[37851] llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+[37851] llama_model_loader: - kv   4:                           general.basename str              = Qwen3
+[37851] llama_model_loader: - kv   5:                         general.size_label str              = 0.6B
+[37851] llama_model_loader: - kv   6:                          qwen3.block_count u32              = 28
+[37851] llama_model_loader: - kv   7:                       qwen3.context_length u32              = 40960
+[37851] llama_model_loader: - kv   8:                     qwen3.embedding_length u32              = 1024
+[37851] llama_model_loader: - kv   9:                  qwen3.feed_forward_length u32              = 3072
+[37851] llama_model_loader: - kv  10:                 qwen3.attention.head_count u32              = 16
+[37851] llama_model_loader: - kv  11:              qwen3.attention.head_count_kv u32              = 8
+[37851] llama_model_loader: - kv  12:                       qwen3.rope.freq_base f32              = 1000000.000000
+[37851] llama_model_loader: - kv  13:     qwen3.attention.layer_norm_rms_epsilon f32              = 0.000001
+[37851] llama_model_loader: - kv  14:                 qwen3.attention.key_length u32              = 128
+[37851] llama_model_loader: - kv  15:               qwen3.attention.value_length u32              = 128
+[37851] llama_model_loader: - kv  16:                       tokenizer.ggml.model str              = gpt2
+[37851] llama_model_loader: - kv  17:                         tokenizer.ggml.pre str              = qwen2
+[37851] llama_model_loader: - kv  18:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+[37851] llama_model_loader: - kv  19:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+[37851] llama_model_loader: - kv  20:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+[37851] llama_model_loader: - kv  21:                tokenizer.ggml.eos_token_id u32              = 151645
+[37851] llama_model_loader: - kv  22:            tokenizer.ggml.padding_token_id u32              = 151643
+[37851] llama_model_loader: - kv  23:                tokenizer.ggml.bos_token_id u32              = 151643
+[37851] llama_model_loader: - kv  24:               tokenizer.ggml.add_bos_token bool             = false
+[37851] llama_model_loader: - kv  25:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+[37851] llama_model_loader: - kv  26:               general.quantization_version u32              = 2
+[37851] llama_model_loader: - kv  27:                          general.file_type u32              = 7
+[37851] llama_model_loader: - type  f32:  113 tensors
+[37851] llama_model_loader: - type q8_0:  197 tensors
+[37851] print_info: file format = GGUF V3 (latest)
+[37851] print_info: file type   = Q8_0
+[37851] print_info: file size   = 604.15 MiB (8.50 BPW) 
+[37851] load: 0 unused tokens
+[37851] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[37851] load: printing all EOG tokens:
+[37851] load:   - 128247 ('</s>')
+[37851] load:   - 151643 ('<|endoftext|>')
+[37851] load:   - 151645 ('<|im_end|>')
+[37851] load:   - 151662 ('<|fim_pad|>')
+[37851] load:   - 151663 ('<|repo_name|>')
+[37851] load:   - 151664 ('<|file_sep|>')
+[37851] load: special tokens cache size = 27
+[37851] load: token to piece cache size = 0.9311 MB
+[37851] print_info: arch                  = qwen3
+[37851] print_info: vocab_only            = 0
+[37851] print_info: no_alloc              = 0
+[37851] print_info: n_ctx_train           = 40960
+[37851] print_info: n_embd                = 1024
+[37851] print_info: n_embd_inp            = 1024
+[37851] print_info: n_layer               = 28
+[37851] print_info: n_head                = 16
+[37851] print_info: n_head_kv             = 8
+[37851] print_info: n_rot                 = 128
+[37851] print_info: n_swa                 = 0
+[37851] print_info: is_swa_any            = 0
+[37851] print_info: n_embd_head_k         = 128
+[37851] print_info: n_embd_head_v         = 128
+[37851] print_info: n_gqa                 = 2
+[37851] print_info: n_embd_k_gqa          = 1024
+[37851] print_info: n_embd_v_gqa          = 1024
+[37851] print_info: f_norm_eps            = 0.0e+00
+[37851] print_info: f_norm_rms_eps        = 1.0e-06
+[37851] print_info: f_clamp_kqv           = 0.0e+00
+[37851] print_info: f_max_alibi_bias      = 0.0e+00
+[37851] print_info: f_logit_scale         = 0.0e+00
+[37851] print_info: f_attn_scale          = 0.0e+00
+[37851] print_info: n_ff                  = 3072
+[37851] print_info: n_expert              = 0
+[37851] print_info: n_expert_used         = 0
+[37851] print_info: n_expert_groups       = 0
+[37851] print_info: n_group_used          = 0
+[37851] print_info: causal attn           = 1
+[37851] print_info: pooling type          = -1
+[37851] print_info: rope type             = 2
+[37851] print_info: rope scaling          = linear
+[37851] print_info: freq_base_train       = 1000000.0
+[37851] print_info: freq_scale_train      = 1
+[37851] print_info: n_ctx_orig_yarn       = 40960
+[37851] print_info: rope_yarn_log_mul     = 0.0000
+[37851] print_info: rope_finetuned        = unknown
+[37851] print_info: model type            = 0.6B
+[37851] print_info: model params          = 596.05 M
+[37851] print_info: general.name          = Qwen3 0.6B Instruct
+[37851] print_info: vocab type            = BPE
+[37851] print_info: n_vocab               = 151936
+[37851] print_info: n_merges              = 151387
+[37851] print_info: BOS token             = 151643 '<|endoftext|>'
+[37851] print_info: EOS token             = 151645 '<|im_end|>'
+[37851] print_info: EOT token             = 151645 '<|im_end|>'
+[37851] print_info: PAD token             = 151643 '<|endoftext|>'
+[37851] print_info: LF token              = 198 'Ċ'
+[37851] print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+[37851] print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+[37851] print_info: FIM MID token         = 151660 '<|fim_middle|>'
+[37851] print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+[37851] print_info: FIM REP token         = 151663 '<|repo_name|>'
+[37851] print_info: FIM SEP token         = 151664 '<|file_sep|>'
+[37851] print_info: EOG token             = 128247 '</s>'
+[37851] print_info: EOG token             = 151643 '<|endoftext|>'
+[37851] print_info: EOG token             = 151645 '<|im_end|>'
+[37851] print_info: EOG token             = 151662 '<|fim_pad|>'
+[37851] print_info: EOG token             = 151663 '<|repo_name|>'
+[37851] print_info: EOG token             = 151664 '<|file_sep|>'
+[37851] print_info: max token length      = 256
+[37851] load_tensors: loading model tensors, this can take a while... (mmap = true, direct_io = false)
+[37851] load_tensors: offloading output layer to GPU
+[37851] load_tensors: offloading 27 repeating layers to GPU
+[37851] load_tensors: offloaded 29/29 layers to GPU
+[37851] load_tensors:   CPU_Mapped model buffer size =   157.65 MiB
+[37851] load_tensors:        CUDA0 model buffer size =   604.15 MiB
+[37851] .............................................................
+[37851] common_init_result: added </s> logit bias = -inf
+[37851] common_init_result: added <|endoftext|> logit bias = -inf
+[37851] common_init_result: added <|im_end|> logit bias = -inf
+[37851] common_init_result: added <|fim_pad|> logit bias = -inf
+[37851] common_init_result: added <|repo_name|> logit bias = -inf
+[37851] common_init_result: added <|file_sep|> logit bias = -inf
+[37851] llama_context: constructing llama_context
+[37851] llama_context: n_seq_max     = 1
+[37851] llama_context: n_ctx         = 4096
+[37851] llama_context: n_ctx_seq     = 4096
+[37851] llama_context: n_batch       = 256
+[37851] llama_context: n_ubatch      = 64
+[37851] llama_context: causal_attn   = 1
+[37851] llama_context: flash_attn    = auto
+[37851] llama_context: kv_unified    = false
+[37851] llama_context: freq_base     = 1000000.0
+[37851] llama_context: freq_scale    = 1
+[37851] llama_context: n_ctx_seq (4096) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+[37851] llama_context:  CUDA_Host  output buffer size =     0.58 MiB
+[37851] llama_kv_cache:      CUDA0 KV buffer size =   448.00 MiB
+[37851] llama_kv_cache: size =  448.00 MiB (  4096 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+[37851] llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128
+[37851] llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128
+[37851] sched_reserve: reserving ...
+[37851] sched_reserve: Flash Attention was auto, set to enabled
+[37851] sched_reserve: resolving fused Gated Delta Net support:
+[37851] sched_reserve: fused Gated Delta Net (autoregressive) enabled
+[37851] sched_reserve: fused Gated Delta Net (chunked) enabled
+[37851] sched_reserve:      CUDA0 compute buffer size =    38.34 MiB
+[37851] sched_reserve:  CUDA_Host compute buffer size =     1.50 MiB
+[37851] sched_reserve: graph nodes  = 987
+[37851] sched_reserve: graph splits = 2
+[37851] sched_reserve: reserve took 18.71 ms, sched copies = 1
+[37851] common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+[37851] srv    load_model: initializing slots, n_slots = 1
+[37851] no implementations specified for speculative decoding
+[37851] slot   load_model: id  0 | task -1 | speculative decoding context not initialized
+[37851] slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+[37851] srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+[37851] srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+[37851] srv          init: init: --clear-idle requires --kv-unified, disabling
+[37851] init: chat template, example_format: '<|im_start|>system
+[37851] You are a helpful assistant<|im_end|>
+[37851] <|im_start|>user
+[37851] Hello<|im_end|>
+[37851] <|im_start|>assistant
+[37851] Hi there<|im_end|>
+[37851] <|im_start|>user
+[37851] How are you?<|im_end|>
+[37851] <|im_start|>assistant
+[37851] '
+[37851] srv          init: init: chat template, thinking = 1
+[37851] main: model loaded
+[37851] main: server is listening on http://127.0.0.1:37851
+[37851] main: starting the main loop...
+[37851] cmd_child_to_router:ready
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  update_slots: all slots are idle
+[37851] srv    operator(): child server monitoring thread started, waiting for EOF on stdin...
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 6
+[37851] slot update_slots: id  0 | task 0 | n_tokens = 0, memory_seq_rm [0, end)
+[37851] slot init_sampler: id  0 | task 0 | init sampler, took 0.02 ms, tokens: text = 6, total = 6
+[37851] slot update_slots: id  0 | task 0 | prompt processing done, n_tokens = 6, batch.n_tokens = 6
+[37851] slot print_timing: id  0 | task 0 | 
+[37851] prompt eval time =      83.95 ms /     6 tokens (   13.99 ms per token,    71.47 tokens per second)
+[37851]        eval time =     213.98 ms /     8 tokens (   26.75 ms per token,    37.39 tokens per second)
+[37851]       total time =     297.93 ms /    14 tokens
+[37851] slot      release: id  0 | task 0 | stop processing: n_tokens = 13, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 37638446309
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 9 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2058
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 0, memory_seq_rm [0, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 256, batch.n_tokens = 256, progress = 0.124393
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 256, memory_seq_rm [256, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 512, batch.n_tokens = 256, progress = 0.248785
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 512, memory_seq_rm [512, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 768, batch.n_tokens = 256, progress = 0.373178
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 768, memory_seq_rm [768, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1024, batch.n_tokens = 256, progress = 0.497570
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 1024, memory_seq_rm [1024, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1280, batch.n_tokens = 256, progress = 0.621963
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 1280, memory_seq_rm [1280, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1536, batch.n_tokens = 256, progress = 0.746356
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 1536, memory_seq_rm [1536, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 1792, batch.n_tokens = 256, progress = 0.870748
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 1792, memory_seq_rm [1792, end)
+[37851] slot update_slots: id  0 | task 9 | prompt processing progress, n_tokens = 2048, batch.n_tokens = 256, progress = 0.995141
+[37851] slot update_slots: id  0 | task 9 | n_tokens = 2048, memory_seq_rm [2048, end)
+[37851] slot init_sampler: id  0 | task 9 | init sampler, took 0.49 ms, tokens: text = 2058, total = 2058
+[37851] slot update_slots: id  0 | task 9 | prompt processing done, n_tokens = 2058, batch.n_tokens = 10
+[37851] slot print_timing: id  0 | task 9 | 
+[37851] prompt eval time =    1562.50 ms /  2058 tokens (    0.76 ms per token,  1317.12 tokens per second)
+[37851]        eval time =    2849.62 ms /    83 tokens (   34.33 ms per token,    29.13 tokens per second)
+[37851]       total time =    4412.12 ms /  2141 tokens
+[37851] slot      release: id  0 | task 9 | stop processing: n_tokens = 2140, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.930 (> 0.100 thold), f_keep = 0.901
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 101 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 101 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2073
+[37851] slot update_slots: id  0 | task 101 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 101 | init sampler, took 0.51 ms, tokens: text = 2073, total = 2073
+[37851] slot update_slots: id  0 | task 101 | prompt processing done, n_tokens = 2073, batch.n_tokens = 145
+[37851] slot print_timing: id  0 | task 101 | 
+[37851] prompt eval time =     146.60 ms /   145 tokens (    1.01 ms per token,   989.05 tokens per second)
+[37851]        eval time =    1906.03 ms /    56 tokens (   34.04 ms per token,    29.38 tokens per second)
+[37851]       total time =    2052.63 ms /   201 tokens
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[37851] slot      release: id  0 | task 101 | stop processing: n_tokens = 2128, truncated = 0
+[37851] srv  update_slots: all slots are idle
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.937 (> 0.100 thold), f_keep = 0.906
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 158 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 158 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2057
+[37851] slot update_slots: id  0 | task 158 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 158 | init sampler, took 0.49 ms, tokens: text = 2057, total = 2057
+[37851] slot update_slots: id  0 | task 158 | prompt processing done, n_tokens = 2057, batch.n_tokens = 129
+[37851] slot print_timing: id  0 | task 158 | 
+[37851] prompt eval time =     121.27 ms /   129 tokens (    0.94 ms per token,  1063.78 tokens per second)
+[37851]        eval time =    1558.87 ms /    51 tokens (   30.57 ms per token,    32.72 tokens per second)
+[37851]       total time =    1680.13 ms /   180 tokens
+[37851] slot      release: id  0 | task 158 | stop processing: n_tokens = 2107, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.939 (> 0.100 thold), f_keep = 0.915
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 210 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 210 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2053
+[37851] slot update_slots: id  0 | task 210 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 210 | init sampler, took 0.48 ms, tokens: text = 2053, total = 2053
+[37851] slot update_slots: id  0 | task 210 | prompt processing done, n_tokens = 2053, batch.n_tokens = 125
+[37851] slot print_timing: id  0 | task 210 | 
+[37851] prompt eval time =      81.27 ms /   125 tokens (    0.65 ms per token,  1538.01 tokens per second)
+[37851]        eval time =    2117.26 ms /    83 tokens (   25.51 ms per token,    39.20 tokens per second)
+[37851]       total time =    2198.54 ms /   208 tokens
+[37851] slot      release: id  0 | task 210 | stop processing: n_tokens = 2135, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.931 (> 0.100 thold), f_keep = 0.903
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 294 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 294 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2070
+[37851] slot update_slots: id  0 | task 294 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 294 | init sampler, took 0.49 ms, tokens: text = 2070, total = 2070
+[37851] slot update_slots: id  0 | task 294 | prompt processing done, n_tokens = 2070, batch.n_tokens = 142
+[37851] slot print_timing: id  0 | task 294 | 
+[37851] prompt eval time =     105.62 ms /   142 tokens (    0.74 ms per token,  1344.48 tokens per second)
+[37851]        eval time =    1408.84 ms /    56 tokens (   25.16 ms per token,    39.75 tokens per second)
+[37851]       total time =    1514.46 ms /   198 tokens
+[37851] slot      release: id  0 | task 294 | stop processing: n_tokens = 2125, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.936 (> 0.100 thold), f_keep = 0.907
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 351 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 351 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2060
+[37851] slot update_slots: id  0 | task 351 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 351 | init sampler, took 0.52 ms, tokens: text = 2060, total = 2060
+[37851] slot update_slots: id  0 | task 351 | prompt processing done, n_tokens = 2060, batch.n_tokens = 132
+[37851] slot print_timing: id  0 | task 351 | 
+[37851] prompt eval time =     106.36 ms /   132 tokens (    0.81 ms per token,  1241.07 tokens per second)
+[37851]        eval time =    2732.53 ms /    85 tokens (   32.15 ms per token,    31.11 tokens per second)
+[37851]       total time =    2838.89 ms /   217 tokens
+[37851] slot      release: id  0 | task 351 | stop processing: n_tokens = 2144, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.929 (> 0.100 thold), f_keep = 0.899
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 437 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 437 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2076
+[37851] slot update_slots: id  0 | task 437 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 437 | init sampler, took 0.50 ms, tokens: text = 2076, total = 2076
+[37851] slot update_slots: id  0 | task 437 | prompt processing done, n_tokens = 2076, batch.n_tokens = 148
+[37851] slot print_timing: id  0 | task 437 | 
+[37851] prompt eval time =     128.64 ms /   148 tokens (    0.87 ms per token,  1150.48 tokens per second)
+[37851]        eval time =    1862.51 ms /    57 tokens (   32.68 ms per token,    30.60 tokens per second)
+[37851]       total time =    1991.15 ms /   205 tokens
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[37851] slot      release: id  0 | task 437 | stop processing: n_tokens = 2132, truncated = 0
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+[37851] srv  update_slots: all slots are idle
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.904
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 495 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 495 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[37851] slot update_slots: id  0 | task 495 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 495 | init sampler, took 0.50 ms, tokens: text = 2056, total = 2056
+[37851] slot update_slots: id  0 | task 495 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[37851] slot print_timing: id  0 | task 495 | 
+[37851] prompt eval time =     116.12 ms /   128 tokens (    0.91 ms per token,  1102.32 tokens per second)
+[37851]        eval time =     700.91 ms /    22 tokens (   31.86 ms per token,    31.39 tokens per second)
+[37851]       total time =     817.03 ms /   150 tokens
+[37851] slot      release: id  0 | task 495 | stop processing: n_tokens = 2077, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.928
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 518 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 518 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[37851] slot update_slots: id  0 | task 518 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 518 | init sampler, took 0.75 ms, tokens: text = 2056, total = 2056
+[37851] slot update_slots: id  0 | task 518 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[37851] slot print_timing: id  0 | task 518 | 
+[37851] prompt eval time =     106.95 ms /   128 tokens (    0.84 ms per token,  1196.80 tokens per second)
+[37851]        eval time =    2922.55 ms /    88 tokens (   33.21 ms per token,    30.11 tokens per second)
+[37851]       total time =    3029.50 ms /   216 tokens
+[37851] slot      release: id  0 | task 518 | stop processing: n_tokens = 2143, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.930 (> 0.100 thold), f_keep = 0.900
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 607 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 607 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2073
+[37851] slot update_slots: id  0 | task 607 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 607 | init sampler, took 0.49 ms, tokens: text = 2073, total = 2073
+[37851] slot update_slots: id  0 | task 607 | prompt processing done, n_tokens = 2073, batch.n_tokens = 145
+[37851] slot print_timing: id  0 | task 607 | 
+[37851] prompt eval time =     139.37 ms /   145 tokens (    0.96 ms per token,  1040.40 tokens per second)
+[37851]        eval time =    2003.04 ms /    59 tokens (   33.95 ms per token,    29.46 tokens per second)
+[37851]       total time =    2142.41 ms /   204 tokens
+[37851] slot      release: id  0 | task 607 | stop processing: n_tokens = 2131, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.938 (> 0.100 thold), f_keep = 0.905
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 667 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 667 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2056
+[37851] slot update_slots: id  0 | task 667 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 667 | init sampler, took 0.49 ms, tokens: text = 2056, total = 2056
+[37851] slot update_slots: id  0 | task 667 | prompt processing done, n_tokens = 2056, batch.n_tokens = 128
+[37851] slot print_timing: id  0 | task 667 | 
+[37851] prompt eval time =     164.35 ms /   128 tokens (    1.28 ms per token,   778.84 tokens per second)
+[37851]        eval time =    3931.25 ms /    77 tokens (   51.06 ms per token,    19.59 tokens per second)
+[37851]       total time =    4095.59 ms /   205 tokens
+[37851] slot      release: id  0 | task 667 | stop processing: n_tokens = 2132, truncated = 0
+[37851] srv  update_slots: all slots are idle
+[37851] srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  log_server_r: done request: POST /completion 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: done request: POST /apply-template 127.0.0.1 200
+srv  proxy_reques: proxying request to model labmate-qwen3-base on port 37851
+[37851] slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.931 (> 0.100 thold), f_keep = 0.904
+[37851] slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+[37851] slot launch_slot_: id  0 | task 745 | processing task, is_child = 0
+[37851] slot update_slots: id  0 | task 745 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 2071
+[37851] slot update_slots: id  0 | task 745 | n_tokens = 1928, memory_seq_rm [1928, end)
+[37851] slot init_sampler: id  0 | task 745 | init sampler, took 0.49 ms, tokens: text = 2071, total = 2071
+[37851] slot update_slots: id  0 | task 745 | prompt processing done, n_tokens = 2071, batch.n_tokens = 143

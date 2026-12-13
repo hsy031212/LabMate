@@ -1,0 +1,724 @@
+[
+  {
+    "case": "borrow-hdmi",
+    "payload": {
+      "user_command": "HDMI 케이블 한 본을 오늘 빌릴게요.",
+      "yolo": [
+        {
+          "name": "hdmi_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 47.11
+      },
+      "weight_db": {
+        "hdmi_cable": {
+          "unit_weight_g": 46.53,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_success",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [
+          {
+            "item": "hdmi_cable",
+            "quantity": 1
+          }
+        ],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "items_and_weight_match"
+      }
+    },
+    "requested": {
+      "hdmi_cable": 1
+    }
+  },
+  {
+    "case": "return-partial",
+    "payload": {
+      "user_command": "남은 것 중 USB 케이블 하나를 지금 반납합니다.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 36.74
+      },
+      "weight_db": {
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [
+        {
+          "items": [
+            {
+              "item": "usb_cable",
+              "quantity": 2
+            },
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "name": "transaction_success",
+      "arguments": {
+        "action": "return",
+        "processed_items": [
+          {
+            "item": "usb_cable",
+            "quantity": 1
+          }
+        ],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "items_weight_and_loan_match"
+      }
+    },
+    "requested": {
+      "usb_cable": 1
+    }
+  },
+  {
+    "case": "borrow-two-types",
+    "payload": {
+      "user_command": "아두이노 우노 한 대와 HDMI 케이블 한 개를 같이 대여할래요.",
+      "yolo": [
+        {
+          "name": "arduino_uno",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        },
+        {
+          "name": "hdmi_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 131,
+            "y1": 21,
+            "x2": 231,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 72.58
+      },
+      "weight_db": {
+        "arduino_uno": {
+          "unit_weight_g": 26.2,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        },
+        "hdmi_cable": {
+          "unit_weight_g": 46.53,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_success",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [
+          {
+            "item": "arduino_uno",
+            "quantity": 1
+          },
+          {
+            "item": "hdmi_cable",
+            "quantity": 1
+          }
+        ],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "items_and_weight_match"
+      }
+    },
+    "requested": {
+      "arduino_uno": 1,
+      "hdmi_cable": 1
+    }
+  },
+  {
+    "case": "return-all",
+    "payload": {
+      "user_command": "오늘 빌린 물건 전부 반납할게요.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        },
+        {
+          "name": "hdmi_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 131,
+            "y1": 21,
+            "x2": 231,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 82.68
+      },
+      "weight_db": {
+        "hdmi_cable": {
+          "unit_weight_g": 46.53,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        },
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [
+        {
+          "items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            },
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "name": "transaction_success",
+      "arguments": {
+        "action": "return",
+        "processed_items": [
+          {
+            "item": "usb_cable",
+            "quantity": 1
+          },
+          {
+            "item": "hdmi_cable",
+            "quantity": 1
+          }
+        ],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "items_weight_and_loan_match"
+      }
+    },
+    "requested": {
+      "usb_cable": 1,
+      "hdmi_cable": 1
+    }
+  },
+  {
+    "case": "return-two-sizes",
+    "payload": {
+      "user_command": "브레드보드 두 장을 반납하고 싶어요.",
+      "yolo": [
+        {
+          "name": "breadboard",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        },
+        {
+          "name": "breadboard",
+          "confidence": 0.92,
+          "box": {
+            "x1": 131,
+            "y1": 21,
+            "x2": 231,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 101.79
+      },
+      "weight_db": {
+        "breadboard": {
+          "unit_weight_g": 69.97,
+          "tolerance_g": 3.0,
+          "source": "measured",
+          "sizes": {
+            "medium": {
+              "unit_weight_g": 31.97,
+              "tolerance_g": 3.0,
+              "source": "measured"
+            },
+            "small": {
+              "unit_weight_g": 13.61,
+              "tolerance_g": 3.0,
+              "source": "measured"
+            }
+          }
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [
+        {
+          "items": [
+            {
+              "item": "breadboard",
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "name": "transaction_success",
+      "arguments": {
+        "action": "return",
+        "processed_items": [
+          {
+            "item": "breadboard",
+            "quantity": 2
+          }
+        ],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "items_weight_and_loan_match"
+      }
+    },
+    "requested": {
+      "breadboard": 2
+    }
+  },
+  {
+    "case": "wrong-mass",
+    "payload": {
+      "user_command": "USB 케이블 한 개 대여해 주세요.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 83.15
+      },
+      "weight_db": {
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "weight_mismatch"
+      }
+    },
+    "requested": {
+      "usb_cable": 1
+    }
+  },
+  {
+    "case": "similar-mass",
+    "payload": {
+      "user_command": "초음파 센서 한 개만 대여하려고 해요.",
+      "yolo": [
+        {
+          "name": "servo",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 10.17
+      },
+      "weight_db": {
+        "servo": {
+          "unit_weight_g": 11.05,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [],
+        "missing_items": [
+          {
+            "item": "ultrasonic",
+            "quantity": 1
+          }
+        ],
+        "extra_items": [
+          {
+            "item": "servo",
+            "quantity": 1
+          }
+        ],
+        "reason": "quantity_mismatch"
+      }
+    },
+    "requested": {
+      "ultrasonic": 1
+    }
+  },
+  {
+    "case": "missing-detection",
+    "payload": {
+      "user_command": "HDMI 케이블 2개 대여해 주시겠어요?",
+      "yolo": [
+        {
+          "name": "hdmi_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 46.87
+      },
+      "weight_db": {
+        "hdmi_cable": {
+          "unit_weight_g": 46.53,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [],
+        "missing_items": [
+          {
+            "item": "hdmi_cable",
+            "quantity": 1
+          }
+        ],
+        "extra_items": [],
+        "reason": "missing_items"
+      }
+    },
+    "requested": {
+      "hdmi_cable": 2
+    }
+  },
+  {
+    "case": "extra-detection",
+    "payload": {
+      "user_command": "지금은 USB 케이블 하나만 반납할게요.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        },
+        {
+          "name": "hdmi_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 131,
+            "y1": 21,
+            "x2": 231,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 83.21
+      },
+      "weight_db": {
+        "hdmi_cable": {
+          "unit_weight_g": 46.53,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        },
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [
+        {
+          "items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            },
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "return",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": [
+          {
+            "item": "hdmi_cable",
+            "quantity": 1
+          }
+        ],
+        "reason": "extra_items"
+      }
+    },
+    "requested": {
+      "usb_cable": 1
+    }
+  },
+  {
+    "case": "no-active-loan",
+    "payload": {
+      "user_command": "서보모터 하나 반납하고 싶습니다.",
+      "yolo": [
+        {
+          "name": "servo",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 11.71
+      },
+      "weight_db": {
+        "servo": {
+          "unit_weight_g": 11.05,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "return",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "no_active_loan"
+      }
+    },
+    "requested": {
+      "servo": 1
+    }
+  },
+  {
+    "case": "excess-return",
+    "payload": {
+      "user_command": "USB 케이블 두 개를 반납해 주세요.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        },
+        {
+          "name": "usb_cable",
+          "confidence": 0.92,
+          "box": {
+            "x1": 131,
+            "y1": 21,
+            "x2": 231,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 73.09
+      },
+      "weight_db": {
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [
+        {
+          "items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "return",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": [
+          {
+            "item": "usb_cable",
+            "quantity": 1
+          }
+        ],
+        "reason": "loan_quantity_exceeded"
+      }
+    },
+    "requested": {
+      "usb_cable": 2
+    }
+  },
+  {
+    "case": "unstable-scale",
+    "payload": {
+      "user_command": "아두이노 우노 한 개를 대여하고 싶습니다.",
+      "yolo": [
+        {
+          "name": "arduino_uno",
+          "confidence": 0.92,
+          "box": {
+            "x1": 11,
+            "y1": 21,
+            "x2": 111,
+            "y2": 126
+          }
+        }
+      ],
+      "weight_sensor": {
+        "status": "unstable",
+        "grams": 25.8
+      },
+      "weight_db": {
+        "arduino_uno": {
+          "unit_weight_g": 26.2,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": []
+    },
+    "expected": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "borrow",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": [],
+        "reason": "weight_unstable"
+      }
+    },
+    "requested": {
+      "arduino_uno": 1
+    }
+  }
+]

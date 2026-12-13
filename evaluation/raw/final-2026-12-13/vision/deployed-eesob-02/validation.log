@@ -1,0 +1,2 @@
+[12/13/2026-21:41:55] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+FP16 processed 60 validation scenes. validation/fp16.jsonl

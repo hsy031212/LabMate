@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "attempt_id": "85723175973f4671bfeef44a8aedb2eb",
+  "started_at": "2026-12-13T22:02:23.854+09:00",
+  "selected_model": "labmate-qwen3-base",
+  "status": "started",
+  "review_status": "unreviewed",
+  "request": {
+    "user_command": "이번 검수에 USB 케이블 한 개를 대여합니다.",
+    "operation": "bf9d9e582460400da5552613a93345ce",
+    "group_number": 1,
+    "representative_name": "학습용대여자",
+    "student_id": "0000000000"
+  }
+}

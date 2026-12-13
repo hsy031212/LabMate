@@ -1,0 +1,36 @@
+{
+  "finished_at": "2026-12-13T21:40:21.962+09:00",
+  "completed_attempts": 0,
+  "read_errors": 0,
+  "app_ms": {
+    "n": 0
+  },
+  "stable_scale_samples_g": {
+    "n": 12,
+    "min": 673.34,
+    "median": 673.545,
+    "mean": 673.568,
+    "max": 673.97
+  },
+  "ram_mb": {
+    "n": 15,
+    "min": 5786,
+    "median": 5786,
+    "mean": 5806.867,
+    "max": 5899
+  },
+  "swap_mb": {
+    "n": 15,
+    "min": 3514,
+    "median": 3515,
+    "mean": 3515.533,
+    "max": 3517
+  },
+  "vdd_in_mw": {
+    "n": 15,
+    "min": 10591,
+    "median": 10739,
+    "mean": 10722.6,
+    "max": 10782
+  }
+}

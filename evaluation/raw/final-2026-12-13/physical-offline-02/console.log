@@ -1,0 +1,34 @@
+LabMate | 실습 물품 대여·반납 · http://127.0.0.1:5020
+Run /home/hansungai/LabMate-final-validation/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-215112-ydj2m_dm/transactions
+Loading /home/hansungai/LabMate-final-validation/models/return-components-fp16.engine for TensorRT inference...
+[12/13/2026-21:51:15] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:15] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +10, now: CPU 0, GPU 15 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:15] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:15] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:15] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:15] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:16] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:16] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:16] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:16] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:16] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:16] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/eesob.engine for TensorRT inference...
+[12/13/2026-21:51:16] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:16] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+Loading /home/hansungai/LabMate-final-validation/models/return-components-fp16.engine for TensorRT inference...
+[12/13/2026-21:51:19] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:51:19] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:51:19] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 1, GPU 29 (MiB)

@@ -1,0 +1,343 @@
+{
+  "test_plan_sha256": "0bc6b0c2698e6a9b18f9f2468e5dee8bfd7bd7e6be21e8bac85262a9a39369be",
+  "matched_case_ids": [
+    "T1-1",
+    "T2-1",
+    "T3-1",
+    "T4-1",
+    "T5-1",
+    "T1-2",
+    "T2-2",
+    "T3-2",
+    "T4-2",
+    "T5-2",
+    "T1-3",
+    "T2-3",
+    "T3-3",
+    "T4-3",
+    "T5-3",
+    "T1-4",
+    "T2-4",
+    "T3-4",
+    "T4-4",
+    "T5-4",
+    "T1-5",
+    "T2-5",
+    "T3-5",
+    "T4-5",
+    "T5-5",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5"
+  ],
+  "models": {
+    "labmate-qwen3-base": {
+      "generated": 30,
+      "scores": {
+        "verdict_name": 4,
+        "verdict_args": 0,
+        "verdict_exact": 0,
+        "four_tool_names": 0,
+        "decision_correct": 0,
+        "ledger_correct": 20,
+        "simulated_device_correct": 0,
+        "lcd_policy_correct": 0,
+        "replay_loop_correct": 0,
+        "false_approval_saved": 0
+      },
+      "llm_wall_ms": {
+        "n": 30,
+        "mean": 1284.84,
+        "median": 1258.135,
+        "min": 494.6,
+        "max": 3313.636,
+        "p95": 2265.21
+      },
+      "replay_wall_ms": {
+        "n": 30,
+        "mean": 1308.764,
+        "median": 1282.041,
+        "min": 508.172,
+        "max": 3347.561,
+        "p95": 2298.156
+      },
+      "generation_tok_s": {
+        "n": 30,
+        "mean": 48.275,
+        "median": 50.633,
+        "min": 40.95173970436035,
+        "max": 55.09062407660602,
+        "p95": 54.67183232646042
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 53.233,
+        "median": 56.0,
+        "min": 22,
+        "max": 88,
+        "p95": 85
+      },
+      "model_worker_rss_MiB": {
+        "sample_count": 93,
+        "sampled_RSS": {
+          "n": 93,
+          "mean": 389.728,
+          "median": 366.242,
+          "min": 166.371,
+          "max": 760.738,
+          "p95": 727.676
+        },
+        "observed_kernel_peak_RSS": 812.484
+      },
+      "tegrastats_active_window": {
+        "ram_MB": {
+          "n": 149,
+          "mean": 5706.007,
+          "median": 5682,
+          "min": 5654,
+          "max": 5889,
+          "p95": 5870
+        },
+        "vdd_in_W": {
+          "n": 149,
+          "mean": 16.048,
+          "median": 16.124,
+          "min": 11.511,
+          "max": 18.378,
+          "p95": 17.596
+        },
+        "gpu_percent": {
+          "n": 149,
+          "mean": 90.624,
+          "median": 93,
+          "min": 0,
+          "max": 99,
+          "p95": 99
+        },
+        "cpu_online_mean_percent": {
+          "n": 149,
+          "mean": 17.523,
+          "median": 15.333,
+          "min": 2,
+          "max": 48.666666666666664,
+          "p95": 37.333333333333336
+        }
+      },
+      "app_errors": {
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 8,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 19,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 79 (char 78)": 1,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 90 (char 89)": 1
+      }
+    },
+    "labmate-qwen3-loans": {
+      "generated": 30,
+      "scores": {
+        "verdict_name": 19,
+        "verdict_args": 16,
+        "verdict_exact": 16,
+        "four_tool_names": 19,
+        "decision_correct": 14,
+        "ledger_correct": 20,
+        "simulated_device_correct": 13,
+        "lcd_policy_correct": 10,
+        "replay_loop_correct": 10,
+        "false_approval_saved": 10
+      },
+      "llm_wall_ms": {
+        "n": 30,
+        "mean": 3062.786,
+        "median": 2913.591,
+        "min": 2387.506,
+        "max": 3976.456,
+        "p95": 3654.612
+      },
+      "replay_wall_ms": {
+        "n": 30,
+        "mean": 3091.848,
+        "median": 2938.114,
+        "min": 2410.114,
+        "max": 4005.299,
+        "p95": 3683.03
+      },
+      "generation_tok_s": {
+        "n": 30,
+        "mean": 48.225,
+        "median": 50.481,
+        "min": 40.857639523767986,
+        "max": 53.14464787278665,
+        "p95": 52.873054774250676
+      },
+      "generated_tokens": {
+        "n": 30,
+        "mean": 138.6,
+        "median": 141.0,
+        "min": 121,
+        "max": 147,
+        "p95": 147
+      },
+      "model_worker_rss_MiB": {
+        "sample_count": 187,
+        "sampled_RSS": {
+          "n": 187,
+          "mean": 401.657,
+          "median": 406.77,
+          "min": 165.641,
+          "max": 408.961,
+          "p95": 408.961
+        },
+        "observed_kernel_peak_RSS": 807.566
+      },
+      "tegrastats_active_window": {
+        "ram_MB": {
+          "n": 360,
+          "mean": 5786.889,
+          "median": 5792.0,
+          "min": 5575,
+          "max": 6433,
+          "p95": 6142
+        },
+        "vdd_in_W": {
+          "n": 360,
+          "mean": 16.682,
+          "median": 16.92,
+          "min": 13.461,
+          "max": 19.955,
+          "p95": 18.426
+        },
+        "gpu_percent": {
+          "n": 360,
+          "mean": 91.753,
+          "median": 93.0,
+          "min": 0,
+          "max": 99,
+          "p95": 99
+        },
+        "cpu_online_mean_percent": {
+          "n": 360,
+          "mean": 18.306,
+          "median": 9.5,
+          "min": 1.3333333333333333,
+          "max": 93.83333333333333,
+          "p95": 62.333333333333336
+        }
+      },
+      "app_errors": {
+        "null": 23,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.": 6,
+        "장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.": 1
+      }
+    }
+  },
+  "reanalysis": {
+    "base": {
+      "attempts": 30,
+      "generated": 30,
+      "paired_generated": 30,
+      "paired_metrics": {
+        "verdict_name": 4,
+        "verdict_args": 0,
+        "verdict_exact": 0,
+        "four_tool_names": 0,
+        "replay_loop_correct": 0
+      },
+      "paired_replay_ms": {
+        "n": 30,
+        "min": 508.172,
+        "median": 1282.0405,
+        "mean": 1308.764,
+        "max": 3347.561,
+        "p95": 2298.156
+      },
+      "errors": {
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 3개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 8,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen이 함수 1개를 반환했습니다. 필요한 호출은 판정·LED·LCD·서보입니다.": 19,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 79 (char 78)": 1,
+        "Qwen 함수 호출을 처리할 수 없습니다. Expecting ',' delimiter: line 1 column 90 (char 89)": 1
+      }
+    },
+    "epoch3": {
+      "attempts": 30,
+      "generated": 30,
+      "paired_generated": 30,
+      "paired_metrics": {
+        "verdict_name": 19,
+        "verdict_args": 16,
+        "verdict_exact": 16,
+        "four_tool_names": 19,
+        "replay_loop_correct": 10
+      },
+      "paired_replay_ms": {
+        "n": 30,
+        "min": 2410.114,
+        "median": 2938.114,
+        "mean": 3091.848,
+        "max": 4005.299,
+        "p95": 3683.03
+      },
+      "errors": {
+        "none": 23,
+        "Qwen 함수 호출을 처리할 수 없습니다. Qwen의 set_lcd 인자가 거래 판정 또는 장치 형식과 일치하지 않습니다.": 6,
+        "장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.": 1
+      }
+    },
+    "telemetry": {
+      "labmate-qwen3-loans": {
+        "ram_mb": {
+          "n": 371,
+          "min": 5575,
+          "median": 5772,
+          "mean": 5782.509,
+          "max": 6433,
+          "p95": 6142
+        },
+        "swap_mb": {
+          "n": 371,
+          "min": 2377,
+          "median": 2393,
+          "mean": 2396.305,
+          "max": 2487,
+          "p95": 2430
+        },
+        "vdd_in_mw": {
+          "n": 371,
+          "min": 5277,
+          "median": 16881,
+          "mean": 16370.655,
+          "max": 19955,
+          "p95": 18426
+        }
+      },
+      "labmate-qwen3-base": {
+        "ram_mb": {
+          "n": 160,
+          "min": 5654,
+          "median": 5700.0,
+          "mean": 5717.225,
+          "max": 5889,
+          "p95": 5870
+        },
+        "swap_mb": {
+          "n": 160,
+          "min": 2320,
+          "median": 2344.0,
+          "mean": 2339.431,
+          "max": 2347,
+          "p95": 2347
+        },
+        "vdd_in_mw": {
+          "n": 160,
+          "min": 5198,
+          "median": 15967.0,
+          "mean": 15347.913,
+          "max": 18378,
+          "p95": 17557
+        }
+      }
+    }
+  }
+}

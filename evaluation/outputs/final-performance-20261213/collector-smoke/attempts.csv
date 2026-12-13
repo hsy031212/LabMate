@@ -1,0 +1,1 @@
+attempt_id,observed_at,started_at,finished_at,model,source,action,verdict,reason,saved,loans_before,loans_after,grams,weight_status,device_led,device_lcd,device_servo,error,app_ms,work_thread_ms,llm_ms,prompt_tokens,completion_tokens,audio_ms,stt_decode_ms,stt_after_recording_ms

@@ -1,0 +1,18 @@
+{
+  "presentation_units": {
+    "labmate-presentation.service": {
+      "MainPID": "257865",
+      "ActiveState": "active"
+    },
+    "labmate-presentation-browser.service": {
+      "MainPID": "257870",
+      "ActiveState": "active"
+    }
+  },
+  "app_states": {
+    "camera": "running",
+    "detector": "ready",
+    "uno": true
+  },
+  "original_app_argv_matches": true
+}

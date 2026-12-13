@@ -1,0 +1,52 @@
+{
+  "all": {
+    "verdict_name": [
+      15,
+      25
+    ],
+    "verdict_args": [
+      10,
+      25
+    ],
+    "verdict_exact": [
+      10,
+      25
+    ],
+    "four_tool_names": [
+      15,
+      25
+    ],
+    "decision_correct": [
+      15,
+      25
+    ],
+    "ledger_correct": [
+      15,
+      25
+    ],
+    "lcd_policy_correct": [
+      10,
+      25
+    ],
+    "false_approval_saved": [
+      10,
+      25
+    ],
+    "device_ACK_correct": [
+      15,
+      25
+    ],
+    "command_to_ACK_matches": [
+      10,
+      25
+    ]
+  },
+  "end_to_end_http_ms": {
+    "n": 25,
+    "mean": 4861.273,
+    "median": 4292.101,
+    "min": 3400.778,
+    "max": 9926.327,
+    "p95": 8830.251
+  }
+}

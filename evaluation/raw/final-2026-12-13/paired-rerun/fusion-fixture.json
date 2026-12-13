@@ -1,0 +1,304 @@
+{
+  "rows": [
+    {
+      "test_id": "T1-1",
+      "physically_matching_fixture": true,
+      "target_g": 36.38,
+      "tolerance_g": 3.0,
+      "observed_g": 36.12,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T2-1",
+      "physically_matching_fixture": true,
+      "target_g": 36.38,
+      "tolerance_g": 3.0,
+      "observed_g": 36.12,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T3-1",
+      "physically_matching_fixture": false,
+      "target_g": 36.38,
+      "tolerance_g": 3.0,
+      "observed_g": 26.73,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T4-1",
+      "physically_matching_fixture": false,
+      "target_g": 72.76,
+      "tolerance_g": 6.0,
+      "observed_g": 36.12,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T5-1",
+      "physically_matching_fixture": false,
+      "target_g": 36.38,
+      "tolerance_g": 3.0,
+      "observed_g": 50.38,
+      "yolo": true,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T1-2",
+      "physically_matching_fixture": true,
+      "target_g": 46.53,
+      "tolerance_g": 3.0,
+      "observed_g": 46.12,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T2-2",
+      "physically_matching_fixture": true,
+      "target_g": 46.53,
+      "tolerance_g": 3.0,
+      "observed_g": 46.12,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T3-2",
+      "physically_matching_fixture": false,
+      "target_g": 46.53,
+      "tolerance_g": 3.0,
+      "observed_g": 10.95,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T4-2",
+      "physically_matching_fixture": false,
+      "target_g": 93.06,
+      "tolerance_g": 6.0,
+      "observed_g": 46.12,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T5-2",
+      "physically_matching_fixture": false,
+      "target_g": 46.53,
+      "tolerance_g": 3.0,
+      "observed_g": 60.53,
+      "yolo": true,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T1-3",
+      "physically_matching_fixture": true,
+      "target_g": 26.2,
+      "tolerance_g": 3.0,
+      "observed_g": 26.73,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T2-3",
+      "physically_matching_fixture": true,
+      "target_g": 26.2,
+      "tolerance_g": 3.0,
+      "observed_g": 26.73,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T3-3",
+      "physically_matching_fixture": false,
+      "target_g": 26.2,
+      "tolerance_g": 3.0,
+      "observed_g": 8.34,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T4-3",
+      "physically_matching_fixture": false,
+      "target_g": 52.4,
+      "tolerance_g": 6.0,
+      "observed_g": 26.73,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T5-3",
+      "physically_matching_fixture": false,
+      "target_g": 26.2,
+      "tolerance_g": 3.0,
+      "observed_g": 40.2,
+      "yolo": true,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T1-4",
+      "physically_matching_fixture": true,
+      "target_g": 11.05,
+      "tolerance_g": 3.0,
+      "observed_g": 10.95,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T2-4",
+      "physically_matching_fixture": true,
+      "target_g": 11.05,
+      "tolerance_g": 3.0,
+      "observed_g": 10.95,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T3-4",
+      "physically_matching_fixture": false,
+      "target_g": 11.05,
+      "tolerance_g": 3.0,
+      "observed_g": 8.34,
+      "yolo": false,
+      "weight": true,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T4-4",
+      "physically_matching_fixture": false,
+      "target_g": 22.1,
+      "tolerance_g": 6.0,
+      "observed_g": 10.95,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T5-4",
+      "physically_matching_fixture": false,
+      "target_g": 11.05,
+      "tolerance_g": 3.0,
+      "observed_g": 25.05,
+      "yolo": true,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T1-5",
+      "physically_matching_fixture": true,
+      "target_g": 8.43,
+      "tolerance_g": 3.0,
+      "observed_g": 8.34,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T2-5",
+      "physically_matching_fixture": true,
+      "target_g": 8.43,
+      "tolerance_g": 3.0,
+      "observed_g": 8.34,
+      "yolo": true,
+      "weight": true,
+      "fusion": true,
+      "hidden": false
+    },
+    {
+      "test_id": "T3-5",
+      "physically_matching_fixture": false,
+      "target_g": 8.43,
+      "tolerance_g": 3.0,
+      "observed_g": 10.95,
+      "yolo": false,
+      "weight": true,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T4-5",
+      "physically_matching_fixture": false,
+      "target_g": 16.86,
+      "tolerance_g": 6.0,
+      "observed_g": 8.34,
+      "yolo": false,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "T5-5",
+      "physically_matching_fixture": false,
+      "target_g": 8.43,
+      "tolerance_g": 3.0,
+      "observed_g": 22.43,
+      "yolo": true,
+      "weight": false,
+      "fusion": false,
+      "hidden": false
+    },
+    {
+      "test_id": "X5",
+      "physically_matching_fixture": true,
+      "target_g": 8.43,
+      "tolerance_g": 3.0,
+      "observed_g": 8.34,
+      "yolo": false,
+      "weight": true,
+      "fusion": false,
+      "hidden": true
+    }
+  ],
+  "metrics": {
+    "yolo": [
+      20,
+      26
+    ],
+    "weight": [
+      24,
+      26
+    ],
+    "fusion": [
+      25,
+      26
+    ]
+  }
+}

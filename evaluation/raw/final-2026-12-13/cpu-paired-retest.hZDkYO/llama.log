@@ -1,0 +1,19 @@
+ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+build_info: b8708-ae65fbdf3
+system_info: n_threads = 2 (n_threads_batch = 2) / 6 | CUDA : ARCHS = 870 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | FA_ALL_QUANTS = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+Running without SSL
+init: using 5 threads for HTTP server
+srv   load_models: Loaded 0 cached model presets
+srv   load_models: Loaded 1 local model presets from /rag-models
+srv   load_models: Loaded 3 custom model presets from /evidence/presets.ini
+srv   load_models: Available models (4) (*: custom preset)
+srv   load_models:     labmate-qwen3
+srv   load_models:   * labmate-qwen3-1.7b
+srv   load_models:   * labmate-qwen3-base
+srv   load_models:   * labmate-qwen3-loans
+main: starting router server, no model will be loaded in this process
+start: binding port with default address family
+main: router server is listening on http://127.0.0.1:8080
+main: NOTE: router mode is experimental
+main:       it is not recommended to use this mode in untrusted environments
+srv    operator(): operator(): cleaning up before exit...

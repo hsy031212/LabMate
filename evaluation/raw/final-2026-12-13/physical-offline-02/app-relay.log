@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/hansungai/LabMate-final-validation/evaluation/final_validation/offline_socket.py", line 53, in <module>
+    serve(parser.parse_args())
+  File "/home/hansungai/LabMate-final-validation/evaluation/final_validation/offline_socket.py", line 35, in serve
+    server = socketserver.ThreadingUnixStreamServer(str(args.path), Relay)
+  File "/usr/lib/python3.10/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.10/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+OSError: AF_UNIX path too long

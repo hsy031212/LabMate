@@ -1,0 +1,20 @@
+{
+  "loaded_at": "2026-12-13T21:39:45.921+09:00",
+  "cold_ms": 731.125,
+  "worker": {
+    "ready": true,
+    "device": "cpu",
+    "backend": "whisper.cpp"
+  },
+  "command": [
+    "/home/hansungai/LabMate-speech-korean-stt/.venv/bin/python",
+    "-B",
+    "-u",
+    "/home/hansungai/LabMate-final-validation/return_demo/transcribe.py",
+    "/home/hansungai/LabMate-speech-korean-stt"
+  ],
+  "memory_KiB": {
+    "VmRSS": 165752,
+    "VmHWM": 165752
+  }
+}

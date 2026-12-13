@@ -1,0 +1,55 @@
+## feature/final-demo...origin/feature/final-demo
+ M agent/rag.py
+ M hardware/labmate_loan/labmate_loan.ino
+ M return_demo/README.md
+ M return_demo/app.py
+ M return_demo/devices.py
+ M return_demo/fc/client.py
+ M return_demo/fc/commands.py
+ M return_demo/fc/contract.py
+ M return_demo/fc/device.py
+ M return_demo/fc/evaluate.py
+ D return_demo/fc/judge.py
+ M return_demo/fc/ledger.py
+ M return_demo/fc/requests.py
+ M return_demo/fc/transaction-models.ini
+ M return_demo/function_calling.py
+ M return_demo/live.py
+ M return_demo/templates/function-calling.html
+ M return_demo/transcribe.py
+ M scripts/run-transaction-models.sh
+ M start_server.sh
+?? "LLM \354\236\205\354\266\234\353\240\245 \355\230\225\355\203\234.ipynb"
+?? evaluation/final_performance/
+?? return_demo/static/
+9f5eed286cf99148724c1abf142d1673e7afbc2b
+2dbc160263c536f0b09d40b6fc94d8c738957d5d0cd865ad8e9fa28e40bea43b  return_demo/__init__.py
+6d19a574d46676f888e8c67c376964cca285e137bdd99850189c9aa96730b42c  return_demo/app.py
+05369bf5b3725bcb1c0fe2ee4060d9b678ddd7e5a01b3781a5a85b5a15cb06e3  return_demo/detection.py
+afa431df80a206539b9414837d64be5b27006eb5b1a24d7257c136aeb6237a66  return_demo/devices.py
+4ac588e9ff9ee68717a0969616b0efe498619c2e86bd38a31432420b8aebce8d  return_demo/function_calling.py
+b476ae1ae84406b6c4f31d2be972a37aa0073efed7d4c34c927a8d5a1d011b2b  return_demo/identity.py
+ec780d149f27948081666d6d026fe191881df9defd83f45f49af86dc8b518cd1  return_demo/inspection.py
+456da204ad23b7a5fff365099b4394a8d515b22661e76d99c26c56fe355ff90e  return_demo/kit_detection.py
+32209f91743645bd9adb6c16d3e53296a9b685c5f951822d763414c47deb6c38  return_demo/live.py
+fc38c867247deb5aece250f553c6cc50313c1354024b0106e01346a21520aee2  return_demo/planning.py
+cb21d2d1ef67d2c25d4dcf42b19d13ba6362a09e9dcb1fbde1a15a4f0d398f78  return_demo/references.py
+c88dde38ff7e012388ca94cc8dc2da14375c526afb68115b7e5a09bfcb7f7a9d  return_demo/transcribe.py
+a92fba0f044cccb33b42ec5afe7256a4109397a9dc40a4532929421efeb0cda0  return_demo/utterances.py
+6e0c534c06ded57ca4e8f4a5fb752f5cf96c89a22f9781d1a8c08b49b6523939  return_demo/weekly.py
+6b7c3b3064c6136f22378a8b141e9aaa94802c46dfa775135b658f6642ae6885  return_demo/weekly_catalog.py
+6113a285e9b0477d810b6397349ebbbeb6528e47e5ad5a3d8115a756f15b639b  return_demo/fc/__init__.py
+091e573f6a6f6373392784fea921010fd2bb6d8e43e6e28564ae1a1e7609bfb6  return_demo/fc/client.py
+5db8976492e76e3cc3cb53f00e5b34584c17de9bd83b7773858e897100b2e55f  return_demo/fc/commands.py
+35f689e403b7f16040a3c06533058ebef976c7046b75f521ae52ff07937ec8ff  return_demo/fc/contract.py
+aca19b7f1523d116332e94459932e79610e91be459e523abc1c907bdfe06a423  return_demo/fc/device.py
+7ee6e03b2825d730e0e1ccdaef8b6ffdde8993a17cb0c98a5e5bd47384067316  return_demo/fc/evaluate.py
+918ed28ed6f618fb7e6b3f1cd4816242d436ff8936950cc7f7566120b7d7edfc  return_demo/fc/ledger.py
+d312a739eb6999f95bcd49ed2fbe80e64fa95600b9ce4d630a454ab1da6feb7a  return_demo/fc/requests.py
+6a7b5cd32dd2f5b9d0b31c577a7c7aeef9acdad32f67acd7855b106ccbdd5a07  return_demo/fc/training_log.py
+7eb465b28871f2dd0eb5ccd0ba0e49abd6544e447827b34089a58aa3a846905e  return_demo/static/function-calling.css
+aef9bdd5efbeb2ad47ca95cb87aed120673ef7ddbac314e24a7d855348717c56  return_demo/static/function-calling.js
+e96ea6301eea908fd662bb5ecb628faea4bab0da596617b9efa2f3e246220c11  return_demo/templates/function-calling.html
+7162ad30939c39e6ed00375ccc29dbce73dda6a48ad3e00e39a118159012b1f6  hardware/labmate_loan/LabMateHx711.h
+ff1e0e0f15377b157b9f1aaf61f235bb014ea2de7bf0e6e1511beaf53160fb5a  hardware/labmate_loan/labmate_loan.ino
+d2b2879e65eac8aeeb8b776816b30beda242e9739267b8b7bf0b1338b4f032a0  scripts/run-transaction-models.sh

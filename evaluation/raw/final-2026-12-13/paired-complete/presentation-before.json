@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-13T22:08:33.651+09:00",
+  "units": {
+    "labmate-presentation.service": {
+      "Restart": "on-failure",
+      "RestartUSec": "3s",
+      "MainPID": "253221",
+      "WorkingDirectory": "/home/hansungai/LabMate-final-demo",
+      "OOMScoreAdjust": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "argv": [
+        "/home/hansungai/LabMate-final-demo/.venv/bin/python",
+        "-B",
+        "-u",
+        "-m",
+        "return_demo.app",
+        "--function-calling",
+        "--camera",
+        "0",
+        "--serial-port",
+        "/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_343313231363516090D0-if00",
+        "--speech-root",
+        "/home/hansungai/LabMate-speech-korean-stt",
+        "--loan-db",
+        "/home/hansungai/LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-113634-vq71nqm8/transactions/loans.sqlite3"
+      ]
+    },
+    "labmate-presentation-browser.service": {
+      "Restart": "no",
+      "RestartUSec": "100ms",
+      "MainPID": "253245",
+      "WorkingDirectory": "/home/hansungai/LabMate-final-demo",
+      "OOMScoreAdjust": "300",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "argv": [
+        "/usr/bin/chromium-browser"
+      ]
+    }
+  },
+  "app": {
+    "running": false,
+    "camera": "running",
+    "detector": "ready",
+    "voice_status": "ready",
+    "selected_model": "labmate-qwen3-loans"
+  }
+}

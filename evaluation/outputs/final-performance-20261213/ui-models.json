@@ -1,0 +1,1 @@
+{"models":[{"id":"labmate-qwen3-1.7b","label":"Qwen3 1.7B · 비교 모델"},{"id":"labmate-qwen3-loans","label":"LabMate 거래 검수 · Qwen3 0.6B Epoch 3"}],"selected_model":"labmate-qwen3-loans","error":null}

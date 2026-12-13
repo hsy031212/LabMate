@@ -1,0 +1,21 @@
+test_capture_limit_stops_without_waiting_for_enter (speech.test_audio.PushToTalkTimingTests) ... ok
+test_enter_keeps_tail_before_stopping (speech.test_audio.PushToTalkTimingTests) ... ok
+test_device_error_before_readiness_releases_capture (speech.test_audio.RecorderReadinessTests) ... ok
+test_readiness_timeout_stops_child_and_releases_capture (speech.test_audio.RecorderReadinessTests) ... ok
+test_start_waits_for_first_pcm_frame_and_preserves_it (speech.test_audio.RecorderReadinessTests) ... ok
+test_handles_spacing_variants_of_observed_part_errors (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_keeps_canonical_component_names_stable (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_keeps_exclusion_and_particles (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_keeps_week_quantities_and_action_words (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_leaves_ambiguous_and_embedded_words_alone (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_preserves_board_variants (speech.test_vocabulary.ComponentNormalizationTests) ... ok
+test_does_not_infer_week_quantity_or_action (speech.test_vocabulary.TranscriptNormalizationTests) ... ok
+test_keeps_units_and_restrictions (speech.test_vocabulary.TranscriptNormalizationTests) ... ok
+test_only_normalizes_explicit_weeks (speech.test_vocabulary.TranscriptNormalizationTests) ... ok
+test_preserves_normal_words_and_ambiguous_counts (speech.test_vocabulary.TranscriptNormalizationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.039s
+
+OK
+exit=0

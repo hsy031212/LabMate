@@ -1,0 +1,7 @@
+MainPID=227552
+Id=labmate-presentation.service
+ActiveState=active
+
+MainPID=228952
+Id=labmate-presentation-browser.service
+ActiveState=active

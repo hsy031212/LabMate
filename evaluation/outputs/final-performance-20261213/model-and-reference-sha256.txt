@@ -1,0 +1,15 @@
+5cf88953ea960406a64c70376132f920b2e9e54296f5c287b78ef07e5cc94d31  models/eesob.engine
+4390e95e8826fd092be3f2339aa61fa1ac221b9a3f59646728590c865d456e33  models/return-components-fp16.engine
+c860b641c1f4a9b956cf1d67828add56ce4b7774e5c292592a9f9eb502ac5419  models/qwen3-0.6b-labmate-Q8_0.gguf
+d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5  models/Qwen3-1.7B-Q4_K_M.gguf
+c860b641c1f4a9b956cf1d67828add56ce4b7774e5c292592a9f9eb502ac5419  models/transactions/LabMate-Transaction-Qwen3-0.6B-Q8_0.gguf
+52cebc58b3069add2f812a775cf74802918a159e78bc63b7d2f6d80c9e7b5b8c  models/transactions/LabMate-Transaction-Qwen3-0.6B-Q8_0_2.gguf
+bb8ea198e69c8064b5b16c98d38585d94a9b2acd5112d98c5d14b639103122f9  models/transactions/LabMate-Transaction-Qwen3-0.6B-Q8_0_3.gguf
+4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978  models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf
+9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  ../LabMate/models/Qwen3-0.6B-Q8_0.gguf
+9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a  ../LabMate/models/qwen3-0.6b-labmate-Q8_0.gguf
+ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e  ../LabMate-speech-korean-stt/models/whisper/base.pt
+422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898  ../LabMate-speech-korean-stt/models/whisper/ggml-base-q5_1.bin
+c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9  ../LabMate-speech-korean-stt/models/whisper/ggml-base-q8_0.bin
+65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9  ../LabMate-speech-korean-stt/models/whisper/tiny.pt
+e4e750f546473074c18c4d1fe5a7220767ffba8f83fefd910d0384d90d0af87a  ../function_calling_mat/need_files/data/weight_db.json
