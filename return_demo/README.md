@@ -9,9 +9,11 @@ cd ~/LabMate-final-demo
 ./run_return_demo.sh --function-calling
 ```
 
-<http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭으로 `5020`을 전달합니다. 카메라·마이크·Uno를 사용하는 다른 시연을 종료하고 이 화면을 실행합니다. 거래 모델은 기본 `8082`의 Qwen을 사용하고, 준비물 조회는 `8081`의 기존 Qwen을 사용합니다.
+<http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭으로 `5020`을 전달합니다. 카메라·마이크·Uno를 사용하는 다른 시연을 종료하고 이 화면을 실행합니다.
 
-거래 모델 서버가 꺼져 있으면 `bash scripts/run-transaction-models.sh`로 시작합니다. 이 스크립트는 함수 호출 학습 모델과 `models/Qwen3-1.7B-Q4_K_M.gguf`를 등록합니다. 5020 화면의 **대여·반납 모델**에서 모델을 선택하면 다음 실행부터 적용됩니다. Jetson 메모리 사용량을 줄이기 위해 선택된 모델은 실행할 때 로드하며, 모델은 한 번에 하나를 메모리에 올립니다.
+Qwen 서버가 꺼져 있으면 `bash scripts/run-transaction-models.sh`로 시작합니다. 거래 모델 두 개와 준비물 조회 모델을 기본 `8082`에 등록합니다. 조회용 GGUF는 `models/qwen3-0.6b-labmate-Q8_0.gguf` 또는 `models/Qwen3-0.6B-Q8_0.gguf`에 두거나 `LABMATE_MODEL`에 파일명을 지정합니다. 거래 서버에 조회 모델이 없으면 기존 `8081`을 사용합니다. `--server`로 별도 조회 서버를 지정할 수 있습니다.
+
+5020 화면의 **대여·반납 모델**에서 선택한 모델은 다음 실행부터 적용됩니다. `8082`는 한 번에 모델 하나만 로드하고 30초 동안 요청이 없으면 해당 모델의 메모리를 반환합니다. 모델을 전환하거나 대기 후 첫 요청을 보내면 로딩 시간이 추가됩니다.
 
 1. 상판을 비우고 **빈 상판 영점 잡기**를 누릅니다. **검수 영역 선택**을 눌러 카메라 영상에서 상판을 드래그하면 선택한 범위만 검출합니다. **전체 영상**을 누르면 범위를 초기화합니다. 부품을 키트 상자에 넣어 계량할 때는 부품이 카메라에 보이게 두고 **키트 상자도 저울에 올림**을 선택합니다.
 2. **마이크 녹음**을 누르고 말을 마치면 **녹음 끝내기**를 누릅니다. 앱은 Whisper를 시작할 때 준비하고 연속 녹음에 재사용합니다. 명령을 직접 입력할 수도 있습니다. 조 번호·대표자 성명·학번을 입력하고 **실행**을 누릅니다. 시연 장부의 기존 대여자는 1조 · 시연학생 · 2026000000입니다.
@@ -77,7 +79,7 @@ Jetson에서는 <http://127.0.0.1:5018>을 엽니다. VS Code Remote SSH에서 �
 
 기본값은 C270 카메라 `0`, ALSA 마이크 `plughw:CARD=WEBCAM,DEV=0`이며, `/dev/serial/by-id/`에서 이름에 Arduino가 들어 있는 장치 한 개를 찾습니다. 장치를 바꾼 경우 `--camera`, `--mic`, `--serial-port`, `--model`로 지정합니다. 기존 음성 작업 폴더는 `--speech-root`로 재사용할 수 있습니다. 반납 구성품 TensorRT 엔진은 해당 Jetson에서 [벤치마크 안내](../benchmarks/yolo_tensorrt/README.md)에 따라 준비합니다.
 
-음성 작업 폴더의 `.venv`에 `pywhispercpp==1.5.1`을 설치하고 `models/whisper/ggml-base-q5_1.bin`을 두면 저메모리 Whisper.cpp CPU 전사를 사용합니다. 5020의 짧은 명령은 녹음 길이에 맞춰 처리하며, 결과 옆에 녹음 종료부터 결과까지 걸린 시간이 표시됩니다. PyTorch 방식에는 `models/whisper/base.pt`를 사용합니다. [Whisper.cpp 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/tree/main)
+음성 작업 폴더의 `.venv`에 `pywhispercpp==1.5.1`을 설치하면 Whisper.cpp CPU 전사를 사용할 수 있습니다. `models/whisper/ggml-base-q8_0.bin`이 있으면 전체 음성 문맥과 한국어 실습 용어를 사용합니다. `ggml-base-q5_1.bin`을 쓰는 경우 짧은 명령은 녹음 길이에 맞춰 처리합니다. 화면에 녹음 종료부터 전사 완료까지 걸린 시간이 표시됩니다. PyTorch 방식에는 `models/whisper/base.pt`를 사용합니다. [Whisper.cpp 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/tree/main)
 
 ## 다음 랜덤 시연 시작
 

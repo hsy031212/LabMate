@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "return_success",
+              "arguments": "{\"items\":{\"loaded_kit_box\":1}}"
+            },
+            "id": "8OGXomgjzFBbmqtHVm1ItCo5CZXXmItE"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1797058737,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 1197,
+    "total_tokens": 1228,
+    "prompt_tokens_details": {
+      "cached_tokens": 248
+    }
+  },
+  "id": "chatcmpl-ajQDTdV8pEfu1UEcWFTmnU8GAWnRORnT",
+  "timings": {
+    "cache_n": 248,
+    "prompt_n": 949,
+    "prompt_ms": 612.579,
+    "prompt_per_token_ms": 0.6454994731296101,
+    "prompt_per_second": 1549.1879414736713,
+    "predicted_n": 31,
+    "predicted_ms": 1026.874,
+    "predicted_per_token_ms": 33.124967741935485,
+    "predicted_per_second": 30.18870864390373
+  }
+}

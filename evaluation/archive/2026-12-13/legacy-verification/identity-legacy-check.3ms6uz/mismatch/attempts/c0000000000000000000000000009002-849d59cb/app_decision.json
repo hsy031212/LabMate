@@ -1,0 +1,29 @@
+{
+  "scan_id": "c75116cf842843e8b37d51ef3d5de52b",
+  "weight_validation": "weight_mismatch",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11549.189653975,
+    "first_sampled_monotonic": 11549.247660181,
+    "sampled_monotonic": 11549.370381639,
+    "latest_g": 70.0,
+    "sample_age_s": 0.021924591999777476,
+    "status": "weight_mismatch",
+    "measured_g": 70.0,
+    "sample_span_g": 0.0
+  },
+  "missing_at_model_input": {},
+  "final_frame_sequence": 5,
+  "final_yolo_counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {},
+  "error": "실측 무게가 요청 품목의 허용 범위를 벗어났습니다. 70 g / 51.3–61.3 g",
+  "error_type": "LoanConflict"
+}

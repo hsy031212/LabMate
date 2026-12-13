@@ -1,0 +1,56 @@
+{
+  "source_json": "~/function_calling_mat/need_files/data/weight_db.json",
+  "sampling": {
+    "max_age_s": 4,
+    "settle_timeout_s": 6,
+    "stable_samples": 4,
+    "max_span_g": 1.5
+  },
+  "weight_db": {
+    "jetson_box": {
+      "unit_weight_g": 368.88,
+      "tolerance_g": 7.38,
+      "source": "measured"
+    },
+    "hdmi_cable": {
+      "unit_weight_g": 46.53,
+      "tolerance_g": 3.0,
+      "source": "measured"
+    },
+    "jetson_unit": {
+      "unit_weight_g": 302.4,
+      "tolerance_g": 6.05,
+      "source": "measured"
+    },
+    "loaded_kit_box": {
+      "unit_weight_g": 383.12,
+      "tolerance_g": 7.66,
+      "source": "measured"
+    },
+    "usb_cable": {
+      "unit_weight_g": 36.38,
+      "tolerance_g": 3.0,
+      "source": "measured"
+    },
+    "arduino_uno": {
+      "unit_weight_g": 210.0,
+      "tolerance_g": 5.0,
+      "source": "synthetic"
+    },
+    "servo": {
+      "unit_weight_g": 9.0,
+      "tolerance_g": 3.0,
+      "source": "synthetic"
+    },
+    "breadboard": {
+      "unit_weight_g": 78.0,
+      "tolerance_g": 3.0,
+      "source": "synthetic"
+    },
+    "ultrasonic": {
+      "unit_weight_g": 8.5,
+      "tolerance_g": 3.0,
+      "source": "synthetic"
+    }
+  }
+}

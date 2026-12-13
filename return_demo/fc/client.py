@@ -4,13 +4,13 @@ import sys
 from time import monotonic
 
 from agent import rag
-from .commands import direct_items, route
+from .commands import return_exclusions, route
 from .contract import (
     KIT_SYSTEM_PROMPT, SERVO_CLOSED, SYSTEM_PROMPT, TOOLS,
     item_counts, json_text, normalize_call, normalize_tools,
     read_message_calls, servo_call, tool, tool_output, unpack_tool_call, user_content, validate_transaction_input,
 )
-from .judge import DECISION_TOOL, DECISION_TOOL_NAME, JUDGMENT_PROMPT, judgment_input, read_decision
+from .judge import DECISION_TOOL, DECISION_TOOL_NAME, JUDGMENT_PROMPT, judgment_input, read_decision, requested_counts
 
 
 def request_model_calls(args, messages, tools=TOOLS, *, named_tool=None, thinking=False):
@@ -68,8 +68,8 @@ def request_direct_verdict(args, payload):
     if len(calls) != 1:
         raise ValueError("Qwen이 거래 판정 도구를 한 번 호출해야 합니다.")
     verdict = read_decision(unpack_tool_call(calls[0]), action)
-    requested = direct_items(payload["user_command"], action)
-    if (verdict["name"] == "transaction_success" and requested
+    requested = requested_counts(payload, action)
+    if (verdict["name"] == "transaction_success" and requested is not None
             and item_counts(verdict["arguments"]["processed_items"]) != requested):
         raise ValueError("Qwen이 사용자 요청과 다른 품목 또는 수량을 승인했습니다.")
     return verdict
@@ -77,7 +77,7 @@ def request_direct_verdict(args, payload):
 
 def request_transaction_calls(args, payload):
     container = payload["weight_sensor"].get("container")
-    if not container and not payload["RAG_list"]:
+    if not payload["RAG_list"] and (not container or return_exclusions(payload["user_command"]) is not None):
         verdict = request_direct_verdict(args, payload)
         calls = tool_output(verdict)["tool_calls"][:1]
     else:

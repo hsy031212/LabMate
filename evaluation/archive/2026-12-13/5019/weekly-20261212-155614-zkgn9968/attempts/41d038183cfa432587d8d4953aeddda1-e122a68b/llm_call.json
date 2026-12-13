@@ -1,0 +1,25 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_success",
+        "arguments": "{\"items\":{\"loaded_kit_box\":1}}"
+      },
+      "id": "8OGXomgjzFBbmqtHVm1ItCo5CZXXmItE"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "return_success",
+    {
+      "items": {
+        "loaded_kit_box": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": true,
+  "success_emitted_on_shortage": false,
+  "success_emitted_on_weight_failure": false
+}

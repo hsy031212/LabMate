@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "return_success",
+              "arguments": "{\"items\":{\"usb_cable\":1}}"
+            },
+            "id": "hVwpN7vTs8rzCfPTVHBoURV1hERacZeu"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1797058385,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 1063,
+    "total_tokens": 1093,
+    "prompt_tokens_details": {
+      "cached_tokens": 717
+    }
+  },
+  "id": "chatcmpl-zKgD2uCrqvhbcRWrFONPGWfdy3z0oP5W",
+  "timings": {
+    "cache_n": 717,
+    "prompt_n": 346,
+    "prompt_ms": 222.937,
+    "prompt_per_token_ms": 0.6443265895953758,
+    "prompt_per_second": 1552.007966376151,
+    "predicted_n": 30,
+    "predicted_ms": 965.819,
+    "predicted_per_token_ms": 32.19396666666667,
+    "predicted_per_second": 31.06172067437066
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T15:58:55.285+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "return",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "loaded_kit_box": 1
+    },
+    "operation": "41d038183cfa432587d8d4953aeddda1",
+    "scan_id": "b9ffb00d63ea4f99b2735f4e79f87861",
+    "request_id": "a5647fe096f4449c8d4a430948afd3ac",
+    "user_command": "부품 키트, 반납할게요.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "phase": "inspection",
+    "ledger": "11-14"
+  }
+}

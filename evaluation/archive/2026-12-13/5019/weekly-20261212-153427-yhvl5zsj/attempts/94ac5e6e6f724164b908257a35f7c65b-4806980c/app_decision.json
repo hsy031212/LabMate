@@ -1,0 +1,133 @@
+{
+  "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+  "weight_validation": "passed",
+  "approved": true,
+  "loan_check_reached": true,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "jetson_box": {
+        "status": "passed",
+        "measured_g": 368.88,
+        "expected_g": 368.88,
+        "min_g": 361.5,
+        "max_g": 376.26
+      },
+      "jetson_unit": {
+        "status": "passed",
+        "measured_g": 302.4,
+        "expected_g": 302.4,
+        "min_g": 296.35,
+        "max_g": 308.45
+      },
+      "loaded_kit_box": {
+        "status": "passed",
+        "measured_g": 383.12,
+        "expected_g": 383.12,
+        "min_g": 375.46,
+        "max_g": 390.78
+      },
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "jetson_box": {
+        "status": "passed",
+        "measured_g": 368.88,
+        "expected_g": 368.88,
+        "min_g": 361.5,
+        "max_g": 376.26
+      },
+      "jetson_unit": {
+        "status": "passed",
+        "measured_g": 302.4,
+        "expected_g": 302.4,
+        "min_g": 296.35,
+        "max_g": 308.45
+      },
+      "loaded_kit_box": {
+        "status": "passed",
+        "measured_g": 383.12,
+        "expected_g": 383.12,
+        "min_g": 375.46,
+        "max_g": 390.78
+      },
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "final_frame_sequence": 198,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "weight_before_write": {
+    "status": "passed",
+    "individual": {
+      "jetson_box": {
+        "status": "passed",
+        "measured_g": 368.88,
+        "expected_g": 368.88,
+        "min_g": 361.5,
+        "max_g": 376.26
+      },
+      "jetson_unit": {
+        "status": "passed",
+        "measured_g": 302.4,
+        "expected_g": 302.4,
+        "min_g": 296.35,
+        "max_g": 308.45
+      },
+      "loaded_kit_box": {
+        "status": "passed",
+        "measured_g": 383.12,
+        "expected_g": 383.12,
+        "min_g": 375.46,
+        "max_g": 390.78
+      },
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "receipt": {
+    "message": "반납 5개를 저장했습니다."
+  }
+}

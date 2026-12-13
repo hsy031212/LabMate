@@ -1,0 +1,12 @@
+{
+  "action": "return",
+  "group": 1,
+  "student_id": "0000000000",
+  "items": {
+    "arduino_uno": 1,
+    "breadboard": 1
+  },
+  "operation": "c0000000000000000000000000009002",
+  "user_command": "Arduino Uno 1개와 브레드보드 1개를 반납할게.",
+  "scan_id": "e33146d6ef794d90a28ef861772d4996"
+}

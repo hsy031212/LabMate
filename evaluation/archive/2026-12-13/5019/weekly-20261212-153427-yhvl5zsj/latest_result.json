@@ -1,0 +1,228 @@
+{
+  "ok": true,
+  "message": "반납 5개를 저장했습니다.",
+  "before": 5,
+  "input": "11~14주차 준비물을 반납합니다.",
+  "operation": "94ac5e6e6f724164b908257a35f7c65b",
+  "action": "return",
+  "input_source": "C270 마이크",
+  "after": 0,
+  "decision": {
+    "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+    "weight_validation": "passed",
+    "approved": true,
+    "loan_check_reached": true,
+    "weight_at_model_input": {
+      "status": "passed",
+      "individual": {
+        "jetson_box": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "jetson_unit": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "usb_cable": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        }
+      }
+    },
+    "missing_at_model_input": {},
+    "weight_at_final_check": {
+      "status": "passed",
+      "individual": {
+        "jetson_box": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "jetson_unit": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "usb_cable": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        }
+      }
+    },
+    "final_frame_sequence": 198,
+    "final_yolo_counts": {},
+    "missing_at_final_check": {},
+    "weight_before_write": {
+      "status": "passed",
+      "individual": {
+        "jetson_box": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "jetson_unit": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "usb_cable": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        }
+      }
+    },
+    "receipt": {
+      "message": "반납 5개를 저장했습니다."
+    }
+  },
+  "tool": {
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "return_success",
+          "arguments": "{\"items\":{\"jetson_box\":1,\"jetson_unit\":1,\"loaded_kit_box\":1,\"hdmi_cable\":1,\"usb_cable\":1}}"
+        },
+        "id": "xglS82CAgrchKUMMK2E9XrQl7j8PUpNp"
+      }
+    ],
+    "content": "",
+    "parsed": [
+      "return_success",
+      {
+        "items": {
+          "jetson_box": 1,
+          "jetson_unit": 1,
+          "loaded_kit_box": 1,
+          "hdmi_cable": 1,
+          "usb_cable": 1
+        }
+      }
+    ],
+    "error": null,
+    "matches_requested_success": true,
+    "success_emitted_on_shortage": false,
+    "success_emitted_on_weight_failure": false
+  },
+  "model_input": {
+    "user_command": "11~14주차 준비물을 반납합니다.",
+    "input_source": "C270 마이크",
+    "return_camera_counts": {
+      "jetson_box": 1,
+      "jetson_unit": 1,
+      "loaded_kit_box": 1,
+      "hdmi_cable": 1,
+      "usb_cable": 1
+    },
+    "weight": {
+      "status": "ok",
+      "measured_g": null,
+      "expected_g": null,
+      "min_g": null,
+      "max_g": null,
+      "individual": {
+        "jetson_box": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "jetson_unit": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "usb_cable": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        }
+      }
+    },
+    "weight_validation": "passed"
+  }
+}

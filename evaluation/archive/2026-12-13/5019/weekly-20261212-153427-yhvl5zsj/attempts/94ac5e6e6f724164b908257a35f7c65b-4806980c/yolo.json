@@ -1,0 +1,762 @@
+{
+  "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+  "frame_sequence": 162,
+  "captured_monotonic": 10370.956320029,
+  "counts": {},
+  "yolo": [],
+  "confidence_threshold": 0.4,
+  "inspection": {
+    "confirmed": {
+      "jetson_box": {
+        "at": "2026-12-12T15:34:31.909+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "jetson_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "sighting": {
+          "frame_sequence": 6,
+          "captured_monotonic": 10361.974090218,
+          "detections": [
+            {
+              "name": "jetson_box",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10361.915399067,
+        "sample": {
+          "first_sampled_monotonic": 10365.646032117,
+          "sampled_monotonic": 10365.817163744,
+          "latest_g": 368.88,
+          "sample_age_s": 0.0014311740014818497,
+          "status": "stable",
+          "measured_g": 368.88,
+          "sample_span_g": 0.0
+        }
+      },
+      "loaded_kit_box": {
+        "at": "2026-12-12T15:34:34.449+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "loaded_kit_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "sighting": {
+          "frame_sequence": 101,
+          "captured_monotonic": 10367.434784449,
+          "detections": [
+            {
+              "name": "servo",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ],
+          "kit_parts": {
+            "breadboard": {
+              "frame_sequence": 86,
+              "captured_monotonic": 10366.566906727,
+              "detections": [
+                {
+                  "name": "breadboard",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "ultrasonic": {
+              "frame_sequence": 91,
+              "captured_monotonic": 10366.854560634,
+              "detections": [
+                {
+                  "name": "ultrasonic",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "arduino_uno": {
+              "frame_sequence": 96,
+              "captured_monotonic": 10367.146311641,
+              "detections": [
+                {
+                  "name": "arduino_uno",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "servo": {
+              "frame_sequence": 101,
+              "captured_monotonic": 10367.434784449,
+              "detections": [
+                {
+                  "name": "servo",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "empty_at": 10368.126391369,
+        "sample": {
+          "first_sampled_monotonic": 10368.183836184,
+          "sampled_monotonic": 10368.356212804,
+          "latest_g": 383.12,
+          "sample_age_s": 0.001899154000057024,
+          "status": "stable",
+          "measured_g": 383.12,
+          "sample_span_g": 0.0
+        }
+      },
+      "jetson_unit": {
+        "at": "2026-12-12T15:34:35.083+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "jetson_unit",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "sighting": {
+          "frame_sequence": 124,
+          "captured_monotonic": 10368.762589241,
+          "detections": [
+            {
+              "name": "jetson_unit",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10368.702672745,
+        "sample": {
+          "first_sampled_monotonic": 10368.818529216,
+          "sampled_monotonic": 10368.99054125,
+          "latest_g": 302.4,
+          "sample_age_s": 0.002353727000809158,
+          "status": "stable",
+          "measured_g": 302.4,
+          "sample_span_g": 0.0
+        }
+      },
+      "hdmi_cable": {
+        "at": "2026-12-12T15:34:35.658+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "hdmi_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "sighting": {
+          "frame_sequence": 134,
+          "captured_monotonic": 10369.336134513,
+          "detections": [
+            {
+              "name": "hdmi_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10369.276957397,
+        "sample": {
+          "first_sampled_monotonic": 10369.391793841,
+          "sampled_monotonic": 10369.565533281,
+          "latest_g": 46.53,
+          "sample_age_s": 0.0021236720003798837,
+          "status": "stable",
+          "measured_g": 46.53,
+          "sample_span_g": 0.0
+        }
+      },
+      "usb_cable": {
+        "at": "2026-12-12T15:34:36.813+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 154,
+          "captured_monotonic": 10370.492304083,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10370.432358403,
+        "sample": {
+          "first_sampled_monotonic": 10370.5481726,
+          "sampled_monotonic": 10370.720702793,
+          "latest_g": 36.38,
+          "sample_age_s": 0.0018648810000740923,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "parts": {
+      "breadboard": {
+        "frame_sequence": 86,
+        "captured_monotonic": 10366.566906727,
+        "detections": [
+          {
+            "name": "breadboard",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "ultrasonic": {
+        "frame_sequence": 91,
+        "captured_monotonic": 10366.854560634,
+        "detections": [
+          {
+            "name": "ultrasonic",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "arduino_uno": {
+        "frame_sequence": 96,
+        "captured_monotonic": 10367.146311641,
+        "detections": [
+          {
+            "name": "arduino_uno",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "servo": {
+        "frame_sequence": 101,
+        "captured_monotonic": 10367.434784449,
+        "detections": [
+          {
+            "name": "servo",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      }
+    },
+    "pending": [],
+    "status": "ready",
+    "measured": {
+      "jetson_box": {
+        "at": "2026-12-12T15:34:31.909+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "jetson_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 368.88,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "sighting": {
+          "frame_sequence": 6,
+          "captured_monotonic": 10361.974090218,
+          "detections": [
+            {
+              "name": "jetson_box",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10361.915399067,
+        "sample": {
+          "first_sampled_monotonic": 10365.646032117,
+          "sampled_monotonic": 10365.817163744,
+          "latest_g": 368.88,
+          "sample_age_s": 0.0014311740014818497,
+          "status": "stable",
+          "measured_g": 368.88,
+          "sample_span_g": 0.0
+        }
+      },
+      "loaded_kit_box": {
+        "at": "2026-12-12T15:34:34.449+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "loaded_kit_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 383.12,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "sighting": {
+          "frame_sequence": 101,
+          "captured_monotonic": 10367.434784449,
+          "detections": [
+            {
+              "name": "servo",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ],
+          "kit_parts": {
+            "breadboard": {
+              "frame_sequence": 86,
+              "captured_monotonic": 10366.566906727,
+              "detections": [
+                {
+                  "name": "breadboard",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "ultrasonic": {
+              "frame_sequence": 91,
+              "captured_monotonic": 10366.854560634,
+              "detections": [
+                {
+                  "name": "ultrasonic",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "arduino_uno": {
+              "frame_sequence": 96,
+              "captured_monotonic": 10367.146311641,
+              "detections": [
+                {
+                  "name": "arduino_uno",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            },
+            "servo": {
+              "frame_sequence": 101,
+              "captured_monotonic": 10367.434784449,
+              "detections": [
+                {
+                  "name": "servo",
+                  "confidence": 0.95,
+                  "box": {
+                    "x1": 50,
+                    "y1": 50,
+                    "x2": 150,
+                    "y2": 150
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "empty_at": 10368.126391369,
+        "sample": {
+          "first_sampled_monotonic": 10368.183836184,
+          "sampled_monotonic": 10368.356212804,
+          "latest_g": 383.12,
+          "sample_age_s": 0.001899154000057024,
+          "status": "stable",
+          "measured_g": 383.12,
+          "sample_span_g": 0.0
+        }
+      },
+      "jetson_unit": {
+        "at": "2026-12-12T15:34:35.083+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "jetson_unit",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 302.4,
+          "expected_g": 302.4,
+          "min_g": 296.35,
+          "max_g": 308.45
+        },
+        "sighting": {
+          "frame_sequence": 124,
+          "captured_monotonic": 10368.762589241,
+          "detections": [
+            {
+              "name": "jetson_unit",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10368.702672745,
+        "sample": {
+          "first_sampled_monotonic": 10368.818529216,
+          "sampled_monotonic": 10368.99054125,
+          "latest_g": 302.4,
+          "sample_age_s": 0.002353727000809158,
+          "status": "stable",
+          "measured_g": 302.4,
+          "sample_span_g": 0.0
+        }
+      },
+      "hdmi_cable": {
+        "at": "2026-12-12T15:34:35.658+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "hdmi_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "sighting": {
+          "frame_sequence": 134,
+          "captured_monotonic": 10369.336134513,
+          "detections": [
+            {
+              "name": "hdmi_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10369.276957397,
+        "sample": {
+          "first_sampled_monotonic": 10369.391793841,
+          "sampled_monotonic": 10369.565533281,
+          "latest_g": 46.53,
+          "sample_age_s": 0.0021236720003798837,
+          "status": "stable",
+          "measured_g": 46.53,
+          "sample_span_g": 0.0
+        }
+      },
+      "usb_cable": {
+        "at": "2026-12-12T15:34:36.813+09:00",
+        "action": "return",
+        "request_id": "d2463f7a83a64038891d4524a3299249",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 154,
+          "captured_monotonic": 10370.492304083,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 10370.432358403,
+        "sample": {
+          "first_sampled_monotonic": 10370.5481726,
+          "sampled_monotonic": 10370.720702793,
+          "latest_g": 36.38,
+          "sample_age_s": 0.0018648810000740923,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "sightings": {
+      "jetson_box": {
+        "frame_sequence": 6,
+        "captured_monotonic": 10361.974090218,
+        "detections": [
+          {
+            "name": "jetson_box",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "loaded_kit_box": {
+        "frame_sequence": 101,
+        "captured_monotonic": 10367.434784449,
+        "detections": [
+          {
+            "name": "servo",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ],
+        "kit_parts": {
+          "breadboard": {
+            "frame_sequence": 86,
+            "captured_monotonic": 10366.566906727,
+            "detections": [
+              {
+                "name": "breadboard",
+                "confidence": 0.95,
+                "box": {
+                  "x1": 50,
+                  "y1": 50,
+                  "x2": 150,
+                  "y2": 150
+                }
+              }
+            ]
+          },
+          "ultrasonic": {
+            "frame_sequence": 91,
+            "captured_monotonic": 10366.854560634,
+            "detections": [
+              {
+                "name": "ultrasonic",
+                "confidence": 0.95,
+                "box": {
+                  "x1": 50,
+                  "y1": 50,
+                  "x2": 150,
+                  "y2": 150
+                }
+              }
+            ]
+          },
+          "arduino_uno": {
+            "frame_sequence": 96,
+            "captured_monotonic": 10367.146311641,
+            "detections": [
+              {
+                "name": "arduino_uno",
+                "confidence": 0.95,
+                "box": {
+                  "x1": 50,
+                  "y1": 50,
+                  "x2": 150,
+                  "y2": 150
+                }
+              }
+            ]
+          },
+          "servo": {
+            "frame_sequence": 101,
+            "captured_monotonic": 10367.434784449,
+            "detections": [
+              {
+                "name": "servo",
+                "confidence": 0.95,
+                "box": {
+                  "x1": 50,
+                  "y1": 50,
+                  "x2": 150,
+                  "y2": 150
+                }
+              }
+            ]
+          }
+        }
+      },
+      "jetson_unit": {
+        "frame_sequence": 124,
+        "captured_monotonic": 10368.762589241,
+        "detections": [
+          {
+            "name": "jetson_unit",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "hdmi_cable": {
+        "frame_sequence": 134,
+        "captured_monotonic": 10369.336134513,
+        "detections": [
+          {
+            "name": "hdmi_cable",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "usb_cable": {
+        "frame_sequence": 154,
+        "captured_monotonic": 10370.492304083,
+        "detections": [
+          {
+            "name": "usb_cable",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      }
+    }
+  }
+}

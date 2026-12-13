@@ -1,0 +1,247 @@
+{
+  "scan_id": "b9ffb00d63ea4f99b2735f4e79f87861",
+  "frame_sequence": 3109,
+  "captured_monotonic": 11829.043956941,
+  "yolo": [
+    {
+      "name": "breadboard",
+      "class": 1,
+      "confidence": 0.87255859375,
+      "box": {
+        "x1": 443.875,
+        "y1": 119.0625,
+        "x2": 1026.25,
+        "y2": 339.75
+      }
+    },
+    {
+      "name": "servo",
+      "class": 5,
+      "confidence": 0.72509765625,
+      "box": {
+        "x1": 553.4375,
+        "y1": 337.25,
+        "x2": 662.5625,
+        "y2": 454.5625
+      }
+    }
+  ],
+  "counts": {
+    "breadboard": 1,
+    "arduino_uno": 1,
+    "servo": 1
+  },
+  "confidence_threshold": 0.4,
+  "inspection": {
+    "confirmed": {
+      "loaded_kit_box": {
+        "at": "2026-12-12T15:58:37.999+09:00",
+        "action": "return",
+        "request_id": "a5647fe096f4449c8d4a430948afd3ac",
+        "item": "loaded_kit_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 383.06,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "sighting": {
+          "frame_sequence": 2812,
+          "captured_monotonic": 11809.242503745,
+          "detections": [
+            {
+              "name": "breadboard",
+              "class": 1,
+              "confidence": 0.82861328125,
+              "box": {
+                "x1": 430.75,
+                "y1": 114.125,
+                "x2": 1009.25,
+                "y2": 314.1875
+              }
+            },
+            {
+              "name": "servo",
+              "class": 5,
+              "confidence": 0.7578125,
+              "box": {
+                "x1": 542.71875,
+                "y1": 346.65625,
+                "x2": 654.6875,
+                "y2": 463.3125
+              }
+            }
+          ]
+        },
+        "empty_at": 11808.844766755,
+        "sample": {
+          "first_sampled_monotonic": 11810.351730812,
+          "sampled_monotonic": 11811.854872653,
+          "latest_g": 383.06,
+          "sample_age_s": 0.05348752499958209,
+          "status": "stable",
+          "measured_g": 383.06,
+          "sample_span_g": 0.4
+        }
+      }
+    },
+    "parts": {
+      "breadboard": {
+        "frame_sequence": 2812,
+        "captured_monotonic": 11809.242503745,
+        "detections": [
+          {
+            "name": "breadboard",
+            "class": 1,
+            "confidence": 0.82861328125,
+            "box": {
+              "x1": 430.75,
+              "y1": 114.125,
+              "x2": 1009.25,
+              "y2": 314.1875
+            }
+          }
+        ]
+      },
+      "servo": {
+        "frame_sequence": 2812,
+        "captured_monotonic": 11809.242503745,
+        "detections": [
+          {
+            "name": "servo",
+            "class": 5,
+            "confidence": 0.7578125,
+            "box": {
+              "x1": 542.71875,
+              "y1": 346.65625,
+              "x2": 654.6875,
+              "y2": 463.3125
+            }
+          }
+        ]
+      },
+      "ultrasonic": {
+        "frame_sequence": 2896,
+        "captured_monotonic": 11814.841410809,
+        "detections": [
+          {
+            "name": "ultrasonic",
+            "class": 6,
+            "confidence": 0.79931640625,
+            "box": {
+              "x1": 952.0625,
+              "y1": 355.59375,
+              "x2": 1063.5625,
+              "y2": 531.625
+            }
+          }
+        ]
+      },
+      "arduino_uno": {
+        "frame_sequence": 2901,
+        "captured_monotonic": 11815.177185164,
+        "detections": [
+          {
+            "name": "arduino_uno",
+            "class": 0,
+            "confidence": 0.5546875,
+            "box": {
+              "x1": 522.25,
+              "y1": 0.5,
+              "x2": 954.25,
+              "y2": 136.9375
+            }
+          }
+        ]
+      }
+    },
+    "pending": [],
+    "status": "confirmed",
+    "measured": {
+      "loaded_kit_box": {
+        "at": "2026-12-12T15:58:37.999+09:00",
+        "action": "return",
+        "request_id": "a5647fe096f4449c8d4a430948afd3ac",
+        "item": "loaded_kit_box",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 383.06,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        },
+        "sighting": {
+          "frame_sequence": 2812,
+          "captured_monotonic": 11809.242503745,
+          "detections": [
+            {
+              "name": "breadboard",
+              "class": 1,
+              "confidence": 0.82861328125,
+              "box": {
+                "x1": 430.75,
+                "y1": 114.125,
+                "x2": 1009.25,
+                "y2": 314.1875
+              }
+            },
+            {
+              "name": "servo",
+              "class": 5,
+              "confidence": 0.7578125,
+              "box": {
+                "x1": 542.71875,
+                "y1": 346.65625,
+                "x2": 654.6875,
+                "y2": 463.3125
+              }
+            }
+          ]
+        },
+        "empty_at": 11808.844766755,
+        "sample": {
+          "first_sampled_monotonic": 11810.351730812,
+          "sampled_monotonic": 11811.854872653,
+          "latest_g": 383.06,
+          "sample_age_s": 0.05348752499958209,
+          "status": "stable",
+          "measured_g": 383.06,
+          "sample_span_g": 0.4
+        }
+      }
+    },
+    "sightings": {
+      "loaded_kit_box": {
+        "frame_sequence": 2812,
+        "captured_monotonic": 11809.242503745,
+        "detections": [
+          {
+            "name": "breadboard",
+            "class": 1,
+            "confidence": 0.82861328125,
+            "box": {
+              "x1": 430.75,
+              "y1": 114.125,
+              "x2": 1009.25,
+              "y2": 314.1875
+            }
+          },
+          {
+            "name": "servo",
+            "class": 5,
+            "confidence": 0.7578125,
+            "box": {
+              "x1": 542.71875,
+              "y1": 346.65625,
+              "x2": 654.6875,
+              "y2": 463.3125
+            }
+          }
+        ]
+      }
+    }
+  }
+}

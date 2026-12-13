@@ -1,0 +1,43 @@
+{
+  "scan_id": "5143b75cd7864df3ad0083826586852a",
+  "weight_validation": "passed",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11552.857362033,
+    "first_sampled_monotonic": 11552.915577653,
+    "sampled_monotonic": 11553.038257318,
+    "latest_g": 56.3,
+    "sample_age_s": 0.022780295001211925,
+    "status": "passed",
+    "measured_g": 56.3,
+    "sample_span_g": 0.0
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11553.066342524,
+    "first_sampled_monotonic": 11553.099775459,
+    "sampled_monotonic": 11553.222239854,
+    "latest_g": 70.0,
+    "sample_age_s": 0.04755670799931977,
+    "status": "weight_mismatch",
+    "measured_g": 70.0,
+    "sample_span_g": 0.0
+  },
+  "final_frame_sequence": 7,
+  "final_yolo_counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {},
+  "error": "실측 무게가 요청 품목의 허용 범위를 벗어났습니다. 70 g / 51.3–61.3 g",
+  "error_type": "LoanConflict"
+}

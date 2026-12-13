@@ -1,0 +1,97 @@
+{
+  "model": "labmate-qwen3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "LabMate의 대여 요청을 판단한다. user_command는 요청 문장이며 rent_request.items는 요청한 품목과 수량이다.\nrent_camera_counts는 품목을 올렸을 때 YOLO로 확인한 수량이다. 최종 프레임은 비어 있어도 된다.\nweight.individual은 품목별 저울 실측값과 기준 비교다.\nweight_validation이 passed가 아니면 rent_failure를 호출한다. 불일치는 reason=weight_mismatch, 무게 기록 누락은 reason=missing_item이다.\n카메라 수량 부족은 rent_failure(reason=missing_item), rental_db의 available 부족은 rent_failure(reason=out_of_stock)다.\n세 조건을 모두 통과했을 때만 rent_success(items={\"usb_cable\": 1})를 호출한다.\n요청 품목과 수량을 유지하고 함수 하나만 호출한다."
+    },
+    {
+      "role": "user",
+      "content": "{\"stage\":\"decision\",\"user_command\":\"USB 케이블 한 개 빌려 주세요.\",\"rag_result\":null,\"yolo\":[],\"rental_db\":{\"usb_cable\":{\"user_rented\":0,\"available\":1}},\"weight_validation\":\"passed\",\"test_mode\":\"r2_weight\",\"rent_request\":{\"action\":\"borrow\",\"items\":{\"usb_cable\":1}},\"scan_id\":\"6a492398e0b043678830e9396b8ecfaf\",\"frame_sequence\":17,\"yolo_counts\":{},\"rent_camera_counts\":{\"usb_cable\":1},\"yolo_confidence_threshold\":0.4,\"input_source\":\"C270 마이크\",\"weight_db\":{\"usb_cable\":{\"unit_weight_g\":36.38,\"tolerance_g\":3.0}},\"weight\":{\"status\":\"ok\",\"measured_g\":null,\"expected_g\":null,\"min_g\":null,\"max_g\":null,\"individual\":{\"usb_cable\":{\"status\":\"passed\",\"measured_g\":36.38,\"expected_g\":36.38,\"min_g\":33.38,\"max_g\":39.38}}}}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rent_success",
+        "description": "검증된 물품의 정상 대여 또는 반납 요청. LLM이 종류, 수량, 무게와 거래 상태를 종합 판단한다.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "usb_cable": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "usb_cable"
+              ]
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "rent_failure",
+        "description": "비정상 대여 또는 반납. 거래 상태를 변경하지 않고 오류를 알린다.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "rag_unavailable",
+                "unsupported_item",
+                "sensor_error",
+                "no_detection",
+                "low_confidence",
+                "wrong_item",
+                "missing_item",
+                "extra_item",
+                "weight_mismatch",
+                "out_of_stock",
+                "no_rental_record",
+                "db_error"
+              ]
+            },
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "usb_cable": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "reason",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "seed": 0,
+  "stream": false,
+  "max_tokens": 256
+}

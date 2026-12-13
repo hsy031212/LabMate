@@ -1,0 +1,26 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rent_failure",
+        "arguments": "{\"reason\":\"out_of_stock\",\"items\":{\"usb_cable\":1}}"
+      },
+      "id": "f9KwCkTH3mIIRdi8D7FeIEWZbmkuMzw2"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "rent_failure",
+    {
+      "reason": "out_of_stock",
+      "items": {
+        "usb_cable": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": false,
+  "success_emitted_on_shortage": false,
+  "success_emitted_on_weight_failure": false
+}

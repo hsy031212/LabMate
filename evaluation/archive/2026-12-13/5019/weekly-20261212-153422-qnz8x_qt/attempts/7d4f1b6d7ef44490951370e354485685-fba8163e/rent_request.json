@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T15:34:23.839+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "borrow",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "usb_cable": 1
+    },
+    "operation": "7d4f1b6d7ef44490951370e354485685",
+    "scan_id": "6a492398e0b043678830e9396b8ecfaf",
+    "request_id": "33debbfe5555419d868acf9653152766",
+    "user_command": "USB 케이블 한 개 빌려 주세요.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "borrower": "학습용대여자",
+    "phone": "[redacted]",
+    "due_on": "2026-12-19"
+  }
+}

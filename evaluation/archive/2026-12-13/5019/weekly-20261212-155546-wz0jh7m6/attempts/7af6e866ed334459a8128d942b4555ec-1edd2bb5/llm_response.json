@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "rent_failure",
+              "arguments": "{\"reason\":\"out_of_stock\",\"items\":{\"usb_cable\":1}}"
+            },
+            "id": "f9KwCkTH3mIIRdi8D7FeIEWZbmkuMzw2"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1797058553,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 969,
+    "total_tokens": 1007,
+    "prompt_tokens_details": {
+      "cached_tokens": 245
+    }
+  },
+  "id": "chatcmpl-PUHC83QniBBuTcGEVuaUTuI2TOwNoBpE",
+  "timings": {
+    "cache_n": 245,
+    "prompt_n": 724,
+    "prompt_ms": 316.686,
+    "prompt_per_token_ms": 0.43741160220994474,
+    "prompt_per_second": 2286.176212399664,
+    "predicted_n": 38,
+    "predicted_ms": 893.798,
+    "predicted_per_token_ms": 23.521,
+    "predicted_per_second": 42.51519918370818
+  }
+}

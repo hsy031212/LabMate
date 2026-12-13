@@ -1,0 +1,32 @@
+{
+  "scan_id": "e33146d6ef794d90a28ef861772d4996",
+  "weight_validation": "weight_mismatch",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11548.929679243,
+    "first_sampled_monotonic": 11548.98658526,
+    "sampled_monotonic": 11549.108802576,
+    "latest_g": 27.5,
+    "sample_age_s": 0.02589247499963676,
+    "status": "weight_mismatch",
+    "measured_g": 27.5,
+    "sample_span_g": 0.0
+  },
+  "missing_at_model_input": {
+    "breadboard": 1
+  },
+  "final_frame_sequence": 5,
+  "final_yolo_counts": {
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {
+    "breadboard": 1
+  },
+  "error": "선택한 물품의 감지 수량이 줄었습니다. 물품을 카메라에서 다시 확인하세요.",
+  "error_type": "LoanConflict"
+}

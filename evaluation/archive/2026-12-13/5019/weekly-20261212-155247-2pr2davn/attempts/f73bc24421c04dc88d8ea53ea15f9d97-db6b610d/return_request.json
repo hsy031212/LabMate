@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T15:52:58.471+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "return",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "hdmi_cable": 1
+    },
+    "operation": "f73bc24421c04dc88d8ea53ea15f9d97",
+    "scan_id": "fec87925fc37497daf06e3a89fd31b79",
+    "request_id": "86bb35ee38624c1fabc5845739fa7778",
+    "user_command": "HDMI 케이블 반납합니다.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "phase": "inspection",
+    "ledger": "borrow"
+  }
+}

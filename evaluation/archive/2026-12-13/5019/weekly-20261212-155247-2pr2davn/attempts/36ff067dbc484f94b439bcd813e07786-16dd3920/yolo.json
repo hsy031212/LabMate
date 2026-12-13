@@ -1,0 +1,115 @@
+{
+  "scan_id": "67797b13b05c428eb356f09fe6082da5",
+  "frame_sequence": 86,
+  "captured_monotonic": 11466.149207309,
+  "counts": {},
+  "yolo": [],
+  "confidence_threshold": 0.4,
+  "inspection": {
+    "confirmed": {
+      "usb_cable": {
+        "at": "2026-12-12T15:52:52.009+09:00",
+        "action": "borrow",
+        "request_id": "6c24c06911464ab8baad23c002c07134",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 78,
+          "captured_monotonic": 11465.689131308,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11465.63059152,
+        "sample": {
+          "first_sampled_monotonic": 11465.744777865,
+          "sampled_monotonic": 11465.916212605,
+          "latest_g": 36.38,
+          "sample_age_s": 0.0022212750009202864,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "parts": {},
+    "pending": [],
+    "status": "ready",
+    "measured": {
+      "usb_cable": {
+        "at": "2026-12-12T15:52:52.009+09:00",
+        "action": "borrow",
+        "request_id": "6c24c06911464ab8baad23c002c07134",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 78,
+          "captured_monotonic": 11465.689131308,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11465.63059152,
+        "sample": {
+          "first_sampled_monotonic": 11465.744777865,
+          "sampled_monotonic": 11465.916212605,
+          "latest_g": 36.38,
+          "sample_age_s": 0.0022212750009202864,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "sightings": {
+      "usb_cable": {
+        "frame_sequence": 78,
+        "captured_monotonic": 11465.689131308,
+        "detections": [
+          {
+            "name": "usb_cable",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      }
+    }
+  }
+}

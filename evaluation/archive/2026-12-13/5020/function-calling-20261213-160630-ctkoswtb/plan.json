@@ -1,0 +1,20 @@
+[
+  {
+    "key": "sample",
+    "group": 1,
+    "borrower": "학습용대여자",
+    "student_id": "0000000000",
+    "items": {
+      "jetson_box": 1,
+      "hdmi_cable": 1,
+      "jetson_unit": 1,
+      "loaded_kit_box": 1,
+      "usb_cable": 1,
+      "arduino_uno": 1,
+      "servo": 1,
+      "breadboard": 1,
+      "ultrasonic": 1
+    },
+    "order": 1
+  }
+]

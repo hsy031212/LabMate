@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "message": "반납 1개를 저장했습니다.",
+  "before": 1,
+  "input": "HDMI 케이블 반납합니다.",
+  "operation": "a1182de9e61a477980c4ba648634bc55",
+  "action": "return",
+  "input_source": "C270 마이크",
+  "phase": "transaction",
+  "borrower_identity": {
+    "group": 1,
+    "student_id": "0000000000",
+    "borrower": "학습용대여자"
+  },
+  "identity_input_source": "C270 마이크",
+  "after": 0,
+  "decision": {
+    "scan_id": "dab28cffce294566b843987997975c1b",
+    "weight_validation": "passed",
+    "approved": true,
+    "loan_check_reached": true,
+    "weight_at_model_input": {
+      "status": "passed",
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "missing_at_model_input": {},
+    "weight_at_final_check": {
+      "status": "passed",
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "final_frame_sequence": 246,
+    "final_yolo_counts": {},
+    "missing_at_final_check": {},
+    "weight_before_write": {
+      "status": "passed",
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "receipt": {
+      "message": "반납 1개를 저장했습니다."
+    }
+  },
+  "tool": {
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "return_success",
+          "arguments": "{\"items\":{\"hdmi_cable\":1}}"
+        },
+        "id": "T4Mes42yEcZJglACgNlNSxNEbatgjEEk"
+      }
+    ],
+    "content": "",
+    "parsed": [
+      "return_success",
+      {
+        "items": {
+          "hdmi_cable": 1
+        }
+      }
+    ],
+    "error": null,
+    "matches_requested_success": true,
+    "success_emitted_on_shortage": false,
+    "success_emitted_on_weight_failure": false
+  },
+  "model_input": {
+    "user_command": "HDMI 케이블 반납합니다.",
+    "input_source": "C270 마이크",
+    "return_camera_counts": {
+      "hdmi_cable": 1
+    },
+    "weight": {
+      "status": "ok",
+      "measured_g": null,
+      "expected_g": null,
+      "min_g": null,
+      "max_g": null,
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "weight_validation": "passed",
+    "borrower_record": {
+      "group": 1,
+      "student_id": "0000000000",
+      "borrower": "학습용대여자",
+      "matches": true
+    }
+  }
+}

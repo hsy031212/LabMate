@@ -1,0 +1,27 @@
+{
+  "scan_id": "8767e324b95c4a25a4629f31b942d188",
+  "weight_validation": "sensor_stale",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11550.498013239,
+    "first_sampled_monotonic": 11545.495168586,
+    "sampled_monotonic": 11545.695168586,
+    "latest_g": 56.3,
+    "sample_age_s": 5.80357938599991,
+    "status": "sensor_stale"
+  },
+  "missing_at_model_input": {},
+  "final_frame_sequence": 18,
+  "final_yolo_counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {},
+  "error": "현재 검수에서 받은 최신 무게 샘플이 없습니다.",
+  "error_type": "LoanConflict"
+}

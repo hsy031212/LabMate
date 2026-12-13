@@ -1,0 +1,97 @@
+{
+  "model": "labmate-qwen3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "LabMate의 반납 요청을 판단한다. user_command는 요청 문장이며 return_request.items는 요청한 품목과 수량이다.\nreturn_camera_counts는 품목을 올렸을 때 YOLO로 확인한 수량이다. 최종 프레임은 비어 있어도 된다.\nweight.individual은 품목별 저울 실측값과 기준 비교다.\nborrower_identity가 들어오면 조·학번·이름이 최종 요청의 대여자다. rental_db.borrower_record는 장부에서 비교한 기록이다.\nborrower_record.matches가 false면 return_failure(reason=no_rental_record)를 호출한다. 새 대여에는 등록 기록이 없을 수 있다.\nweight_validation이 passed가 아니면 return_failure를 호출한다. 불일치는 reason=weight_mismatch, 무게 기록 누락은 reason=missing_item이다.\n카메라 수량 부족은 return_failure(reason=missing_item), rental_db의 user_rented 부족은 return_failure(reason=no_rental_record)다.\n세 조건을 모두 통과했을 때만 return_success(items={\"hdmi_cable\": 1})를 호출한다.\n요청 품목과 수량을 유지하고 함수 하나만 호출한다."
+    },
+    {
+      "role": "user",
+      "content": "{\"stage\":\"decision\",\"user_command\":\"HDMI 케이블 반납합니다.\",\"rag_result\":null,\"yolo\":[],\"rental_db\":{\"hdmi_cable\":{\"user_rented\":1,\"available\":0},\"borrower_record\":{\"group\":1,\"student_id\":\"0000000000\",\"borrower\":\"학습용대여자\",\"matches\":true}},\"weight_validation\":\"passed\",\"test_mode\":\"r2_weight\",\"return_request\":{\"action\":\"return\",\"items\":{\"hdmi_cable\":1}},\"scan_id\":\"dab28cffce294566b843987997975c1b\",\"frame_sequence\":222,\"yolo_counts\":{},\"return_camera_counts\":{\"hdmi_cable\":1},\"borrower_identity\":{\"group\":1,\"student_id\":\"0000000000\",\"borrower\":\"학습용대여자\"},\"identity_input_source\":\"C270 마이크\",\"yolo_confidence_threshold\":0.4,\"input_source\":\"C270 마이크\",\"weight_db\":{\"hdmi_cable\":{\"unit_weight_g\":46.53,\"tolerance_g\":3.0}},\"weight\":{\"status\":\"ok\",\"measured_g\":null,\"expected_g\":null,\"min_g\":null,\"max_g\":null,\"individual\":{\"hdmi_cable\":{\"status\":\"passed\",\"measured_g\":46.53,\"expected_g\":46.53,\"min_g\":43.53,\"max_g\":49.53}}}}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_success",
+        "description": "카메라, Python 무게 판정, 본인 미반납 수량을 모두 통과한 반납 제안.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "hdmi_cable": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "hdmi_cable"
+              ]
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "return_failure",
+        "description": "카메라, 무게, 센서, 기준값, 미반납 수량 중 실패한 이유를 보고하는 반납 제안.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "rag_unavailable",
+                "unsupported_item",
+                "sensor_error",
+                "no_detection",
+                "low_confidence",
+                "wrong_item",
+                "missing_item",
+                "extra_item",
+                "weight_mismatch",
+                "out_of_stock",
+                "no_rental_record",
+                "db_error"
+              ]
+            },
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "hdmi_cable": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "reason",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "seed": 0,
+  "stream": false,
+  "max_tokens": 256
+}

@@ -1,0 +1,49 @@
+{
+  "scan_id": "dab28cffce294566b843987997975c1b",
+  "weight_validation": "passed",
+  "approved": true,
+  "loan_check_reached": true,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      }
+    }
+  },
+  "final_frame_sequence": 246,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "weight_before_write": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      }
+    }
+  },
+  "receipt": {
+    "message": "반납 1개를 저장했습니다."
+  }
+}

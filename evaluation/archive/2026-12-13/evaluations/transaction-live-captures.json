@@ -1,0 +1,107 @@
+{
+  "usb_cable": {
+    "vision": {
+      "usb_cable": 1
+    },
+    "overlays": [
+      {
+        "name": "usb_cable",
+        "quantity": 1
+      }
+    ],
+    "grams": 36.12,
+    "raw_counts": -291844,
+    "status": "stable",
+    "sample_g": [
+      36.05,
+      36.05,
+      36.21,
+      36.12
+    ],
+    "median_g": 36.084999999999994
+  },
+  "hdmi_cable": {
+    "vision": {
+      "hdmi_cable": 1
+    },
+    "overlays": [
+      {
+        "name": "hdmi_cable",
+        "quantity": 1
+      }
+    ],
+    "grams": 46.12,
+    "raw_counts": -301244,
+    "status": "stable",
+    "sample_g": [
+      46.15,
+      46.11,
+      46.11,
+      46.12
+    ],
+    "median_g": 46.114999999999995
+  },
+  "arduino_uno": {
+    "vision": {
+      "arduino_uno": 1
+    },
+    "overlays": [
+      {
+        "name": "arduino_uno",
+        "quantity": 1
+      }
+    ],
+    "grams": 26.73,
+    "raw_counts": -282905,
+    "status": "stable",
+    "sample_g": [
+      26.84,
+      26.61,
+      26.61,
+      26.73
+    ],
+    "median_g": 26.67
+  },
+  "servo": {
+    "vision": {
+      "servo": 1
+    },
+    "overlays": [
+      {
+        "name": "servo",
+        "quantity": 1
+      }
+    ],
+    "grams": 10.95,
+    "raw_counts": -268175,
+    "status": "stable",
+    "sample_g": [
+      10.98,
+      11,
+      11,
+      10.95
+    ],
+    "median_g": 10.99
+  },
+  "ultrasonic": {
+    "vision": {
+      "ultrasonic": 1
+    },
+    "overlays": [
+      {
+        "name": "ultrasonic",
+        "quantity": 1
+      }
+    ],
+    "grams": 8.34,
+    "raw_counts": -265588,
+    "status": "stable",
+    "sample_g": [
+      8.28,
+      8.34,
+      8.34,
+      8.34
+    ],
+    "median_g": 8.34
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rent_success",
+        "arguments": "{\"items\":{\"hdmi_cable\":1,\"usb_cable\":1}}"
+      },
+      "id": "umV3ZedAWtrkZ2nZsXvaroJ50uC3JFkp"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "rent_success",
+    {
+      "items": {
+        "hdmi_cable": 1,
+        "usb_cable": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": true,
+  "success_emitted_on_shortage": false,
+  "success_emitted_on_weight_failure": false
+}

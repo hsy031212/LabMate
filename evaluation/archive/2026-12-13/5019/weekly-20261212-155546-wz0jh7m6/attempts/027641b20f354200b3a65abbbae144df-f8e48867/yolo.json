@@ -1,0 +1,211 @@
+{
+  "scan_id": "e22448abd7d74b28b3d7c45ffda1a0e2",
+  "frame_sequence": 27,
+  "captured_monotonic": 11642.267602282,
+  "counts": {},
+  "yolo": [],
+  "confidence_threshold": 0.4,
+  "inspection": {
+    "confirmed": {
+      "usb_cable": {
+        "at": "2026-12-12T15:55:47.383+09:00",
+        "action": "borrow",
+        "request_id": "5ee02bc39811474fae4ee4deadd515d1",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 6,
+          "captured_monotonic": 11641.06126144,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11641.002759092,
+        "sample": {
+          "first_sampled_monotonic": 11641.11708682,
+          "sampled_monotonic": 11641.289207022,
+          "latest_g": 36.38,
+          "sample_age_s": 0.002884141998947598,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      },
+      "hdmi_cable": {
+        "at": "2026-12-12T15:55:48.015+09:00",
+        "action": "borrow",
+        "request_id": "5ee02bc39811474fae4ee4deadd515d1",
+        "item": "hdmi_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "sighting": {
+          "frame_sequence": 17,
+          "captured_monotonic": 11641.692544733,
+          "detections": [
+            {
+              "name": "hdmi_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11641.634220629,
+        "sample": {
+          "first_sampled_monotonic": 11641.748224669,
+          "sampled_monotonic": 11641.921943185,
+          "latest_g": 46.53,
+          "sample_age_s": 0.002221275999545469,
+          "status": "stable",
+          "measured_g": 46.53,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "parts": {},
+    "pending": [],
+    "status": "ready",
+    "measured": {
+      "usb_cable": {
+        "at": "2026-12-12T15:55:47.383+09:00",
+        "action": "borrow",
+        "request_id": "5ee02bc39811474fae4ee4deadd515d1",
+        "item": "usb_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 36.38,
+          "expected_g": 36.38,
+          "min_g": 33.38,
+          "max_g": 39.38
+        },
+        "sighting": {
+          "frame_sequence": 6,
+          "captured_monotonic": 11641.06126144,
+          "detections": [
+            {
+              "name": "usb_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11641.002759092,
+        "sample": {
+          "first_sampled_monotonic": 11641.11708682,
+          "sampled_monotonic": 11641.289207022,
+          "latest_g": 36.38,
+          "sample_age_s": 0.002884141998947598,
+          "status": "stable",
+          "measured_g": 36.38,
+          "sample_span_g": 0.0
+        }
+      },
+      "hdmi_cable": {
+        "at": "2026-12-12T15:55:48.015+09:00",
+        "action": "borrow",
+        "request_id": "5ee02bc39811474fae4ee4deadd515d1",
+        "item": "hdmi_cable",
+        "quantity": 1,
+        "weight": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        },
+        "sighting": {
+          "frame_sequence": 17,
+          "captured_monotonic": 11641.692544733,
+          "detections": [
+            {
+              "name": "hdmi_cable",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "empty_at": 11641.634220629,
+        "sample": {
+          "first_sampled_monotonic": 11641.748224669,
+          "sampled_monotonic": 11641.921943185,
+          "latest_g": 46.53,
+          "sample_age_s": 0.002221275999545469,
+          "status": "stable",
+          "measured_g": 46.53,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "sightings": {
+      "usb_cable": {
+        "frame_sequence": 6,
+        "captured_monotonic": 11641.06126144,
+        "detections": [
+          {
+            "name": "usb_cable",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      },
+      "hdmi_cable": {
+        "frame_sequence": 17,
+        "captured_monotonic": 11641.692544733,
+        "detections": [
+          {
+            "name": "hdmi_cable",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      }
+    }
+  }
+}

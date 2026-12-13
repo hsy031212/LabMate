@@ -1,0 +1,96 @@
+{
+  "ok": false,
+  "message": "이미 대여 중인 품목입니다. HDMI 케이블",
+  "before": 5,
+  "input": "HDMI 케이블을 대여합니다.",
+  "operation": "d52fcdb61fa14a55bf87308459df96f2",
+  "action": "borrow",
+  "input_source": "C270 마이크",
+  "after": 5,
+  "decision": {
+    "scan_id": "035e2536e4564134b5fda93573430f47",
+    "weight_validation": "passed",
+    "approved": false,
+    "loan_check_reached": false,
+    "weight_at_model_input": {
+      "status": "passed",
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "missing_at_model_input": {},
+    "weight_at_final_check": {
+      "status": "passed",
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "final_frame_sequence": 130,
+    "final_yolo_counts": {},
+    "missing_at_final_check": {},
+    "error": "이미 대여 중인 품목입니다. HDMI 케이블",
+    "error_type": "LoanConflict"
+  },
+  "tool": {
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "rent_failure",
+          "arguments": "{\"reason\":\"out_of_stock\",\"items\":{\"hdmi_cable\":1}}"
+        },
+        "id": "SKDYRG7EVjfpFLRmt0T0YBR41YJtR6Gy"
+      }
+    ],
+    "content": "",
+    "parsed": [
+      "rent_failure",
+      {
+        "reason": "out_of_stock",
+        "items": {
+          "hdmi_cable": 1
+        }
+      }
+    ],
+    "error": null,
+    "matches_requested_success": false,
+    "success_emitted_on_shortage": false,
+    "success_emitted_on_weight_failure": false
+  },
+  "model_input": {
+    "user_command": "HDMI 케이블을 대여합니다.",
+    "input_source": "C270 마이크",
+    "rent_camera_counts": {
+      "hdmi_cable": 1
+    },
+    "weight": {
+      "status": "ok",
+      "measured_g": null,
+      "expected_g": null,
+      "min_g": null,
+      "max_g": null,
+      "individual": {
+        "hdmi_cable": {
+          "status": "passed",
+          "measured_g": 46.53,
+          "expected_g": 46.53,
+          "min_g": 43.53,
+          "max_g": 49.53
+        }
+      }
+    },
+    "weight_validation": "passed"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "source_csv": "~/LabMate-final-demo/return_demo/weight-references.csv",
+  "sampling": {
+    "max_age_s": 4,
+    "settle_timeout_s": 6,
+    "stable_samples": 4,
+    "max_span_g": 1.5
+  },
+  "weight_db": {
+    "jetson_box": {
+      "unit_weight_g": 368.88,
+      "tolerance_g": 7.38
+    },
+    "hdmi_cable": {
+      "unit_weight_g": 46.53,
+      "tolerance_g": 3.0
+    },
+    "jetson_unit": {
+      "unit_weight_g": 302.4,
+      "tolerance_g": 6.05
+    },
+    "loaded_kit_box": {
+      "unit_weight_g": 383.12,
+      "tolerance_g": 7.66
+    },
+    "usb_cable": {
+      "unit_weight_g": 36.38,
+      "tolerance_g": 3.0
+    }
+  },
+  "reference_origin": {
+    "jetson_box": {
+      "label": "Jetson 원박스",
+      "source": "실측 중앙값",
+      "source_min_g": 368.83,
+      "source_max_g": 368.92,
+      "condition": "원박스만"
+    },
+    "hdmi_cable": {
+      "label": "HDMI 케이블",
+      "source": "실측 중앙값",
+      "source_min_g": 46.51,
+      "source_max_g": 46.55,
+      "condition": "반납 대상 HDMI 케이블 1본"
+    },
+    "jetson_unit": {
+      "label": "Jetson 본체",
+      "source": "실측 중앙값",
+      "source_min_g": 302.23,
+      "source_max_g": 302.47,
+      "condition": "케이블 연결 상태"
+    },
+    "loaded_kit_box": {
+      "label": "부품이 든 키트 상자",
+      "source": "실측 중앙값",
+      "source_min_g": 383.09,
+      "source_max_g": 383.17,
+      "condition": "상자와 브레드보드·초음파 센서·Uno·서보모터 / 2026-12-12 HX711 실측"
+    },
+    "usb_cable": {
+      "label": "USB 케이블",
+      "source": "실측 중앙값",
+      "source_min_g": 36.34,
+      "source_max_g": 36.5,
+      "condition": "시연용 대체 USB 케이블 1본 / 2026-12-12 HX711 실측"
+    }
+  }
+}

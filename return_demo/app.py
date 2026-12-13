@@ -20,7 +20,7 @@ from check_materials import run_camera, run_detector
 from loan_system.loan import LoanConflict
 from .live import LiveSession, VoiceReturn, prepare_run, reset_scan
 from .references import from_csv, write_atomic
-from .transcribe import NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT
+from .transcribe import WHISPER_CHECKPOINTS
 from .utterances import voice_item
 
 
@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CSV = ROOT / "return_demo" / "weight-references.csv"
 DEFAULT_WEIGHT_DB = ROOT.parent / "function_calling_mat" / "need_files" / "data" / "weight_db.json"
 SPEECH_WORKTREE = ROOT.parent / "LabMate-speech-korean-stt"
-WHISPER_CHECKPOINTS = (NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT)
 PAGE_TITLE = "LabMate · 물품 반납 시연"
 CASES = [
     dict(key="normal", title="정상 반납", item="jetson_box", instruction="빈 Jetson 원박스만 상판에 올립니다.",
@@ -190,7 +189,7 @@ def main():
     parser.add_argument("--speech-root", type=Path, default=speech_root, help="Whisper 소스와 모델을 준비한 경로")
     parser.add_argument("--mic", default="plughw:CARD=WEBCAM,DEV=0")
     parser.add_argument("--serial-port", help="Uno 시리얼 경로. 생략하면 Arduino USB 장치 한 개를 찾습니다.")
-    parser.add_argument("--server", default="http://127.0.0.1:8081", help="기존 RAG Qwen 서버")
+    parser.add_argument("--server", help="준비물 조회용 Qwen 서버를 직접 지정")
     parser.add_argument("--transaction-server", default="http://127.0.0.1:8082", help="대여·반납 함수 호출 모델 서버")
     parser.add_argument("--transaction-model", default="labmate-qwen3-loans", help="대여·반납 Qwen 모델 이름")
     parser.add_argument("--loan-db", type=Path, help="함수 호출 모드에서 사용할 SQLite 대여 장부")
@@ -201,6 +200,8 @@ def main():
     parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
     parser.add_argument("--conf", type=float, default=.4)
     args = parser.parse_args()
+    if not args.function_calling and args.server is None:
+        args.server = "http://127.0.0.1:8081"
     title = PAGE_TITLE
     default_port = 5018
     if args.function_calling:

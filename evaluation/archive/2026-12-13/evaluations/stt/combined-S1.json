@@ -1,0 +1,52 @@
+{
+  "clips": 24,
+  "semantic": {
+    "core": {
+      "numerator": 37,
+      "denominator": 62,
+      "percent": 59.68
+    },
+    "intent": {
+      "numerator": 14,
+      "denominator": 24,
+      "percent": 58.33
+    },
+    "parts": {
+      "numerator": 6,
+      "denominator": 18,
+      "percent": 33.33
+    },
+    "weeks": {
+      "numerator": 8,
+      "denominator": 10,
+      "percent": 80.0
+    },
+    "quantities": {
+      "numerator": 9,
+      "denominator": 10,
+      "percent": 90.0
+    }
+  },
+  "sentence_success": {
+    "numerator": 6,
+    "denominator": 24,
+    "percent": 25.0
+  },
+  "cer": {
+    "numerator": 66,
+    "denominator": 290,
+    "percent": 22.76
+  },
+  "transcribe_seconds_total": 77.888328,
+  "transcribe_seconds_median": 3.181171,
+  "latency_seconds_total": 77.888328,
+  "latency_seconds_median": 3.181171,
+  "peak_rss_mib": 815.0,
+  "false_corrections": {},
+  "sentence_errors": {
+    "a/f11.wav": "다시 세어 달라는 동작을 세워 달라는 동작으로 바꿈",
+    "c/f01.wav": "무엇을 가져갈지 묻는 대목에 먹어라는 동작이 들어감",
+    "c/f05.wav": "15주차를 발화에 없는 시간 단위 15초로 전사",
+    "c/f11.wav": "다시 세어 달라는 동작을 세워 달라는 동작으로 바꿈"
+  }
+}

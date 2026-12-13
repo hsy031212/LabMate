@@ -1,0 +1,32 @@
+[
+  {
+    "key": "11-14",
+    "title": "11–14주차",
+    "items": {
+      "jetson_box": 1,
+      "jetson_unit": 1,
+      "loaded_kit_box": 1,
+      "hdmi_cable": 1,
+      "usb_cable": 1
+    },
+    "group": 1,
+    "student_id": "0000000000",
+    "borrower": "학습용대여자",
+    "order": 1
+  },
+  {
+    "key": "borrow",
+    "title": "11–14주차",
+    "items": {
+      "jetson_box": 1,
+      "jetson_unit": 1,
+      "loaded_kit_box": 1,
+      "hdmi_cable": 1,
+      "usb_cable": 1
+    },
+    "preloaned": false,
+    "order": 2,
+    "group": 1,
+    "student_id": "0000000000"
+  }
+]

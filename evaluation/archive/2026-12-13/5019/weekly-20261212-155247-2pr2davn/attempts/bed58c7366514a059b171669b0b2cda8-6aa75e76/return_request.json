@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-12T15:52:55.433+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "return",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "usb_cable": 1
+    },
+    "operation": "bed58c7366514a059b171669b0b2cda8",
+    "scan_id": "089f27bd63db4319b325f8d208d25fc7",
+    "request_id": "69fe2a7366b54e4bb96d560e85867b75",
+    "user_command": "USB 케이블 한 개 반납합니다.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "phase": "transaction",
+    "ledger": "borrow",
+    "inspection_operation": "a8f95b2cff454b27bc2e05ce8d37c815",
+    "borrower_identity": {
+      "group": 1,
+      "student_id": "0000000000",
+      "borrower": "학습용대여자"
+    },
+    "identity_input_source": "C270 마이크",
+    "borrower": "학습용대여자"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "return_failure",
+        "arguments": "{\"reason\":\"weight_mismatch\",\"items\":{\"jetson_box\":1,\"jetson_unit\":1,\"loaded_kit_box\":1,\"hdmi_cable\":1,\"usb_cable\":1}}"
+      },
+      "id": "hanUGUC0DJICNG3U91lGsEcp3rCUBd1f"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "return_failure",
+    {
+      "reason": "weight_mismatch",
+      "items": {
+        "jetson_box": 1,
+        "jetson_unit": 1,
+        "loaded_kit_box": 1,
+        "hdmi_cable": 1,
+        "usb_cable": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": false,
+  "success_emitted_on_shortage": false,
+  "success_emitted_on_weight_failure": false
+}

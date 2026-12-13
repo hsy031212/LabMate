@@ -1,0 +1,53 @@
+{
+  "boot_id": "[redacted]",
+  "samples": [
+    {
+      "sampled_monotonic": 17024.794013251,
+      "measured_g": 1.33
+    },
+    {
+      "sampled_monotonic": 17025.214825818,
+      "measured_g": 1.3
+    },
+    {
+      "sampled_monotonic": 17025.689552057,
+      "measured_g": 1.04
+    },
+    {
+      "sampled_monotonic": 17026.274357188,
+      "measured_g": 1.03
+    },
+    {
+      "sampled_monotonic": 17026.702155847,
+      "measured_g": 1.2
+    },
+    {
+      "sampled_monotonic": 17027.281272267,
+      "measured_g": 1.18
+    },
+    {
+      "sampled_monotonic": 17028.097090754,
+      "measured_g": 1.27
+    },
+    {
+      "sampled_monotonic": 17028.715194477,
+      "measured_g": 1.1
+    },
+    {
+      "sampled_monotonic": 17029.099944978,
+      "measured_g": 1.42
+    },
+    {
+      "sampled_monotonic": 17029.373215627,
+      "measured_g": 1.37
+    },
+    {
+      "sampled_monotonic": 17029.732726935,
+      "measured_g": 1.35
+    },
+    {
+      "sampled_monotonic": 17030.218028987,
+      "measured_g": 1.39
+    }
+  ]
+}

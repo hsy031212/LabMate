@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T15:34:19.726+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "borrow",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "hdmi_cable": 1
+    },
+    "operation": "c4ceefa1b6c44b7b838d57c40af41fb3",
+    "scan_id": "3d3c832a8f2c4f0b8ff24f4193ba2b7b",
+    "request_id": "24ad1acec2784a0a90f2b3adb654cc5c",
+    "user_command": "HDMI 케이블 대여해 주세요.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "borrower": "학습용대여자",
+    "phone": "[redacted]",
+    "due_on": "2026-12-19"
+  }
+}

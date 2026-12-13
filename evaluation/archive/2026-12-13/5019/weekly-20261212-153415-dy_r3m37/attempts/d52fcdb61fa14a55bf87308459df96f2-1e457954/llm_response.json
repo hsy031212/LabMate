@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "rent_failure",
+              "arguments": "{\"reason\":\"out_of_stock\",\"items\":{\"hdmi_cable\":1}}"
+            },
+            "id": "SKDYRG7EVjfpFLRmt0T0YBR41YJtR6Gy"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1797057262,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 910,
+    "total_tokens": 949,
+    "prompt_tokens_details": {
+      "cached_tokens": 607
+    }
+  },
+  "id": "chatcmpl-Uc87lSspddk50ccfWRmKZr3FwrnCOADT",
+  "timings": {
+    "cache_n": 607,
+    "prompt_n": 303,
+    "prompt_ms": 177.321,
+    "prompt_per_token_ms": 0.5852178217821782,
+    "prompt_per_second": 1708.7654592518652,
+    "predicted_n": 39,
+    "predicted_ms": 928.262,
+    "predicted_per_token_ms": 23.80158974358974,
+    "predicted_per_second": 42.01400035765765
+  }
+}

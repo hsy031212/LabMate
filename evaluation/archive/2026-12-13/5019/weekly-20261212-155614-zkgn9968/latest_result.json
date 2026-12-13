@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "message": "반납할 품목의 검수를 통과했습니다. 대여자 정보를 확인합니다.",
+  "before": 5,
+  "input": "부품 키트, 반납할게요.",
+  "operation": "41d038183cfa432587d8d4953aeddda1",
+  "action": "return",
+  "input_source": "C270 마이크",
+  "phase": "inspection",
+  "after": 5,
+  "decision": {
+    "scan_id": "b9ffb00d63ea4f99b2735f4e79f87861",
+    "weight_validation": "passed",
+    "approved": true,
+    "loan_check_reached": false,
+    "weight_at_model_input": {
+      "status": "passed",
+      "individual": {
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.06,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        }
+      }
+    },
+    "missing_at_model_input": {},
+    "weight_at_final_check": {
+      "status": "passed",
+      "individual": {
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.06,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        }
+      }
+    },
+    "final_frame_sequence": 3138,
+    "final_yolo_counts": {
+      "breadboard": 1,
+      "arduino_uno": 1,
+      "servo": 1
+    },
+    "missing_at_final_check": {},
+    "identity_pending": true,
+    "receipt": {
+      "message": "반납할 품목의 검수를 통과했습니다. 대여자 정보를 확인합니다."
+    }
+  },
+  "tool": {
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "return_success",
+          "arguments": "{\"items\":{\"loaded_kit_box\":1}}"
+        },
+        "id": "8OGXomgjzFBbmqtHVm1ItCo5CZXXmItE"
+      }
+    ],
+    "content": "",
+    "parsed": [
+      "return_success",
+      {
+        "items": {
+          "loaded_kit_box": 1
+        }
+      }
+    ],
+    "error": null,
+    "matches_requested_success": true,
+    "success_emitted_on_shortage": false,
+    "success_emitted_on_weight_failure": false
+  },
+  "model_input": {
+    "user_command": "부품 키트, 반납할게요.",
+    "input_source": "C270 마이크",
+    "return_camera_counts": {
+      "loaded_kit_box": 1
+    },
+    "weight": {
+      "status": "ok",
+      "measured_g": null,
+      "expected_g": null,
+      "min_g": null,
+      "max_g": null,
+      "individual": {
+        "loaded_kit_box": {
+          "status": "passed",
+          "measured_g": 383.06,
+          "expected_g": 383.12,
+          "min_g": 375.46,
+          "max_g": 390.78
+        }
+      }
+    },
+    "weight_validation": "passed"
+  }
+}

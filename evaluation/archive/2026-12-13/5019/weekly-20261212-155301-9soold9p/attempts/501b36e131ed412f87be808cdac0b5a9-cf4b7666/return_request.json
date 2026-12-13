@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-12T15:53:02.332+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "return",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "usb_cable": 1
+    },
+    "operation": "501b36e131ed412f87be808cdac0b5a9",
+    "scan_id": "07913cc530fa4c5e88382720ddb9e754",
+    "request_id": "e85daa1d29a447ee9534e4bf87bb43ce",
+    "user_command": "USB 케이블 반납합니다.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "phase": "inspection",
+    "ledger": "11-14"
+  }
+}

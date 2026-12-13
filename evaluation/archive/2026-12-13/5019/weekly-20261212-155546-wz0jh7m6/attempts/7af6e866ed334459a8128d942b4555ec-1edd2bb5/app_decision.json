@@ -1,0 +1,36 @@
+{
+  "scan_id": "a74e90cd2e0a475da6e1aebd90865a0b",
+  "weight_validation": "passed",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "final_frame_sequence": 110,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "error": "이미 대여 중인 품목입니다. USB 케이블",
+  "error_type": "LoanConflict"
+}

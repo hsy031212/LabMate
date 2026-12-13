@@ -1,0 +1,30 @@
+{
+  "case": "normal",
+  "passed": true,
+  "http_status": 200,
+  "camera_source": "~/LabMate-final-demo/evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal",
+  "counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "weight_input": "passed",
+  "final_weight": "passed",
+  "qwen_output": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "sql_writes": {
+    "UPDATE": 2,
+    "INSERT": 2
+  },
+  "sql_write_count": 4,
+  "history_before": 0,
+  "history_after": 2,
+  "db_unchanged": false,
+  "evidence_dir": "normal/attempts/c0000000000000000000000000009002-843d209c"
+}

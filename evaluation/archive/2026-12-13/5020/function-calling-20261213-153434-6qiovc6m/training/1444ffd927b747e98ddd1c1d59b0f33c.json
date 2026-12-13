@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "attempt_id": "1444ffd927b747e98ddd1c1d59b0f33c",
+  "started_at": "2026-12-13T15:37:33.140+09:00",
+  "selected_model": "labmate-qwen3-loans",
+  "status": "finished",
+  "review_status": "unreviewed",
+  "request": {
+    "user_command": "USB 케이블, 1개 대와할게요.",
+    "operation": "51f7edfb514b36775d09bca1e3cc5a8f",
+    "model": "labmate-qwen3-loans",
+    "kit_on_scale": false,
+    "group_number": 1,
+    "representative_name": "학습용대여자",
+    "student_id": "0000000000"
+  },
+  "finished_at": "2026-12-13T15:37:59.920+09:00",
+  "duration_ms": 26780,
+  "inspection": null,
+  "result": {
+    "operation": "51f7edfb514b36775d09bca1e3cc5a8f",
+    "action": "rag",
+    "user_command": "USB 케이블, 1개 대와할게요.",
+    "ledger_saved": false,
+    "training_log": "training/1444ffd927b747e98ddd1c1d59b0f33c.json",
+    "model": "labmate-qwen3",
+    "answer": "1개 USB 케이블."
+  },
+  "model_calls": []
+}

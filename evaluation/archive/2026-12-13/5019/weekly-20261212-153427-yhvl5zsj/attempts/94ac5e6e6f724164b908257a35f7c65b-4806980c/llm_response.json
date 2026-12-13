@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "return_success",
+              "arguments": "{\"items\":{\"jetson_box\":1,\"jetson_unit\":1,\"loaded_kit_box\":1,\"hdmi_cable\":1,\"usb_cable\":1}}"
+            },
+            "id": "xglS82CAgrchKUMMK2E9XrQl7j8PUpNp"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1797057279,
+  "model": "labmate-qwen3",
+  "system_fingerprint": "b8708-ae65fbdf3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 1578,
+    "total_tokens": 1642,
+    "prompt_tokens_details": {
+      "cached_tokens": 820
+    }
+  },
+  "id": "chatcmpl-TqLryoy3rz4MmY7cgnZRYzTcbFLgWEUc",
+  "timings": {
+    "cache_n": 820,
+    "prompt_n": 758,
+    "prompt_ms": 398.635,
+    "prompt_per_token_ms": 0.5259036939313984,
+    "prompt_per_second": 1901.4888306345404,
+    "predicted_n": 64,
+    "predicted_ms": 1591.442,
+    "predicted_per_token_ms": 24.86628125,
+    "predicted_per_second": 40.21510051890047
+  }
+}

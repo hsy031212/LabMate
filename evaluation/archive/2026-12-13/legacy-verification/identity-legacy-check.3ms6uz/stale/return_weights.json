@@ -1,0 +1,18 @@
+{
+  "weight_db": {
+    "arduino_uno": {
+      "unit_weight_g": 27.5,
+      "tolerance_g": 2
+    },
+    "breadboard": {
+      "unit_weight_g": 28.8,
+      "tolerance_g": 3
+    }
+  },
+  "sampling": {
+    "max_age_s": 0.8,
+    "settle_timeout_s": 1.0,
+    "stable_samples": 3,
+    "max_span_g": 0.2
+  }
+}

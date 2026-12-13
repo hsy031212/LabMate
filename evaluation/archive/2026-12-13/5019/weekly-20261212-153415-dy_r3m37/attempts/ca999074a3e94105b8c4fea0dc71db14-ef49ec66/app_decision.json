@@ -1,0 +1,28 @@
+{
+  "scan_id": "0d8fa4fb455348f0810a737e429d54fd",
+  "weight_validation": "weight_mismatch",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "status": "weight_mismatch",
+    "measured_g": 36.38,
+    "expected_g": 46.53,
+    "min_g": 43.53,
+    "max_g": 49.53,
+    "individual": {
+      "hdmi_cable": {
+        "status": "weight_mismatch",
+        "measured_g": 36.38,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "final_frame_sequence": 40,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "error": "실측 무게가 요청 품목의 허용 범위를 벗어났습니다. 36.38 g / 43.53–49.53 g",
+  "error_type": "LoanConflict"
+}

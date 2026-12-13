@@ -8,6 +8,7 @@ Jetson Orin Nano에서 C270 카메라와 로컬 Qwen으로 실습 물품을 확�
 | --- | --- |
 | Jetson 설치와 모델 준비 | [설치 안내](agent/README.md) · [모델 출처](docs/model_sources.md) |
 | C270·마이크·HX711 실시간 반납 | [실물 반납 시연](return_demo/README.md) |
+| 12월 12–13일 시연 로그와 보완 학습 | [시연 기록 및 실패 분석](evaluation/archive/2026-12-13/README.md) |
 | 11–14주차 최종 시연과 과제 증빙 | [최종 시연 가이드](docs/final-demo.md) |
 | 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
 | 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |

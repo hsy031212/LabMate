@@ -1,0 +1,51 @@
+{
+  "clips": 24,
+  "semantic": {
+    "core": {
+      "numerator": 51,
+      "denominator": 62,
+      "percent": 82.26
+    },
+    "intent": {
+      "numerator": 17,
+      "denominator": 24,
+      "percent": 70.83
+    },
+    "parts": {
+      "numerator": 18,
+      "denominator": 18,
+      "percent": 100.0
+    },
+    "weeks": {
+      "numerator": 8,
+      "denominator": 10,
+      "percent": 80.0
+    },
+    "quantities": {
+      "numerator": 8,
+      "denominator": 10,
+      "percent": 80.0
+    }
+  },
+  "sentence_success": {
+    "numerator": 14,
+    "denominator": 24,
+    "percent": 58.33
+  },
+  "cer": {
+    "numerator": 44,
+    "denominator": 290,
+    "percent": 15.17
+  },
+  "transcribe_seconds_total": 81.921317,
+  "transcribe_seconds_median": 3.377553,
+  "latency_seconds_total": 81.921317,
+  "latency_seconds_median": 3.377553,
+  "peak_rss_mib": 809.3,
+  "false_corrections": {},
+  "sentence_errors": {
+    "a/f11.wav": "다시 세어 달라는 동작을 세워 달라는 동작으로 바꿈",
+    "c/f01.wav": "무엇을 가져갈지 묻는 대목에 먹어라는 동작이 들어감",
+    "c/f11.wav": "다시 세어 달라는 동작을 세워 달라는 동작으로 바꿈"
+  }
+}

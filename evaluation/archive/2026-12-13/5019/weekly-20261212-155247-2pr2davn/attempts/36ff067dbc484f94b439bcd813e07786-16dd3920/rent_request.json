@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-12T15:52:52.259+09:00",
+  "weight_validation": "passed",
+  "body": {
+    "action": "borrow",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "usb_cable": 1
+    },
+    "operation": "36ff067dbc484f94b439bcd813e07786",
+    "scan_id": "67797b13b05c428eb356f09fe6082da5",
+    "request_id": "6c24c06911464ab8baad23c002c07134",
+    "user_command": "USB 케이블을 대여합니다.",
+    "week": "11-14",
+    "input_source": "C270 마이크",
+    "phase": "inspection",
+    "ledger": "borrow",
+    "borrower": "학습용대여자",
+    "phone": "[redacted]",
+    "due_on": "2026-12-19"
+  }
+}

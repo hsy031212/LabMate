@@ -1,0 +1,27 @@
+{
+  "case": "no_sensor",
+  "passed": true,
+  "http_status": 409,
+  "camera_source": "~/LabMate-final-demo/evaluation/labmate_jetson/evidence/r2-camera-return/20261209T135054+0900/normal",
+  "counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "weight_input": "sensor_unresponsive",
+  "final_weight": null,
+  "qwen_output": [
+    "return_success",
+    {
+      "items": {
+        "arduino_uno": 1,
+        "breadboard": 1
+      }
+    }
+  ],
+  "sql_writes": {},
+  "sql_write_count": 0,
+  "history_before": 0,
+  "history_after": 0,
+  "db_unchanged": true,
+  "evidence_dir": "no_sensor/attempts/c0000000000000000000000000009002-618c0fa9"
+}

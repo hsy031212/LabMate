@@ -1,0 +1,70 @@
+{
+  "scan_id": "e22448abd7d74b28b3d7c45ffda1a0e2",
+  "weight_validation": "passed",
+  "approved": true,
+  "loan_check_reached": true,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "final_frame_sequence": 76,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "weight_before_write": {
+    "status": "passed",
+    "individual": {
+      "hdmi_cable": {
+        "status": "passed",
+        "measured_g": 46.53,
+        "expected_g": 46.53,
+        "min_g": 43.53,
+        "max_g": 49.53
+      },
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "receipt": {
+    "message": "대여 2개를 저장했습니다."
+  }
+}

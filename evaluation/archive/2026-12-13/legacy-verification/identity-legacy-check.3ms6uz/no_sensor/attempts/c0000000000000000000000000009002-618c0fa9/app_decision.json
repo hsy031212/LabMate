@@ -1,0 +1,23 @@
+{
+  "scan_id": "48d4bf5f32fb454087f32dfd05e8b842",
+  "weight_validation": "sensor_unresponsive",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "expected_g": 56.3,
+    "tolerance_g": 5.0,
+    "min_g": 51.3,
+    "max_g": 61.3,
+    "sample_after_monotonic": 11549.45317437,
+    "status": "sensor_unresponsive"
+  },
+  "missing_at_model_input": {},
+  "final_frame_sequence": 18,
+  "final_yolo_counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {},
+  "error": "무게 센서가 응답하지 않았습니다.",
+  "error_type": "LoanConflict"
+}

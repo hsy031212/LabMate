@@ -1,0 +1,21 @@
+{
+  "scan_id": "4bd52925ec184174aca8d4f0ef49cb3b",
+  "weight_validation": "reference_missing",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "status": "reference_missing",
+    "missing_items": [
+      "breadboard"
+    ]
+  },
+  "missing_at_model_input": {},
+  "final_frame_sequence": 2,
+  "final_yolo_counts": {
+    "breadboard": 1,
+    "arduino_uno": 1
+  },
+  "missing_at_final_check": {},
+  "error": "반납 품목의 실측 기준 무게가 미설정입니다 (breadboard)",
+  "error_type": "LoanConflict"
+}

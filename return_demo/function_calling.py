@@ -27,8 +27,18 @@ from .references import from_json
 
 PAGE_TITLE = "LabMate · Qwen 대여·반납"
 DEFAULT_PORT = 5020
+LEGACY_RAG_SERVER = "http://127.0.0.1:8081"
 DEMO_USER = {"group_number": 1, "representative_name": "시연학생", "student_id": "2026000000"}
 MODEL_LABELS = {"labmate-qwen3-loans": "Qwen3 0.6B · 거래 튜닝", "labmate-qwen3-1.7b": "Qwen3 1.7B"}
+
+
+def request_model_ids(server):
+    try:
+        data = rag.request_json(server.rstrip("/") + "/v1/models", timeout=4)
+        return list(dict.fromkeys(row["id"] for row in data["data"]
+                                  if isinstance(row.get("id"), str) and row["id"]))
+    except (RuntimeError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise ValueError("거래 모델 목록을 불러오지 못했습니다.") from error
 
 
 class FunctionSession(LiveSession):
@@ -109,13 +119,12 @@ class FunctionCallingDemo(VoiceReturn):
         found = []
         error = None
         try:
-            data = rag.request_json(self.args.transaction_server.rstrip("/") + "/v1/models", timeout=4)
-            found = list(dict.fromkeys(row["id"] for row in data["data"]
-                                       if isinstance(row.get("id"), str) and row["id"]))
+            found = [name for name in request_model_ids(self.args.transaction_server)
+                     if name != rag.MODEL or name == self.args.transaction_model]
             if not found:
                 error = "거래 모델 서버에 표시할 모델이 없습니다."
-        except (RuntimeError, ValueError, KeyError, TypeError, AttributeError):
-            error = "거래 모델 목록을 불러오지 못했습니다."
+        except ValueError as failure:
+            error = str(failure)
         with self.lock:
             if found:
                 self.model_ids = found
@@ -123,6 +132,17 @@ class FunctionCallingDemo(VoiceReturn):
                     self.selected_model = found[0]
             return dict(models=[dict(id=name, label=MODEL_LABELS.get(name, name)) for name in self.model_ids],
                         selected_model=self.selected_model, error=error)
+
+    def rag_server(self):
+        if self.args.server is not None:
+            return self.args.server.rstrip("/")
+        router = self.args.transaction_server.rstrip("/")
+        try:
+            if rag.MODEL in request_model_ids(router):
+                return router
+        except ValueError:
+            pass
+        return LEGACY_RAG_SERVER
 
     def select_model(self, name):
         if not isinstance(name, str) or not name:
@@ -212,7 +232,7 @@ class FunctionCallingDemo(VoiceReturn):
 
     def payload(self, command, user, live):
         yolo, sensor = live
-        rag_list = weekly_items(command, self.args.server.rstrip("/")) if WEEK.search(command) else []
+        rag_list = weekly_items(command, self.rag_server()) if WEEK.search(command) else []
         loans = read_ledger(self.store.path, user) if route(command) == "return" else []
         reference_items = [box["name"] for box in yolo]
         if container := sensor.get("container"):
@@ -230,7 +250,7 @@ class FunctionCallingDemo(VoiceReturn):
         try:
             if action == "rag":
                 result["model"] = rag.MODEL
-                result["answer"] = rag_answer(command, self.args.server.rstrip("/"))
+                result["answer"] = rag_answer(command, self.rag_server())
                 return
 
             payload = self.payload(command, user, live) if user is not None else command

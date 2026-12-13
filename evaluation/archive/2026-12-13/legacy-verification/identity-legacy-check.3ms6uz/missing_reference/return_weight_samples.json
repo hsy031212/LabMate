@@ -1,0 +1,13 @@
+{
+  "boot_id": "[redacted]",
+  "samples": [
+    {
+      "sampled_monotonic": 11551.539896795,
+      "measured_g": 56.3
+    },
+    {
+      "sampled_monotonic": 11551.600473023,
+      "measured_g": 56.3
+    }
+  ]
+}

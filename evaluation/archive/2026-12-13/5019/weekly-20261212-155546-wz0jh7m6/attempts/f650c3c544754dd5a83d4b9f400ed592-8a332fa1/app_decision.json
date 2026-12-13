@@ -1,0 +1,36 @@
+{
+  "scan_id": "6eda3ff321e14c0d96f9ff23688b730a",
+  "weight_validation": "passed",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "final_frame_sequence": 159,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "error": "입력한 조·학번·이름이 장부의 대여자 정보와 일치하지 않습니다.",
+  "error_type": "LoanConflict"
+}

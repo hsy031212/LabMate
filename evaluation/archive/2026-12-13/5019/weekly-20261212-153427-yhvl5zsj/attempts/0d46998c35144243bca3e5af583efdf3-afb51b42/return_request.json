@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-12T15:34:28.311+09:00",
+  "weight_validation": "weight_mismatch",
+  "body": {
+    "action": "return",
+    "group": 1,
+    "student_id": "0000000000",
+    "items": {
+      "jetson_box": 1,
+      "jetson_unit": 1,
+      "loaded_kit_box": 1,
+      "hdmi_cable": 1,
+      "usb_cable": 1
+    },
+    "operation": "0d46998c35144243bca3e5af583efdf3",
+    "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+    "request_id": "d2463f7a83a64038891d4524a3299249",
+    "user_command": "11~14주차 준비물을 반납합니다.",
+    "week": "11-14",
+    "input_source": "C270 마이크"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "attempt_id": "4197e1b4db4b44dea4ff45f56d7d312c",
+  "started_at": "2026-12-13T16:10:06.940+09:00",
+  "selected_model": "labmate-qwen3-loans",
+  "status": "started",
+  "review_status": "unreviewed",
+  "request": {
+    "user_command": "브레드보드 2개 대여할게요.",
+    "operation": "357e837724e04f5599f81a11cf6e713b",
+    "model": "labmate-qwen3-loans",
+    "kit_on_scale": false,
+    "group_number": 1,
+    "representative_name": "학습용대여자",
+    "student_id": "0000000000"
+  }
+}

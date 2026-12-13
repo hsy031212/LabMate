@@ -1,0 +1,46 @@
+{
+  "db": [
+    {
+      "seq": 0,
+      "name": "main",
+      "file": "~/LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/identity-legacy-check.3ms6uz/sensor_lost/loans.sqlite3"
+    }
+  ],
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreign_keys": [],
+  "loans": [
+    {
+      "loan_id": "r2-test-arduino_uno",
+      "group_number": 1,
+      "borrower": "학습용대여자",
+      "student_id": "0000000000",
+      "phone": "[redacted]",
+      "item": "arduino_uno",
+      "quantity": 1,
+      "returned": 0,
+      "borrowed_on": "2026-12-11",
+      "due_on": "2026-12-19",
+      "last_returned_on": null,
+      "outstanding": 1
+    },
+    {
+      "loan_id": "r2-test-breadboard",
+      "group_number": 1,
+      "borrower": "학습용대여자",
+      "student_id": "0000000000",
+      "phone": "[redacted]",
+      "item": "breadboard",
+      "quantity": 1,
+      "returned": 0,
+      "borrowed_on": "2026-12-11",
+      "due_on": "2026-12-19",
+      "last_returned_on": null,
+      "outstanding": 1
+    }
+  ],
+  "history": []
+}

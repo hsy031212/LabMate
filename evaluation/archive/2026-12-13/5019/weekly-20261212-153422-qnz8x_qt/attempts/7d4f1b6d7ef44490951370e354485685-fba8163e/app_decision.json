@@ -1,0 +1,49 @@
+{
+  "scan_id": "6a492398e0b043678830e9396b8ecfaf",
+  "weight_validation": "passed",
+  "approved": true,
+  "loan_check_reached": true,
+  "weight_at_model_input": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "missing_at_model_input": {},
+  "weight_at_final_check": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "final_frame_sequence": 37,
+  "final_yolo_counts": {},
+  "missing_at_final_check": {},
+  "weight_before_write": {
+    "status": "passed",
+    "individual": {
+      "usb_cable": {
+        "status": "passed",
+        "measured_g": 36.38,
+        "expected_g": 36.38,
+        "min_g": 33.38,
+        "max_g": 39.38
+      }
+    }
+  },
+  "receipt": {
+    "message": "대여 1개를 저장했습니다."
+  }
+}

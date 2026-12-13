@@ -1,0 +1,83 @@
+{
+  "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+  "frame_sequence": 10,
+  "captured_monotonic": 10362.204831707,
+  "counts": {
+    "jetson_box": 1
+  },
+  "yolo": [
+    {
+      "name": "jetson_box",
+      "confidence": 0.95,
+      "box": {
+        "x1": 50,
+        "y1": 50,
+        "x2": 150,
+        "y2": 150
+      }
+    }
+  ],
+  "confidence_threshold": 0.4,
+  "inspection": {
+    "confirmed": {},
+    "parts": {},
+    "pending": [
+      "jetson_box"
+    ],
+    "status": "checking",
+    "measured": {
+      "jetson_box": {
+        "weight": {
+          "status": "weight_mismatch",
+          "measured_g": 410.0,
+          "expected_g": 368.88,
+          "min_g": 361.5,
+          "max_g": 376.26
+        },
+        "sighting": {
+          "frame_sequence": 6,
+          "captured_monotonic": 10361.974090218,
+          "detections": [
+            {
+              "name": "jetson_box",
+              "confidence": 0.95,
+              "box": {
+                "x1": 50,
+                "y1": 50,
+                "x2": 150,
+                "y2": 150
+              }
+            }
+          ]
+        },
+        "sample": {
+          "first_sampled_monotonic": 10362.029812779,
+          "sampled_monotonic": 10362.202458557,
+          "latest_g": 410.0,
+          "sample_age_s": 0.002961133999633603,
+          "status": "stable",
+          "measured_g": 410.0,
+          "sample_span_g": 0.0
+        }
+      }
+    },
+    "sightings": {
+      "jetson_box": {
+        "frame_sequence": 6,
+        "captured_monotonic": 10361.974090218,
+        "detections": [
+          {
+            "name": "jetson_box",
+            "confidence": 0.95,
+            "box": {
+              "x1": 50,
+              "y1": 50,
+              "x2": 150,
+              "y2": 150
+            }
+          }
+        ]
+      }
+    }
+  }
+}

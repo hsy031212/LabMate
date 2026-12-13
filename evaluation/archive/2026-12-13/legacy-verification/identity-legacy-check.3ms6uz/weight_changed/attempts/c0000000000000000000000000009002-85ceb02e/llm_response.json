@@ -1,0 +1,16 @@
+{
+  "choices": [
+    {
+      "message": {
+        "tool_calls": [
+          {
+            "function": {
+              "name": "return_success",
+              "arguments": "{\"items\":{\"arduino_uno\":1,\"breadboard\":1}}"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

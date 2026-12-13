@@ -1,0 +1,8 @@
+{"at":"2026-12-12T15:34:24.981+09:00","sql":"INSERT INTO loans VALUES ('ea78cf393ced4adfbe0f73df30dacf27', 9102, '학습용대여자', '[redacted]', '[redacted]', 'usb_cable', 1, 0, '2026-12-12', '2026-12-19', NULL)"}
+{"at":"2026-12-12T15:34:24.982+09:00","sql":"COMMIT"}
+{"at":"2026-12-12T15:34:27.210+09:00","sql":"SELECT * FROM loans ORDER BY rowid"}
+{"at":"2026-12-12T15:34:27.215+09:00","sql":"UPDATE loans SET returned = 1, last_returned_on = '2026-12-12' WHERE loan_id = 'ea78cf393ced4adfbe0f73df30dacf27'"}
+{"at":"2026-12-12T15:34:27.217+09:00","sql":"INSERT INTO loan_returns (loan_id, quantity, returned_on) VALUES ('ea78cf393ced4adfbe0f73df30dacf27', 1, '2026-12-12')"}
+{"at":"2026-12-12T15:34:27.217+09:00","sql":"COMMIT"}
+{"at":"2026-12-12T15:34:27.291+09:00","sql":"SELECT * FROM loans ORDER BY rowid"}
+{"at":"2026-12-12T15:34:27.291+09:00","sql":"COMMIT"}

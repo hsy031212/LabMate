@@ -1,0 +1,4 @@
+{"at":"2026-12-12T15:56:04.623+09:00","sql":"SELECT * FROM loans ORDER BY rowid"}
+{"at":"2026-12-12T15:56:04.625+09:00","sql":"UPDATE loans SET returned = 1, last_returned_on = '2026-12-12' WHERE loan_id = 'demo-11-14-usb_cable'"}
+{"at":"2026-12-12T15:56:04.626+09:00","sql":"INSERT INTO loan_returns (loan_id, quantity, returned_on) VALUES ('demo-11-14-usb_cable', 1, '2026-12-12')"}
+{"at":"2026-12-12T15:56:04.626+09:00","sql":"COMMIT"}

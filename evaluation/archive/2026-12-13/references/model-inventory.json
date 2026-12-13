@@ -1,0 +1,62 @@
+{
+  "collected_at": "2026-12-13T17:30:02+09:00",
+  "scope": "설치된 파일의 수집 시점 지문입니다. 각 과거 거래가 같은 바이너리를 사용했는지는 모델 ID만으로 판단할 수 없습니다.",
+  "assets": [
+    {
+      "local_path": "~/LabMate-final-demo/models/eesob.engine",
+      "role": "5020 주 검출",
+      "bytes": 8546310,
+      "sha256": "5cf88953ea960406a64c70376132f920b2e9e54296f5c287b78ef07e5cc94d31",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-final-demo/models/return-components-fp16.engine",
+      "role": "5020 구성품 검출",
+      "bytes": 8597727,
+      "sha256": "4390e95e8826fd092be3f2339aa61fa1ac221b9a3f59646728590c865d456e33",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-final-demo/models/Qwen3-1.7B-Q4_K_M.gguf",
+      "role": "거래 비교 모델",
+      "bytes": 1282439264,
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-final-demo/models/qwen3-0.6b-labmate-Q8_0.gguf",
+      "role": "준비물 조회 모델",
+      "bytes": 639446912,
+      "sha256": "9c7196b9a98bd58733c3468657f6252d697228e6c6b4511f12cd481343004d4a",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-speech-korean-stt/models/whisper/ggml-base-q8_0.bin",
+      "role": "정확도 우선 음성 전사",
+      "bytes": 81768585,
+      "sha256": "c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-speech-korean-stt/models/whisper/ggml-base-q5_1.bin",
+      "role": "짧은 명령 음성 전사",
+      "bytes": 59707625,
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/LabMate-speech-korean-stt/models/whisper/base.pt",
+      "role": "PyTorch 음성 전사",
+      "bytes": 145262807,
+      "sha256": "ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e",
+      "status": "checksum_recorded"
+    },
+    {
+      "local_path": "~/function_calling_mat/need_files/models/qwen3-0.6b-labmate-loans-Q8_0.gguf",
+      "role": "거래 기본 모델",
+      "bytes": 639446784,
+      "sha256": "c860b641c1f4a9b956cf1d67828add56ce4b7774e5c292592a9f9eb502ac5419",
+      "status": "checksum_recorded"
+    }
+  ]
+}

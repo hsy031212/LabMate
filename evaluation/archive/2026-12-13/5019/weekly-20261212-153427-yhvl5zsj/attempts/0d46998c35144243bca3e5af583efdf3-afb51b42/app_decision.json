@@ -1,0 +1,40 @@
+{
+  "scan_id": "28cab6b1ad024c28bdd225bde9e11b57",
+  "weight_validation": "weight_mismatch",
+  "approved": false,
+  "loan_check_reached": false,
+  "weight_at_model_input": {
+    "status": "weight_mismatch",
+    "measured_g": 410.0,
+    "expected_g": 368.88,
+    "min_g": 361.5,
+    "max_g": 376.26,
+    "individual": {
+      "jetson_box": {
+        "status": "weight_mismatch",
+        "measured_g": 410.0,
+        "expected_g": 368.88,
+        "min_g": 361.5,
+        "max_g": 376.26
+      }
+    }
+  },
+  "missing_at_model_input": {
+    "jetson_unit": 1,
+    "loaded_kit_box": 1,
+    "hdmi_cable": 1,
+    "usb_cable": 1
+  },
+  "final_frame_sequence": 68,
+  "final_yolo_counts": {
+    "jetson_box": 1
+  },
+  "missing_at_final_check": {
+    "jetson_unit": 1,
+    "loaded_kit_box": 1,
+    "hdmi_cable": 1,
+    "usb_cable": 1
+  },
+  "error": "개별 검수가 필요한 품목이 있습니다. Jetson 본체, 부품 키트, HDMI 케이블, USB 케이블",
+  "error_type": "LoanConflict"
+}

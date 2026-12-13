@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-12T15:55:46.853+09:00",
+  "sqlite_database_list": [
+    [
+      0,
+      "main",
+      "~/LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/weekly-20261212-155546-wz0jh7m6/kit/loans.sqlite3"
+    ]
+  ],
+  "weight_validation": "required"
+}

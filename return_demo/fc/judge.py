@@ -1,7 +1,9 @@
 """Send raw inspection evidence to Qwen and decode its transaction decision."""
 
-from .commands import breadboard_size, direct_items, route
-from .contract import ITEM_ARRAY, LABEL_REASONS, LIST_FIELDS, SUCCESS_REASONS, item_list, json_text, normalize_call, tool
+from .commands import breadboard_size, direct_items, return_exclusions, route
+from .contract import (
+    ITEM_ARRAY, LABEL_REASONS, LIST_FIELDS, SUCCESS_REASONS, item_counts, item_list, json_text, normalize_call, tool,
+)
 
 
 DECISION_TOOL = tool("record_transaction_decision", "Approve or reject the inspection from the given evidence.", {
@@ -33,15 +35,26 @@ JUDGMENT_PROMPT = (
 )
 
 
+def requested_counts(payload, action):
+    command = payload["user_command"]
+    if payload["RAG_list"]:
+        return item_counts(payload["RAG_list"])
+    excluded = return_exclusions(command) if action == "return" else None
+    if excluded is None:
+        return direct_items(command, action) or None
+    return item_counts([item for loan in payload["loan_db"] for item in loan["items"]
+                        if item["item"] not in excluded])
+
+
 def judgment_input(payload):
     command = payload["user_command"]
     action = route(command)
-    requested = payload["RAG_list"] or item_list(direct_items(command, action))
+    requested = requested_counts(payload, action)
     loans = [item for loan in payload["loan_db"] for item in loan["items"]]
     data = {
         "action": action,
         "user_command": command,
-        "requested_items": requested,
+        "requested_items": item_list(requested) if requested is not None else [],
         "camera_ids": [box["name"] for box in payload["yolo"]],
         "scale": payload["weight_sensor"],
         "reference_unit_weights": payload["weight_db"],

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "attempt_id": "2bc6ddc42b0040c3af382dad65fd52f3",
+  "started_at": "2026-12-13T15:38:13.793+09:00",
+  "selected_model": "labmate-qwen3-loans",
+  "status": "rejected",
+  "review_status": "unreviewed",
+  "request": {
+    "user_command": "USB 케이블, 1개 대여할게요.",
+    "operation": "7e36c1e1aaed2ab902fd5529b5780c27",
+    "model": "labmate-qwen3-loans",
+    "kit_on_scale": false,
+    "group_number": 1,
+    "representative_name": "학습용대여자",
+    "student_id": "0000000000"
+  },
+  "finished_at": "2026-12-13T15:38:13.796+09:00",
+  "duration_ms": 3,
+  "inspection": null,
+  "result": {
+    "error": "학번을 숫자로 입력하거나 한 자리씩 읽어 주세요.",
+    "ledger_saved": false
+  },
+  "model_calls": []
+}

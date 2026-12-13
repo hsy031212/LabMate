@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Seoul",
+  "first_5020_attempt": "2026-12-13T14:59:50.324+09:00",
+  "last_5020_attempt": "2026-12-13T17:07:53.465+09:00",
+  "5020_counts": {
+    "attempts": 39,
+    "finished": 37,
+    "return": 21,
+    "borrow": 13,
+    "ledger_saved": 14,
+    "borrow_saved": 12,
+    "rag": 3,
+    "rejected": 1,
+    "started": 1,
+    "return_saved": 2
+  },
+  "5020_runs": [
+    {
+      "run": "function-calling-20261212-221753-vm_fa0f4",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261212-222047-liahdged",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261212-222359-fycqrn1k",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261212-222549-6_ig082r",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261212-224215-38_7wugt",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261212-225708-stg6ndbc",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-113634-vq71nqm8",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-125201-o1ewnfk7",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-131849-toxsrqva",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-132515-1iuqrgaj",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-133835-fwqq8ayh",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-143621-xcouflto",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-145559-udgavel9",
+      "attempts": 7
+    },
+    {
+      "run": "function-calling-20261213-153321-d2fhpbn8",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-153434-6qiovc6m",
+      "attempts": 8
+    },
+    {
+      "run": "function-calling-20261213-155602-ynjcd5_s",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160010-wf9uerz8",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160045-x9qlv0dx",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160204-jti79ohn",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160246-f0kpwws5",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160526-a2926yvx",
+      "attempts": 0
+    },
+    {
+      "run": "function-calling-20261213-160630-ctkoswtb",
+      "attempts": 2
+    },
+    {
+      "run": "function-calling-20261213-161215-l3a9pdga",
+      "attempts": 22
+    }
+  ],
+  "5019_runs": [
+    {
+      "run": "weekly-20261212-153415-dy_r3m37",
+      "attempts": 4
+    },
+    {
+      "run": "weekly-20261212-153422-qnz8x_qt",
+      "attempts": 2
+    },
+    {
+      "run": "weekly-20261212-153427-yhvl5zsj",
+      "attempts": 2
+    },
+    {
+      "run": "weekly-20261212-155247-2pr2davn",
+      "attempts": 8
+    },
+    {
+      "run": "weekly-20261212-155301-9soold9p",
+      "attempts": 2
+    },
+    {
+      "run": "weekly-20261212-155546-wz0jh7m6",
+      "attempts": 8
+    },
+    {
+      "run": "weekly-20261212-155600-sob36shm",
+      "attempts": 2
+    },
+    {
+      "run": "weekly-20261212-155614-zkgn9968",
+      "attempts": 1
+    },
+    {
+      "run": "weekly-20261212-160810-xvflwuw5",
+      "attempts": 0
+    }
+  ],
+  "5019_attempts": 29,
+  "exported_artifacts": {
+    "5020_json_files": 143,
+    "5019_json_files": 235,
+    "legacy_verification_files": 128,
+    "server_logs": 6,
+    "transaction_evaluations": 3,
+    "measurement_references": 1,
+    "speech_evaluations": 2
+  },
+  "local_only_artifacts_by_extension": {
+    ".sqlite3": 40,
+    "(temporary)": 2,
+    ".jpg": 37
+  },
+  "source_snapshot": {
+    "base_commit": "9f5eed286cf99148724c1abf142d1673e7afbc2b",
+    "changed_demo_source_files": 11,
+    "speech_branch": "speech-korean-stt",
+    "speech_source_commit": "065c3c46a37ad525318d617f4f5d750487d435"
+  },
+  "review_summary": {
+    "cases": 24,
+    "proposed_tool_labels": 21,
+    "operator_review_needed": 3
+  }
+}

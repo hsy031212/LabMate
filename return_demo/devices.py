@@ -17,7 +17,7 @@ import serial
 
 from agent.return_weight import BOOT_ID, SAMPLES_NAME, ReturnWeights
 from .references import write_atomic
-from .transcribe import NATIVE_BACKEND, NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT
+from .transcribe import NATIVE_BACKEND, WHISPER_CHECKPOINTS
 
 
 LED_PINS = {
@@ -258,8 +258,7 @@ class Voice:
     def check_ready(self):
         if which("arecord") is None:
             raise RuntimeError("C270 녹음 도구 arecord를 확인하세요.")
-        checkpoints = (NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT)
-        if not (self.root / ".venv/bin/python").is_file() or not any((self.root / f).is_file() for f in checkpoints):
+        if not (self.root / ".venv/bin/python").is_file() or not any((self.root / f).is_file() for f in WHISPER_CHECKPOINTS):
             raise RuntimeError("Whisper 실행 환경과 한국어 전사 모델 파일을 확인하세요.")
 
     def start(self):

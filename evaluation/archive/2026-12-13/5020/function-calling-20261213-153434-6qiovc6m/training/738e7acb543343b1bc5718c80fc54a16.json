@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "attempt_id": "738e7acb543343b1bc5718c80fc54a16",
+  "started_at": "2026-12-13T15:38:32.596+09:00",
+  "selected_model": "labmate-qwen3-loans",
+  "status": "finished",
+  "review_status": "unreviewed",
+  "request": {
+    "user_command": "USB 케이블, 1개 대여할게요.",
+    "operation": "fbe77305032b95335ef9f00660bd42ab",
+    "model": "labmate-qwen3-loans",
+    "kit_on_scale": false,
+    "group_number": 1,
+    "representative_name": "학습용대여자",
+    "student_id": "0000000000"
+  },
+  "finished_at": "2026-12-13T15:38:37.075+09:00",
+  "duration_ms": 4479,
+  "inspection": {
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "class": 2,
+        "confidence": 0.9362882375717163,
+        "box": {
+          "x1": 444.34765625,
+          "y1": 298.75819396972656,
+          "x2": 964.783203125,
+          "y2": 673.4844360351562
+        },
+        "model": "return-components"
+      }
+    ],
+    "weight_sensor": {
+      "status": "stable",
+      "grams": 35.96,
+      "raw_counts": -289711
+    }
+  },
+  "result": {
+    "operation": "fbe77305032b95335ef9f00660bd42ab",
+    "action": "borrow",
+    "user_command": "USB 케이블, 1개 대여할게요.",
+    "ledger_saved": true,
+    "training_log": "training/738e7acb543343b1bc5718c80fc54a16.json",
+    "model_input": {
+      "user_command": "USB 케이블, 1개 대여할게요.",
+      "yolo": [
+        {
+          "name": "usb_cable",
+          "class": 2,
+          "confidence": 0.9362882375717163,
+          "box": {
+            "x1": 444.34765625,
+            "y1": 298.75819396972656,
+            "x2": 964.783203125,
+            "y2": 673.4844360351562
+          },
+          "model": "return-components"
+        }
+      ],
+      "weight_sensor": {
+        "status": "stable",
+        "grams": 35.96,
+        "raw_counts": -289711
+      },
+      "weight_db": {
+        "usb_cable": {
+          "unit_weight_g": 36.38,
+          "tolerance_g": 3.0,
+          "source": "measured"
+        }
+      },
+      "RAG_list": [],
+      "loan_db": [],
+      "user": {
+        "group_number": 1,
+        "representative_name": "학습용대여자",
+        "student_id": "0000000000"
+      }
+    },
+    "model": "labmate-qwen3-loans",
+    "model_output": {
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "transaction_success",
+            "arguments": {
+              "action": "borrow",
+              "processed_items": [
+                {
+                  "item": "usb_cable",
+                  "quantity": 1
+                }
+              ],
+              "missing_items": [],
+              "extra_items": [],
+              "reason": "items_and_weight_match"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "set_leds",
+            "arguments": {
+              "green": "on",
+              "red": "off"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "set_lcd",
+            "arguments": {
+              "line1": "BORROW OK",
+              "line2_pages": [
+                "USB Cable x1"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "set_servo",
+            "arguments": {
+              "angle": 90
+            }
+          }
+        }
+      ]
+    },
+    "loan_db": [
+      {
+        "group_number": 1,
+        "representative_name": "학습용대여자",
+        "student_id": "0000000000",
+        "items": [
+          {
+            "item": "usb_cable",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "hardware": {
+      "lcd": "OK LCD DISPLAY",
+      "led": "LED_PINS R=0 G=1 LCD=1",
+      "servo": "OK SERVO 90"
+    }
+  },
+  "model_calls": [
+    {
+      "request": {
+        "model": "labmate-qwen3-loans",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "record_transaction_decision",
+              "description": "Approve or reject the inspection from the given evidence.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approve",
+                      "reject"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "matched",
+                      "request_unresolved",
+                      "identity_mismatch",
+                      "no_active_loan",
+                      "loan_quantity_exceeded",
+                      "missing_items",
+                      "extra_items",
+                      "quantity_mismatch",
+                      "weight_reference_missing",
+                      "weight_unavailable",
+                      "weight_unstable",
+                      "weight_mismatch"
+                    ]
+                  },
+                  "processed_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "missing_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "extra_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "decision",
+                  "reason",
+                  "processed_items",
+                  "missing_items",
+                  "extra_items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Make one LabMate loan decision and call record_transaction_decision. For returns, check the requested count for each item against this borrower's outstanding count. If none is outstanding, reject with no_active_loan. If it is positive but less than requested, reject with loan_quantity_exceeded. For loans (borrow), ignore outstanding and stock counts. Compare the requested items and counts to the actual detector output. Each camera class entry is one visible unit. Report missing_items, extra_items, or quantity_mismatch as appropriate. Check that the scale is stable and that each item has a unit weight reference. Use weight_unstable for an unstable reading, weight_unavailable for a missing reading, and weight_reference_missing for a missing reference. Calculate the expected total yourself by multiplying each reference unit weight by the requested count and adding them. Add tolerances in the same way. The scale measurement must be within the resulting range. For breadboards, large uses the normal reference, and medium and small use the matching size entry. For a size the user did not specify, use a size combination consistent with the visible quantity and mass. If an empty kit box is on the scale, include its weight and tolerance once. The box is packaging. The loaded_kit_box weight already includes its box. Example: 2 units at 8 g each with 1 g tolerance each have an expected total of 16 g and a total tolerance of 2 g. 16.3 g is in range and 40 g is out of range. Report weight_mismatch for out-of-range weight. Approve with reason matched and the requested items when every check fits. A rejection has empty processed_items. Use the listed reason codes."
+          },
+          {
+            "role": "user",
+            "content": "{\"action\":\"borrow\",\"user_command\":\"USB 케이블, 1개 대여할게요.\",\"requested_items\":[{\"item\":\"usb_cable\",\"quantity\":1}],\"camera_ids\":[\"usb_cable\"],\"scale\":{\"status\":\"stable\",\"grams\":35.96,\"raw_counts\":-289711},\"reference_unit_weights\":{\"usb_cable\":{\"unit_weight_g\":36.38,\"tolerance_g\":3.0,\"source\":\"measured\"}},\"outstanding_loan_items\":[]}"
+          }
+        ]
+      },
+      "response": {
+        "model": "labmate-qwen3-loans",
+        "finish_reason": "tool_calls",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "record_transaction_decision",
+                "arguments": "{\"decision\":\"approve\",\"reason\":\"matched\",\"processed_items\":[{\"item\":\"usb_cable\",\"quantity\":1}],\"missing_items\":[],\"extra_items\":[]}"
+              },
+              "id": "zCyYeZYZbylOdlpqNunwNdSlIlm7cJfr"
+            }
+          ]
+        },
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 892,
+          "total_tokens": 948,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          }
+        }
+      },
+      "duration_ms": 2081
+    },
+    {
+      "request": {
+        "model": "labmate-qwen3-loans",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_leds",
+              "description": "검증된 인자로 도구를 호출한다.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "green": {
+                    "enum": [
+                      "on"
+                    ]
+                  },
+                  "red": {
+                    "enum": [
+                      "off"
+                    ]
+                  }
+                },
+                "required": [
+                  "green",
+                  "red"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "허용된 인자로 지정된 도구를 한 번 호출하세요."
+          },
+          {
+            "role": "user",
+            "content": "{\"green\":\"on\",\"red\":\"off\"}"
+          }
+        ]
+      },
+      "response": {
+        "model": "labmate-qwen3-loans",
+        "finish_reason": "tool_calls",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "set_leds",
+                "arguments": "{\"green\":\"on\",\"red\":\"off\"}"
+              },
+              "id": "5grfNnbaMDJtmE8cZwAjAEhKwW7t7vRU"
+            }
+          ]
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 201,
+          "total_tokens": 228,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        }
+      },
+      "duration_ms": 741
+    },
+    {
+      "request": {
+        "model": "labmate-qwen3-loans",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_lcd",
+              "description": "검증된 인자로 도구를 호출한다.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "line1": {
+                    "enum": [
+                      "BORROW OK"
+                    ]
+                  },
+                  "line2_pages": {
+                    "enum": [
+                      [
+                        "USB Cable x1"
+                      ]
+                    ]
+                  }
+                },
+                "required": [
+                  "line1",
+                  "line2_pages"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "허용된 인자로 지정된 도구를 한 번 호출하세요."
+          },
+          {
+            "role": "user",
+            "content": "{\"line1\":\"BORROW OK\",\"line2_pages\":[\"USB Cable x1\"]}"
+          }
+        ]
+      },
+      "response": {
+        "model": "labmate-qwen3-loans",
+        "finish_reason": "tool_calls",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "set_lcd",
+                "arguments": "{\"line1\":\"BORROW OK\",\"line2_pages\":[\"USB Cable x1\"]}"
+              },
+              "id": "VKAw5osE7mqPON0KJtd9MtiEZjaeZLrF"
+            }
+          ]
+        },
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 220,
+          "total_tokens": 255,
+          "prompt_tokens_details": {
+            "cached_tokens": 69
+          }
+        }
+      },
+      "duration_ms": 859
+    },
+    {
+      "request": {
+        "model": "labmate-qwen3-loans",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_servo",
+              "description": "검증된 인자로 도구를 호출한다.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "angle": {
+                    "enum": [
+                      90
+                    ]
+                  }
+                },
+                "required": [
+                  "angle"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "허용된 인자로 지정된 도구를 한 번 호출하세요."
+          },
+          {
+            "role": "user",
+            "content": "{\"angle\":90}"
+          }
+        ]
+      },
+      "response": {
+        "model": "labmate-qwen3-loans",
+        "finish_reason": "tool_calls",
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "set_servo",
+                "arguments": "{\"angle\":90}"
+              },
+              "id": "xJOWWbEbOp73td4bNNtcmRYbsE9LxFoe"
+            }
+          ]
+        },
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 186,
+          "total_tokens": 208,
+          "prompt_tokens_details": {
+            "cached_tokens": 69
+          }
+        }
+      },
+      "duration_ms": 543
+    }
+  ]
+}

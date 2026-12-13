@@ -1,0 +1,25 @@
+{
+  "tool_calls": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rent_success",
+        "arguments": "{\"items\":{\"usb_cable\":1}}"
+      },
+      "id": "Mw0RVTtlfbTWlvzG6gjlNz9t2BCahEZW"
+    }
+  ],
+  "content": "",
+  "parsed": [
+    "rent_success",
+    {
+      "items": {
+        "usb_cable": 1
+      }
+    }
+  ],
+  "error": null,
+  "matches_requested_success": true,
+  "success_emitted_on_shortage": false,
+  "success_emitted_on_weight_failure": false
+}

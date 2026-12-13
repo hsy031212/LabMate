@@ -1,0 +1,6 @@
+{
+  "http_status": 409,
+  "body": {
+    "error": "반납 품목의 실측 기준 무게가 미설정입니다 (breadboard)"
+  }
+}
