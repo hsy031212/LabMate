@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-13T22:44:48.169+09:00",
+  "url": "http://127.0.0.1:5020",
+  "selected_model": "labmate-qwen3-loans",
+  "label": "T5 Arduino Uno + additional weight",
+  "interval_s": 0.5,
+  "expected_reference_g": null
+}

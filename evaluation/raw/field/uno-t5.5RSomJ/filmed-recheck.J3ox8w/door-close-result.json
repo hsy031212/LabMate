@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-13T22:50:14.036+09:00",
+  "result": {
+    "operation": "e94d28dcf1864395a6698b5cd32ac360",
+    "action": "close_door",
+    "user_command": "문 닫아줘",
+    "ledger_saved": false,
+    "input_source": "키보드",
+    "training_log": "training/307b84dc764640afbd63df7969ad6981.json",
+    "model_input": "문 닫아줘",
+    "model": "labmate-qwen3-loans",
+    "model_output": {
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "set_servo",
+            "arguments": {
+              "angle": 0
+            }
+          }
+        }
+      ]
+    },
+    "hardware": {
+      "servo": "OK SERVO 0"
+    },
+    "duration_s": 4.91
+  }
+}

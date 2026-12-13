@@ -23,7 +23,7 @@ Jetson의 브라우저에서 <http://127.0.0.1:5020>을 엽니다. VS Code Remot
 
 12월 13일 실물 시험에서 정상 거래는 10/10건이 승인됐습니다. 비정상 거래는 수량 오류 5건과 무게 오류 5건이 승인되어 시험 장부에 저장됐습니다. 발표 시연에는 실행마다 생성되는 시연용 SQLite 장부를 사용합니다. [최종 검증 결과](docs/LabMate_Development_Report.md#1-제출-후보와-우선-확인-결과)
 
-최종 검증 원본 압축본과 60초 백업 영상을 내려받을 수 있습니다. [파일 목록](evaluation/raw/final-2026-12-13/publication-manifest.json) · [GitHub Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-validation-2026-12-13)
+최종 검증 원본 압축본과 60초 백업 영상, T5 재시험 영상을 내려받을 수 있습니다. [파일 목록](evaluation/raw/final-2026-12-13/publication-manifest.json) · [GitHub Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-validation-2026-12-13)
 
 ## 어디서 시작하나요?
 

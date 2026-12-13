@@ -1,0 +1,156 @@
+{
+  "source": "live_c270_hx711",
+  "reference_g": 26.2,
+  "tolerance_g": 3.0,
+  "median_g": 26.21,
+  "measurements": [
+    {
+      "camera": "running",
+      "detector": "ready",
+      "detector_message": "",
+      "fps": 24.0,
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 26.21,
+        "stable": true,
+        "raw": -287561,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "LabMate",
+          ""
+        ],
+        "message": "영점 설정 완료"
+      },
+      "running": false,
+      "scan_ready": true,
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ],
+      "selected_model": "labmate-qwen3-loans",
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "measured_at": "2026-12-13T22:45:22.168+09:00"
+    },
+    {
+      "camera": "running",
+      "detector": "ready",
+      "detector_message": "",
+      "fps": 24.1,
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 26.21,
+        "stable": true,
+        "raw": -287568,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "LabMate",
+          ""
+        ],
+        "message": "영점 설정 완료"
+      },
+      "running": false,
+      "scan_ready": true,
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ],
+      "selected_model": "labmate-qwen3-loans",
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "measured_at": "2026-12-13T22:45:22.775+09:00"
+    },
+    {
+      "camera": "running",
+      "detector": "ready",
+      "detector_message": "",
+      "fps": 24.0,
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 26.25,
+        "stable": true,
+        "raw": -287597,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "LabMate",
+          ""
+        ],
+        "message": "영점 설정 완료"
+      },
+      "running": false,
+      "scan_ready": true,
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ],
+      "selected_model": "labmate-qwen3-loans",
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "measured_at": "2026-12-13T22:45:23.380+09:00"
+    },
+    {
+      "camera": "running",
+      "detector": "ready",
+      "detector_message": "",
+      "fps": 23.9,
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 26.19,
+        "stable": true,
+        "raw": -287544,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "LabMate",
+          ""
+        ],
+        "message": "영점 설정 완료"
+      },
+      "running": false,
+      "scan_ready": true,
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ],
+      "selected_model": "labmate-qwen3-loans",
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "measured_at": "2026-12-13T22:45:23.988+09:00"
+    }
+  ]
+}

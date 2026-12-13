@@ -1,0 +1,110 @@
+{
+  "test_id": "T5-FILMED-1",
+  "command": "아두이노 우노 한 개 반납할게요.",
+  "test_borrower": {
+    "group_number": 8332,
+    "representative_name": "거래검증",
+    "student_id": "202608332"
+  },
+  "expected": {
+    "tool_names": [
+      "transaction_failure",
+      "set_leds",
+      "set_lcd",
+      "set_servo"
+    ],
+    "verdict": {
+      "name": "transaction_failure",
+      "arguments": {
+        "action": "return",
+        "reason": "weight_mismatch",
+        "processed_items": [],
+        "missing_items": [],
+        "extra_items": []
+      }
+    },
+    "leds": {
+      "green": "off",
+      "red": "on"
+    },
+    "servo": {
+      "angle": 0
+    },
+    "lcd_line1": "Return Denied",
+    "ledger_after": 1
+  },
+  "overweight_preflight": [
+    {
+      "at": "2026-12-13T22:50:15.543+09:00",
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 63.18,
+        "stable": true,
+        "raw": -322316,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "Return Approved",
+          "Arduino*1"
+        ],
+        "message": "영점 설정 완료"
+      },
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T22:50:15.897+09:00",
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 63.13,
+        "stable": true,
+        "raw": -322264,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "Return Approved",
+          "Arduino*1"
+        ],
+        "message": "영점 설정 완료"
+      },
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T22:50:16.253+09:00",
+      "scale": {
+        "connected": true,
+        "tared": true,
+        "pending": false,
+        "grams": 63.14,
+        "stable": true,
+        "raw": -322281,
+        "lcd": "LCD_ADDR 0x27",
+        "lcd_lines": [
+          "Return Approved",
+          "Arduino*1"
+        ],
+        "message": "영점 설정 완료"
+      },
+      "detected": [
+        {
+          "name": "arduino_uno",
+          "quantity": 1,
+          "color": "#55f2b1"
+        }
+      ]
+    }
+  ]
+}

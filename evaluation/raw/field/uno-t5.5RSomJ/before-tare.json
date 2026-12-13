@@ -1,0 +1,29 @@
+{
+  "camera": "running",
+  "detector": "ready",
+  "fps": 24.0,
+  "scale": {
+    "connected": true,
+    "tared": false,
+    "pending": false,
+    "grams": null,
+    "stable": false,
+    "raw": -262963,
+    "lcd": "LCD_ADDR 0x27",
+    "lcd_lines": [
+      "LabMate",
+      ""
+    ],
+    "message": "빈 상판에서 영점을 설정하세요."
+  },
+  "running": false,
+  "detected": [],
+  "selected_model": "labmate-qwen3-loans",
+  "scan_ready": true,
+  "region": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "duration_s": 55.25,
+  "frames": 663,
+  "max_frame_gap_ms": 107,
+  "camera_frame_size": [
+    800,
+    450
+  ],
+  "events": {
+    "close_request": {
+      "timestamp_kst": "2026-12-13T22:50:09.026+09:00",
+      "video_offset_s": 34.33
+    },
+    "close_ack": {
+      "timestamp_kst": "2026-12-13T22:50:14.036+09:00",
+      "video_offset_s": 39.33
+    },
+    "t5_request": {
+      "timestamp_kst": "2026-12-13T22:50:16.269+09:00",
+      "video_offset_s": 41.58
+    },
+    "t5_result": {
+      "timestamp_kst": "2026-12-13T22:50:22.239+09:00",
+      "video_offset_s": 47.58
+    }
+  },
+  "camera_view": "C270 overhead view of weighing tray",
+  "loaded_weight_g": 63.14,
+  "uno_count": 1,
+  "allowed_max_g": 29.2,
+  "recorded_test_return": true,
+  "servo_ack_degrees": [
+    0,
+    90
+  ]
+}

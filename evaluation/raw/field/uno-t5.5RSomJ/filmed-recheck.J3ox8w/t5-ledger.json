@@ -1,0 +1,34 @@
+{
+  "test_id": "T5-FILMED-1",
+  "operation": "91b08f3ace90499baaa97ea93db147d0",
+  "receipt": {
+    "name": "transaction_success",
+    "arguments": {
+      "action": "return",
+      "processed_items": [
+        {
+          "item": "arduino_uno",
+          "quantity": 1
+        }
+      ],
+      "missing_items": [],
+      "extra_items": [],
+      "reason": "items_weight_and_loan_match"
+    }
+  },
+  "remaining_before": {
+    "arduino_uno": 1
+  },
+  "remaining_after": {},
+  "return_rows": 1,
+  "exact_submission": {
+    "scale": {
+      "status": "stable",
+      "grams": 63.14,
+      "raw_counts": -322281
+    },
+    "detected": [
+      "arduino_uno"
+    ]
+  }
+}

@@ -5,8 +5,8 @@
   "archive": "labmate-validation-evidence-2026-12-13.tar.gz",
   "video": "LabMate_Backup_Demo.mp4",
   "counts": {
-    "archive_files": 696,
-    "distinct_github_paths": 575,
+    "archive_files": 726,
+    "distinct_github_paths": 605,
     "referenced_vision_frames": 120
   },
   "files": [
@@ -114,6 +114,216 @@
       "bytes": 288,
       "sha256": "ea8f8714c5671b58fa383ab63ccf3111a0079719738c65209693d582479ddbbf",
       "github_path": "evaluation/raw/final-2026-12-13/environment.txt"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/before-tare.jpg",
+      "source_group": "field-t5-recheck",
+      "bytes": 27780,
+      "sha256": "f5d6a9b17f30c50741b617db067e9c080114b80438c4ba2dd9abc3c127c3d7f6",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/before-tare.jpg"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/before-tare.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 505,
+      "sha256": "e455b3120057d652316dfb1929c3f1b8c81e823fba0204883ec23f7d7c5811ab",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/before-tare.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/c270-t5.mp4",
+      "source_group": "field-t5-recheck",
+      "bytes": 12123911,
+      "sha256": "e177f9566a96e93f80971679131a528854ac73c6c43e0bb55b745217b7338bf6",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/c270-t5.mp4"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/capture-start.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 191,
+      "sha256": "61d5cbf89d9096d997a0733953bdb04fdc7140603fbb70e7322d8ad84f0e1811",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/capture-start.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/capture-summary.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 216,
+      "sha256": "e2bbce234a0d5abb313518c6882897e21eea52b6514cf9b5b5e8e4b7ec81b593",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/capture-summary.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/door-close-request.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 135,
+      "sha256": "ef9b0f4b8bd700cde7cdfebbe10c7cf67e7e7e0db96ff6c178acfd080d61bdbb",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/door-close-request.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/door-close-result.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 712,
+      "sha256": "5d26b618759ff1062e5cbe900dba6ca4f38e4e72cf69fffad62dd277adb4cc34",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/door-close-result.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/first-frame.jpg",
+      "source_group": "field-t5-recheck",
+      "bytes": 40830,
+      "sha256": "107d8250dfb10a2ce04e57d90f56f25cd84a091b0f6a7512a32b58432e61dfaa",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/first-frame.jpg"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/frame-times.csv",
+      "source_group": "field-t5-recheck",
+      "bytes": 27656,
+      "sha256": "7811aa34af5b0842dfd5e5dd0314b1896fac6d2b66e73325d56b7afbd3500e3b",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/frame-times.csv"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/photos/T5-FILMED-1.jpg",
+      "source_group": "field-t5-recheck",
+      "bytes": 40840,
+      "sha256": "fe6a99ff78625ed9f9e961e3c07582f0814fabf6a1ab88a1ece40ced6bb56d5e",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/photos/T5-FILMED-1.jpg"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-ledger.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 665,
+      "sha256": "89e3d97b15e36ef327225765b4283a926a53dace83b74a061b1ab232953eaab4",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-ledger.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-request.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 2354,
+      "sha256": "6916231c282729438ff6f0d776ad965cb47444e80b6d59d036c9e7e24a0193ff",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-request.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-result.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 19468,
+      "sha256": "9d62f1ff140bb045827246cf8bb17e9b3aa5d2019aa3f515ee1033febab74197",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-result.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/video-event-index.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 791,
+      "sha256": "0cedb17c753a5766ba813889a7680347f651b65c71e101cf3a4fba7f165de7d2",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/video-event-index.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/attempts.csv",
+      "source_group": "field-t5-recheck",
+      "bytes": 649,
+      "sha256": "3df68dec4fda29bbe5d390c9ae769aca52732ea066dceb51ed08548ccc1cbe50",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/attempts.csv"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/attempts/7317910a233f4f4daaafe3ae1082bf94.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 17694,
+      "sha256": "e177cdbb8e21b56c4c981b2968a2a52cea69aa9c8be993ad9e5b6b13017c680d",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/attempts/7317910a233f4f4daaafe3ae1082bf94.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/session.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 231,
+      "sha256": "d716d7f4cd93e67b5c2717c68b12b88b300979565fcb3995c0e4f385c42bf2ed",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/session.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/state.csv",
+      "source_group": "field-t5-recheck",
+      "bytes": 39082,
+      "sha256": "92bdba5cc4f31f6ccb9e1e3781d595ae21d7370e13a737058ba9eaf010b92720",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/state.csv"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/summary.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 747,
+      "sha256": "bfb827880d2daf20304074aa152b602397825b86587221a59d66062725adb899",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/summary.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/tegrastats.csv",
+      "source_group": "field-t5-recheck",
+      "bytes": 26882,
+      "sha256": "ba43c7b0ddae66f83f2970f4900d57c1a773bc362524c321b8ba35f56f4f7080",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/tegrastats.csv"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/live/tegrastats.txt",
+      "source_group": "field-t5-recheck",
+      "bytes": 170181,
+      "sha256": "8399e3846d935a404def6c15f0b275eaa432e4dcc0463da7f21150c6af848014",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/live/tegrastats.txt"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/photos/T5-LIVE-1.jpg",
+      "source_group": "field-t5-recheck",
+      "bytes": 40881,
+      "sha256": "027cad1cb55059f003ed152b7b2ba06af571988cd8d2ea896832b1d7d1753283",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/photos/T5-LIVE-1.jpg"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/t5-live-ledger.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 663,
+      "sha256": "855ea98c412a1d95209a6e5d460c1a22dfd5c6945e019873c355b802a3247b89",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/t5-live-ledger.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/t5-live-request.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 2301,
+      "sha256": "03a6b938de079b30f9848d4d488e60f994413a79e3a14e7dc95de6f39f6d7d4a",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/t5-live-request.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/t5-live-result.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 19434,
+      "sha256": "72ba8a29d4a7f3f3d6de2c7b7ca8740a3fbabaf0c6ff6de938ca8d0e0e64f575",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/t5-live-result.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/tare-after.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 480,
+      "sha256": "6cab021662aed732c6fe06731af73d11b829dc1b01c5c9ec3c9c41b989095cb3",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/tare-after.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/tare-command.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 13,
+      "sha256": "55f66c2c5aeb275ff5b1ae26b321d5c0b8ceda8c034b19c2643e046d024919f3",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/tare-command.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/test-context.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 870,
+      "sha256": "4d7fba44c5175413bfc27fb8036b480f7bdfa72924927a6d1dd8efe327334d60",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/test-context.json"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/uno-only.jpg",
+      "source_group": "field-t5-recheck",
+      "bytes": 34313,
+      "sha256": "fc20102ee487a32e8b24e225c659643639a3d3a38043272bc1da00cc535be7e5",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/uno-only.jpg"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/uno-only.json",
+      "source_group": "field-t5-recheck",
+      "bytes": 3308,
+      "sha256": "6aa0b9dbbb0d34bf293cf659aaeb344cac9d976008447edb9f2a59240c44dbe1",
+      "github_path": "evaluation/raw/field/uno-t5.5RSomJ/uno-only.json"
     },
     {
       "path": "final-performance/active-idle-tegrastats.csv",
@@ -4803,6 +5013,10 @@
     {
       "path": "physical-offline-02/ui.sock",
       "reason": "Unix socket used during execution"
+    },
+    {
+      "path": "field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/finish-capture",
+      "reason": "Temporary marker used to stop C270 capture"
     }
   ]
 }

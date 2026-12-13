@@ -1,0 +1,19 @@
+{
+  "measurement": "live T5 overweight physical recheck",
+  "app_server": {
+    "port": 5020,
+    "pid": 260622
+  },
+  "app_root": "/home/hansungai/LabMate-final-demo",
+  "reference_file_sha256": "e4e750f546473074c18c4d1fe5a7220767ffba8f83fefd910d0384d90d0af87a",
+  "reference": {
+    "unit_weight_g": 26.2,
+    "tolerance_g": 3.0,
+    "source": "measured"
+  },
+  "transaction_model": "labmate-qwen3-loans",
+  "ledger": "/home/hansungai/LabMate-final-demo/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261213-222105-qpfidesr/transactions/loans.sqlite3",
+  "ledger_scope": "automatically generated presentation demo ledger, dedicated synthetic test borrower per request",
+  "network_scope": "same running 5020 presentation app and localhost model router",
+  "prior_trial": "evaluation/raw/final-2026-12-13/physical-offline-02/wrong-mass.jsonl"
+}
