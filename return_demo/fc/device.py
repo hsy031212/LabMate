@@ -1,9 +1,8 @@
 """Execute the Qwen hardware calls on the scale's open Uno port."""
 
-from contextlib import suppress
 from time import monotonic
 
-from .contract import SERVO_CLOSED, parse_message
+from .contract import parse_message
 
 
 class LcdError(RuntimeError):
@@ -15,7 +14,7 @@ class UnoTools:
         self.device, self.read_line = device, read_line
 
     def command(self, command, ack):
-        self.device.write((command + "\n").encode("ascii"))
+        self.device.write((command + "\n").encode("utf-8"))
         deadline = monotonic() + 4
         while monotonic() < deadline:
             line = self.read_line()
@@ -50,22 +49,16 @@ class UnoTools:
 
         _, leds, lcd, servo = [entry["arguments"] for entry in calls]
         result = {}
+        self.set_leds(**leds)
         try:
-            self.set_leds(**leds)
-            try:
-                result["lcd"] = self.set_lcd(**lcd)
-            except LcdError as error:
-                result["lcd_error"] = str(error)
-            pins = self.command("status", "LED_PINS ")
-            expected = f"LED_PINS R={int(leds['red'] == 'on')} G={int(leds['green'] == 'on')}"
-            if pins not in (f"{expected} LCD=0", f"{expected} LCD=1"):
-                raise RuntimeError(f"Uno LED 상태 확인 실패 ({pins}).")
-            result["led"] = pins
-            result["servo"] = self.set_servo(**servo)
-            return result
-        except (OSError, RuntimeError):
-            with suppress(OSError, RuntimeError):
-                self.set_servo(SERVO_CLOSED)
-            with suppress(OSError, RuntimeError):
-                self.set_leds(green="off", red="off")
-            raise
+            result["lcd"] = self.set_lcd(**lcd)
+            result["lcd_text"] = lcd
+        except LcdError as error:
+            result["lcd_error"] = str(error)
+        pins = self.command("status", "LED_PINS ")
+        expected = f"LED_PINS R={int(leds['red'] == 'on')} G={int(leds['green'] == 'on')}"
+        if pins not in (f"{expected} LCD=0", f"{expected} LCD=1"):
+            raise RuntimeError(f"Uno LED 상태 확인 실패 ({pins}).")
+        result["led"] = pins
+        result["servo"] = self.set_servo(**servo)
+        return result

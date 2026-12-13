@@ -17,7 +17,7 @@ import serial
 
 from agent.return_weight import BOOT_ID, SAMPLES_NAME, ReturnWeights
 from .references import write_atomic
-from .transcribe import NATIVE_BACKEND, NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT
+from .transcribe import NATIVE_BACKEND, WHISPER_CHECKPOINTS
 
 
 LED_PINS = {
@@ -43,6 +43,7 @@ class Scale:
         self.read_at = None
         self.message = "Uno 연결 중"
         self.lcd = ""
+        self.lcd_lines = ["", ""]
         self.indicator_job = None
         self.device_job = None
         self.publish()
@@ -129,7 +130,7 @@ class Scale:
     def read_line(self, device, buffer):
         buffer.extend(device.readline())
         if buffer.endswith(b"\n"):
-            line = buffer.decode("ascii", errors="replace").strip()
+            line = buffer.decode("utf-8", errors="replace").strip()
             buffer.clear()
             self.accept(line)
             return line
@@ -155,8 +156,16 @@ class Scale:
             if line == "READY" or line == "ERR HX711_TIMEOUT":
                 self.raw = self.read_at = None
                 self.clear("빈 상판에서 영점을 설정하세요." if line == "READY" else "HX711 응답 시간 초과")
+            elif line.startswith(("LCD_LINE 1", "LCD_LINE 2")):
+                _, row, *words = line.split(maxsplit=2)
+                if row in ("1", "2"):
+                    self.lcd_lines[int(row) - 1] = words[0] if words else ""
+                    if self.lcd.startswith("ERR LCD_"):
+                        self.lcd = ""
             elif line.startswith(("LCD_ADDR ", "ERR LCD_", "I2C_LINES ")):
                 self.lcd = line
+                if line.startswith("ERR LCD_"):
+                    self.lcd_lines = ["", ""]
             elif line == "OK TARE" and self.pending:
                 self.tared, self.pending = True, False
                 self.message = "영점 설정 완료"
@@ -184,6 +193,7 @@ class Scale:
             stable = self.weights.read_stable(0)["status"] == "stable" if grams is not None else False
             return dict(connected=self.connected and latest, tared=self.tared and latest, pending=self.pending,
                         grams=grams, stable=stable, raw=self.raw if latest else None, lcd=self.lcd,
+                        lcd_lines=self.lcd_lines.copy() if self.connected else ["", ""],
                         message=self.message if latest or self.read_at is None else "최신 무게 입력이 끊겼습니다.")
 
     def serial_path(self):
@@ -203,6 +213,7 @@ class Scale:
                         with self.lock:
                             self.connected = True
                             self.lcd = ""
+                            self.lcd_lines = ["", ""]
                             self.message = "Uno 응답 대기 중"
                         buffer = bytearray()
                         while not self.stop.is_set():
@@ -258,8 +269,7 @@ class Voice:
     def check_ready(self):
         if which("arecord") is None:
             raise RuntimeError("C270 녹음 도구 arecord를 확인하세요.")
-        checkpoints = (NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT)
-        if not (self.root / ".venv/bin/python").is_file() or not any((self.root / f).is_file() for f in checkpoints):
+        if not (self.root / ".venv/bin/python").is_file() or not any((self.root / f).is_file() for f in WHISPER_CHECKPOINTS):
             raise RuntimeError("Whisper 실행 환경과 한국어 전사 모델 파일을 확인하세요.")
 
     def start(self):

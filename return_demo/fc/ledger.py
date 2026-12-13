@@ -8,7 +8,7 @@ import sqlite3
 from uuid import uuid4
 
 from loan_system.loan import today
-from .commands import route
+from .commands import expand_short_command
 from .contract import EMPTY_KIT_BOX, SUCCESS_REASONS, borrower_key, item_list, json_text, normalize_call, resolve_request
 
 
@@ -33,6 +33,24 @@ def read_ledger(path, user):
         return ledger_snapshot(db, user)
 
 
+def transaction_history(path, user):
+    identity = borrower_key(user)
+    if identity is None:
+        raise ValueError("조 번호·대표자 이름·학번을 확인하세요.")
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
+        loans = db.execute("""SELECT * FROM loans
+                              WHERE group_number = ? AND borrower = ? AND student_id = ?
+                              ORDER BY rowid""", identity)
+        loan_returns = db.execute("""SELECT * FROM loan_returns WHERE loan_id IN (
+                                         SELECT loan_id FROM loans
+                                         WHERE group_number = ? AND borrower = ? AND student_id = ?
+                                     ) ORDER BY return_id""", identity)
+        return {"loans": [dict(row) for row in loans], "loan_returns": [dict(row) for row in loan_returns]}
+
+
+
 def operation_signature(payload):
     return json_text({"user": payload["user"], "user_command": payload["user_command"],
                       "RAG_list": payload["RAG_list"], "container": payload["weight_sensor"].get("container")})
@@ -40,6 +58,9 @@ def operation_signature(payload):
 
 def require_same_request(signature, payload):
     if signature == operation_signature(payload):
+        return
+    command = expand_short_command(payload["user_command"])
+    if command != payload["user_command"] and signature == operation_signature({**payload, "user_command": command}):
         return
     if payload["weight_sensor"].get("container") is None:
         action, items = resolve_request(payload["user_command"], payload["RAG_list"])
@@ -71,8 +92,6 @@ def record_success(path, tx_id, payload, verdict):
     signature = operation_signature(payload)
     arguments = verdict["arguments"]
     action = arguments["action"]
-    if action != route(payload["user_command"]):
-        raise ValueError("Qwen의 대여·반납 유형이 요청과 다릅니다.")
     if any(row["item"] == EMPTY_KIT_BOX for row in arguments["processed_items"]):
         raise ValueError("빈 키트 상자는 포장재로만 사용합니다.")
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=rw", uri=True)) as db, db:
@@ -111,7 +130,7 @@ def apply_return(db, group, name, student, item, count, day):
         count -= n
         if count == 0:
             return
-    raise ValueError("장부에 남은 반납 수량이 변경됐습니다.")
+    raise ValueError("장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.")
 
 
 def existing_receipt(path, tx_id, payload):

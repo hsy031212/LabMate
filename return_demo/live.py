@@ -196,6 +196,7 @@ class LiveReturn:
 
 class VoiceReturn(LiveReturn):
     voice_scope = "반납"
+    recording_prompt = None
 
     def __init__(self, args, directory, profile, cases, r2, session, recorder_class, *, store=None):
         super().__init__(directory, profile, cases, r2, session, args.serial_port, store=store)
@@ -239,41 +240,54 @@ class VoiceReturn(LiveReturn):
 
     def listen(self):
         with self.lock:
-            if self.busy():
-                raise ValueError("현재 작업이 끝난 뒤 녹음하세요.")
-            self.require_voice()
-            self.voice_status, self.voice_message = "starting", "마이크 준비 중"
-            self.transcript = self.input_source = ""
-            self.requested = None
-        Thread(target=self.capture_speech, daemon=True).start()
+            self.start_recording()
+
+    def start_recording(self, on_transcript=None):
+        if self.busy():
+            raise ValueError("현재 작업이 끝난 뒤 녹음하세요.")
+        self.require_voice()
+        self.voice_status, self.voice_message = "starting", "마이크 준비 중"
+        self.transcript = self.input_source = ""
+        self.requested = None
+        try:
+            Thread(target=self.capture_speech, args=(on_transcript,), daemon=True).start()
+        except RuntimeError:
+            self.voice_status, self.voice_message = "error", "녹음을 시작하지 못했습니다."
+            raise
 
     def finish_recording(self):
         with self.lock:
             if self.voice_status == "recording":
                 self.voice.finish_recording()
 
-    def capture_speech(self):
+    def capture_speech(self, on_transcript=None):
         def recording():
-            self.set_voice_state("recording", f"지금 {self.voice_scope}할 품목을 말씀하세요.")
+            self.set_voice_state("recording", self.recording_prompt or f"{self.voice_scope}할 물품과 수량을 말씀하세요.")
 
         try:
             heard = self.voice.listen(self.session.stop, recording, lambda: self.set_voice_state(
-                "transcribing", "한국어 전사 중"
+                "transcribing", "녹음한 요청을 글로 변환 중"
             ))
         except (OSError, ValueError, RuntimeError) as error:
             self.set_voice_state("error", str(error))
             return
         with self.lock:
             self.transcript, self.input_source = heard, "C270 마이크"
+            self.voice_status = "ready"
             try:
+                if on_transcript is not None:
+                    on_transcript(heard)
+                    self.voice_message = "녹음한 요청을 판정하고 있습니다."
+                    return
                 self.accept_request(heard)
                 timing = self.voice.last_timing or {}
                 delay = timing.get("after_recording_ms")
                 elapsed = f" · 전사 완료 {delay / 1000:.1f}초" if delay is not None else ""
-                self.voice_message = f"음성 {self.voice_scope} 요청 확인{elapsed}"
-            except ValueError as error:
+                self.voice_message = f"녹음한 문장을 확인하고 요청을 실행하세요.{elapsed}"
+            except (OSError, RuntimeError, ValueError) as error:
                 self.voice_message = str(error)
-            self.voice_status = "ready"
+                if on_transcript is not None:
+                    self.voice_status = "error"
 
     def manual_request(self, text):
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 2000:

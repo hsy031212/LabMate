@@ -9,9 +9,15 @@ import sys
 from time import perf_counter
 
 
-NATIVE_CHECKPOINT = "models/whisper/ggml-base-q5_1.bin"
+QUALITY_CHECKPOINT = "models/whisper/ggml-base-q8_0.bin"
+NATIVE_CHECKPOINTS = (QUALITY_CHECKPOINT, "models/whisper/ggml-base-q5_1.bin")
 PYTORCH_CHECKPOINT = "models/whisper/base.pt"
+WHISPER_CHECKPOINTS = (*NATIVE_CHECKPOINTS, PYTORCH_CHECKPOINT)
 NATIVE_BACKEND = "whisper.cpp"
+QUALITY_REQUEST_PROMPT = (
+    "실습 준비물, 대여, 반납, 검수, 수량 확인, 재확인. "
+    "아두이노 우노, 아두이노, 브레드보드, 서보모터, 조도센서, 초음파 센서."
+)
 REQUEST_PROMPT = (
     "실습 부품 대여, 반납, 준비물. USB 케이블, HDMI 케이블, 아두이노 우노, 브레드보드, "
     "서보모터, 초음파 센서, 젯슨 본체, 원박스, 키트."
@@ -24,11 +30,12 @@ class NativeWhisper:
     device = "cpu"
     backend = NATIVE_BACKEND
 
-    def __init__(self, checkpoint):
+    def __init__(self, checkpoint, *, quality=False):
         import numpy as np
         from pywhispercpp.model import Model
 
         self.np = np
+        self.quality = quality
         self.model = Model(
             str(checkpoint), n_threads=min(4, os.cpu_count() or 1), language="ko",
             translate=False, no_timestamps=True, no_context=True,
@@ -47,10 +54,10 @@ class NativeWhisper:
         # The encoder has one position per 320 samples at 16 kHz.
         context = max(500, (len(samples) + 319) // 320 + 64)
         segments = self.model.transcribe(
-            audio, audio_ctx=context if short_command and context < 1500 else 0,
-            initial_prompt=initial_prompt, no_timestamps=not timestamps,
+            audio, audio_ctx=context if short_command and not self.quality and context < 1500 else 0,
+            initial_prompt=initial_prompt or "", no_timestamps=not (self.quality or timestamps),
         )
-        text = "".join(segment.text for segment in segments).strip()
+        text = " ".join(segment.text for segment in segments).strip()
         if not text:
             raise ValueError("인식된 텍스트가 없습니다.")
         return text
@@ -70,7 +77,8 @@ def transcribe_checked(model, pcm, *, initial_prompt, short_command):
 
     print("Whisper: repeated phrase, retrying transcription", file=sys.stderr, flush=True)
     if native:
-        text = model.transcribe(pcm, initial_prompt=initial_prompt, short_command=False, timestamps=True)
+        retry_prompt = None if model.quality else initial_prompt
+        text = model.transcribe(pcm, initial_prompt=retry_prompt, short_command=False, timestamps=True)
     else:
         text = model.transcribe(pcm)
     if has_repeated_phrase(text):
@@ -115,15 +123,17 @@ def load_pytorch():
 
 def main():
     sys.path.insert(0, sys.argv[1])
-    checkpoint = Path(sys.argv[1]) / NATIVE_CHECKPOINT
+    root = Path(sys.argv[1])
+    checkpoint = next((root / name for name in NATIVE_CHECKPOINTS if (root / name).is_file()), None)
+    quality = checkpoint == root / QUALITY_CHECKPOINT
     try:
-        model = NativeWhisper(checkpoint) if checkpoint.is_file() else load_pytorch()
+        model = NativeWhisper(checkpoint, quality=quality) if checkpoint is not None else load_pytorch()
     except Exception as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False), flush=True)
         return 1
     backend = getattr(model, "backend", "pytorch")
     print(json.dumps({"ready": True, "device": model.device, "backend": backend}), flush=True)
-    prompts = {"request": REQUEST_PROMPT, "identity": IDENTITY_PROMPT}
+    prompts = {"request": QUALITY_REQUEST_PROMPT if quality else REQUEST_PROMPT, "identity": IDENTITY_PROMPT}
     for line in sys.stdin.buffer:
         try:
             packet = json.loads(line) if line.startswith(b"{") else {"purpose": "request", "audio": line}
@@ -133,6 +143,8 @@ def main():
                 model, base64.b64decode(packet["audio"]), initial_prompt=prompts[purpose],
                 short_command=purpose == "request",
             )
+            if purpose == "request":
+                text = text.replace("초음파센서", "초음파 센서")
             result = {"text": text, "decode_ms": round((perf_counter() - started) * 1000)}
         except Exception as error:
             result = {"error": str(error)}

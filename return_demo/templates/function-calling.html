@@ -3,442 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LabMate · Qwen 대여·반납</title>
-  <style>
-    :root { color-scheme: dark; --bg: #0d141d; --panel: #161f2b; --line: #2a394a;
-      --text: #ecf2f8; --muted: #a6b8ca; --accent: #76dfbd; --error: #ff9ba7; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
-    main { max-width: 1180px; padding: 30px 24px; margin: auto; }
-    header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    h1, h2, p { margin: 0; }
-    h1 { font-size: 27px; letter-spacing: -.045em; }
-    h2 { font-size: 17px; }
-    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .heading, .body { padding: 14px 16px; }
-    .heading, .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .view { position: relative; background: #080d13; display: grid; place-items: center; aspect-ratio: 16/9; }
-    .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .view[data-select="true"] { cursor: crosshair; touch-action: none; user-select: none; }
-    #region-box { position: absolute; pointer-events: none; border: 2px dashed var(--accent); background: #76dfbd1a; }
-    .region-controls { justify-content: flex-start; }
-    .caption { display: grid; gap: 9px; }
-    .muted, label, .hint { color: var(--muted); }
-    .hint { font-size: .86rem; }
-    form, .fields, label { display: grid; gap: 8px; }
-    form { gap: 14px; }
-    label { min-width: 0; }
-    .fields { grid-template-columns: minmax(4rem, .6fr) minmax(5rem, 1fr) minmax(6rem, 1.1fr); }
-    .kit-option { display: flex; align-items: center; }
-    .kit-option input { width: auto; accent-color: var(--accent); }
-    input, textarea, select, button { font: inherit; border-radius: 8px; }
-    input, textarea, select { width: 100%; border: 1px solid var(--line); background: #101822; color: var(--text); padding: 8px 10px; }
-    textarea { resize: vertical; min-height: 70px; }
-    button { border: 0; padding: 8px 13px; font-weight: 650; background: var(--accent); color: #0a261f; cursor: pointer; }
-    button.secondary { background: #263649; color: var(--text); }
-    button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
-    button:disabled { opacity: .5; cursor: default; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .result { margin-top: 16px; display: grid; gap: 8px; }
-    .good { color: var(--accent); }
-    .error { color: var(--error); }
-    .answer { white-space: pre-wrap; overflow-wrap: anywhere; }
-    #execution-info { overflow-wrap: anywhere; }
-    details { border-top: 1px solid var(--line); padding-top: 8px; }
-    summary { cursor: pointer; color: var(--muted); }
-    pre { max-height: 340px; overflow: auto; margin: 8px 0 0; background: #0b1119; border-radius: 8px;
-      padding: 10px 12px; color: var(--text); font-size: .83rem; }
-    [hidden] { display: none !important; }
-    @media (max-width: 760px) { main { padding: 18px 12px; } .grid { grid-template-columns: 1fr; } }
-    @media (max-width: 395px) { header { flex-wrap: wrap; } .fields { grid-template-columns: 1fr; } }
-  </style>
+  <meta name="theme-color" content="#0b1218">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='function-calling.css') }}">
+  <script src="{{ url_for('static', filename='function-calling.js') }}" defer></script>
 </head>
 <body>
-<main>
-  <header><h1>LabMate 대여·반납</h1><span id="connection" class="muted" role="status">장치 연결 중</span></header>
-  <div class="grid">
-    <section class="panel" aria-labelledby="camera-title">
-      <div class="heading"><h2 id="camera-title">검수 카메라</h2><span id="model" class="hint"></span></div>
-      <div class="view" id="video">
-        <img id="preview" alt="저울 상판과 YOLO 검출" draggable="false" hidden>
-        <span id="preview-note" class="muted">영상 연결 중</span>
+<main class="shell">
+  <header class="hero">
+    <div class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>LabMate</div>
+      <span class="session-label">최종 발표 시연</span>
+      <button id="fullscreen" class="button outline fullscreen" type="button" hidden>전체 화면</button>
+    </div>
+    <h1>실습 물품 대여·반납</h1>
+    <p>카메라로 품목을 확인하고 저울로 무게를 잰 뒤, Jetson의 Qwen이 대여·반납을 판정합니다.</p>
+  </header>
+
+  <p id="connection-error" class="notice" role="status" hidden></p>
+
+  <div class="dashboard">
+    <section class="panel inspection" aria-labelledby="camera-title">
+      <div class="section-heading">
+        <h2 id="camera-title">실시간 검수</h2>
+      </div>
+      <div class="camera" id="video">
+        <img id="preview" alt="실습 물품 검수대와 물품 감지 영역" draggable="false" hidden>
+        <div id="preview-note" class="camera-placeholder" role="status">카메라 연결을 확인하고 있습니다.</div>
         <div id="region-box" aria-hidden="true" hidden></div>
       </div>
-      <div class="body caption">
-        <div class="controls"><div><strong id="grams">— g</strong><p id="scale-status" class="hint"></p></div>
-          <button id="tare" type="button" class="secondary" disabled>빈 상판 영점 잡기</button></div>
-        <div class="controls region-controls">
-          <button id="select-region" type="button" class="secondary" aria-pressed="false" disabled>검수 영역 선택</button>
-          <button id="full-region" type="button" class="secondary" disabled>전체 영상</button>
+      <div class="inspection-data">
+        <div class="weight-card">
+          <h3>저울 실측</h3>
+          <div class="measurement"><strong id="grams">—</strong> <span>g</span></div>
+          <p class="muted" id="scale-status">저울 연결 확인 중</p>
         </div>
-        <p id="region-hint" class="hint" role="status" hidden>영상에서 저울 상판 범위를 드래그하세요.</p>
-        <p id="region-error" class="hint error" role="alert" hidden></p>
-        <p id="detected" class="muted" aria-live="polite"></p>
+        <div class="detection-card">
+          <h3>감지된 물품</h3>
+          <div id="detected" class="item-list" aria-live="polite">검수 영상 대기 중</div>
+        </div>
+      </div>
+      <div class="inspection-controls">
+        <button id="tare" class="button outline" type="button" disabled>빈 저울 영점 맞추기</button>
+        <button id="select-region" class="button quiet" type="button" aria-pressed="false" disabled>검수 영역 지정</button>
+        <button id="full-region" class="button quiet" type="button" disabled>전체 영상</button>
+      </div>
+      <p id="region-hint" class="helper" role="status" hidden>영상에서 저울 상판이 들어오도록 드래그하세요. Esc로 취소할 수 있습니다.</p>
+      <p id="inspection-error" class="notice" role="alert" hidden></p>
+      <div class="lcd-row">
+        <div><h3>장치 LCD</h3><p id="lcd-status" class="muted">표시 수신 대기 중</p></div>
+        <div class="lcd" id="lcd-display" aria-label="Uno LCD에 표시된 두 줄">
+          <span id="lcd-line-1">—</span>
+          <span id="lcd-line-2"></span>
+        </div>
       </div>
     </section>
-    <section class="panel" aria-labelledby="request-title">
-      <div class="heading"><h2 id="request-title">음성·텍스트 명령</h2><button id="listen" type="button" class="secondary" disabled>마이크 녹음</button></div>
-      <div class="body">
-        <form id="transaction" autocomplete="off">
-          <label for="transaction-model">대여·반납 모델
-            <select id="transaction-model" disabled><option>모델 목록 확인 중</option></select>
-          </label>
-          <p id="model-error" class="hint error" role="alert" hidden></p>
-          <label for="command">명령<textarea id="command" name="user_command" rows="2" maxlength="2000" required
-                     placeholder="서보모터 2개 반납할게"></textarea></label>
-          <p id="voice" class="hint" role="status"></p>
-          <div class="fields">
-            <label>조 번호<input name="group_number" inputmode="numeric" maxlength="12"></label>
-            <label>대표자 성명<input name="representative_name" maxlength="50"></label>
-            <label>학번<input name="student_id" inputmode="numeric" maxlength="32"></label>
-          </div>
-          <label class="kit-option"><input id="kit-on-scale" type="checkbox">키트 상자도 저울에 올림</label>
+
+    <section class="panel request-panel" aria-labelledby="request-title">
+      <div class="section-heading">
+        <h2 id="request-title">요청 입력</h2>
+      </div>
+      <form id="transaction" autocomplete="off">
+        <fieldset>
+          <legend>대여자 정보</legend>
           {% if sample_user %}
-          <p class="hint">시연 장부에 {{ sample_user.group_number }}조 · {{ sample_user.representative_name }} · {{ sample_user.student_id }}의 대여 내역이 있습니다.</p>
+          <button id="demo-user" class="button text-button" type="button">시연 계정 입력</button>
           {% endif %}
-          <div class="controls"><button id="execute" type="submit" disabled>실행</button><span id="activity" class="hint" role="status"></span></div>
-          <p id="request-error" class="error" role="alert" hidden></p>
-        </form>
+          <div class="identity-fields">
+            <label class="field">조 번호<input name="group_number" inputmode="numeric" maxlength="12" required></label>
+            <label class="field">학번<input name="student_id" inputmode="numeric" maxlength="32" required></label>
+            <label class="field">이름<input name="representative_name" maxlength="50" required></label>
+          </div>
+        </fieldset>
+        <label class="field" for="command">대여·반납 또는 준비물 조회
+                   <textarea id="command" name="user_command" rows="2" maxlength="2000" placeholder="예. USB 케이블 한 개를 반납할게요."></textarea>
+        </label>
+        <p id="voice" class="helper" role="status" hidden></p>
+        <div class="examples" role="group" aria-label="시연 요청 예시">
+          <button class="button chip" type="button" data-command="USB 케이블 한 개를 대여할게요.">USB 대여</button>
+          <button class="button chip" type="button" data-command="USB 케이블 한 개를 반납할게요.">USB 반납</button>
+          <button class="button chip" type="button" data-command="11주차 준비물을 알려주세요.">준비물 조회</button>
+          <button class="button chip" type="button" data-command="문 닫아주세요.">문 닫기</button>
+        </div>
+        <div class="request-actions">
+          <label class="checkbox"><input id="kit-on-scale" type="checkbox">키트 상자도 함께 계량</label>
+          <button id="listen" class="button primary mic-button" type="button" aria-describedby="request-hint" disabled><span class="record-dot" aria-hidden="true"></span><span id="listen-label">음성 녹음</span></button>
+        </div>
+        <p id="request-hint" class="helper">조 번호·학번·이름을 입력하면 녹음할 수 있습니다. 녹음을 끝내면 자동으로 판정합니다. 직접 입력은 Enter로 보냅니다.</p>
+        <p id="request-error" class="notice" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="result" class="panel result-panel" aria-labelledby="result-title" data-tone="wait">
+      <div class="section-heading">
+        <h2 id="result-title">판정 결과</h2>
+        <span id="outcome" class="status-label">대기 중</span>
+      </div>
+      <div id="result-summary" role="status" aria-atomic="true">
+        <p id="decision" class="decision">판정할 요청을 기다리고 있습니다.</p>
+        <p id="decision-note" class="muted">Qwen의 판단과 사유가 여기에 표시됩니다.</p>
+        <p id="result-items" class="result-items" hidden></p>
+      </div>
+      <p id="answer" class="answer" hidden></p>
+      <p id="result-error" class="notice" hidden></p>
+      <div id="result-response" class="result-response" aria-labelledby="result-response-title" hidden>
+        <h3 id="result-response-title">Qwen 원본 응답</h3>
+        <p id="result-response-note" class="helper" role="status"></p>
+        <pre id="result-response-text" tabindex="0" aria-labelledby="result-response-title" hidden></pre>
+      </div>
+      <dl id="result-checks" class="result-checks" hidden>
+        <div><dt>카메라</dt><dd id="result-camera"></dd></div>
+        <div><dt>저울</dt><dd id="result-weight"></dd></div>
+        <div><dt>대여 장부</dt><dd id="result-ledger"></dd></div>
+        <div><dt>LED · 대여함 문</dt><dd id="result-hardware"></dd></div>
+      </dl>
+      <p id="remaining" class="muted" hidden></p>
+      <section id="rag-sources" class="rag-sources" aria-labelledby="rag-sources-title" hidden>
+        <h3 id="rag-sources-title">PDF 검색 근거</h3>
+        <p class="helper">줄 번호는 PDF 페이지에서 추출한 텍스트 순서입니다.</p>
+        <div id="rag-source-list"></div>
+      </section>
+      <p id="execution-info" class="helper" hidden></p>
+    </section>
+    <section class="panel evidence" aria-labelledby="evidence-title">
+      <div class="section-heading"><h2 id="evidence-title">LLM 입출력 내역</h2></div>
+      <div class="trace-io">
+        <div>
+          <h3 id="evidence-input-title">보낸 메시지(입력)</h3>
+          <pre id="evidence-input" tabindex="0" aria-labelledby="evidence-input-title">아직 보낸 메시지가 없습니다.</pre>
+        </div>
+        <div>
+          <h3 id="evidence-output-title">LLM 출력(받은 응답)</h3>
+          <pre id="evidence-output" tabindex="0" aria-labelledby="evidence-output-title">아직 받은 응답이 없습니다.</pre>
+        </div>
+      </div>
+    </section>
+    <section class="panel history" aria-labelledby="history-title">
+      <div class="section-heading"><h2 id="history-title">대여·반납 내역</h2></div>
+      <p id="history-message" class="muted" role="status">조 번호·학번·이름을 입력하면 장부에 기록된 거래를 표시합니다.</p>
+      <div id="history-records" class="history-tables" hidden>
+        {% for key, label in [('loans', '대여 기록'), ('returns', '반납 기록')] %}
+        <div class="history-scroll" tabindex="0" role="region" aria-label="{{ label }}">
+          <table class="history-table">
+            <caption>{{ label }}</caption>
+            <thead><tr><th scope="col">조</th><th scope="col">학번</th><th scope="col">이름</th><th scope="col">날짜</th><th scope="col">품목</th><th scope="col">수량</th></tr></thead>
+            <tbody id="history-{{ key }}"></tbody>
+          </table>
+        </div>
+        {% endfor %}
       </div>
     </section>
   </div>
-  <section id="result" class="panel body result" aria-labelledby="result-title" hidden>
-    <h2 id="result-title">결과</h2>
-    <p id="decision" role="status"></p>
-    <p id="answer" class="answer" hidden></p>
-    <p id="error" class="error" hidden></p>
-    <p id="ledger" class="hint" hidden></p>
-    <p id="hardware" class="hint" hidden></p>
-    <p id="execution-info" class="hint" hidden></p>
-    <details id="input-detail" hidden><summary>Qwen 입력 JSON</summary><pre id="model-input"></pre></details>
-    <details id="output-detail" hidden><summary>Qwen 함수 호출 JSON</summary><pre id="model-output"></pre></details>
-  </section>
+
+
+  <details class="settings detail">
+    <summary>시연 설정</summary>
+    <label class="field" for="transaction-model">대여·반납 판정 모델
+      <select id="transaction-model" disabled><option>모델 목록 확인 중</option></select>
+    </label>
+    <p id="model-error" class="notice" role="status" hidden></p>
+  </details>
+
 </main>
-<script>
-const byId = id => document.getElementById(id);
-const form = byId('transaction');
-const command = byId('command');
-const modelSelect = byId('transaction-model');
-const video = byId('video');
-const preview = byId('preview');
-const regionBox = byId('region-box');
-const fullRegion = [0, 0, 1, 1];
-let current = null;
-let stateOnline = false;
-let sending = false;
-let switchingModel = false;
-let heard = '';
-let pending = null;
-let selecting = false;
-let drag = null;
-
-function message(id, text) {
-  const element = byId(id);
-  element.textContent = text || '';
-  element.hidden = !text;
-}
-
-function controls() {
-  const recording = ['starting', 'recording', 'transcribing'].includes(current?.voice_status);
-  const locked = !stateOnline || !current || sending || switchingModel || current.running || recording;
-  const canSelect = !locked && current.camera === 'running' && !preview.hidden && preview.naturalWidth > 0;
-  const canFinish = current?.voice_status === 'recording';
-  modelSelect.disabled = !stateOnline || switchingModel || modelSelect.options.length < 2;
-  byId('listen').textContent = canFinish ? '녹음 끝내기' : '마이크 녹음';
-  byId('listen').disabled = canFinish ? !stateOnline || sending : locked || !['ready', 'error'].includes(current?.voice_status);
-  byId('tare').disabled = locked || !current?.scale.connected || current.scale.pending;
-  byId('select-region').disabled = !canSelect;
-  byId('full-region').disabled = locked || !current?.region || isFullRegion(current.region);
-  if (!canSelect && selecting) setSelection(false);
-  byId('execute').disabled = locked || current?.scale.pending;
-  for (const input of form.querySelectorAll('input, textarea')) input.disabled = locked;
-  byId('activity').textContent = current?.running ? 'Qwen 응답 대기 중' : switchingModel ? '모델 선택 적용 중' : sending ? '요청 중' : '';
-}
-
-function syncModel(model) {
-  if (model && Array.from(modelSelect.options).some(option => option.value === model)) modelSelect.value = model;
-}
-
-async function loadModels() {
-  try {
-    const response = await fetch('/api/models', {cache: 'no-store', signal: AbortSignal.timeout(6000)});
-    if (!response.ok) throw new Error('거래 모델 목록을 불러오지 못했습니다.');
-    const data = await response.json();
-    modelSelect.replaceChildren(...data.models.map(model => new Option(model.label, model.id)));
-    syncModel(current?.selected_model ?? data.selected_model);
-    message('model-error', data.error);
-    if (data.error) setTimeout(loadModels, 6000);
-  } catch (error) {
-    message('model-error', '거래 모델 목록에 다시 연결 중입니다.');
-    setTimeout(loadModels, 6000);
-  } finally {
-    controls();
-  }
-}
-
-async function switchModel() {
-  const name = modelSelect.value;
-  const previous = current?.selected_model;
-  switchingModel = true;
-  message('model-error', '');
-  controls();
-  try {
-    const response = await fetch('/api/model', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({model: name}), signal: AbortSignal.timeout(6000)});
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error || '거래 모델을 적용하지 못했습니다.');
-    if (current) current.selected_model = body.selected_model;
-    syncModel(body.selected_model);
-  } catch (error) {
-    syncModel(previous);
-    message('model-error', error.message);
-  } finally {
-    switchingModel = false;
-    controls();
-  }
-}
-
-function isFullRegion(region) {
-  return fullRegion.every((value, index) => value === region[index]);
-}
-
-function imageBounds() {
-  if (preview.hidden || !preview.naturalWidth || !preview.naturalHeight) return null;
-  const view = video.getBoundingClientRect();
-  const scale = Math.min(view.width / preview.naturalWidth, view.height / preview.naturalHeight);
-  if (!scale) return null;
-  const width = preview.naturalWidth * scale;
-  const height = preview.naturalHeight * scale;
-  return {view, width, height, left: (view.width - width) / 2, top: (view.height - height) / 2};
-}
-
-function drawRegion() {
-  const region = drag?.region ?? current?.region;
-  const bounds = imageBounds();
-  regionBox.hidden = !bounds || !region || (!drag && isFullRegion(region));
-  if (regionBox.hidden) return;
-  const [left, top, right, bottom] = region;
-  Object.assign(regionBox.style, {
-    left: bounds.left + left * bounds.width + 'px',
-    top: bounds.top + top * bounds.height + 'px',
-    width: (right - left) * bounds.width + 'px',
-    height: (bottom - top) * bounds.height + 'px',
-  });
-}
-
-function setSelection(enabled) {
-  selecting = enabled;
-  if (!enabled && drag) {
-    const {pointerId} = drag;
-    drag = null;
-    if (video.hasPointerCapture(pointerId)) video.releasePointerCapture(pointerId);
-  }
-  video.dataset.select = String(enabled);
-  byId('select-region').setAttribute('aria-pressed', String(enabled));
-  byId('region-hint').hidden = !enabled;
-  drawRegion();
-}
-
-function point(event, clamp = false) {
-  const bounds = imageBounds();
-  if (!bounds) return null;
-  const x = (event.clientX - bounds.view.left - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.view.top - bounds.top) / bounds.height;
-  if (!clamp && (x < 0 || x > 1 || y < 0 || y > 1)) return null;
-  return [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))];
-}
-
-function selectionBounds(a, b) {
-  return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
-}
-
-function renderResult(result) {
-  byId('result').hidden = !result;
-  if (!result) return;
-  const verdict = result.model_output?.tool_calls?.[0]?.function;
-  const ok = verdict?.name === 'transaction_success';
-  const transaction = ['borrow', 'return'].includes(result.action);
-  const label = result.action === 'borrow' ? '대여' : '반납';
-  const args = verdict?.arguments;
-  const detail = [
-    ['처리', args?.processed_items], ['부족', args?.missing_items], ['초과', args?.extra_items],
-  ].filter(([, items]) => items?.length).map(([title, items]) =>
-    title + ' ' + items.map(item => item.item + ' ×' + item.quantity).join(', '));
-  const outcome = ok ? (result.ledger_saved ? ' 성공' : ' 승인 · 장부 미저장') : ' 실패';
-  const status = transaction && verdict ? [label + outcome, args.reason, ...detail].join(' · ') :
-    result.action === 'close_door' && result.hardware?.servo ? '문 닫기 명령 확인' : '';
-  message('decision', status);
-  byId('decision').className = ok && result.ledger_saved ? 'good' : transaction ? 'error' : '';
-  message('answer', result.answer);
-  message('error', result.error);
-  const loans = result.loan_db?.flatMap(row => row.items).map(row => row.item + ' ×' + row.quantity);
-  message('ledger', [result.ledger_saved && '대여 장부 저장됨', loans &&
-    (loans.length ? '미반납 ' + loans.join(', ') : '미반납 물품 없음')].filter(Boolean).join(' · '));
-  const hardware = result.hardware;
-  message('hardware', hardware ? [hardware.led, hardware.lcd || hardware.lcd_error, hardware.servo].filter(Boolean).join(' · ') : '');
-  message('execution-info', [result.model && '실행 모델 ' + result.model,
-    result.training_log && '학습 로그 ' + result.training_log, result.log_error].filter(Boolean).join(' · '));
-  for (const [id, value] of [['input', result.model_input], ['output', result.model_output]]) {
-    byId(id + '-detail').hidden = value === undefined;
-    byId('model-' + id).textContent = value === undefined ? '' : JSON.stringify(value, null, 2);
-  }
-}
-
-async function update() {
-  try {
-    try {
-      const response = await fetch('/api/state', {cache: 'no-store', signal: AbortSignal.timeout(10000)});
-      if (!response.ok) throw new Error('상태를 읽지 못했습니다.');
-      current = await response.json();
-      stateOnline = true;
-    } catch (error) {
-      stateOnline = false;
-      byId('connection').textContent = current ? 'Jetson 상태 재연결 중' : 'Jetson 연결 대기 중';
-      return;
-    }
-    const {scale} = current;
-    if (!switchingModel) syncModel(current.selected_model);
-    byId('connection').textContent = (current.camera === 'running' ? '카메라 연결됨' : current.camera_message)
-      + ' · ' + (scale.connected ? 'Uno 연결됨' : 'Uno 대기');
-    byId('model').textContent = current.model + (current.detector_message ? ' · ' + current.detector_message : '');
-    byId('preview-note').textContent = current.camera_message;
-    byId('grams').textContent = scale.grams === null ? '— g' : scale.grams.toFixed(2) + ' g';
-    byId('scale-status').textContent = scale.grams === null ? scale.message : scale.stable ? '안정' : '무게 안정 대기';
-    byId('detected').textContent = current.scan_ready ? current.detected.map(item => item.name + ' ×' + item.quantity).join(' · ')
-      || '감지된 물품 없음' : '최신 YOLO 감지 대기 중';
-    byId('voice').textContent = current.voice_message;
-    if (current.input_source === 'C270 마이크' && current.transcript && heard !== current.transcript) {
-      command.value = heard = current.transcript;
-    }
-    renderResult(current.result);
-  } catch (error) {
-    console.error('LabMate 상태 화면 갱신 오류', error);
-  } finally {
-    setTimeout(update, 550);
-    controls();
-    drawRegion();
-  }
-}
-
-async function send(action, payload = {}) {
-  if (sending) return;
-  sending = true;
-  controls();
-  const errorId = action === 'region' ? 'region-error' : 'request-error';
-  message(errorId, '');
-  try {
-    const response = await fetch('/api/' + action, {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload), signal: AbortSignal.timeout(5000)});
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error || '요청에 실패했습니다.');
-    if (action === 'listen' && current) current.voice_status = 'starting';
-    if (action === 'finish-recording' && current?.voice_status === 'recording') current.voice_status = 'transcribing';
-    if (action === 'tare' && current) current.scale.pending = true;
-    if (action === 'execute' && current) { current.running = true; pending = null; }
-    if (action === 'region' && current) {
-      current.region = body.region;
-      current.scan_ready = false;
-      byId('detected').textContent = '최신 YOLO 감지 대기 중';
-    }
-  } catch (error) {
-    message(errorId, error.message);
-  } finally {
-    sending = false;
-    controls();
-    drawRegion();
-  }
-}
-
-async function updatePreview() {
-  let next;
-  try {
-    if (document.hidden) return;
-    if (current?.camera === 'error') {
-      preview.hidden = true;
-      byId('preview-note').hidden = false;
-      return;
-    }
-    if (current?.camera !== 'running') return;
-    const response = await fetch('/preview.jpg', {cache: 'no-store', signal: AbortSignal.timeout(4000)});
-    if (response.status !== 200) return;
-    next = URL.createObjectURL(await response.blob());
-    const frame = new Image();
-    frame.src = next;
-    await frame.decode();
-    const previous = preview.src;
-    preview.src = next;
-    next = undefined;
-    preview.hidden = false;
-    byId('preview-note').hidden = true;
-    if (previous.startsWith('blob:')) URL.revokeObjectURL(previous);
-  } catch (error) {
-    if (next) URL.revokeObjectURL(next);
-    if (preview.hidden) byId('preview-note').hidden = false;
-  } finally {
-    setTimeout(updatePreview, 300);
-    controls();
-    drawRegion();
-  }
-}
-
-video.addEventListener('pointerdown', event => {
-  if (!selecting || drag || event.button !== 0) return;
-  const start = point(event);
-  if (!start) return;
-  drag = {pointerId: event.pointerId, start, region: selectionBounds(start, start)};
-  video.setPointerCapture(event.pointerId);
-  drawRegion();
-});
-video.addEventListener('pointermove', event => {
-  if (drag?.pointerId !== event.pointerId) return;
-  const end = point(event, true);
-  if (!end) return;
-  drag.region = selectionBounds(drag.start, end);
-  drawRegion();
-});
-video.addEventListener('pointerup', event => {
-  if (drag?.pointerId !== event.pointerId) return;
-  const end = point(event, true);
-  const region = end && selectionBounds(drag.start, end);
-  setSelection(false);
-  if (region) send('region', {region});
-});
-function cancelDrag(event) {
-  if (drag?.pointerId === event.pointerId) setSelection(false);
-}
-video.addEventListener('pointercancel', cancelDrag);
-video.addEventListener('lostpointercapture', cancelDrag);
-preview.addEventListener('load', () => { controls(); drawRegion(); });
-window.addEventListener('resize', drawRegion);
-document.addEventListener('keydown', event => {
-  if (selecting && event.key === 'Escape') setSelection(false);
-});
-byId('select-region').onclick = () => setSelection(!selecting);
-byId('full-region').onclick = () => send('region', {region: fullRegion});
-byId('listen').onclick = () => {
-  if (current?.voice_status === 'recording') {
-    send('finish-recording');
-  } else {
-    heard = '';
-    send('listen');
-  }
-};
-byId('tare').onclick = () => send('tare');
-modelSelect.onchange = switchModel;
-form.onsubmit = event => {
-  event.preventDefault();
-  const payload = {...Object.fromEntries(new FormData(form)), kit_on_scale: byId('kit-on-scale').checked};
-  const signature = JSON.stringify(payload);
-  if (pending?.signature !== signature) {
-    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
-    pending = {signature, id, model: current?.selected_model};
-  }
-  send('execute', {...payload, operation: pending.id, model: pending.model});
-};
-update();
-loadModels();
-updatePreview();
-</script>
+<script id="presentation-data" type="application/json">{{ {'sample_user': sample_user, 'model_labels': model_labels, 'item_labels': item_labels}|tojson }}</script>
 </body>
 </html>

@@ -19,7 +19,7 @@ from return_demo.app import DEFAULT_WEIGHT_DB
 from return_demo.function_calling import FunctionCallingDemo, configure_function_calling
 from return_demo.references import from_json
 from . import client
-from .contract import SUCCESS_REASONS, wrap_calls
+from .contract import SUCCESS_REASONS
 from .ledger import read_ledger
 
 
@@ -140,8 +140,6 @@ def run_scenario(demo, browser, case, number):
             sleep(.05)
         result = demo.result
         calls = model.call_count
-        host_calculation = any(call.kwargs.get("named_tool") == "absolute_weight_difference"
-                               for call in model.call_args_list)
     tools = (result.get("model_output") or {}).get("tool_calls") or []
     verdict = tools[0]["function"] if tools else {}
     arguments = verdict.get("arguments", {})
@@ -153,13 +151,13 @@ def run_scenario(demo, browser, case, number):
     correct = (
         verdict.get("name") == expect_name and arguments.get("action") == case.action
         and arguments.get("reason") == expect_reason and arguments.get("processed_items") == expect_items
-        and result["ledger_saved"] == (case.failure is None) and not result.get("error")
+        and calls == 1 and result["ledger_saved"] == (case.failure is None) and not result.get("error")
         and after == Counter({case.item: case.after}) and other_after == Counter({case.item: case.other_hold})
     )
     return {"name": case.name, "pass": correct, "expected": expect_reason,
             "verdict": verdict, "error": result.get("error"), "saved": result["ledger_saved"],
             "remaining": dict(after), "other_remaining": dict(other_after), "grams": case.grams,
-            "captured_weight": case.observed, "model_calls": calls, "host_calculation": host_calculation,
+            "captured_weight": case.observed, "model_calls": calls,
             "seconds": round(monotonic() - start, 2)}
 
 
@@ -188,15 +186,14 @@ def main():
         configure_function_calling(app, demo)
         with app.test_client() as browser, \
              patch.object(demo.scale, "state", return_value={"connected": True}), \
-             patch.object(demo.scale, "use_device", return_value={"simulated": True}), \
-             patch.object(client, "request_device_call", side_effect=lambda _, tool: wrap_calls(tool)["tool_calls"][0]):
+             patch.object(demo.scale, "use_device", return_value={"simulated": True}):
             for number, case in enumerate(cases):
                 row = run_scenario(demo, browser, case, number)
                 rows.append(row)
                 print(json.dumps(row, ensure_ascii=False), flush=True)
     passed = sum(row["pass"] for row in rows)
     print(json.dumps({"passed": passed, "total": len(rows),
-                      "host_calculation_cases": sum(row.get("host_calculation", False) for row in rows)}), flush=True)
+                      "single_call_cases": sum(row.get("model_calls") == 1 for row in rows)}), flush=True)
     return 0 if rows and passed == len(rows) else 1
 
 

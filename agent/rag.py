@@ -28,6 +28,7 @@ def load_documents():
         week = re.search(r'(\d+)\s*주차', file.name)
         for page, item in enumerate(PdfReader(file).pages, 1):
             text = re.sub(r'[ \t]+', ' ', item.extract_text() or '').strip()
+            text = '\n'.join(text.splitlines())
             if len(text) >= 25:
                 chunks.append(dict(file=str(file.relative_to(directory)), page=page,
                                    week=int(week[1]) if week else None, text=text))
@@ -119,12 +120,25 @@ def retrieve(question, chunks, top_k):
                                     else '관련 근거 있음 / 입력 길이 한도로 제외')
             continue
         excerpt = item['text'][:allowance]
-        sources.append(dict(item, text=excerpt, truncated=len(excerpt) < len(item['text'])))
+        sources.append(dict(item, text=excerpt, line_count=len(excerpt.splitlines()),
+                            truncated=len(excerpt) < len(item['text'])))
         used += len(excerpt)
         report[item['file']] = ('근거 포함 / 긴 페이지 일부 발췌'
                                 if any(c['truncated'] for c in sources if c['file'] == item['file'])
                                 else '근거 포함')
     return sources, report
+
+
+def source_heading(number, source):
+    last_line = len(source['text'].splitlines())
+    lines = '1' if last_line == 1 else f'1–{last_line}'
+    heading = f'[{number}] {source["file"]} / PDF {source["page"]}페이지 {lines}줄'
+    return heading + (' (일부 발췌)' if source['truncated'] else '')
+
+
+def source_context(sources):
+    return '\n\n'.join(f'{source_heading(i, source)}\n{source["text"]}'
+                       for i, source in enumerate(sources, 1))
 
 
 def request_json(url, payload=None, *, timeout=180):
@@ -139,18 +153,17 @@ def request_json(url, payload=None, *, timeout=180):
         raise RuntimeError('LabMate 서버 연결 실패. start_server.sh와 포트를 확인하세요.') from exc
 
 
-def answer(question, sources, server, report, *, echo=True):
-    context = '\n\n'.join(f'[{i}] {s["file"]} / PDF {s["page"]}페이지'
-                            + (' (일부 발췌)' if s['truncated'] else '') + f'\n{s["text"]}'
-                            for i, s in enumerate(sources, 1))
+def answer(question, sources, server, report, *, echo=True, complete=None):
+    context = source_context(sources)
     coverage = '\n'.join(f'{name}: {status}' for name, status in report.items())
-    result = request_json(server + '/v1/chat/completions', {
+    result = (complete or request_json)(server + '/v1/chat/completions', {
         'model': MODEL,
         'messages': [
             {'role': 'system', 'content': (
                 '너는 수업자료를 읽고 실습을 돕는 LabMate다. 한국어로 간단히 답해라. '
                 '제공된 발췌문만 근거로 답하고 자료에 없는 부품, 모델명, 수량은 추측하지 마라. '
-                '준비물 질문에는 물품과 용도를 목록으로 쓰고 각 항목에 출처 [1]처럼 표시해라. '
+                '답변의 근거는 발췌문의 번호를 사용해 [1]처럼 표시해라. '
+                '준비물 질문에는 각 물품과 용도 뒤에 근거 번호를 붙여라. '
                 '수량이 명시되지 않았다면 수량 미기재라고 해라. '
                 '명시된 준비물과 배선 설명에서 확인한 부품을 구분해라. '
                 '하드웨어 질문에는 실물 장비와 부품만 쓰고 소프트웨어, 명령, 작업 절차, 핀 이름은 제외해라. '
@@ -208,8 +221,7 @@ def main():
                     answer(question, sources, server, report)
                 print('\n검색 근거:')
                 for i, source in enumerate(sources, 1):
-                    print(f'[{i}] {source["file"]} — PDF {source["page"]}페이지'
-                          + (' (일부 발췌)' if source['truncated'] else ''))
+                    print(source_heading(i, source))
                     if args.sources_only:
                         print(source['text'] + '\n')
             if args.question is not None:

@@ -25,14 +25,14 @@ def class_ids():
 
 
 ITEM_ALIASES = {
-    "arduino_uno": ("Arduino", "아두이노", "아두이노 보드", "아두이노 우노", "우노", "uno"),
+    "arduino_uno": ("Arduino", "Arduino Uno", "아두이노", "아두이노 보드", "아두이노 우노", "아두이노 Uno", "우노", "uno"),
     "arduino_nano": ("아두이노 나노", "나노 33 ble", "nano 33 ble", "나노"),
     "arduino_mega": ("아두이노 메가", "메가"),
     "arduino_mini": ("아두이노 미니", "미니"),
     "servo": ("서보모터", "서보", "서보 모터", "SG90"),
     "breadboard": (*BREADBOARD_NAMES, *(f"{size} {label}" for names in BREADBOARD_SIZES.values()
                                        for size in names for label in BREADBOARD_NAMES)),
-    "ultrasonic": ("초음파 센서", "초음파", "HC-SR04"),
+    "ultrasonic": ("초음파 센서", "초음파센서", "초음파", "HC-SR04"),
     "lcd": ("LCD", "LCD 화면", "액정"),
     "ldr": ("조도 센서", "조도센서", "CdS"),
     "button": ("버튼", "푸시 버튼", "택트 스위치"),
@@ -40,7 +40,7 @@ ITEM_ALIASES = {
     "usb_cable": ("USB 케이블", "마이크로 USB 케이블", "케이블"),
     "hdmi_cable": ("HDMI 케이블", "HDMI"),
     "jetson_box": ("젯슨 원박스", "Jetson 원박스", "원박스"),
-    "jetson_unit": ("젯슨 본체", "Jetson 본체", "본체"),
+    "jetson_unit": ("젯슨 본체", "Jetson 본체", "젯슨", "Jetson", "본체"),
     "jetson_dev_kit": ("Jetson Orin Nano Dev Kit Super", "Jetson Orin Nano Dev Kit"),
     "loaded_kit_box": ("부품 키트", "키트", "키트 상자"),
     "led": ("LED", "엘이디"),
@@ -53,8 +53,9 @@ ALIASES = {normalize_name(alias): item for item in CLASS_LABELS.values()
 KOREAN_COUNTS = dict(zip("한 두 세 네 다섯 여섯 일곱 여덟 아홉 열".split(), range(1, 11)))
 COUNT_VALUE = r"[+-]?\d+|" + "|".join(KOREAN_COUNTS)
 COUNT_UNIT = r"개|대(?!여)|본|세트"
-COUNT = re.compile(rf"({COUNT_VALUE})\s*({COUNT_UNIT})\s*[을를]?\s*$")
+COUNT = re.compile(rf"({COUNT_VALUE})\s*({COUNT_UNIT})\s*[을를만]?\s*$")
 COMMA_BEFORE_COUNT = re.compile(rf"[,，]\s*(?=(?:{COUNT_VALUE})\s*(?:{COUNT_UNIT}))")
+ITEM_SEPARATOR = re.compile(r"\s*(?:,|그리고|하고|및)\s*|(?:와|과)\s+|\s+\+\s+")
 WEEK = re.compile(r"(?:(\d+)\s*(?:주차\s*)?[~～–-]\s*)?(\d+)\s*주\s*차")
 BORROW = re.compile(
     r"대여(?:할|합니다|해|하고|하려|하겠)|빌(?:릴|려|립니다|리고|림)"
@@ -65,18 +66,12 @@ RETURN = re.compile(
     r"|[\s,，]+(?P<short>반납)[.!。！…]*\s*$"
 )
 NEGATED = re.compile(r"취소|하지\s*(?:마|말|않)|(?:안|못)\s*(?:대여|반납|빌)|빌리지\s*않")
+LOOKUP_QUERY = re.compile(r"알려|뭐|무엇|어떤|어떻|어디|왜|설명|조회|찾아|있나요|인가요|(?:준비물|자료)[.?…]*$")
 PREFIX = re.compile(r"^(?:저희\s*조에서\s*쓰던|저희\s*조에서|이번\s*실습에\s*쓸|저는|우리\s*조는|이번에)\s*")
 DOOR_CLOSE = re.compile(
     r"(?:지금|이제|바로)?(?:대여함|보관함)?문을?(?:좀|바로)?"
     r"닫아(?:줘요?|주세요|줄래요?|줄수있어|주시겠어요|주실래요|주실수있나요)?"
 )
-
-
-def breadboard_size(phrase):
-    normalized = normalize_name(phrase)
-    matches = [size for size, aliases in BREADBOARD_SIZES.items()
-               if any(f"{alias} {label}" in normalized for alias in aliases for label in BREADBOARD_NAMES)]
-    return matches[0] if len(matches) == 1 else None
 
 
 def route(command):
@@ -88,35 +83,40 @@ def route(command):
     if NEGATED.search(command) or (borrow and returning):
         raise ValueError("대여·반납을 한 번에 한 가지씩 요청하세요.")
     match, action = (returning, "return") if returning else (borrow, "borrow")
-    if match and (not match.group("short") or WEEK.search(command) or direct_items(command, action)):
-        return action
-    return "rag"
+    return action if match else "rag"
 
 
 def expand_short_command(command):
+    """Reconstruct the command stored in receipts from before raw commands were used."""
     match = RETURN.search(command) or BORROW.search(command)
     if match and (verb := match.group("short")):
         return f"{command[:match.start()]} {verb}할게"
     return command
 
 
+def request_phrase(command, match):
+    phrase = PREFIX.sub("", command[:match.start()].strip()).strip().rstrip(" ,，")
+    return re.sub(r"\s+(?:(?:지금|오늘|좀)\s*)+$", "", phrase)
+
+
+def item_name(phrase):
+    return ALIASES.get(normalize_name(phrase)) or ALIASES.get(normalize_name(phrase.rstrip("을를은는 ")))
+
+
 def direct_items(command, action):
     match = (RETURN if action == "return" else BORROW).search(command)
     if match is None:
         return Counter()
-    phrase = PREFIX.sub("", command[:match.start()].strip()).strip()
-    phrase = re.sub(r"\s+(?:(?:지금|오늘|좀)\s*)+$", "", phrase)
-    phrase = COMMA_BEFORE_COUNT.sub(" ", phrase)
+    phrase = COMMA_BEFORE_COUNT.sub(" ", request_phrase(command, match))
     items = Counter()
-    for part in re.split(r"\s*(?:,|그리고|하고|및)\s*|(?:와|과)\s+|\s+\+\s+", phrase):
+    for part in ITEM_SEPARATOR.split(phrase):
         amount = COUNT.search(part)
         count = 1
         if amount:
             value = amount[1]
             count = KOREAN_COUNTS[value] if value in KOREAN_COUNTS else int(value)
             part = part[:amount.start()]
-        part = part.strip()
-        item = ALIASES.get(normalize_name(part)) or ALIASES.get(normalize_name(part.rstrip("을를은는 ")))
+        item = item_name(part.strip())
         if item is None or not 1 <= count <= 99:
             return Counter()
         items[item] += count

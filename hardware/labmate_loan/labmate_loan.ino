@@ -80,10 +80,17 @@ bool ensureLcd() {
 }
 
 bool writeLine(uint8_t row, const char* text) {
+  const char* displayText = text;
   lcdReady = lcdReady && lcd.setCursor(0, row) == 0;
   for (uint8_t column = 0; column < LCD_COLS && lcdReady; ++column) {
-    const char character = *text == '\0' ? ' ' : *text++;
+    const uint8_t character = *text == '\0' ? ' ' : static_cast<uint8_t>(*text++);
     lcdReady = lcd.write(character) == 1;
+  }
+  if (lcdReady) {
+    Serial.print(F("LCD_LINE "));
+    Serial.print(row + 1);
+    Serial.print(' ');
+    Serial.println(displayText);
   }
   return lcdReady;
 }
@@ -121,8 +128,8 @@ void clearPages() {
 void clearResult() {
   setLeds(false, false);
   clearPages();
-  writeLine(0, "LABMATE");
-  writeLine(1, weight.hasWeight() ? "PLACE ITEMS" : "TARE REQUIRED");
+  writeLine(0, "LabMate");
+  writeLine(1, "");
 }
 
 bool showLcd(const char* title) {
@@ -209,9 +216,6 @@ void handleCommand(char* line) {
     ++rest;
   }
   if (weight.handleCommand(command, rest)) {
-    if (!showingResult) {
-      writeLine(1, weight.hasWeight() ? "PLACE ITEMS" : "TARE REQUIRED");
-    }
     return;
   }
   if (strcmp(command, "clear") == 0 && *rest == '\0') {
@@ -241,12 +245,6 @@ void handleCommand(char* line) {
   } else if (strcmp(command, "lcd") == 0 && validLine(rest)) {
     if (showLcd(rest)) {
       Serial.println(F("OK LCD DISPLAY"));
-    }
-  } else if ((strcmp(command, "ok") == 0 || strcmp(command, "fail") == 0) && validLine(rest)) {
-    const bool success = strcmp(command, "ok") == 0;
-    setLeds(success, !success);
-    if (showLcd(rest)) {
-      Serial.println(F("OK RESULT"));
     }
   } else {
     Serial.println(F("ERR INVALID_COMMAND"));
@@ -283,9 +281,6 @@ void loop() {
       weight.printReading(sample);
     } else {
       weight.invalidateTare();
-      if (!showingResult) {
-        writeLine(1, "SCALE ERROR");
-      }
     }
     lastReadMs = millis();
   }
