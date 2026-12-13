@@ -20,6 +20,8 @@
 
 **네트워크 격리 실물 거래 25건과 추가 음성 1건을 완료했습니다.** 텍스트 시험의 정상 대여·반납은 **10/10**이었습니다. 다른 품목은 **5/5 거절**했고, 수량 부족 **5/5**와 과중 반납 **5/5**는 모두 오승인되어 시험 장부에 저장됐습니다. 요청→Uno 응답을 반영한 앱 결과까지의 HTTP 구간은 **p50 4.292 s / p95 8.830 s**였습니다. 실제 C270 음성으로 한 정상 대여도 전사, 카메라·HX711 검수, SQLite 영수증, Uno ACK까지 연결됐습니다. [실물 거래 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/physical-summary.json) · [음성 시도 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/voice-live.json)
 
+**현행 LLM의 동일 30문항 전후 비교를 완료했습니다.** Base와 Epoch 3의 생성 60건을 문항별로 대조했습니다. 판정 함수명과 인자 완전 일치는 **0/30→16/30 (+53.33%p)**였고 Epoch 3은 비정상 기본군 **10/15건**을 오승인·저장했습니다. 비교 후 5020 앱·브라우저와 카메라·Uno의 복구를 확인했습니다. [채점 집계](../evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json) · [서비스 상태 검증](../evaluation/raw/final-2026-12-13/paired-complete/presentation-verified.json)
+
 ### 증빙 위치
 
 | 구분 | 경로와 기준 커밋 |
@@ -164,7 +166,7 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 
 ### 현행 네 도구 계약과 Epoch 3
 
-최신 거래용 `colab_inputs.zip`과 `colab_data`는 실제 **train 1,843 / validation 209**입니다. JSON 키 순서·공백을 정리한 전체 입력 기준 split 간 중복 **0**이고 동일 split 안에서도 고유 입력이 각각 1,843/209입니다. 정답은 판정·LED·LCD·서보 순서이며, 직접 품목, 주차 목록, 부분·전부 반납, 무게/수량 실패, 문 닫기를 포함합니다. 팀 Colab의 기본값은 같은 Qwen3-0.6B 리비전, LoRA r16/alpha 32/dropout 0.05, 기본 **2 epoch**, seed 0, lr `2e-4`, batch 1/accumulation 16, 프롬프트·패딩 loss 마스킹, 병합 뒤 Q8_0입니다. 명명과 마운트로 실기 Epoch 3 바이너리는 확인했으며, 그 파일에 대한 수정된 학습 셀·Colab 실행 출력·생성된 어댑터/병합 지문은 제출 전 묶어야 합니다. 훈련 생성 데이터의 팀 검수 건수도 확인 기록을 붙입니다. [최신 Colab](../../function_calling_mat/need_files/fine_tuning_colab.ipynb) · [실제 JSONL 폴더](../../function_calling_mat/need_files/colab_data/) · [거래 라벨 생성기](../../function_calling_mat/need_files/build_dataset.py) · [분할 확인](../evaluation/raw/final-2026-12-13/offline-02/split-audit.json)
+최신 거래용 `colab_inputs.zip`과 `colab_data`는 실제 **train 1,843 / validation 209**입니다. JSON 키 순서·공백을 정리한 전체 입력 기준 split 간 중복 **0**이고 동일 split 안에서도 고유 입력이 각각 1,843/209입니다. 정답은 판정·LED·LCD·서보 순서이며, 직접 품목, 주차 목록, 부분·전부 반납, 무게/수량 실패, 문 닫기를 포함합니다. 팀 Colab의 기본값은 같은 Qwen3-0.6B 리비전, LoRA r16/alpha 32/dropout 0.05, 기본 **2 epoch**, seed 0, lr `2e-4`, batch 1/accumulation 16, 프롬프트·패딩 loss 마스킹, 병합 뒤 Q8_0입니다. 제출 작업본과 실제 5020에서 사용한 Epoch 3 GGUF는 각각 639,446,816바이트이고 SHA-256 `4aa0faf8…`이 동일합니다. 이 가중치를 생성한 Colab 실행 출력·학습 설정·어댑터/병합 지문과 팀의 라벨 검수 건수는 제출 전에 확인합니다. [최신 Colab](../../function_calling_mat/need_files/fine_tuning_colab.ipynb) · [실제 JSONL 폴더](../../function_calling_mat/need_files/colab_data/) · [거래 라벨 생성기](../../function_calling_mat/need_files/build_dataset.py) · [분할 확인](../evaluation/raw/final-2026-12-13/paired-complete/split-audit.json) · [제출 작업본의 GGUF](../../LabMate-submission/qwen3-0.6b-labmate-loans-epoch3-Q8_0.gguf) · [배포 파일 지문](../evaluation/raw/final-2026-12-13/model-and-inputs.sha256)
 
 12/13 22:08–22:11 KST에 Jetson GPU에서 Base와 Epoch 3을 순서대로 실행해 같은 30문항의 전후 비교를 완료했습니다. 5020 발표 앱과 브라우저를 잠시 멈추고, 모델을 한 번에 하나씩 올리는 같은 llama.cpp, Q8_0, 문맥 길이 4,096, `temperature=0`, 최대 생성 896토큰 설정을 사용했습니다. 앱과 추론 컨테이너의 네트워크에는 루프백만 있었습니다. 시험 계획의 SHA-256과 요청 순서, 예상 판정, 카메라 박스, 무게 입력이 초기·중단 실행과 일치했고 양쪽의 생성 응답을 30건 모두 확인했습니다. 별도 시험용 SQLite와 모의 Uno를 사용했습니다. 최신 학습·검증 ZIP을 기준으로 정규화한 명령의 정확 중복은 0/30이며 기능 유형과 생성 템플릿 수준의 독립성은 미확인입니다. [시험 계획](../evaluation/raw/final-2026-12-13/paired-complete/test-plan.json) · [문항별 전후 비교](../evaluation/raw/final-2026-12-13/paired-complete/same-input-pairs.csv) · [격리 설정](../evaluation/raw/final-2026-12-13/paired-complete/container-network.txt)
 
@@ -179,16 +181,19 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 | 기본 비정상 요청 거절 판정 | 0/15 | 1/15 |
 | 기본 비정상 요청 오승인·SQLite 저장 | 0/15 | **10/15** |
 | 판정·장부·모의 표시 모두 일치 | 0/25 | 10/25 |
-| LLM 템플릿+생성 평균 / P95 | 1.285 / 2.265 s | 3.063 / 3.655 s |
+| LLM 템플릿+생성 p50 / p95 | 1.258 / 2.265 s | 2.914 / 3.655 s |
+| 전체 거래 재생 p50 / p95 | 1.282 / 2.298 s | 2.938 / 3.683 s |
 | 생성 속도 중앙값 | 50.63 tok/s | 50.48 tok/s |
 | 요청당 생성 토큰 평균 | 53.23 | 138.60 |
 | llama.cpp 작업자 최대 RSS | 812.48 MiB | 807.57 MiB |
+| 거래 구간 Jetson RAM 피크 | 5,889 MB | 6,433 MB |
+| 거래 구간 Jetson VDD_IN 평균 / 피크 | 16.05 / 18.38 W (149표본) | 16.68 / 19.96 W (360표본) |
 
 Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에는 JSON 구문 오류가 있었습니다. 30건 모두 앱의 네 도구 계약을 통과하지 못해 거래가 저장되지 않았습니다. Epoch 3은 판정 함수와 인자가 모두 일치한 비율이 53.33%p 높았으나, 수량 부족·무게 불일치 10건을 오승인·저장했고 LCD 인자 오류 6건과 장부 검증 오류 1건이 남았습니다. 이 결과는 카메라·저울 입력을 재생한 모의 거래이며 실제 카메라·Uno를 사용한 별도 25건은 §7에 보존합니다. [결과 집계와 실패 분류](../evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json) · [Base 원본](../evaluation/raw/final-2026-12-13/paired-complete/labmate-qwen3-base/transactions.jsonl) · [Epoch 3 원본](../evaluation/raw/final-2026-12-13/paired-complete/labmate-qwen3-loans/transactions.jsonl)
 
-두 모델의 생성 속도 중앙값은 비슷했습니다. Epoch 3은 생성 토큰 수가 많아 템플릿과 생성을 합친 지연이 길었습니다. GPU 예약 크기는 양쪽 모두 모델 604.15, KV 448.00, 계산 버퍼 38.34 MiB를 합한 **1,090.49 MiB**였습니다. 작업자 RSS는 프로세스의 `VmHWM`으로 기록했습니다. 거래 구간의 Jetson 전체 RAM 평균/최대는 Base 5,706/5,889 MB, Epoch 3 5,787/6,433 MB였습니다. 명령문과 GPU 버퍼, 시스템 및 프로세스 기록을 함께 보존했습니다. [llama.cpp 로그](../evaluation/raw/final-2026-12-13/paired-complete/llama.log) · [프로세스 메모리](../evaluation/raw/final-2026-12-13/paired-complete/process-memory.jsonl) · [시스템 자원](../evaluation/raw/final-2026-12-13/paired-complete/tegrastats.log)
+두 모델의 초당 생성 토큰 중앙값은 비슷했습니다. Epoch 3은 요청당 생성 토큰 수가 많아 템플릿과 생성을 합친 지연이 길었습니다. 두 모델 모두 GPU에 29/29층을 올렸고, GPU 예약 크기는 모델 604.15, KV 448.00, 계산 버퍼 38.34 MiB를 합한 **1,090.49 MiB**였습니다. 작업자 RSS 피크는 프로세스의 `VmHWM`이고 보드 RAM·VDD_IN은 첫 요청 시작부터 마지막 요청 완료 사이의 250 ms 주기 tegrastats 값입니다. 이 수치는 시연 앱과 브라우저를 멈춘 모의 거래의 보드 부하입니다. [llama.cpp 로그](../evaluation/raw/final-2026-12-13/paired-complete/llama.log) · [프로세스 메모리](../evaluation/raw/final-2026-12-13/paired-complete/process-memory.jsonl) · [시스템 자원 CSV](../evaluation/raw/final-2026-12-13/paired-complete/reanalysis/offline-tegrastats.csv) · [함수·지연 그래프 원본 CSV](../evaluation/raw/final-2026-12-13/paired-complete/reanalysis/offline-transaction-rows.csv)
 
-초기 `offline-02`에서는 Jetson 메모리 부족과 연결 종료로 양쪽 생성이 겹친 문항이 11개였습니다. 실물 시험 뒤의 `paired-rerun`은 Base 예열 뒤 중단돼 본시험 기록이 0건이었습니다. 두 실행의 원본을 보존했습니다. 발표 앱과 브라우저는 새 비교 완료 후 같은 기존 장부 경로로 복구했으며 5020에서 카메라와 Uno 연결을 확인했습니다. [초기 재생 원본](../evaluation/raw/final-2026-12-13/offline-02/) · [OOM 이벤트](../evaluation/raw/final-2026-12-13/offline-02/oom-events.log) · [중단 세션](../evaluation/raw/final-2026-12-13/paired-rerun/) · [발표 서비스 복구](../evaluation/raw/final-2026-12-13/paired-complete/presentation-restored.json)
+초기 `offline-02`에서는 Jetson 메모리 부족과 연결 종료로 양쪽 생성이 겹친 문항이 11개였고 함수명·인자 일치는 0/11→6/11이었습니다. 실물 시험 뒤의 `paired-rerun`은 Base 예열 뒤 중단돼 본시험 0건이었습니다. 재개 직후의 보조 CPU 실행은 Unix 소켓 경로 오류로 생성 0건에서 종료했습니다. 새 GPU 비교 완료 후 발표 앱과 브라우저를 이전 실행 인자와 장부 경로로 복구했고, 5020의 카메라와 Uno 연결을 확인했습니다. [초기 재생 원본](../evaluation/raw/final-2026-12-13/offline-02/) · [OOM 이벤트](../evaluation/raw/final-2026-12-13/offline-02/oom-events.log) · [중단 세션](../evaluation/raw/final-2026-12-13/paired-rerun/) · [CPU 오류 로그](../evaluation/raw/final-2026-12-13/cpu-paired-retest.hZDkYO/relay.log) · [발표 서비스 복구 검증](../evaluation/raw/final-2026-12-13/paired-complete/presentation-verified.json)
 
 ## 6. 음성 개발 수치와 현행 웹 전사
 
@@ -247,8 +252,8 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 | 실제 5020 앱 처리 구간 | 17건 `TrainingAttempt.begin → finish` / 같은 기록의 decision 요청 | 앱 **p50 6.956 s / p95 13.615 s**, LLM **p50 6.824 s / p95 13.385 s**. 앱 구간은 대체로 녹음 이후이며 음성 종료부터 물리 동작까지 별도 계측 |
 | 초기 `offline-02` Epoch 3 격리 재생 | 30건, 텍스트/캐시된 센서/모의 Uno. 전체 p50 / p95 | **3.862 / 4.803 s**. LLM HTTP 3.824 s, DB 값 조회 2.485 ms (30), 장부 갱신 4.841 ms (21), 모의 Serial 0.235 ms (23), 각 중앙값 |
 | 데모 프로세스 유휴 15초 | 실제 5020 대기, 500 ms, 29표본 | Jetson RAM 중앙 5,468 / 피크 5,477 MB, VDD_IN 평균 **6.68 W**, 피크 6.864 W |
-| Epoch 3 격리 실행 | 로드 완료~모델 종료 사이의 경계 초 제외, 250 ms, 460표본. Jetson 다른 서비스도 실행 중 | RAM 중앙 **6,987 MB**, 피크 **7,455 MB**, swap 피크 **3,810 MB**. VDD_IN 평균 **16.73 W**, 피크 **20.86 W** |
-| **네트워크 격리 실물 25거래** | Uno·초음파·추를 실제 배치, 카메라·HX711·Qwen·시험 DB·실제 Uno. 요청 송신→Uno ACK를 반영한 결과 폴링 | **p50 4.292 s / p95 8.830 s**, 평균 4.861 s. 세 배치별 거래 창 468표본, RAM 평균 **6,306 MB**·피크 **6,366 MB**, VDD_IN 평균 **15.28 W**·피크 **17.75 W** |
+| 초기 `offline-02` Epoch 3 자원 | 로드 완료~모델 종료 사이의 경계 초 제외, 250 ms, 460표본. Jetson 다른 서비스도 실행 중 | RAM 중앙 **6,987 MB**, 피크 **7,455 MB**, swap 피크 **3,810 MB**. VDD_IN 평균 **16.73 W**, 피크 **20.86 W** |
+| **네트워크 격리 실물 25거래** | Uno·초음파·추를 실제 배치, 카메라·HX711·Qwen·시험 DB·실제 Uno. 요청 송신→Uno ACK를 반영한 결과 폴링 | **p50 4.292 s / p95 8.830 s**, 평균 4.861 s. 개별 요청 구간 381표본의 RAM 평균/피크 **6,301/6,366 MB**, VDD_IN 평균/피크 **15.33/17.68 W** |
 | **네트워크 격리 실물 음성 1건** | C270 실제 발화, Uno 1개·25.28 g, 로컬 STT/Qwen·시험 DB·실제 Uno. 전사 중 상태 관측→ACK를 반영한 결과 관측 | **11.517 s**. 녹음 5.250 s, 디코딩 2.981 s, 녹음 종료→전사 응답 3.291 s, 전사 완료 관측→앱 결과 관측 8.502 s. SQLite 영수증 1건, 초록·LCD 승인·서보 90° ACK |
 
 기본 25건을 품목별로 풀면 정상대여·정상반납 각각 5/5, 오품목 판정 일치 1/5·DB 무변경 5/5, 수량 부족 0/5·오저장 5, 과중 0/5·오저장 5입니다. 총 SQLite 기대 변화는 15/25, 모의 장치 응답은 11/25였고, 자유문 결과 생성은 현재 5020 측정 범위에 없습니다. 예외 5건 중 미등록 기준·무게 미수신은 LCD 형식 오류, 다른 사용자 장부는 Qwen 승인 후 SQLite 차단, 불안정은 거절, 가림은 부족 거절이나 품목 ID 불일치입니다. 첫 짧은 예열 요청은 **6.719 s**였습니다. [25건·예외 원본](../evaluation/raw/final-2026-12-13/offline-02/labmate-qwen3-loans/transactions.jsonl)
@@ -287,7 +292,7 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 T5 다섯 건의 Uno 로그에는 초록 LED·`Return Approved`·90°가 남았고, 시도의 물리 상태에 대한 팀원 구술은 빨강 LED·`Weight Mismatch`·문 닫힘이었습니다. 서로 다른 관찰을 함께 보존했으며 해당 다섯 건의 물리 움직임은 개별 영상으로 확인하지 못했습니다. 추가 물품을 바꾼 **61.49 g** 시험도 카메라에서 Uno 1개만 검출됐고, 반납이 승인돼 별도 SQLite 영수증과 초록 LED·`Return Approved`·90° ACK가 남았습니다. 하중을 바꾼 추가 시험은 25건 집계 밖입니다. [팀원 관찰 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/operator-observations.json) · [61.49 g 추가 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/wrong-mass-recheck.jsonl) · [추가 배치 프레임](../evaluation/raw/final-2026-12-13/physical-offline-02/photos/T5-R1.jpg)
 
-위 표의 전력 대표값은 세 거래 블록을 연결한 468표본입니다. 거래 사이 대기를 제외한 개별 요청 시간의 381표본에서는 RAM 평균/최대 **6,301/6,366 MB**, CPU 평균 **30.7%**, GPU 평균 **93.7%**, `VDD_IN` 평균/최대 **15.33/17.68 W**였습니다. 같은 실험에서 0.5초 단위 `ps`로 조회한 앱·STT·llama.cpp 작업자의 RSS는 별도에 있습니다. [블록별 자원 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/physical-offline-tegrastats.csv) · [실물 tegrastats 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/tegrastats.log) · [프로세스 RSS 샘플](../evaluation/raw/final-2026-12-13/physical-offline-02/process-memory.jsonl)
+실물 거래의 개별 요청 구간 381표본에서 CPU 평균은 **30.7%**, GPU 평균은 **93.7%**였습니다. 거래 사이 대기를 포함해 세 블록을 연결한 468표본의 RAM 평균/피크는 **6,306/6,366 MB**, VDD_IN 평균/피크는 **15.28/17.75 W**였습니다. 같은 실험에서 0.5초 단위 `ps`로 조회한 앱·STT·llama.cpp 작업자의 RSS는 별도에 있습니다. [블록별 자원 CSV](../../LabMate-final-demo/evaluation/outputs/final-performance-20261213/physical-offline-tegrastats.csv) · [실물 tegrastats 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/tegrastats.log) · [프로세스 RSS 샘플](../evaluation/raw/final-2026-12-13/physical-offline-02/process-memory.jsonl)
 
 ### 코드 검증과 남은 실패 사례
 
@@ -326,11 +331,11 @@ AI 내역은 최종 PDF의 전용 절과 PPT의 전용 슬라이드에 같은 �
 | 음성 선택 | **독립 F 핵심 59.68→82.26%, 문장 25.00→58.33%, CER 22.76→15.17%** | 개발 CLI S1/S2, 2명·24개. 현행 웹 24개는 **CER 17.24%, 전사 p50 3.54 s** |
 | 전문가 모델 | **CircuitCoach 12/60→EESOB 25/60**, Uno·브레드보드 쌍 EESOB **5/5**, FP16/INT8 비교 빌드 **6.859/6.036 ms**, **25/60 vs 24/60** | 60장 전체 수량, FP32·FP16·INT8 그래프는 §4의 비교 빌드 값. 실제 배포 FP16 재측정 **9.645 ms**, 25/60 |
 | 네 품목 보강 | **물품 장면 0/2→1/2**, 전체 **5/7→6/7** | 빈 장면 5 포함한 소규모 비교. 최종 보강 FP16 엔진의 선택과 HDMI 누락 한계 |
-| LLM 튜닝 | 초기 192문항 **54/192→164/192**. 현행 계약의 같은 30문항에서 함수·인자 **0/30→16/30** | 두 모델 모두 30건 생성. Epoch 3은 기본 비정상 15건 중 10건을 오승인·저장 |
-| 현행 정량과 한계 | **정상 10/10**, **기본 비정상 오승인 저장 10/15**, **50.48 tok/s**, 텍스트 격리 재생 p50 **2.938 s** | 완료한 전후 비교의 Epoch 3 측정값. 거래 30건, 기본군 25건 |
+| LLM 튜닝 | 초기 192문항 **54/192→164/192 (+57.29%p)**. 현행 계약의 같은 30문항에서 함수·인자 **0/30→16/30 (+53.33%p)** | 각각의 검증 계약과 모델 해시는 §5. 초기 기대 실패 오승인 **1/32→18/32**, 현행 기본 비정상군 오승인·저장 **10/15** |
+| 현행 LLM 지연·자원 | 생성 속도 **50.63→50.48 tok/s**, 재생 p50 **1.282→2.938 s**, Epoch 3 장치 RAM 피크 **6,433 MB**·VDD_IN 평균 **16.68 W** | 동일 30문항. 시연 앱·브라우저를 내린 Jetson의 모의 거래 |
 | 인터넷 차단 실물 거래 | **정상 10/10**, **비정상 오승인·저장 10/15**, HTTP p50/p95 **4.292/8.830 s**, 평균 **15.33 W** | 텍스트 25건, 실물 C270·HX711·Uno. 음성 1건에서 전사 시작→ACK 결과 관측 **11.517 s**. 기구 이동이 끝나는 시점의 지연은 미계측 |
 | 센서 비교 | **20/26 → 24/26 → 25/26** (YOLO / 무게 / 결합) | 같은 fixture의 결정적 규칙 분석, 실기 Qwen과 구분. 152.77 g 오승인→장부→장치 ACK 사례를 보여줌 |
-| 시스템 시연 | 실물 로그 앱 p50/p95 **6.956/13.615 s**, 격리 Epoch 3 VDD_IN 평균 **16.73 W** / RAM 피크 **7,455 MB** | 앞 수치는 라이브 앱 처리 구간, 뒤 수치는 Jetson 격리 재생 중 전체 보드. 최종 물리 E2E는 팀 실측 뒤 반영 |
+| 기존 실제 운용 로그 | 앱 p50/p95 **6.956/13.615 s** | 실제 5020의 17건. 앱 내부 단계 로그의 처리 시간이며, 입력에서 물리 동작 종료까지의 시간은 현장 영상에서 계측 |
 
 발표 문장 예시. “EESOB는 Uno·브레드보드 쌍 5/5를 맞혀 주 전문가 모델로 채택했습니다. FP16 비교 빌드는 FP32와 같은 수량 결과를 유지하면서 GPU 중앙값을 줄였습니다.” “온디바이스 거래 모델은 세 개의 장치 도구를 생성하지만, 실물 로그에서 무게가 범위를 벗어난 반납이 저장됐습니다. 단일 센서 비교와 실제 승인 정확도를 각각 측정했습니다.” 라이브에서는 실물 배치→검출·무게→네 호출→전후 장부→실물 장치→정상 반납 순서를 보여 줍니다. 7분 구성은 구조 1분, 실험 2분, 라이브 3분, 역할·AI·한계 1분이고 질의응답은 3분입니다.
 
@@ -344,10 +349,10 @@ AI 내역은 최종 PDF의 전용 절과 PPT의 전용 슬라이드에 같은 �
 | R2 | Jetson 전문가 모델 출력이 LLM 판단 입력 | 실기 YOLO 박스가 `model_input.yolo`에 포함된 17건과 배포 모델의 60장 원본 | 발표 화면에서 한 거래의 검출→실제 호출 입력을 제시. **P1** 물품 장면을 보강 | 완료 |
 | R3 | 실제 물리 센서 ≥1 | C270 영상·마이크, HX711 g/RAW, USB 연결 확인 | 결선도와 시연 영상에 표시 | 완료 |
 | R4 | 실제 액추에이터 ≥1 | 실제 Uno 응답·펌웨어 컴파일. 현장 사용자가 초록/빨강 LED·LCD와 서보 열림/닫힘을 직접 확인 | 정상·거절 양쪽의 실제 움직임을 발표용 한 영상에 추가 | 완료 |
-| R5 | 팀 데이터로 Colab LLM FT·GGUF Jetson 배포 | 초기 동일 192문항과 Colab·모델 해시, 현행 학습·검증 1,843/209와 배포 Epoch 3 및 동일 30문항 전후 비교 | 제출 ref에 Colab·샘플·링크 포함, 배포 Epoch 3 학습 실행의 출처와 교수자 접근 확인 | 부분 충족 |
+| R5 | 팀 데이터로 Colab LLM FT·GGUF Jetson 배포 | 초기 동일 192문항과 Colab·모델 해시, 현행 학습·검증 1,843/209, 동일 30문항 전후 비교, 제출 작업본·실제 배포 GGUF SHA 일치 | **P0** 배포 Epoch 3의 Colab 실행 내역과 모델 변환 기록 확인. 제출 ref에 Colab·샘플·링크 포함, 교수자 접근 확인 | 부분 충족 |
 | R6 | 적용한 수업 이론·기술 표시 | Serial·FC I/II·PTQ·AIoT 적용 위치와 수치 매핑 | 보고서 PDF에 동일 표 포함 | 완료 |
-| E1 (25) | 자동 통합·최적화·정밀도·E2E·메모리 | 배포 모델·감지–판정–DB–ACK, TensorRT 수치, 격리 RAM·W | **P0** 오승인·오저장 재현 및 안전한 시연 범위 합의. **P1** 물리 E2E·메모리·전력 완성 | 부분 충족 |
-| E2 (25) | 학습 데이터 품질·분할·전후 비교 | 초기 192문항 재집계, 현행 동일 30문항 순차 비교와 문항별 오류·지연·전력·메모리 | 실제 배포 Epoch 3의 Colab 실행 출력과 팀 데이터 검수 기록 확보 | 부분 충족 |
+| E1 (25) | 자동 통합·최적화·정밀도·E2E·메모리 | 배포 모델·감지–판정–DB–ACK, TensorRT 수치, 실물 HTTP 지연·Jetson RAM·VDD_IN | **P0** 오승인·오저장과 시연 범위 합의. **P1** 입력부터 실제 장치 동작 끝까지 영상 계측과 음성 포함 자원 반복 | 부분 충족 |
+| E2 (25) | 학습 데이터 품질·분할·전후 비교 | 초기 192문항 재집계, 현행 동일 30문항 순차 비교와 문항별 오류·지연·전력·메모리 | **P0** 실제 배포 Epoch 3의 Colab 실행 출력. **P1** 팀 데이터 검수 기록 확보 | 부분 충족 |
 | E3 (10) | 안정 라이브와 온디바이스 입증 | 기존 화면과 편집한 60초 백업, 격리 실물 텍스트 25건·음성 1건, 비정상 오승인과 OOM 이력 | **P0** 현행 마이크 포함 오프라인 전체 블록 반복과 영상. 수업 라이브 결과 별도 | 부분 충족 |
 | E4 (10) | 수업 기술 ≥3개를 정확히 적용하고 근거 설명 | Serial, Function Calling, LoRA, TensorRT와 수치·효과 | 동일 매핑을 보고서와 질의에 인용 | 완료 |
 | E5 (10) | 보고서 필수 항목·실패와 한계 데이터 | 이 통합 문서와 원본, 실패 사례·관찰 수치 | **P0** 보고서 PDF, 구매 내역, 팀원 합의, 결선도, 본문 번호 인용 | 부분 충족 |
@@ -356,7 +361,7 @@ AI 내역은 최종 PDF의 전용 절과 PPT의 전용 슬라이드에 같은 �
 | B1 (+10) | 양쪽 제출물에 AI 프롬프트·검증·수정 | 단계별 사용과 테스트·직접 대조 원본 | 보고서·PPT 모두 수록, 팀 훈련 라벨 검수·원본 데이터 검증 확인 | 부분 충족 |
 | B2 (+5) | 이종 센서 결합 효과와 여러 실물 액션 | 통제 입력 26건 및 실물 25건의 3방식, 카메라/HX711, Uno LED·LCD·서보 현장 관찰 | **P1** 유사 질량·가림 별도 물리 반복과 영상. 실기 Qwen의 재검수 오류를 개선할 근거 | 부분 충족 |
 
-우선 제출 체크. R1 위반 시 E1·E3 0점, R2/R4 미충족 시 E1 최대 12점, R5 미충족 시 E2 0점, GitHub·README 미제출은 E6 0점과 추가 −5점입니다. 보고서에는 추가 구매 **2만 원 이내**, 품목·수량·가격·합계를 넣고, 팀 역할·기여도 **합계 100%**와 전원 동의를 기록합니다. 예산 초과·미기재는 −5점, 기여도 누락 또는 보고서/PPT 불일치는 −10점입니다. 실제 명단·비용·제출 마감은 팀과 수업 공지에서 확인해야 합니다. [채점 기준 pp. 5–14](../../LabMate/지능형IoT통신시스템_2026_기말프로젝트_안내.pdf)
+우선 제출 체크. R1 위반 시 E1·E3 0점, R2/R4 미충족 시 E1 최대 12점, R5 미충족 시 E2 0점, GitHub·README 미제출은 E6 0점과 추가 −5점입니다. 보고서에는 추가 구매 **2만 원 이내**, 품목·수량·가격·합계를 넣고, 팀 역할·기여도 **합계 100%**와 전원 동의를 기록합니다. 예산 초과·미기재는 −5점, 기여도 누락 또는 보고서/PPT 불일치는 −10점입니다. 실제 명단·비용·제출 마감은 팀과 수업 공지에서 확인해야 합니다. [채점 기준 pp. 5–14](../../LabMate/지능형IoT통신시스템_2026_기말프로젝트_안내.pdf) · [강좌에서 공유한 기말 프로젝트 안내](https://drive.google.com/file/d/1-6wEXwvPSIjrKT6E84_NEvSt9bGMto3A/view?usp=drivesdk)
 
 ## 11. 팀원 실물 시험 가이드
 
@@ -389,7 +394,7 @@ curl -fsS http://127.0.0.1:8082/health
 curl -fsS http://127.0.0.1:8082/health
 ```
 
-셸 1에서 앱을 켭니다. `SERIAL`은 장비의 `ls -l` 결과로 바꿉니다. 현재 장치는 아래와 같습니다. `--weight-db`는 위 SHA로 검증한 파일을 씁니다. 프리뷰는 `http://127.0.0.1:5020/preview.jpg`, 화면은 `http://127.0.0.1:5020/`입니다. 원격 접속이 필요한 온라인 시험에는 VS Code에서 5020을 전달할 수 있지만 실제 인터넷 차단 시험은 Jetson 로컬 화면을 사용합니다.
+앞에서 `RUN`을 만든 셸 1에서 앱을 켭니다. `SERIAL`은 장비의 `ls -l` 결과로 바꿉니다. 현재 장치는 아래와 같습니다. `--weight-db`는 위 SHA로 검증한 파일을 씁니다. 프리뷰는 `http://127.0.0.1:5020/preview.jpg`, 화면은 `http://127.0.0.1:5020/`입니다. 원격 접속이 필요한 온라인 시험에는 VS Code에서 5020을 전달할 수 있지만 실제 인터넷 차단 시험은 Jetson 로컬 화면을 사용합니다.
 
 ```bash
 cd /home/hansungai/LabMate-final-validation
@@ -432,10 +437,10 @@ curl -fsS http://127.0.0.1:5020/api/models | tee "$RUN/ui-models.json"
 | P0-04 유사 무게 오품목 | 서보를 올리고 초음파 센서 1개 대여. 실측이 초음파 범위(5.43–11.43 g)에 들어가는 배치에서만 유사 질량 행으로 사용 | 두 클래스 차이로 거절, 장부 유지. 표준 실물이 없으면 기록에 미측정 표시 |
 | P0-05 타인 반납 | 다른 사용자로 전환한 뒤 USB 1개 반납 | `no_active_loan`, 양쪽 장부 유지, 빨강·`Return Denied`·0° |
 | P0-06 정상 반납 | 원 사용자로 USB 1개 반납 | `transaction_success`, 장부 1→0, 초록·`Return Approved`·90°. 1회는 음성 |
-| P0-07 과중/정상 짝 | 큰 브레드보드 2개의 별도 대여 기록을 정상 거래로 만든 뒤, 같은 두 물품의 정상 질량과 145.94 g을 넘는 질량을 순서대로 재현. 과중을 먼저 시도 | 과중은 저장 0·실패 표시, 정상은 장부 수량 −2·성공 표시. 각 회차의 실제 값·크기·정답 기록 |
+| P0-07 과중/정상 짝 | 큰 브레드보드 2개의 대여를 정상 거래로 먼저 기록. 과중(145.94 g 초과)을 먼저 시도하고 장부 수량이 2인지 확인한 뒤 정상 질량으로 반납. 과중 오승인 시 새 시험 장부에서 2개를 다시 대여해 정상 반납 측정 | 과중은 저장 0·실패 표시, 정상은 장부 수량 −2·성공 표시. 각 회차의 실제 값·크기·정답 기록 |
 | P0-08 보조 동작 | `문 닫아줘` 입력 후 준비물 조회 `11주차 준비물 알려주세요` | 닫기는 `set_servo` 1건 0°, 장부 변화 0. 조회는 로컬 PDF 근거 표시, 거래 장치 동작 0 |
 
-**반복과 합격.** 처음에는 P0-01/02/05/06/07을 한 회 돌려 오승인·잘못된 저장을 점검하고, 기준 충족 시 전체 블록을 3회 반복합니다. 정상은 검출·허용 질량·함수·DB 수량·실제 LED/LCD/서보가 모두 기대와 같아야 합니다. 비정상은 정답 사유에 더해 DB 변화와 문 열림이 **0건**이어야 합니다. 오승인 시 실패 행과 장부 전후·LED/LCD/서보를 저장하고 그 격리 DB에서 해당 블록을 종료합니다. 다음 블록은 새 DB로 시작합니다. 실제 장치 확인은 팀원이 각 행에 `case_id,attempt_id,physical_ok,video,trigger_frame,action_frame,note`만 적으면 됩니다. 예외 시 장부와 실물 상태를 맞춘 뒤 다음 요청으로 넘어갑니다. 앱이 소유한 포트에 별도 Serial 모니터를 열면 리셋될 수 있으므로 거래 중에는 GET과 기존 시리얼 응답을 사용합니다.
+**반복과 합격.** 처음에는 P0-01/02/05/06/07을 한 회 돌려 오승인·잘못된 저장을 점검하고, 기준 충족 시 전체 블록을 3회 반복합니다. 정상은 검출·허용 질량·함수·DB 수량·실제 LED/LCD/서보가 모두 기대와 같아야 합니다. 비정상은 정답 사유에 더해 DB 변화와 문 열림이 **0건**이어야 합니다. 오승인 시 실패 행과 장부 전후·LED/LCD/서보를 저장하고 그 격리 DB에서 해당 블록을 종료합니다. 다음 블록은 새 DB로 시작합니다. 실제 장치 확인은 팀원이 각 행에 `case_id,attempt_id,physical_ok,video,trigger_frame,led_frame,servo_end_frame,note`만 적으면 됩니다. 예외 시 장부와 실물 상태를 맞춘 뒤 다음 요청으로 넘어갑니다. 앱이 소유한 포트에 별도 Serial 모니터를 열면 리셋될 수 있으므로 거래 중에는 GET과 기존 시리얼 응답을 사용합니다.
 
 **E2E와 자원.** 음성 `녹음 끝내기` 클릭 또는 키보드 Enter의 영상 프레임부터 실제 첫 LED 변화와 서보 최종 위치 프레임까지 각각 `(종료 프레임 − 입력 프레임) / 실제 fps`로 계산합니다. 같은 비디오에 입력과 장치를 담습니다. p50·p95·최대·n, 포기한 시도와 이유를 기록합니다. 처리 성공·실패 시간을 따로 산출하고 30건을 모을 수 있으면 p95를 대표 지표로 사용합니다. 팀은 수집기 자동 CSV의 `app_ms`, `llm_ms`, `stt_decode_ms`, `stt_after_recording_ms`, `device_*`를 같은 `attempt_id`로 연결합니다. 30초 대기와 연속 거래 구간을 각각 로그에 표시하고 RAM/Swap 피크와 VDD_IN 평균/피크를 비교합니다. 물리 E2E 및 전력의 합격 기준은 보고서에 사전 정한 시간 목표와 오류 0건 적용 여부를 함께 적습니다. 기말 안내에 초 단위 합격선이 있지는 않습니다.
 
@@ -473,11 +478,13 @@ P0-01/02/03/04/07의 같은 `inspection` JSON에서 순서나 조건을 바꾸�
 cd /home/hansungai/LabMate-final-validation
 BASE_DATA=/home/hansungai/LabMate-final-demo/evaluation
 LIVE_ROOT="$BASE_DATA/labmate_jetson/r2_camera_llm_return_test"
+PAIRED="$PWD/evaluation/raw/final-2026-12-13/paired-complete"
 OUT=$(mktemp -d "$PWD/evaluation/raw/recalc.XXXXXX")
+(cd "$PAIRED" && sha256sum -c evidence.sha256)
 .venv/bin/python -B evaluation/final_performance/reanalyze.py /home/hansungai "$OUT" \
   --training-logs "$LIVE_ROOT/function-calling-20261213-211906-_vchub9m/transactions/training" \
   --ledger "$LIVE_ROOT/function-calling-20261213-113634-vq71nqm8/transactions/loans.sqlite3" \
-  --isolated-replay "$PWD/evaluation/raw/final-2026-12-13/offline-02" \
+  --isolated-replay "$PAIRED" \
   --physical-run "$PWD/evaluation/raw/final-2026-12-13/physical-offline-02"
 .venv/bin/python -B evaluation/final_performance/replay_stt.py \
   /home/hansungai/LabMate-speech-korean-stt "$OUT/stt-web-f"
