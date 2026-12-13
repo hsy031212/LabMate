@@ -1,6 +1,6 @@
 # LabMate 통합 개발 기록
 
-2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 최종 평가에서 생성한 측정 파일과 영상은 이 브랜치에서 확인할 수 있습니다. 이전 개발 이력의 일부 출처는 팀의 Jetson 보관본을 참조합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020)
+2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 최종 평가의 로그와 결과표는 이 브랜치에 있으며, 실험 입력 프레임과 60초 백업 영상까지 담은 전체 압축본은 GitHub Release에서 받을 수 있습니다. 이전 개발 이력의 일부 출처는 팀의 Jetson 보관본을 참조합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020) · [검증 파일 목록](../evaluation/raw/final-2026-12-13/publication-manifest.json) · [검증 자료 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-validation-2026-12-13)
 
 - [제출 후보와 우선 확인 결과](#1-제출-후보와-우선-확인-결과)
 - [시스템 구성](#2-프로젝트-개요와-최종-시스템-구성) · [설계 변경과 A·B·C·D](#3-개발-과정과-기술-선정)
@@ -294,11 +294,15 @@ T5 다섯 건의 Uno 로그에는 초록 LED·`Return Approved`·90°가 남았�
 
 실물 거래의 개별 요청 구간 381표본에서 CPU 평균은 **30.7%**, GPU 평균은 **93.7%**였습니다. 거래 사이 대기를 포함해 세 블록을 연결한 468표본의 RAM 평균/피크는 **6,306/6,366 MB**, VDD_IN 평균/피크는 **15.28/17.75 W**였습니다. 같은 실험에서 0.5초 단위 `ps`로 조회한 앱·STT·llama.cpp 작업자의 RSS는 별도에 있습니다. [블록별 자원 CSV](../evaluation/outputs/final-performance-20261213/physical-offline-tegrastats.csv) · [실물 tegrastats 원본](../evaluation/raw/final-2026-12-13/physical-offline-02/tegrastats.log) · [프로세스 RSS 샘플](../evaluation/raw/final-2026-12-13/physical-offline-02/process-memory.jsonl)
 
+### 발표용 5020에서 T5 재검증
+
+12/13 22:46 KST에 C270과 HX711을 사용해 무게 불일치 반납을 한 번 재시험했습니다. 영점 확인값은 **0.03 g**, Uno 단독 4표본의 중앙값은 **26.21 g**이었습니다. 추가 물품을 얹은 반납 요청에서 카메라가 Uno 1개를 검출했고, 모델에 전달된 안정 무게 **63.34 g**은 허용 상한 **29.20 g**을 넘었습니다. 모델은 `transaction_success`를 반환했고, 시연용 SQLite에 시험 사용자의 반납 영수증 1건이 저장돼 미반납 수량이 1→0으로 바뀌었습니다. 같은 요청의 Uno 응답은 초록 LED, `Return Approved / Arduino*1`, 서보 90°였습니다. [Uno 단독 측정](../evaluation/raw/field/uno-t5.5RSomJ/uno-only.json) · [추가 무게 배치 프레임](../evaluation/raw/field/uno-t5.5RSomJ/photos/T5-LIVE-1.jpg) · [반납 실행과 Uno 응답](../evaluation/raw/field/uno-t5.5RSomJ/t5-live-result.json) · [SQLite 영수증 대조](../evaluation/raw/field/uno-t5.5RSomJ/t5-live-ledger.json)
+
 ### 코드 검증과 남은 실패 사례
 
 - 기존 STT 오디오·어휘 회귀 **15/15** 통과. 동결 소스의 Uno 빌드 성공, flash **15,568/32,256 B**, 정적 RAM **1,126/2,048 B**. 실행 중인 보드에 업로드는 하지 않았습니다. 5020 수집기 스모크는 `/api/state` 12표본, tegrastats 15표본, 읽기 오류 0건이며 새 거래를 보내지 않았습니다. [STT 테스트 로그](../evaluation/outputs/final-performance-20261213/stt-tests.txt) · [Uno 컴파일 로그](../evaluation/outputs/final-performance-20261213/arduino-compile.txt) · [수집기 스모크](../evaluation/outputs/final-performance-20261213/collector-smoke/)
 - 12/12 `need_files` 시제품 회귀를 현재 공유 계약 파일과 함께 재실행한 결과 **12개 테스트에서 실패 어설션 8, 오류 1**을 기록했습니다(한 테스트의 borrow/return 하위 실패 각 1개 포함). 이전 레거시 계약의 결과이므로 5020 통과율에 포함하지 않습니다. 이전 스냅샷으로 재현할 때 실행 경로와 Python 계약 파일 지문을 함께 고정합니다. [시제품 회귀 원출력](../evaluation/outputs/final-performance-20261213/legacy-need-files-tests.txt)
-- 비정상 수량·무게의 승인과 LCD 문구 불일치는 제출에 직접 영향을 줍니다. 예를 들어 격리 30건 중 LCD 형식 오류 6건, 대여수량 초과로 저장 중단 1건이었습니다. 이전 52건 비교의 **30/52**나 1.7B의 두 사례는 계약·가중치가 바뀌기 전의 개발 근거입니다. 팀이 정책 변경을 승인할 때까지 현재 설정으로 오류율과 위험 범위를 기록합니다. [기존 52건](../../LabMate-final-demo/evaluation/outputs/transaction-baseline.jsonl) · [원인별 기록](../../function_calling_mat/need_files/LabMate_5020_Notion.md)
+- 비정상 수량·무게의 승인과 LCD 문구 불일치는 제출에 직접 영향을 줍니다. 예를 들어 격리 30건 중 LCD 형식 오류 6건, 대여수량 초과로 저장 중단 1건이었습니다. 이전 52건 비교의 **30/52**나 1.7B의 두 사례는 계약·가중치가 바뀌기 전의 개발 근거입니다. 팀이 정책 변경을 승인할 때까지 현재 설정으로 오류율과 위험 범위를 기록합니다. [기존 52건](../evaluation/outputs/transaction-baseline.jsonl) · [원인별 기록](../../function_calling_mat/need_files/LabMate_5020_Notion.md)
 - 실제 17건 중 음성 `정무, 반납할게요`처럼 전사와 물품 해석이 변형된 사례, `while.` 접두, 정상 범위의 오거절, DB 저장 뒤 장치 ACK까지 간 오승인이 있습니다. 설계상 가능한 개선은 전사 확인/취소, 무게·수량과 대여 장부의 독립 대조, 승인-출력 장애 처리, 정확한 고의 오류 및 유사 질량 사례의 추가 검수입니다. [팀 원본 로그](../evaluation/raw/final-2026-12-13/live/)
 - 12/11 화면 녹화 두 건은 167.58초·154.20초의 구버전입니다. 원박스+HDMI 과배치 거절, 원박스 단독 저장, 빈 상판에서 HDMI 요청 거절을 프레임으로 대조했습니다. 기존 실물 화면과 12/13의 DB·Uno·격리 증거를 묶은 **60초 백업 영상**도 확인했습니다(1280×720, 20 fps, 1,200프레임). 현행 5020의 실제 서보·LED 동작과 차단 상태를 동시에 보여주는 현장 영상은 팀이 촬영합니다. [기존 화면 녹화](../../LabMate/Video/) · [프레임 확인표](../evaluation/raw/final-2026-12-13/live/video-selected.jpg) · [60초 백업](../evaluation/raw/final-2026-12-13/LabMate_Backup_Demo.mp4)
 

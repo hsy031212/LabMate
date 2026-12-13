@@ -1,0 +1,53 @@
+{
+  "boot_id": "a9ae6f18-5c32-46a3-bd47-42386cd1310f",
+  "samples": [
+    {
+      "sampled_monotonic": 39050.891068982,
+      "measured_g": 61.23
+    },
+    {
+      "sampled_monotonic": 39051.391832973,
+      "measured_g": 61.26
+    },
+    {
+      "sampled_monotonic": 39051.89099247,
+      "measured_g": 61.22
+    },
+    {
+      "sampled_monotonic": 39052.395173264,
+      "measured_g": 61.26
+    },
+    {
+      "sampled_monotonic": 39052.898044197,
+      "measured_g": 61.21
+    },
+    {
+      "sampled_monotonic": 39053.397852448,
+      "measured_g": 61.29
+    },
+    {
+      "sampled_monotonic": 39053.897714909,
+      "measured_g": 61.26
+    },
+    {
+      "sampled_monotonic": 39054.401422409,
+      "measured_g": 61.22
+    },
+    {
+      "sampled_monotonic": 39054.901496236,
+      "measured_g": 61.26
+    },
+    {
+      "sampled_monotonic": 39055.400977469,
+      "measured_g": 61.32
+    },
+    {
+      "sampled_monotonic": 39055.904465507,
+      "measured_g": 61.27
+    },
+    {
+      "sampled_monotonic": 39056.404502181,
+      "measured_g": 61.31
+    }
+  ]
+}
