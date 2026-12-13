@@ -119,6 +119,8 @@ class FunctionCallingDemo(VoiceReturn):
         with self.lock:
             if found:
                 self.model_ids = found
+                if self.selected_model not in found:
+                    self.selected_model = found[0]
             return dict(models=[dict(id=name, label=MODEL_LABELS.get(name, name)) for name in self.model_ids],
                         selected_model=self.selected_model, error=error)
 

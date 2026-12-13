@@ -210,7 +210,7 @@ class VoiceReturn(LiveReturn):
 
     def voice_state(self):
         return dict(voice_status=self.voice_status, voice_message=self.voice_message, transcript=self.transcript,
-                    input_source=self.input_source, requested=self.requested)
+                    input_source=self.input_source, requested=self.requested, voice_timing=self.voice.last_timing)
 
     def accept_request(self, text):
         self.requested = None
@@ -267,7 +267,10 @@ class VoiceReturn(LiveReturn):
             self.transcript, self.input_source = heard, "C270 마이크"
             try:
                 self.accept_request(heard)
-                self.voice_message = f"음성 {self.voice_scope} 요청 확인"
+                timing = self.voice.last_timing or {}
+                delay = timing.get("after_recording_ms")
+                elapsed = f" · 전사 완료 {delay / 1000:.1f}초" if delay is not None else ""
+                self.voice_message = f"음성 {self.voice_scope} 요청 확인{elapsed}"
             except ValueError as error:
                 self.voice_message = str(error)
             self.voice_status = "ready"

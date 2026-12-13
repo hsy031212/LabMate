@@ -20,6 +20,7 @@ from check_materials import run_camera, run_detector
 from loan_system.loan import LoanConflict
 from .live import LiveSession, VoiceReturn, prepare_run, reset_scan
 from .references import from_csv, write_atomic
+from .transcribe import NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT
 from .utterances import voice_item
 
 
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CSV = ROOT / "return_demo" / "weight-references.csv"
 DEFAULT_WEIGHT_DB = ROOT.parent / "function_calling_mat" / "need_files" / "data" / "weight_db.json"
 SPEECH_WORKTREE = ROOT.parent / "LabMate-speech-korean-stt"
-WHISPER_CHECKPOINT = "models/whisper/base.pt"
+WHISPER_CHECKPOINTS = (NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT)
 PAGE_TITLE = "LabMate · 물품 반납 시연"
 CASES = [
     dict(key="normal", title="정상 반납", item="jetson_box", instruction="빈 Jetson 원박스만 상판에 올립니다.",
@@ -183,7 +184,8 @@ def main():
     parser.add_argument("--reference-csv", type=Path, default=DEFAULT_CSV, help="기본 반납·주차 시연의 중량 기준 CSV")
     parser.add_argument("--weight-db", type=Path, default=DEFAULT_WEIGHT_DB, help="함수 호출 시연의 중량 기준 JSON")
     speech_root = ROOT
-    if not (ROOT / WHISPER_CHECKPOINT).is_file() and (SPEECH_WORKTREE / WHISPER_CHECKPOINT).is_file():
+    if not any((ROOT / checkpoint).is_file() for checkpoint in WHISPER_CHECKPOINTS) and any(
+            (SPEECH_WORKTREE / checkpoint).is_file() for checkpoint in WHISPER_CHECKPOINTS):
         speech_root = SPEECH_WORKTREE
     parser.add_argument("--speech-root", type=Path, default=speech_root, help="Whisper 소스와 모델을 준비한 경로")
     parser.add_argument("--mic", default="plughw:CARD=WEBCAM,DEV=0")

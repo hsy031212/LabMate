@@ -39,7 +39,11 @@ def redact(value, identity):
             return json.dumps(redact(decoded, identity), ensure_ascii=False, separators=(",", ":"))
     name = identity.get("representative_name")
     if isinstance(name, str) and name.strip():
-        value = value.replace(name.strip(), IDENTITY["representative_name"])
+        name = name.strip()
+        pattern = re.escape(name)
+        if name.isascii() or len(name) == 1:
+            pattern = r"(?<!\w)" + pattern + r"(?!\w)"
+        value = re.sub(pattern, IDENTITY["representative_name"], value)
     student_id = identity.get("student_id")
     if isinstance(student_id, str) and student_id.strip():
         value = re.sub(r"(?<!\d)" + re.escape(student_id.strip()) + r"(?!\d)", IDENTITY["student_id"], value)

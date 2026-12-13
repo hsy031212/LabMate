@@ -2,7 +2,80 @@
 
 import base64
 import json
+import os
+from pathlib import Path
+import re
 import sys
+from time import perf_counter
+
+
+NATIVE_CHECKPOINT = "models/whisper/ggml-base-q5_1.bin"
+PYTORCH_CHECKPOINT = "models/whisper/base.pt"
+NATIVE_BACKEND = "whisper.cpp"
+REQUEST_PROMPT = (
+    "실습 부품 대여, 반납, 준비물. USB 케이블, HDMI 케이블, 아두이노 우노, 브레드보드, "
+    "서보모터, 초음파 센서, 젯슨 본체, 원박스, 키트."
+)
+IDENTITY_PROMPT = "LabMate 실습 대여자 확인. 조 번호, 학번 숫자, 이름."
+REPEATED_PHRASE = re.compile(r"(?<!\S)(\S+(?: \S+){1,19})(?: \1){2}(?!\S)")
+
+
+class NativeWhisper:
+    device = "cpu"
+    backend = NATIVE_BACKEND
+
+    def __init__(self, checkpoint):
+        import numpy as np
+        from pywhispercpp.model import Model
+
+        self.np = np
+        self.model = Model(
+            str(checkpoint), n_threads=min(4, os.cpu_count() or 1), language="ko",
+            translate=False, no_timestamps=True, no_context=True,
+            print_realtime=False, print_special=False, print_progress=False, print_timestamps=False,
+            greedy={"best_of": 1}, temperature_inc=0.0,
+            context_params={"use_gpu": False}, redirect_whispercpp_logs_to=False,
+        )
+
+    def transcribe(self, pcm, *, initial_prompt=None, short_command=True, timestamps=False):
+        if not pcm or len(pcm) % 2:
+            raise ValueError("전사할 16 kHz 모노 PCM16 오디오가 없거나 불완전합니다.")
+        samples = self.np.frombuffer(pcm, dtype="<i2")
+        if not samples.any():
+            raise ValueError("입력 음성이 무음입니다.")
+        audio = samples.astype(self.np.float32) / 32768.0
+        # The encoder has one position per 320 samples at 16 kHz.
+        context = max(500, (len(samples) + 319) // 320 + 64)
+        segments = self.model.transcribe(
+            audio, audio_ctx=context if short_command and context < 1500 else 0,
+            initial_prompt=initial_prompt, no_timestamps=not timestamps,
+        )
+        text = "".join(segment.text for segment in segments).strip()
+        if not text:
+            raise ValueError("인식된 텍스트가 없습니다.")
+        return text
+
+
+def has_repeated_phrase(text):
+    words = " ".join(re.findall(r"[^\W_]+", text.casefold()))
+    return REPEATED_PHRASE.search(words) is not None
+
+
+def transcribe_checked(model, pcm, *, initial_prompt, short_command):
+    native = getattr(model, "backend", None) == NATIVE_BACKEND
+    options = {"short_command": short_command} if native else {}
+    text = model.transcribe(pcm, initial_prompt=initial_prompt, **options)
+    if not has_repeated_phrase(text):
+        return text
+
+    print("Whisper: repeated phrase, retrying transcription", file=sys.stderr, flush=True)
+    if native:
+        text = model.transcribe(pcm, initial_prompt=initial_prompt, short_command=False, timestamps=True)
+    else:
+        text = model.transcribe(pcm)
+    if has_repeated_phrase(text):
+        raise ValueError("전사에서 같은 문장이 반복됐습니다. 품목과 수량을 다시 말씀해 주세요.")
+    return text
 
 
 def prime_cuda_decoder(stt, torch):
@@ -16,43 +89,51 @@ def prime_cuda_decoder(stt, torch):
     torch.cuda.synchronize()
 
 
-def main():
-    sys.path.insert(0, sys.argv[1])
+def load_pytorch():
     import torch
     from speech import SpeechError
     from speech.stt import WhisperSTT
 
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     try:
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        try:
-            model = WhisperSTT("base", device)
-        except SpeechError:
-            if device != "cuda":
-                raise
-            torch.cuda.empty_cache()
-            model = WhisperSTT("base", "cpu")
-    except Exception as error:
-        print(json.dumps({"error": str(error)}, ensure_ascii=False), flush=True)
-        return 1
+        model = WhisperSTT("base", device)
+    except SpeechError:
+        if device != "cuda":
+            raise
+        torch.cuda.empty_cache()
+        model = WhisperSTT("base", "cpu")
 
     if model.device == "cuda":
         try:
             prime_cuda_decoder(model, torch)
         except (RuntimeError, ValueError) as error:
             print(f"Whisper GPU 예열 오류: {error}", file=sys.stderr, flush=True)
+    return model
 
-    print(json.dumps({"ready": True, "device": model.device}), flush=True)
-    prompts = {
-        "request": "LabMate 실습 준비물. 젯슨 본체, 젯슨 원박스, 부품 키트, HDMI 케이블, USB 케이블. 대여, 반납.",
-        "identity": "LabMate 실습 대여자 확인. 조 번호, 학번 숫자, 이름.",
-    }
+
+def main():
+    sys.path.insert(0, sys.argv[1])
+    checkpoint = Path(sys.argv[1]) / NATIVE_CHECKPOINT
+    try:
+        model = NativeWhisper(checkpoint) if checkpoint.is_file() else load_pytorch()
+    except Exception as error:
+        print(json.dumps({"error": str(error)}, ensure_ascii=False), flush=True)
+        return 1
+    backend = getattr(model, "backend", "pytorch")
+    print(json.dumps({"ready": True, "device": model.device, "backend": backend}), flush=True)
+    prompts = {"request": REQUEST_PROMPT, "identity": IDENTITY_PROMPT}
     for line in sys.stdin.buffer:
         try:
             packet = json.loads(line) if line.startswith(b"{") else {"purpose": "request", "audio": line}
-            text = model.transcribe(base64.b64decode(packet["audio"]), initial_prompt=prompts[packet["purpose"]])
-            result = {"text": text}
+            purpose = packet["purpose"]
+            started = perf_counter()
+            text = transcribe_checked(
+                model, base64.b64decode(packet["audio"]), initial_prompt=prompts[purpose],
+                short_command=purpose == "request",
+            )
+            result = {"text": text, "decode_ms": round((perf_counter() - started) * 1000)}
         except Exception as error:
             result = {"error": str(error)}
         print(json.dumps(result, ensure_ascii=False), flush=True)

@@ -17,6 +17,7 @@ import serial
 
 from agent.return_weight import BOOT_ID, SAMPLES_NAME, ReturnWeights
 from .references import write_atomic
+from .transcribe import NATIVE_BACKEND, NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT
 
 
 LED_PINS = {
@@ -247,15 +248,19 @@ class Voice:
         self.root, self.device, self.recorder_class = speech_root, device, recorder_class
         self.process = None
         self.worker_ready = False
+        self.worker_backend = None
         self.idle_timer = None
         self.worker_lock = Lock()
         self.recording_finished = Event()
+        self.finished_at = None
+        self.last_timing = None
 
     def check_ready(self):
         if which("arecord") is None:
             raise RuntimeError("C270 녹음 도구 arecord를 확인하세요.")
-        if not (self.root / ".venv/bin/python").is_file() or not (self.root / "models/whisper/base.pt").is_file():
-            raise RuntimeError("Whisper 실행 환경과 models/whisper/base.pt를 확인하세요.")
+        checkpoints = (NATIVE_CHECKPOINT, PYTORCH_CHECKPOINT)
+        if not (self.root / ".venv/bin/python").is_file() or not any((self.root / f).is_file() for f in checkpoints):
+            raise RuntimeError("Whisper 실행 환경과 한국어 전사 모델 파일을 확인하세요.")
 
     def start(self):
         python = self.root / ".venv/bin/python"
@@ -286,11 +291,12 @@ class Voice:
             ready = self.receive(process, 75)
             if not ready.get("ready"):
                 raise RuntimeError(ready.get("error", "Whisper 모델을 불러오지 못했습니다."))
+            self.worker_backend = ready.get("backend")
             self.worker_ready = True
 
     def keep_warm(self, process):
         with self.worker_lock:
-            if self.process is process:
+            if self.process is process and self.worker_backend != NATIVE_BACKEND:
                 self.idle_timer = Timer(self.IDLE_SECONDS, self.expire_idle_worker)
                 self.idle_timer.daemon = True
                 self.idle_timer.start()
@@ -314,6 +320,8 @@ class Voice:
         self.check_ready()
         duration = 10 if purpose == "identity" else 5
         recorder = self.recorder_class(self.device, max_seconds=duration + 1)
+        self.finished_at = None
+        self.last_timing = None
         self.recording_finished.clear()
         try:
             process = self.start()
@@ -333,8 +341,10 @@ class Voice:
                 pcm = recorder.stop()
             if stop.is_set():
                 raise RuntimeError("시연이 종료됐습니다.")
+            capture_done = monotonic()
             on_transcribing()
             self.wait_for_worker(process)
+            ready_at = monotonic()
             packet = json.dumps(dict(purpose=purpose, audio=base64.b64encode(pcm).decode("ascii")))
             process.stdin.write(packet.encode("ascii") + b"\n")
             process.stdin.flush()
@@ -342,6 +352,13 @@ class Voice:
             text = result.get("text")
             if not isinstance(text, str):
                 raise RuntimeError(result.get("error", "Whisper 전사 결과를 확인할 수 없습니다."))
+            self.last_timing = {
+                "backend": self.worker_backend,
+                "audio_ms": len(pcm) // 32,  # 16 kHz, mono PCM16.
+                "worker_wait_ms": round((ready_at - capture_done) * 1000),
+                "decode_ms": result.get("decode_ms"),
+                "after_recording_ms": round((monotonic() - (self.finished_at or capture_done)) * 1000),
+            }
             self.keep_warm(process)
             return text
         except BaseException:
@@ -349,6 +366,8 @@ class Voice:
             raise
 
     def finish_recording(self):
+        if self.finished_at is None:
+            self.finished_at = monotonic()
         self.recording_finished.set()
 
     def close(self):
@@ -360,6 +379,7 @@ class Voice:
             self.idle_timer.cancel()
             self.idle_timer = None
         self.worker_ready = False
+        self.worker_backend = None
         process, self.process = self.process, None
         if process is not None:
             if process.poll() is None:

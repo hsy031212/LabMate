@@ -14,9 +14,12 @@ from .judge import DECISION_TOOL, DECISION_TOOL_NAME, JUDGMENT_PROMPT, judgment_
 
 
 def request_model_calls(args, messages, tools=TOOLS, *, named_tool=None, thinking=False):
+    tool_choice = "auto"
+    if named_tool:
+        tool_choice = "required" if len(tools) == 1 else {"type": "function", "function": {"name": named_tool}}
     body = {
         "model": args.transaction_model, "temperature": 0.0, "max_tokens": 512 if named_tool else 896, "stream": False,
-        "tools": tools, "tool_choice": {"type": "function", "function": {"name": named_tool}} if named_tool else "auto",
+        "tools": tools, "tool_choice": tool_choice,
         "parallel_tool_calls": named_tool is None, "chat_template_kwargs": {"enable_thinking": thinking},
         "messages": messages,
     }
@@ -32,6 +35,8 @@ def request_model_calls(args, messages, tools=TOOLS, *, named_tool=None, thinkin
             "finish_reason": choice.get("finish_reason"),
             "message": {key: message[key] for key in ("role", "content", "tool_calls") if key in message},
         }
+        if response.get("usage"):
+            event["response"]["usage"] = response["usage"]
         return read_message_calls(message)
     except (RuntimeError, ValueError, IndexError, KeyError, TypeError) as error:
         event["error"] = str(error)
@@ -59,7 +64,7 @@ def request_direct_verdict(args, payload):
     calls = request_model_calls(args, [
         {"role": "system", "content": JUDGMENT_PROMPT},
         {"role": "user", "content": content},
-    ], [DECISION_TOOL], named_tool=DECISION_TOOL_NAME, thinking=True)
+    ], [DECISION_TOOL], named_tool=DECISION_TOOL_NAME)
     if len(calls) != 1:
         raise ValueError("Qwen이 거래 판정 도구를 한 번 호출해야 합니다.")
     verdict = read_decision(unpack_tool_call(calls[0]), action)

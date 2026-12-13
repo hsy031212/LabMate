@@ -9,7 +9,9 @@ cd ~/LabMate-final-demo
 ./run_return_demo.sh --function-calling
 ```
 
-<http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭으로 `5020`을 전달합니다. 카메라·마이크·Uno를 사용하는 다른 시연을 종료하고 이 화면을 실행합니다. 거래 모델은 기본 `8082`의 `labmate-qwen3-loans`, 준비물 RAG는 `8081`의 기존 Qwen을 사용합니다. 거래 모델이 꺼져 있으면 `~/function_calling_mat/need_files/run_qwen_server.sh`를 실행합니다.
+<http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭으로 `5020`을 전달합니다. 카메라·마이크·Uno를 사용하는 다른 시연을 종료하고 이 화면을 실행합니다. 거래 모델은 기본 `8082`의 Qwen을 사용하고, 준비물 조회는 `8081`의 기존 Qwen을 사용합니다.
+
+거래 모델 서버가 꺼져 있으면 `bash scripts/run-transaction-models.sh`로 시작합니다. 이 스크립트는 함수 호출 학습 모델과 `models/Qwen3-1.7B-Q4_K_M.gguf`를 등록합니다. 5020 화면의 **대여·반납 모델**에서 모델을 선택하면 다음 실행부터 적용됩니다. Jetson 메모리 사용량을 줄이기 위해 선택된 모델은 실행할 때 로드하며, 모델은 한 번에 하나를 메모리에 올립니다.
 
 1. 상판을 비우고 **빈 상판 영점 잡기**를 누릅니다. **검수 영역 선택**을 눌러 카메라 영상에서 상판을 드래그하면 선택한 범위만 검출합니다. **전체 영상**을 누르면 범위를 초기화합니다. 부품을 키트 상자에 넣어 계량할 때는 부품이 카메라에 보이게 두고 **키트 상자도 저울에 올림**을 선택합니다.
 2. **마이크 녹음**을 누르고 말을 마치면 **녹음 끝내기**를 누릅니다. 앱은 Whisper를 시작할 때 준비하고 연속 녹음에 재사용합니다. 명령을 직접 입력할 수도 있습니다. 조 번호·대표자 성명·학번을 입력하고 **실행**을 누릅니다. 시연 장부의 기존 대여자는 1조 · 시연학생 · 2026000000입니다.
@@ -18,6 +20,12 @@ cd ~/LabMate-final-demo
 `11주차 물품 빌릴게`는 RAG 준비물 목록을 거래 모델에 함께 보냅니다. `11주차 필요한 물품 알려줘`는 기존 RAG의 답변을 표시합니다. `문 닫아줘`는 서보 0도 함수를 호출합니다. 승인된 거래는 이 실행에 생성한 시연 SQLite에 기록합니다. 기존 장부를 사용하려면 `--loan-db /경로/loans.sqlite3`를 지정합니다.
 
 함수 호출 시연은 시작할 때 `~/function_calling_mat/need_files/data/weight_db.json`에서 품목별 `unit_weight_g`, `tolerance_g`, `source`를 읽습니다. 다른 파일을 쓰려면 `--weight-db /경로/weight_db.json`을 지정합니다. Uno의 LED는 D7(초록)·D6(빨강), LCD는 SDA A4·SCL A5, 서보는 D9에 연결합니다. [함수 호출용 스케치](../hardware/labmate_loan/labmate_loan.ino)
+
+### 학습 검토 로그
+
+시연을 시작하면 실행 폴더의 `training/run.json`을 생성합니다. **실행** 요청마다 같은 폴더에 별도 JSON이 생깁니다. 선택 모델, 카메라 검출과 저울 입력, Qwen 채팅 요청·응답, 장부 저장 결과와 실패 이유를 확인할 수 있습니다. 대표자·학번·조 번호는 학습용 값으로 바꿉니다.
+
+학습에 사용할 후보는 `model_calls[].request.messages`와 `model_calls[].response.message`에서 확인합니다. `review_status`는 사람 검토 상태이고, `result.ledger_saved`는 실제 장부에 기록했는지를 나타냅니다.
 
 ### 단일 품목 대여·반납 테스트
 
@@ -67,7 +75,9 @@ curl -fsS http://127.0.0.1:8081/health
 
 Jetson에서는 <http://127.0.0.1:5018>을 엽니다. VS Code Remote SSH에서 연결한 경우 **포트** 탭에서 Jetson의 `5018`을 전달합니다. SSH 터미널만 사용한다면 로컬 컴퓨터에서 `ssh -N -L 5018:127.0.0.1:5018 hansungai@JETSON_HOST`로 전달한 뒤 같은 주소를 엽니다.
 
-기본값은 C270 카메라 `0`, ALSA 마이크 `plughw:CARD=WEBCAM,DEV=0`이며, `/dev/serial/by-id/`에서 이름에 Arduino가 들어 있는 장치 한 개를 찾습니다. 장치를 바꾼 경우 `--camera`, `--mic`, `--serial-port`, `--model`로 지정합니다. 음성은 이 체크아웃의 `.venv`와 `models/whisper/base.pt`를 쓰며, 기존 음성 작업 폴더는 `--speech-root`로 재사용할 수 있습니다. 반납 구성품 TensorRT 엔진은 해당 Jetson에서 [벤치마크 안내](../benchmarks/yolo_tensorrt/README.md)에 따라 준비합니다.
+기본값은 C270 카메라 `0`, ALSA 마이크 `plughw:CARD=WEBCAM,DEV=0`이며, `/dev/serial/by-id/`에서 이름에 Arduino가 들어 있는 장치 한 개를 찾습니다. 장치를 바꾼 경우 `--camera`, `--mic`, `--serial-port`, `--model`로 지정합니다. 기존 음성 작업 폴더는 `--speech-root`로 재사용할 수 있습니다. 반납 구성품 TensorRT 엔진은 해당 Jetson에서 [벤치마크 안내](../benchmarks/yolo_tensorrt/README.md)에 따라 준비합니다.
+
+음성 작업 폴더의 `.venv`에 `pywhispercpp==1.5.1`을 설치하고 `models/whisper/ggml-base-q5_1.bin`을 두면 저메모리 Whisper.cpp CPU 전사를 사용합니다. 5020의 짧은 명령은 녹음 길이에 맞춰 처리하며, 결과 옆에 녹음 종료부터 결과까지 걸린 시간이 표시됩니다. PyTorch 방식에는 `models/whisper/base.pt`를 사용합니다. [Whisper.cpp 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/tree/main)
 
 ## 다음 랜덤 시연 시작
 
