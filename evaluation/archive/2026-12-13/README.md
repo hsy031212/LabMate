@@ -74,7 +74,9 @@
 | [모델 설치 위치와 체크섬](references/model-inventory.json) | 이 장비에 설치된 파일을 식별하는 참조. 과거 시연은 로그 안의 모델 ID로 식별합니다. |
 | [이전 평가](evaluations/) | 단일 품목 거래, 실물 카메라·저울 캡처 수치, 기존 Whisper 평가 |
 
-음성 개발·평가 소스는 이 저장소의 `speech-korean-stt` 브랜치에 있습니다. 가중치와 엔진 준비는 [최종 시연 가이드](../../../docs/final-demo.md)와 [팀 모델·학습 자료](https://github.com/hsy031212/LabMate/releases/tag/training-data-2026-12-11)를 참고합니다. Whisper Q8·Q5 파일은 [Whisper.cpp 모델 목록](https://huggingface.co/ggerganov/whisper.cpp)에서 확인할 수 있습니다.
+음성 개발·평가 소스는 팀 저장소의 `feature/speech-korean-stt` 브랜치에 있습니다. [음성 작업 브랜치](https://github.com/hsy031212/LabMate/tree/feature/speech-korean-stt)
+
+가중치와 엔진 준비는 [최종 시연 가이드](../../../docs/final-demo.md)와 [팀 모델·학습 자료](https://github.com/hsy031212/LabMate/releases/tag/training-data-2026-12-11)를 참고합니다. Whisper Q8·Q5 파일은 [Whisper.cpp 모델 목록](https://huggingface.co/ggerganov/whisper.cpp)에서 확인할 수 있습니다.
 
 Jetson에서 준비를 마친 뒤 아카이브에 보존한 실측 기준을 지정해 새 시연을 시작할 수 있습니다.
 

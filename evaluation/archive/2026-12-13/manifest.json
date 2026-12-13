@@ -165,7 +165,7 @@
   "source_snapshot": {
     "base_commit": "9f5eed286cf99148724c1abf142d1673e7afbc2b",
     "changed_demo_source_files": 11,
-    "speech_branch": "speech-korean-stt",
+    "speech_branch": "feature/speech-korean-stt",
     "speech_source_commit": "065c3c46a37ad525318d617f4f5d750487d435"
   },
   "review_summary": {
