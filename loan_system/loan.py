@@ -349,7 +349,7 @@ class LoanStore:
         with self._locked() as db:
             return self._apply_returns(db, self._read(db), requested, today())
 
-    def record_detected_returns(self, *, group, student_id, items, before_write=None):
+    def record_detected_returns(self, *, group, student_id, items, before_write=None, eligible=None):
         group = positive_int(group, "조 번호")
         student_id = required_text(student_id, "학번", 32)
 
@@ -365,6 +365,8 @@ class LoanStore:
             returned_on = today()
             for loan in sorted(loans, key=lambda loan: loan.borrowed_on or date.min):
                 if loan.group != group or loan.student_id != student_id or not loan.remaining:
+                    continue
+                if eligible is not None and not eligible(loan):
                     continue
                 if loan.borrowed_on and loan.borrowed_on > returned_on:
                     continue

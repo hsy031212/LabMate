@@ -2,19 +2,28 @@
 
 import base64
 from collections import deque
+from concurrent.futures import Future
 import json
 from math import isfinite
 from pathlib import Path
 from select import select
+from shutil import which
 import subprocess
 import sys
-from threading import Lock
+from threading import Event, Lock, Timer, current_thread
 from time import monotonic
 
 import serial
 
 from agent.return_weight import BOOT_ID, SAMPLES_NAME, ReturnWeights
 from .references import write_atomic
+
+
+LED_PINS = {
+    "red": "LED_PINS R=1 Y=0 G=0",
+    "yellow": "LED_PINS R=0 Y=1 G=0",
+    "green": "LED_PINS R=0 Y=0 G=1",
+}
 
 
 class Scale:
@@ -33,6 +42,8 @@ class Scale:
         self.read_at = None
         self.message = "Uno 연결 중"
         self.lcd = ""
+        self.indicator_job = None
+        self.device_job = None
         self.publish()
 
     def publish(self):
@@ -54,8 +65,92 @@ class Scale:
             self.clear("빈 상판 영점 설정 중")
             self.pending = self.command = True
 
+    def set_indicator(self, color):
+        if color not in LED_PINS:
+            raise ValueError("빨강, 노랑, 초록 중 한 가지 LED를 선택하세요.")
+        result = dict(color=color, ack=None, pins=None, lcd=None, confirmed=False)
+        with self.lock:
+            if not self.connected or self.stop.is_set():
+                return dict(result, error="Uno 시리얼 연결이 끊겼습니다.")
+            if self.indicator_job is not None:
+                return dict(result, error="이전 LED 명령을 처리 중입니다.")
+            job = dict(done=Event(), sent=False, result=result)
+            self.indicator_job = job
+        job["done"].wait(2.5)
+        with self.lock:
+            if self.indicator_job is job:
+                self.finish_indicator("Uno LED·LCD 상태 확인 시간이 초과됐습니다.")
+            return result.copy()
+
+    def finish_indicator(self, error=None):
+        job, self.indicator_job = self.indicator_job, None
+        if job is None:
+            return
+        result = job["result"]
+        result["confirmed"] = bool(result["ack"] and result["pins"] == LED_PINS[result["color"]])
+        if error:
+            result["error"] = error
+        job["done"].set()
+
+    def accept_indicator(self, line):
+        job = self.indicator_job
+        if job is None or not job["sent"]:
+            return
+        result = job["result"]
+        if line == f'OK LED {result["color"].upper()}':
+            result["ack"] = line
+        elif result["ack"] and line.startswith("LED_PINS "):
+            result["pins"] = line
+        elif result["pins"] and line.startswith(("LCD_LINE 2 ", "ERR LCD_")):
+            result["lcd"] = line.rstrip()
+            self.finish_indicator()
+
+    def use_device(self, operation):
+        """Run serial commands on the same connection that receives the weight samples."""
+        with self.lock:
+            if not self.connected or self.stop.is_set():
+                raise RuntimeError("Uno 시리얼 연결을 확인하세요.")
+            if self.device_job is not None or self.indicator_job is not None:
+                raise RuntimeError("이전 Uno 명령을 처리 중입니다.")
+            result = Future()
+            self.device_job = operation, result
+        return result.result()
+
+    def finish_device_job(self, *, value=None, error=None):
+        job, self.device_job = self.device_job, None
+        if job is None:
+            return
+        if error is None:
+            job[1].set_result(value)
+        else:
+            job[1].set_exception(error)
+
+    def read_line(self, device, buffer):
+        buffer.extend(device.readline())
+        if buffer.endswith(b"\n"):
+            line = buffer.decode("ascii", errors="replace").strip()
+            buffer.clear()
+            self.accept(line)
+            return line
+        if len(buffer) > 256:
+            raise ValueError("너무 긴 시리얼 프레임입니다.")
+        return ""
+
+    def run_device_job(self, device, buffer, operation):
+        try:
+            value = operation(device, lambda: self.read_line(device, buffer))
+        except Exception as error:
+            with self.lock:
+                self.finish_device_job(error=error)
+            if isinstance(error, (OSError, ValueError)):
+                raise
+        else:
+            with self.lock:
+                self.finish_device_job(value=value)
+
     def accept(self, line):
         with self.lock:
+            self.accept_indicator(line)
             if line == "READY" or line == "ERR HX711_TIMEOUT":
                 self.raw = self.read_at = None
                 self.clear("빈 상판에서 영점을 설정하세요." if line == "READY" else "HX711 응답 시간 초과")
@@ -113,78 +208,166 @@ class Scale:
                             with self.lock:
                                 send = self.command
                                 self.command = False
+                                job = self.device_job
+                                indicator = self.indicator_job
+                                color = None
+                                if indicator is not None and not indicator["sent"]:
+                                    color = indicator["result"]["color"]
+                                    indicator["sent"] = True
                             if send:
                                 device.write(b"tare\n")
-                            buffer.extend(device.readline())
-                            if buffer.endswith(b"\n"):
-                                self.accept(buffer.decode("ascii", errors="replace").strip())
-                                buffer.clear()
-                            elif len(buffer) > 256:
-                                raise ValueError("너무 긴 시리얼 프레임입니다.")
+                            if color:
+                                device.write(f"{color}\nstatus\n".encode("ascii"))
+                            if job is not None:
+                                self.run_device_job(device, buffer, job[0])
+                            else:
+                                self.read_line(device, buffer)
                 except (OSError, ValueError) as error:
                     with self.lock:
                         self.connected = False
                         self.raw = self.read_at = None
+                        self.finish_indicator("Uno 시리얼 응답이 중단됐습니다.")
+                        self.finish_device_job(error=RuntimeError("Uno 시리얼 응답이 중단됐습니다."))
                         self.clear(f"Uno 연결 대기 중 · {error}")
                     self.stop.wait(1.5)
         finally:
             with self.lock:
                 self.connected = False
+                self.finish_indicator("시연이 종료됐습니다.")
+                self.finish_device_job(error=RuntimeError("시연이 종료됐습니다."))
                 self.clear("시연 종료")
 
 
 class Voice:
-    """Use the existing Whisper environment without changing the YOLO environment."""
+    """Keep an on-device Whisper worker ready between nearby recordings."""
+
+    IDLE_SECONDS = 90
 
     def __init__(self, speech_root, device, recorder_class):
         self.root, self.device, self.recorder_class = speech_root, device, recorder_class
         self.process = None
+        self.worker_ready = False
+        self.idle_timer = None
+        self.worker_lock = Lock()
+        self.recording_finished = Event()
+
+    def check_ready(self):
+        if which("arecord") is None:
+            raise RuntimeError("C270 녹음 도구 arecord를 확인하세요.")
+        if not (self.root / ".venv/bin/python").is_file() or not (self.root / "models/whisper/base.pt").is_file():
+            raise RuntimeError("Whisper 실행 환경과 models/whisper/base.pt를 확인하세요.")
 
     def start(self):
         python = self.root / ".venv/bin/python"
         worker = Path(__file__).with_name("transcribe.py")
-        self.process = subprocess.Popen([str(python), "-B", "-u", str(worker), str(self.root)],
-                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-        result = self.receive(75)
-        if not result.get("ready"):
-            raise RuntimeError(result.get("error", "Whisper 모델을 불러오지 못했습니다."))
+        with self.worker_lock:
+            if self.idle_timer is not None:
+                self.idle_timer.cancel()
+                self.idle_timer = None
+            if self.process is not None and self.process.poll() is None:
+                return self.process
+            self._close_worker()
+            self.process = subprocess.Popen([str(python), "-B", "-u", str(worker), str(self.root)],
+                                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            return self.process
 
-    def receive(self, seconds):
-        ready, _, _ = select([self.process.stdout], [], [], seconds)
-        if not ready:
+    def prewarm(self):
+        self.check_ready()
+        process = self.start()
+        try:
+            self.wait_for_worker(process)
+            self.keep_warm(process)
+        except BaseException:
             self.close()
+            raise
+
+    def wait_for_worker(self, process):
+        if not self.worker_ready:
+            ready = self.receive(process, 75)
+            if not ready.get("ready"):
+                raise RuntimeError(ready.get("error", "Whisper 모델을 불러오지 못했습니다."))
+            self.worker_ready = True
+
+    def keep_warm(self, process):
+        with self.worker_lock:
+            if self.process is process:
+                self.idle_timer = Timer(self.IDLE_SECONDS, self.expire_idle_worker)
+                self.idle_timer.daemon = True
+                self.idle_timer.start()
+
+    def expire_idle_worker(self):
+        with self.worker_lock:
+            if self.idle_timer is current_thread():
+                self._close_worker()
+
+    @staticmethod
+    def receive(process, seconds):
+        ready, _, _ = select([process.stdout], [], [], seconds)
+        if not ready:
             raise RuntimeError("Whisper 응답 시간이 초과됐습니다.")
-        line = self.process.stdout.readline()
+        line = process.stdout.readline()
         if not line:
             raise RuntimeError("Whisper 프로세스가 종료됐습니다.")
         return json.loads(line)
 
-    def listen(self, stop, on_recording, on_transcribing):
-        recorder = self.recorder_class(self.device, max_seconds=6)
-        recorder.start()
+    def listen(self, stop, on_recording, on_transcribing, *, purpose="request"):
+        self.check_ready()
+        duration = 10 if purpose == "identity" else 5
+        recorder = self.recorder_class(self.device, max_seconds=duration + 1)
+        self.recording_finished.clear()
         try:
-            on_recording()
-            stop.wait(5)
-        finally:
-            pcm = recorder.stop()
-        if stop.is_set():
-            raise RuntimeError("시연이 종료됐습니다.")
-        on_transcribing()
-        self.process.stdin.write(base64.b64encode(pcm) + b"\n")
-        self.process.stdin.flush()
-        result = self.receive(60)
-        if "error" in result:
-            raise RuntimeError(result["error"])
-        return result["text"]
+            process = self.start()
+            recorder.start()
+            try:
+                on_recording()
+                deadline = monotonic() + duration
+                while not stop.is_set():
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        break
+                    if self.recording_finished.wait(min(remaining, .1)):
+                        # Allow the last microphone buffer to arrive after the user clicks.
+                        stop.wait(min(.25, max(0, deadline - monotonic())))
+                        break
+            finally:
+                pcm = recorder.stop()
+            if stop.is_set():
+                raise RuntimeError("시연이 종료됐습니다.")
+            on_transcribing()
+            self.wait_for_worker(process)
+            packet = json.dumps(dict(purpose=purpose, audio=base64.b64encode(pcm).decode("ascii")))
+            process.stdin.write(packet.encode("ascii") + b"\n")
+            process.stdin.flush()
+            result = self.receive(process, 60)
+            text = result.get("text")
+            if not isinstance(text, str):
+                raise RuntimeError(result.get("error", "Whisper 전사 결과를 확인할 수 없습니다."))
+            self.keep_warm(process)
+            return text
+        except BaseException:
+            self.close()
+            raise
+
+    def finish_recording(self):
+        self.recording_finished.set()
 
     def close(self):
-        if self.process is not None:
-            if self.process.poll() is None:
-                self.process.terminate()
+        with self.worker_lock:
+            self._close_worker()
+
+    def _close_worker(self):
+        if self.idle_timer is not None:
+            self.idle_timer.cancel()
+            self.idle_timer = None
+        self.worker_ready = False
+        process, self.process = self.process, None
+        if process is not None:
+            if process.poll() is None:
+                process.terminate()
                 try:
-                    self.process.wait(timeout=3)
+                    process.wait(timeout=3)
                 except subprocess.TimeoutExpired:
-                    self.process.kill()
-                    self.process.wait()
-            self.process.stdin.close()
-            self.process.stdout.close()
+                    process.kill()
+                    process.wait()
+            process.stdin.close()
+            process.stdout.close()

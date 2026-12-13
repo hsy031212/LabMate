@@ -132,9 +132,7 @@ class R2Return:
         })
         return store
 
-    def camera_context(self, store, group, student_id, items):
-        group = positive_int(group, "조 번호")
-        student_id = required_text(student_id, "학번", 32)
+    def read_loans(self, store):
         loans = None
         if self.db_path.is_file():
             with closing(sqlite3.connect(f"{self.db_path.as_uri()}?mode=ro", uri=True)) as db:
@@ -144,9 +142,14 @@ class R2Return:
                     loans = store._read(db)
         if loans is None:
             loans = store._read_csv(store.legacy_path) if store.legacy_path is not None else []
+        return loans
+
+    def camera_context(self, store, group, student_id, items):
+        group = positive_int(group, "조 번호")
+        student_id = required_text(student_id, "학번", 32)
         rented = Counter()
         date = today()
-        for loan in loans:
+        for loan in self.read_loans(store):
             if loan.group == group and loan.student_id == student_id and (not loan.borrowed_on or loan.borrowed_on <= date):
                 rented[detected_item_key(loan.item)] += loan.remaining
         return {name: {"user_rented": rented[detected_item_key(name)]} for name in items}
@@ -185,13 +188,18 @@ class R2Return:
     def require_stock(self, store, payload):
         pass
 
+    def review_proposal(self, attempt, payload, call):
+        pass
+
+    def return_loan_filter(self, payload):
+        return None
+
     def evaluate_return_weight(self, payload, scan, *, after, wait=False):
         return self.weights.evaluate(payload["items"], after=after, wait=wait)
 
-    def judge(self, attempt, store, payload, scan, confidence, weight):
+    def decision_input(self, attempt, store, payload, scan, confidence, weight):
         action = payload.get("action", "return")
         prefix = TOOL_PREFIX[action]
-        success_tool = f"{prefix}_success"
         label = "대여" if action == "borrow" else "반납"
         items = payload["items"]
         description = ", ".join(f"{name} {quantity}개" for name, quantity in items.items())
@@ -223,11 +231,18 @@ class R2Return:
             }
             if "individual" in weight:
                 data["weight"]["individual"] = weight["individual"]
+        return prompt, data
+
+    def judge(self, attempt, store, payload, scan, confidence, weight):
+        action = payload.get("action", "return")
+        success_tool = f"{TOOL_PREFIX[action]}_success"
+        items = payload["items"]
+        prompt, data = self.decision_input(attempt, store, payload, scan, confidence, weight)
         request = {
             "model": rag.MODEL,
             "messages": [
                 {"role": "system", "content": prompt},
-                {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
+                {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))},
             ],
             "tools": self.request_tools(items, action), "tool_choice": "auto", "temperature": 0, "seed": 0,
             "stream": False, "max_tokens": 256,
@@ -274,3 +289,4 @@ class R2Return:
                if weight is not None else {}),
         })
         attempt.outcome["missing_at_model_input"] = shortage
+        return call

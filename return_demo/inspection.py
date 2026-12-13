@@ -1,6 +1,6 @@
 """Verify one load at a time while retaining evidence for each requested item."""
 
-from collections import Counter
+from collections import Counter, deque
 import json
 from time import monotonic
 from uuid import uuid4
@@ -18,6 +18,7 @@ class ItemInspection:
         self.confirmed = {}
         self.parts = {}
         self.mismatches = {}
+        self.loads = deque(maxlen=16)
         self.reset_scale(armed=False)
 
     def set_request(self, action, items, *, tared, fresh=False):
@@ -28,6 +29,7 @@ class ItemInspection:
         self.confirmed.clear()
         self.parts.clear()
         self.mismatches.clear()
+        self.loads.clear()
         self.reset_scale(armed=tared)
 
     def reset_scale(self, *, armed=True):
@@ -35,13 +37,15 @@ class ItemInspection:
         self.empty_at = None
         self.pending = {}
         self.load_item = None
+        self.placement = None
+        self.visible_on_load = {}
         self.status = "empty" if armed else "tare" if self.requested else "request"
 
     def snapshot(self):
         measured = {**self.mismatches, **self.confirmed}
         sightings = {**self.pending, **{name: record["sighting"] for name, record in measured.items()}}
         return dict(confirmed=self.confirmed.copy(), parts=self.parts.copy(), pending=list(self.pending),
-                    status=self.status, measured=measured, sightings=sightings)
+                    status=self.status, measured=measured, sightings=sightings, loads=list(self.loads))
 
     @staticmethod
     def sighting(evidence, labels):
@@ -58,12 +62,16 @@ class ItemInspection:
             return
         if sample["latest_g"] < -3:
             self.empty_at = None
+            self.placement = None
+            self.visible_on_load.clear()
             self.status = "tare"
             return
         if abs(sample["latest_g"]) <= 3:
             self.empty_at = sample["sampled_monotonic"]
             self.pending.clear()
             self.load_item = None
+            self.placement = None
+            self.visible_on_load.clear()
             self.status = "ready"
             return
         if self.empty_at is None:
@@ -73,6 +81,7 @@ class ItemInspection:
             return
 
         seen = (Counter(evidence["counts"]) & Counter(obj["name"] for obj in evidence["yolo"])).keys()
+        self.observe_load(evidence, sample, seen)
         kit_parts = seen & KIT_PARTS.keys() if KIT in self.requested else set()
         if self.load_item in (None, KIT):
             for name in kit_parts - self.parts.keys():
@@ -135,3 +144,21 @@ class ItemInspection:
         self.pending.clear()
         self.load_item = name
         self.status = "confirmed"
+
+    def observe_load(self, evidence, sample, seen):
+        for obj in evidence["yolo"]:
+            name = obj["name"]
+            if name in seen:
+                score = round(obj["confidence"], 3)
+                self.visible_on_load[name] = max(score, self.visible_on_load.get(name, 0))
+        if sample["status"] != "stable" or sample["first_sampled_monotonic"] < self.empty_at:
+            return
+
+        row = dict(g=float(sample["measured_g"]), seen=dict(sorted(self.visible_on_load.items())))
+        if self.placement is None:
+            self.loads.append(row)
+            self.placement = self.empty_at
+        elif self.load_item is None:
+            self.loads[-1] = row
+        elif row["seen"] != self.loads[-1]["seen"]:
+            self.loads[-1] = {**self.loads[-1], "seen": row["seen"]}

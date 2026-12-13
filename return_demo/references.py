@@ -1,4 +1,4 @@
-"""Create the standard R2 reference table from the measured-item CSV."""
+"""Load weight references and prepare the scale configuration."""
 
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -6,8 +6,10 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from agent.return_weight import number
 
 MEASURED_SOURCE = "실측 중앙값"
+SAMPLING = {"max_age_s": 4, "settle_timeout_s": 6, "stable_samples": 4, "max_span_g": 1.5}
 
 
 def write_atomic(path: Path, value: dict) -> None:
@@ -20,6 +22,22 @@ def write_atomic(path: Path, value: dict) -> None:
             temp_path.replace(path)
         finally:
             temp_path.unlink(missing_ok=True)
+
+
+def from_json(source: Path) -> dict:
+    try:
+        references = json.loads(source.read_text(encoding="utf-8-sig"))
+        if not isinstance(references, dict) or not references:
+            raise ValueError("품목별 무게 기준을 입력하세요.")
+        for item, row in references.items():
+            for ref in (row, *row.get("sizes", {}).values()):
+                grams = number(ref["unit_weight_g"])
+                tolerance = number(ref["tolerance_g"])
+                if not item.strip() or grams <= 0 or tolerance < 0:
+                    raise ValueError(f"{item}의 기준 무게와 허용오차를 확인하세요.")
+    except (OSError, AttributeError, TypeError, KeyError, ValueError, OverflowError) as error:
+        raise ValueError(f"무게 기준 JSON {source} 확인: {error}") from error
+    return {"source_json": str(source.resolve()), "sampling": SAMPLING.copy(), "weight_db": references}
 
 
 def from_csv(source: Path) -> dict:
@@ -59,7 +77,7 @@ def from_csv(source: Path) -> dict:
         raise ValueError("중량 기록표에 품목이 없습니다.")
     return {
         "source_csv": str(source.resolve()),
-        "sampling": {"max_age_s": 4, "settle_timeout_s": 6, "stable_samples": 4, "max_span_g": 1.5},
+        "sampling": SAMPLING.copy(),
         "weight_db": references,
         "reference_origin": provenance,
     }

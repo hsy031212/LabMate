@@ -5,6 +5,7 @@ import torch
 from ultralytics.engine.results import Results
 
 from check_materials import load_inference_model, normalize_name
+from .live import crop_region
 from .weekly_catalog import KIT, KIT_PARTS
 
 ALIASES = {
@@ -33,9 +34,7 @@ class KitDetector:
             raise ValueError("키트와 Jetson 구성품 클래스가 있는 모델을 지정하세요.")
 
     def detect(self, frame, region, conf):
-        height, width = frame.shape[:2]
-        left, top, right, bottom = (round(value * size) for value, size in zip(region, (width, height, width, height)))
-        image = frame[top:bottom, left:right]
+        image, left, top = crop_region(frame, region)
         rows = []
         for model, classes in ((self.kit, self.kit_classes), (self.components, self.component_classes)):
             result = model.predict(image, conf=conf, device=self.device, classes=list(classes),

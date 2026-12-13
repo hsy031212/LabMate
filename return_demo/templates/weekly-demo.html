@@ -81,6 +81,16 @@
       margin: 7px 0 0; font-size: .84rem; }
     .trace dt { color: var(--muted); }
     .trace dd { margin: 0; overflow-wrap: anywhere; }
+    .identity { border: 1px solid var(--line); padding: 10px 12px; margin-top: 10px; border-radius: 10px; }
+    .identity h3 { color: var(--text); }
+    .identity form { display: grid; gap: 6px; margin-top: 8px; }
+    .identity-fields { display: grid; gap: 6px; grid-template-columns: minmax(3rem,.6fr) minmax(0,1.3fr) minmax(0,1fr); }
+    .identity-fields label { display: grid; gap: 3px; font-size: .8rem; color: var(--muted); }
+    .identity-fields input { width: 100%; }
+    .borrowers { padding: 0; margin: 8px 0 0; list-style: none; display: grid; gap: 7px; }
+    .borrower { padding: 8px 10px; background: #23343e; border: 1px solid var(--line); border-radius: 10px; }
+    .borrower strong { color: var(--green); }
+    .borrower.added { animation: approve .32s ease-out; }
     @keyframes approve { from { opacity: .4; transform: translateY(7px) scale(.98); } to { opacity: 1; transform: none; } }
     @keyframes reject { 0% { opacity: .4; transform: translateX(0); } 30% { transform: translateX(-6px); }
       55% { transform: translateX(5px); } 80% { transform: translateX(-2px); } 100% { opacity: 1; transform: none; } }
@@ -110,7 +120,7 @@
         <button type="submit" id="apply-text" disabled>문장 적용</button>
       </form>
     </div>
-    <div class="request-detail"><span class="status" id="voice-status">Whisper 모델 로딩 중</span><span class="note" id="requested"></span></div>
+    <div class="request-detail"><span class="status" id="voice-status">마이크 준비 확인 중</span><span class="note" id="requested"></span></div>
   </section>
   <p id="feedback" role="alert" hidden></p>
 
@@ -174,16 +184,42 @@
           <span class="verdict-symbol" id="verdict-symbol" aria-hidden="true"></span>
           <div><strong id="verdict-title"></strong><p id="verdict-message"></p></div>
         </div>
+        <section class="identity" id="identity-panel" aria-labelledby="identity-title" hidden>
+          <h3 id="identity-title">대여자 확인</h3>
+          <p id="identity-status" class="status" role="status"></p>
+          <p id="identity-transcript" class="note" hidden></p>
+          <form id="identity-form" autocomplete="off">
+            <div class="identity-fields">
+              <label>조<input name="group" inputmode="numeric" maxlength="12" required></label>
+              <label>학번<input name="student_id" inputmode="numeric" maxlength="32" required></label>
+              <label>이름<input name="borrower" maxlength="50" required></label>
+            </div>
+            <div class="actions">
+              <button type="button" id="identity-listen">조·학번·이름 다시 녹음</button>
+              <button type="submit" id="identity-submit">정보 적용</button>
+            </div>
+          </form>
+        </section>
         <details class="trace" id="model-trace" hidden open>
           <summary>판정 근거와 함수 호출</summary>
           <dl>
             <dt>요청 문장</dt><dd id="trace-input"></dd>
-            <dt>YOLO 수량</dt><dd id="trace-camera"></dd>
+            <dt>YOLO 검출</dt><dd id="trace-camera"></dd>
             <dt>HX711 무게</dt><dd id="trace-weight"></dd>
             <dt>Qwen 제안</dt><dd><code id="trace-tool"></code></dd>
+            <dt id="trace-borrower-label" hidden>대여자 입력</dt><dd id="trace-borrower" hidden></dd>
+            <dt>장부 조회값</dt><dd id="trace-ledger"></dd>
             <dt>DB 저장</dt><dd id="trace-db"></dd>
+            <dt>Uno 실행 응답</dt><dd id="trace-actuator"></dd>
+            <dt>Qwen 결과 보고</dt><dd id="trace-report"></dd>
           </dl>
         </details>
+      </section>
+
+      <section class="panel pad" aria-labelledby="borrowers-title">
+        <div class="bar"><h2 id="borrowers-title">대여자 명단</h2><strong class="total" id="borrower-count">0명</strong></div>
+        <p class="note" id="borrowers-empty">현재 대여 중인 사람이 없습니다.</p>
+        <ul class="borrowers" id="borrowers"></ul>
       </section>
     </div>
   </div>
@@ -199,6 +235,8 @@ const preview = byId('preview');
 let lastState = null;
 let previousTranscript = '';
 let displayedResult = null;
+let identityOperation = null;
+let priorBorrowers = [];
 let sending = false;
 let selection = false;
 let drag = null;
@@ -237,27 +275,92 @@ function showVerdict(result) {
   if (!result || displayedResult === result.operation) return;
   displayedResult = result.operation;
   const label = result.action === 'borrow' ? '대여' : '반납';
+  const inspection = result.phase === 'inspection';
   box.dataset.kind = result.ok ? 'approved' : 'rejected';
   byId('verdict-symbol').textContent = result.ok ? '✓' : '!';
-  byId('verdict-title').textContent = label + (result.ok ? ' 가능' : ' 불가');
-  byId('verdict-message').textContent = result.message;
+  byId('verdict-title').textContent = result.ok && !inspection
+    ? (result.action === 'borrow' ? '대여 등록 완료' : '반납 완료') : label + (result.ok ? ' 가능' : ' 불가');
+  const borrower = result.borrower_identity;
+  byId('verdict-message').textContent = result.ok && borrower ? borrower.borrower + ' · ' + result.message : result.message;
   const inputs = result.model_input;
   const text = inputs?.user_command ?? result.input;
   const source = inputs?.input_source ?? result.input_source;
   byId('trace-input').textContent = [source, text].filter(Boolean).join(' · ');
-  const counts = inputs?.return_camera_counts ?? inputs?.rent_camera_counts ?? {};
-  byId('trace-camera').textContent = inputs ? (Object.entries(counts)
-    .map(([name, count]) => names[name] + ' ' + count + '개').join(' · ') || '확인 수량 없음') : 'Qwen 호출 전 종료';
-  const weights = Object.entries(inputs?.weight?.individual ?? {});
-  const measured = weights.map(([name, row]) => `${names[name]} ${row.measured_g.toFixed(2)} g ` +
-    `(${row.min_g.toFixed(2)}–${row.max_g.toFixed(2)} g, ${row.status === 'passed' ? '통과' : '불일치'})`);
-  byId('trace-weight').textContent = inputs ? (measured.join(' · ') || '개별 계량 기록 없음') : 'Qwen 호출 전 종료';
+  const loads = inputs?.loads ?? [];
+  const placements = loads.map(({seen}, index) => {
+    const labels = Object.entries(seen).map(([name, confidence]) =>
+      `${names[name] ?? name} ${Math.round(confidence * 100)}%`);
+    return `${index + 1}번 ${labels.join(', ') || '검출 없음'}`;
+  });
+  if (inputs?.kit_parts_seen?.length) placements.push('키트 안 검출 ' + inputs.kit_parts_seen.join(', '));
+  byId('trace-camera').textContent = inputs ? placements.join(' · ') || '검출 기록 없음' : 'Qwen 호출 전 종료';
+  const measured = loads.map(({g}, index) => `${index + 1}번 ${g.toFixed(2)} g`);
+  const ranges = Object.entries(inputs?.weight_ranges_g ?? {}).map(([name, [min, max]]) =>
+    `${names[name] ?? name} ${min.toFixed(2)}–${max.toFixed(2)} g`);
+  byId('trace-weight').textContent = inputs
+    ? [measured.join(' · ') || '개별 계량 기록 없음', '기준 범위 ' + ranges.join(' · ')].join(' / ')
+    : 'Qwen 호출 전 종료';
   const call = result.tool?.parsed;
   byId('trace-tool').textContent = call ? call[0] + ' ' + JSON.stringify(call[1]) : (result.tool?.error || '호출 기록 없음');
-  byId('trace-db').textContent = result.ok ? 'SQLite 저장 완료' : '저장 차단';
+  byId('trace-borrower-label').hidden = byId('trace-borrower').hidden = !borrower;
+  byId('trace-borrower').textContent = borrower
+    ? `${result.identity_input_source} · ${borrower.group}조 ${borrower.student_id} ${borrower.borrower}` : '';
+  const showItems = items => Object.entries(items ?? {}).map(([name, n]) => `${names[name] ?? name} ${n}개`).join(', ');
+  const loans = (inputs?.open_loans ?? []).map(row =>
+    [row.borrower && `${row.group}조 ${row.student_id} ${row.borrower}`, showItems(row.items) || '미반납 없음']
+      .filter(Boolean).join(' · '));
+  byId('trace-ledger').textContent = !inputs ? 'Qwen 호출 전 종료' : result.action === 'borrow'
+    ? ['재고 ' + showItems(inputs.available_stock), ...loans.filter(() => Boolean(borrower))].join(' / ')
+    : loans.join(' / ') || '미반납 기록 없음';
+  byId('trace-db').textContent = result.ok ? (inspection ? '대여자 확인 대기' : 'SQLite 저장 완료') : '저장 차단';
+  const hardware = result.actuator;
+  byId('trace-actuator').textContent = !hardware ? '실행 기록 없음' :
+    [hardware.confirmed ? hardware.ack : hardware.error || 'LED 상태 미확인', hardware.pins, hardware.lcd]
+      .filter(Boolean).join(' · ');
+  byId('trace-report').textContent = result.llm_report ?? (result.llm_report_error ? '보고 생성 실패' : '보고 기록 없음');
   box.classList.remove('pulse');
   void box.offsetWidth;
   box.classList.add('pulse');
+}
+function updateIdentity(state, locked, recording) {
+  const identity = state.identity;
+  byId('identity-panel').hidden = !identity;
+  if (!identity) {
+    identityOperation = null;
+    return;
+  }
+  const form = byId('identity-form');
+  if (identityOperation !== identity.operation) {
+    form.reset();
+    identityOperation = identity.operation;
+  }
+  status('identity-status', recording ? state.voice_message : identity.message, 'warn');
+  const transcript = byId('identity-transcript');
+  transcript.hidden = !identity.transcript;
+  transcript.textContent = identity.transcript;
+  for (const field of form.querySelectorAll('input,button')) field.disabled = locked;
+  byId('identity-listen').disabled = locked || !['ready','error'].includes(state.voice_status);
+}
+function updateBorrowers(borrowers) {
+  if (JSON.stringify(priorBorrowers) === JSON.stringify(borrowers)) return;
+  const key = row => `${row.group}/${row.student_id}/${row.borrower}`;
+  const previous = new Set(priorBorrowers.map(key));
+  const rows = borrowers.map(borrower => {
+    const row = document.createElement('li');
+    row.className = previous.has(key(borrower)) ? 'borrower' : 'borrower added';
+    const identity = document.createElement('strong');
+    identity.textContent = `${borrower.group}조 · ${borrower.student_id} · ${borrower.borrower}`;
+    const items = document.createElement('p');
+    items.className = 'note';
+    const held = Object.entries(borrower.items).map(([name, count]) => `${names[name] ?? name} ${count}개`).join(' · ');
+    items.textContent = borrower.sample ? '시연 예시 · ' + held : held;
+    row.append(identity, items);
+    return row;
+  });
+  byId('borrowers').replaceChildren(...rows);
+  byId('borrower-count').textContent = borrowers.length + '명';
+  byId('borrowers-empty').hidden = borrowers.length > 0;
+  priorBorrowers = borrowers;
 }
 function update(state) {
   lastState = state;
@@ -265,6 +368,7 @@ function update(state) {
   const label = state.action === 'borrow' ? '대여' : '반납';
   const recording = ['starting','recording','transcribing'].includes(state.voice_status);
   const locked = sending || state.running || recording;
+  const waiting = Boolean(state.identity);
   status('camera', state.camera === 'running' ? '카메라 연결됨' : state.camera_message,
     state.camera === 'running' ? 'ok' : state.camera === 'error' ? 'error' : 'warn');
   status('detector', state.detector === 'ready' ? '검출 모델 준비됨' : state.detector_message,
@@ -272,7 +376,7 @@ function update(state) {
   status('scale-status', scale.message, scale.tared ? 'ok' : scale.connected ? 'warn' : 'error');
   status('fps', state.fps ? state.fps.toFixed(1) + ' fps' : '');
   byId('grams').textContent = scale.grams === null ? '—' : scale.grams.toFixed(2);
-  status('voice-status', (state.input_source ? state.input_source + ' · ' : '') + state.voice_message,
+  status('voice-status', (!waiting && state.input_source ? state.input_source + ' · ' : '') + state.voice_message,
     recording ? 'warn' : state.voice_status === 'error' ? 'error' : '');
   if (previousTranscript !== state.transcript) {
     byId('utterance').value = state.transcript;
@@ -281,10 +385,10 @@ function update(state) {
   byId('requested').textContent = state.requested ? label + ' · ' + Object.keys(state.requested).map(name => names[name]).join(' · ') : '';
   byId('listen').disabled = locked || !['ready','error'].includes(state.voice_status);
   byId('apply-text').disabled = locked;
-  byId('tare').disabled = locked || !state.requested || !scale.connected || scale.pending;
-  byId('select-region').disabled = byId('full-region').disabled = locked;
+  byId('tare').disabled = locked || waiting || !state.requested || !scale.connected || scale.pending;
+  byId('select-region').disabled = byId('full-region').disabled = locked || waiting;
   byId('return').textContent = '검수하고 ' + label;
-  byId('return').disabled = locked || !state.requested || Boolean(state.result?.ok);
+  byId('return').disabled = locked || waiting || !state.requested || Boolean(state.result?.ok);
   byId('parts-title').textContent = label + ' 품목';
   byId('accumulated-title').textContent = '누적 ' + label + ' 품목';
   if (!drag) drawRegion(state.region);
@@ -330,6 +434,8 @@ function update(state) {
   byId('ledger').textContent = state.ledger === 'borrow' ? '신규 대여 장부' : '기존 대여 시연 장부';
   status('progress', state.running ? '개별 검수 기록으로 ' + label + ' 판정 중' : '', state.running ? 'warn' : '');
   showVerdict(state.running ? null : state.result);
+  updateIdentity(state, locked, recording);
+  updateBorrowers(state.borrowers);
 }
 
 async function refresh() {
@@ -389,6 +495,12 @@ byId('utterance-form').onsubmit = event => {
   send('utterance', {text: byId('utterance').value});
 };
 byId('return').onclick = () => send(lastState.action);
+byId('identity-listen').onclick = () => send('identity-listen', {operation: identityOperation});
+byId('identity-form').onsubmit = event => {
+  event.preventDefault();
+  const identity = Object.fromEntries(new FormData(event.currentTarget));
+  send('identity', {...identity, operation: identityOperation});
+};
 byId('select-region').onclick = () => setSelection(!selection);
 byId('full-region').onclick = () => {
   setSelection(false);

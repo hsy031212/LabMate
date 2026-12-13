@@ -19,6 +19,25 @@ from .devices import Scale, Voice
 from .references import write_atomic
 
 
+FULL_FRAME = (0., 0., 1., 1.)
+
+
+def require_region(value):
+    if (not isinstance(value, list) or len(value) != 4
+            or any(type(v) not in (float, int) or not 0 <= v <= 1 for v in value)):
+        raise ValueError("영상에서 검수대를 둘러싸는 영역을 선택하세요.")
+    left, top, right, bottom = value
+    if right - left < .08 or bottom - top < .08:
+        raise ValueError("검수대 전체가 들어오도록 영역을 넓혀 주세요.")
+    return tuple(value)
+
+
+def crop_region(frame, region):
+    height, width = frame.shape[:2]
+    left, top, right, bottom = (round(value * size) for value, size in zip(region, (width, height, width, height)))
+    return frame[top:bottom, left:right], left, top
+
+
 def case_items(case):
     if "items" in case:
         return case["items"]
@@ -34,12 +53,14 @@ def prepare_run(profile, cases, *, prefix="live", scenario="demo"):
     date = today()
     loans = []
     for order, case in enumerate(cases, 1):
-        case.update(order=order, group=str(9100 + order), student_id=f"LABMATE-DEMO-{order}")
+        case.update(order=order)
+        case.setdefault("group", str(9100 + order))
+        case.setdefault("student_id", f"LABMATE-DEMO-{order}")
         if not case.get("preloaned", True):
             continue
         for name, quantity in case_items(case).items():
             loan_id = f"demo-{case['key']}-{name}" if "items" in case else f"demo-{case['key']}"
-            loans.append(Loan(loan_id, int(case["group"]), "LabMate 시연", case["student_id"],
+            loans.append(Loan(loan_id, int(case["group"]), case.get("borrower", "LabMate 시연"), case["student_id"],
                               "000-0000-0000", name, quantity, 0, date - timedelta(days=1),
                               date + timedelta(days=7), None))
     store = LoanStore(directory / "loans.sqlite3")
@@ -61,24 +82,27 @@ class LiveSession(Session):
 
     def update_overlay(self, captured, boxes, confirmed):
         remaining = confirmed.copy() if confirmed is not None else Counter()
-        visible = []
+        overlay = []
+        refreshed = set()
         for box in boxes:
             name = box[0]
             if remaining[name] > 0:
-                visible.append(box)
+                overlay.append((captured, box))
+                refreshed.add(name)
                 remaining[name] -= 1
-        refreshed = {name for name, _, _ in visible}
-        self.overlay = [(captured, box) for box in visible] + [
-            (seen, box) for seen, box in self.overlay or ()
-            if box[0] not in refreshed and captured - seen < self.preview_max_age
-        ]
+        for seen, box in self.overlay or ():
+            name = box[0]
+            if name not in refreshed and remaining[name] > 0 and captured - seen < self.preview_max_age:
+                overlay.append((seen, box))
+                remaining[name] -= 1
+        self.overlay = overlay
 
 
 class LiveReturn:
-    def __init__(self, directory, profile, cases, r2, session, serial_port):
+    def __init__(self, directory, profile, cases, r2, session, serial_port, *, store=None):
         self.directory, self.profile, self.cases = directory, profile, cases
         self.r2, self.session = r2, session
-        self.store = r2.open_store()
+        self.store = r2.open_store() if store is None else store
         self.scale = Scale(serial_port, directory, session.stop)
         self.lock = Lock()
         self.case = None
@@ -107,7 +131,7 @@ class LiveReturn:
         result = {}
         try:
             before = self.outstanding(case)
-            receipt = self.session.record_loan(self.store, payload)
+            receipt = self.session.record_loan(self.store, payload, preview=payload.get("phase") == "inspection")
             result = dict(ok=True, message=receipt["message"])
         except (LoanConflict, ValueError, OSError, RuntimeError) as error:
             result = dict(ok=False, message=str(error))
@@ -116,7 +140,11 @@ class LiveReturn:
             print(f"반납 시연 오류 {error!r}", file=sys.stderr, flush=True)
         finally:
             result.update(before=before, input=payload["user_command"], operation=payload["operation"],
-                          action=payload["action"], input_source=payload.get("input_source"))
+                          action=payload["action"], input_source=payload.get("input_source"),
+                          phase=payload.get("phase", "transaction"))
+            if "borrower_identity" in payload:
+                result["borrower_identity"] = payload["borrower_identity"]
+                result["identity_input_source"] = payload["identity_input_source"]
             try:
                 result["after"] = self.outstanding(case)
                 path = next((self.directory / "attempts").glob(f"{payload['operation']}-*"), None)
@@ -129,16 +157,27 @@ class LiveReturn:
                     if request_log.is_file():
                         request = json.loads(request_log.read_text(encoding="utf-8"))
                         inputs = json.loads(request["messages"][1]["content"])
-                        fields = ("user_command", "input_source", "return_camera_counts", "rent_camera_counts",
-                                  "weight", "weight_validation")
-                        result["model_input"] = {name: inputs[name] for name in fields if name in inputs}
+                        result["model_input"] = self.model_trace(inputs)
+                        self.transaction_effects(path, result)
                 write_atomic(self.directory / "latest_result.json", result)
             except (OSError, ValueError, RuntimeError) as error:
                 print(f"시연 근거 기록 오류 {error!r}", file=sys.stderr, flush=True)
             finally:
                 with self.lock:
-                    self.result, self.running = result, False
-                    self.completed[case["key"]] = result
+                    self.complete_result(case, payload, result)
+
+    def complete_result(self, case, payload, result):
+        self.result, self.running = result, False
+        self.completed[case["key"]] = result
+
+    @staticmethod
+    def model_trace(inputs):
+        fields = ("user_command", "input_source", "return_camera_counts", "rent_camera_counts",
+                  "weight", "weight_validation")
+        return {name: inputs[name] for name in fields if name in inputs}
+
+    def transaction_effects(self, path, result):
+        pass
 
     def camera_state(self):
         with self.session.ready:
@@ -158,11 +197,11 @@ class LiveReturn:
 class VoiceReturn(LiveReturn):
     voice_scope = "반납"
 
-    def __init__(self, args, directory, profile, cases, r2, session, recorder_class):
-        super().__init__(directory, profile, cases, r2, session, args.serial_port)
+    def __init__(self, args, directory, profile, cases, r2, session, recorder_class, *, store=None):
+        super().__init__(directory, profile, cases, r2, session, args.serial_port, store=store)
         self.voice = Voice(args.speech_root, args.mic, recorder_class)
         self.voice_status = "loading"
-        self.voice_message = "Whisper 모델 로딩 중"
+        self.voice_message = "한국어 전사 모델 준비 중"
         self.transcript = self.input_source = ""
         self.requested = None
 
@@ -181,24 +220,37 @@ class VoiceReturn(LiveReturn):
         with self.lock:
             self.voice_status, self.voice_message = state, message
 
-    def warm_voice(self):
+    def require_voice(self):
+        if self.voice_status == "loading":
+            raise ValueError(self.voice_message)
+
+    def check_voice(self):
+        if self.session.stop.is_set():
+            return
         try:
-            self.voice.start()
+            self.voice.prewarm()
         except (OSError, ValueError, RuntimeError) as error:
             self.set_voice_state("error", str(error))
         else:
-            self.set_voice_state("ready", "C270 마이크 준비됨")
+            if self.session.stop.is_set():
+                self.voice.close()
+            else:
+                self.set_voice_state("ready", "C270 마이크 준비됨")
 
     def listen(self):
         with self.lock:
             if self.busy():
                 raise ValueError("현재 작업이 끝난 뒤 녹음하세요.")
-            if self.voice_status == "loading" or self.voice.process is None or self.voice.process.poll() is not None:
-                raise ValueError(self.voice_message)
+            self.require_voice()
             self.voice_status, self.voice_message = "starting", "마이크 준비 중"
             self.transcript = self.input_source = ""
             self.requested = None
         Thread(target=self.capture_speech, daemon=True).start()
+
+    def finish_recording(self):
+        with self.lock:
+            if self.voice_status == "recording":
+                self.voice.finish_recording()
 
     def capture_speech(self):
         def recording():

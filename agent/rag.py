@@ -127,11 +127,11 @@ def retrieve(question, chunks, top_k):
     return sources, report
 
 
-def request_json(url, payload=None):
+def request_json(url, payload=None, *, timeout=180):
     data = None if payload is None else json.dumps(payload).encode('utf-8')
     request = Request(url, data=data, headers={'Content-Type': 'application/json'})
     try:
-        with urlopen(request, timeout=180) as response:
+        with urlopen(request, timeout=timeout) as response:
             return json.load(response)
     except HTTPError as exc:
         raise RuntimeError(f'LLM HTTP {exc.code}: {exc.read().decode(errors="replace")[:500]}') from exc

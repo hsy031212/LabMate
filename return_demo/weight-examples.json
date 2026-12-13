@@ -1,0 +1,6 @@
+{
+  "arduino_uno": {"unit_weight_g": 210.0, "tolerance_g": 5.0, "source": "synthetic"},
+  "servo": {"unit_weight_g": 9.0, "tolerance_g": 3.0, "source": "synthetic"},
+  "breadboard": {"unit_weight_g": 78.0, "tolerance_g": 3.0, "source": "synthetic"},
+  "ultrasonic": {"unit_weight_g": 8.5, "tolerance_g": 3.0, "source": "synthetic"}
+}

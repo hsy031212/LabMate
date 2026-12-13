@@ -11,7 +11,8 @@ flowchart LR
     H["HX711과 Uno"] --> S["USB 시리얼 실측값"] --> I
     R --> Q["Jetson Qwen 도구 제안"]
     I --> Q
-    Q --> G["Python 검출·무게·장부 재검증"]
+    Q --> V["품목 검수 가능 판정"] --> B["마이크로 조·학번·이름 확인"]
+    B --> L["대여자 기록과 Qwen 재판정"] --> G["Python 검출·무게·장부 재검증"]
     I --> G
     G -->|승인| D["시연 SQLite 저장"]
     G -->|실패| F["저장 차단"]
@@ -22,13 +23,13 @@ flowchart LR
 | 위치 | 현재 시연에서 하는 일 |
 | --- | --- |
 | [`run_return_demo.sh`](../run_return_demo.sh), [`return_demo/app.py`](../return_demo/app.py) | `--weekly`로 통합 모드와 5019를 실행합니다. |
-| [`return_demo/weekly.py`](../return_demo/weekly.py), [`weekly-demo.html`](../return_demo/templates/weekly-demo.html) | 품목 선택, 대여·반납 요청, 장부, 실시간 영상, 판정 근거를 표시합니다. |
-| [`speech/audio.py`](../speech/audio.py), [`speech/stt.py`](../speech/stt.py), [`return_demo/transcribe.py`](../return_demo/transcribe.py), [`utterances.py`](../return_demo/utterances.py) | Jetson의 C270 녹음을 받습니다. Whisper 전사 또는 키보드 문장을 품목·거래 유형으로 바꿉니다. |
+| [`return_demo/weekly.py`](../return_demo/weekly.py), [`weekly-demo.html`](../return_demo/templates/weekly-demo.html) | 품목 검수, 대여·반납 요청, 대여자 명단, 실시간 영상과 판정 근거를 표시합니다. |
+| [`speech/audio.py`](../speech/audio.py), [`speech/stt.py`](../speech/stt.py), [`return_demo/transcribe.py`](../return_demo/transcribe.py), [`utterances.py`](../return_demo/utterances.py), [`identity.py`](../return_demo/identity.py) | Jetson의 C270 녹음을 받아 거래 요청과 대여자 확인을 각각 전사합니다. |
 | [`kit_detection.py`](../return_demo/kit_detection.py), [`inspection.py`](../return_demo/inspection.py), [`devices.py`](../return_demo/devices.py) | YOLO 2개, HX711, 빈 상판 영점, 개별 무게 비교와 중복 방지를 담당합니다. |
 | [`agent/return_decision.py`](../agent/return_decision.py), [`check_materials.py`](../check_materials.py), [`loan_system/loan.py`](../loan_system/loan.py) | Qwen의 `rent_*`·`return_*` 제안과 Python 재검증을 연결해 시연 장부에 저장합니다. |
 | [`weight-references.csv`](../return_demo/weight-references.csv), [`Uno 스케치`](../hardware/hx711_lcd_led_test/hx711_lcd_led_test.ino), [`HX711 헤더`](../hardware/hx711_sensor_test/LabMateHx711.h) | 실측 기준을 제공하며 Uno는 `tare`, `RAW`, `WEIGHT_G … RAW …`를 처리합니다. |
 
-Qwen에 전달되는 음성 정보는 **전사 텍스트**입니다. 카메라 정보는 **YOLO 검출과 확인 수량**, 저울 정보는 **품목별 실측 g, 허용 범위, 통과 상태**입니다. 화면은 Qwen 함수 제안과 Python이 확정한 DB 저장 결과를 표시합니다.
+Qwen에 전달되는 음성 정보는 **요청 전사 텍스트**와 **인식한 조·학번·이름**입니다. 카메라 정보는 **YOLO 검출과 확인 수량**, 저울 정보는 **품목별 실측 g, 허용 범위, 통과 상태**입니다. 대여자 확인 단계에서는 해당 시연 장부에서 조회한 대여자 정보도 함께 전달합니다. 화면에는 Qwen 함수 제안, Python 확정 결과와 대여 중인 명단이 표시됩니다.
 
 ## 실제 모델과 학습 자료
 
@@ -129,9 +130,9 @@ Jetson의 `http://127.0.0.1:5019/`를 사용합니다. Remote SSH에서는 **포
 
 1. **마이크 녹음** 안내가 뜨면 “반납, USB 케이블” 또는 “11~14주차 준비물을 반납합니다”라고 말합니다. 전사 결과를 확인하고 필요한 경우 입력칸에서 고쳐 적용합니다.
 2. 빈 상판에서 **영점 잡기**를 누릅니다. 요청 품목을 하나씩 올려 초록색 **확인됨**이 뜨면 내려놓습니다. 같은 물품을 다시 올려도 누적 목록에는 한 개가 남습니다. 물품을 모두 올려놓을 필요 없이 각 단계에서 카메라와 무게를 확인합니다.
-3. **검수하고 반납**을 누른 뒤 판정과 **판정 근거와 함수 호출**을 봅니다. 화면에서 전사문, YOLO 수량, HX711 무게, Qwen 함수 제안, DB 저장을 확인합니다.
-4. 새 회차에서 “USB 케이블 한 개를 대여합니다”로 시작하면 빈 시연 장부를 사용합니다. 대여 검수·저장 후 같은 품목을 반납해 미반납 수량이 0 → 1 → 0으로 이동하는지 확인합니다. 첫 거래가 저장되면 해당 장부를 계속 사용합니다.
-5. 실패 동작은 요청 품목을 누락하거나 기준과 다른 무게로 검수해 확인합니다. 대여된 품목을 같은 장부에서 다시 대여하는 경우에도 DB 수량이 늘지 않는지 확인합니다.
+3. **검수하고 반납** 또는 **검수하고 대여**를 누릅니다. 가능 판정이 나오면 대여자 확인 녹음이 자동으로 시작됩니다. “3조, 학번 2026123456, 이름 홍길동”처럼 말합니다. 전사가 불완전하면 다시 녹음하거나 세 항목을 직접 적용합니다.
+4. 새 회차에서 대여 요청으로 시작하면 빈 시연 장부를 사용합니다. 대여 등록 완료 후 명단에 올라간 품목을 같은 조·학번·이름으로 반납해 `0 → 1 → 0`을 확인합니다. 일부 품목만 반납하면 남은 품목은 명단에 표시됩니다. 첫 거래가 저장되면 해당 장부를 계속 사용합니다.
+5. 기존 대여가 있는 반납 시연부터 시작하려면 **1조 · 2026000000 · 시연학생**으로 확인합니다. 실패 동작은 다른 이름이나 학번으로 반납을 시도하거나 요청 품목을 누락해 확인합니다. 장부와 일치해야 **반납 완료**가 표시되고 최종 수량이 갱신됩니다.
 
 | 시연 품목 | 기준 무게 |
 | --- | ---: |
@@ -147,7 +148,7 @@ Jetson의 `http://127.0.0.1:5019/`를 사용합니다. Remote SSH에서는 **포
 
 ### 검증 기록 위치
 
-- 2026-12-12 15:26 KST 실물 시연에서 마이크의 USB 반납 요청, YOLO USB 1개, HX711 **36.39 g**, `return_success`, SQLite 1개 저장을 확인했습니다. 그 뒤 상판 무게가 0 g 근처로 돌아와도 확인 카드가 유지됐습니다.
+- 2026-12-12 15:26 KST 실물 시연에서 마이크의 USB 반납 요청, YOLO USB 1개, HX711 **36.39 g**, `return_success`, SQLite 1개 저장을 확인했습니다. 그 뒤 상판 무게가 0 g 근처로 돌아와도 확인 카드가 유지됐습니다. 이 기록은 대여자 음성 입력을 추가하기 전 검증입니다.
 - 다섯 품목 통합 반납, 새 장부의 USB 대여→반납, 중복 대여 차단과 HDMI 무게 불일치 차단은 **모의 입력과 실제 Qwen**으로 확인했습니다. 실물 USB 입력을 재생하면서 카메라 수량을 지우거나 무게를 바꿨을 때 Qwen이 성공을 제안한 사례가 있어, Python이 저장 조건을 재검사합니다.
 - Jetson의 `evaluation/labmate_jetson/r2_camera_llm_return_test/weekly-*/kit/` 아래에 기록이 생깁니다. `item-checks.jsonl`은 품목별 프레임과 실측값을, `attempts/`의 `llm_request.json`, `llm_call.json`, `app_decision.json`은 Qwen 입력·제안·최종 결과를 기록합니다. 실물 USB 검증 실행 ID는 `weekly-20261212-152445-173rmf61`입니다. 시연마다 별도의 `loans.sqlite3`를 사용합니다.
 

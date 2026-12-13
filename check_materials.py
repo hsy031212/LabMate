@@ -183,6 +183,15 @@ def detection_boxes(detection):
     return [(detection.names[label], coords, conf) for coords, label, conf in zip(coordinates, labels, confidences)]
 
 
+def detection_objects(detection):
+    raw = detection.boxes
+    return [
+        {'name': detection.names[label], 'class': label, 'confidence': confidence,
+         'box': dict(zip(('x1', 'y1', 'x2', 'y2'), coords))}
+        for coords, label, confidence in zip(raw.xyxy.tolist(), raw.cls.int().tolist(), raw.conf.tolist())
+    ]
+
+
 def annotate(frame, boxes):
     """미리보기와 감지 이미지의 박스에 비교 목록과 같은 색을 사용한다."""
     import cv2
@@ -343,7 +352,7 @@ class Session:
     preview_width = None
     preview_quality = 80
 
-    def __init__(self, args, r2_return=None):
+    def __init__(self, args, r2_return=None, *, collect_raw=False):
         self.args = args
         self.ready = Condition()
         self.stop = Event()
@@ -353,6 +362,7 @@ class Session:
         self.overlay = None
         self.scan_jpeg = None
         self.r2_return = r2_return
+        self.collect_raw = collect_raw or r2_return is not None
         self.r2_scan = None
         self.r2_pending = False
         self.inference_running = False
@@ -367,6 +377,10 @@ class Session:
     def predict_frame(self, model, frame, device):
         return model.predict(frame.copy(), device=device, conf=self.args.conf, classes=None, verbose=False,
                              agnostic_nms=True, save=False)[0]
+
+    def detect_frame(self, model, frame, device):
+        detection = self.predict_frame(model, frame, device)
+        return detection_boxes(detection), detection_objects(detection) if self.collect_raw else []
 
     def update_overlay(self, captured, boxes, confirmed):
         self.overlay = [(captured, box) for box in boxes]
@@ -444,7 +458,7 @@ class Session:
             raise LoanConflict('현재 스캔의 최신 카메라 검출을 확인하세요.')
         return evidence
 
-    def record_loan(self, store, payload):
+    def record_loan(self, store, payload, *, preview=False):
         from loan_system.loan import LoanConflict, today
 
         if not isinstance(payload, dict) or payload.get('action') not in ('borrow', 'return'):
@@ -464,6 +478,8 @@ class Session:
         r2 = self.r2_return
         if r2 is not None and action not in r2.supported_actions:
             r2 = None
+        if preview and r2 is None:
+            raise ValueError('대여자 확인 전 검수에는 R2가 필요합니다.')
         weights = r2.weights if r2 is not None else None
         if r2 is not None and 'user_command' in payload:
             user_command = payload['user_command']
@@ -501,7 +517,8 @@ class Session:
                     with self.ready:
                         evidence = self.current_r2_scan(scan)
                 attempt = r2.begin(payload, evidence, weight)
-                r2.judge(attempt, store, payload, evidence, self.args.conf, weight)
+                call = r2.judge(attempt, store, payload, evidence, self.args.conf, weight)
+                r2.review_proposal(attempt, payload, call)
                 judged_at = time.monotonic()
                 if weight is not None and weight['status'] == 'passed':
                     attempt.outcome['weight_at_final_check'] = r2.evaluate_return_weight(payload, evidence, after=judged_at, wait=True)
@@ -530,6 +547,11 @@ class Session:
                     if not attempt.approved:
                         label = '대여' if action == 'borrow' else '반납'
                         raise LoanConflict(f'Qwen이 요청 전체에 일치하는 {label} 성공을 제안하지 않았습니다.')
+                    if preview:
+                        label = '대여' if action == 'borrow' else '반납'
+                        receipt = dict(message=f'{label}할 품목의 검수를 통과했습니다. 대여자 정보를 확인합니다.')
+                        attempt.outcome.update(approved=True, identity_pending=True, receipt=receipt)
+                        return receipt
                     self.data['loan_busy'] = True
                 if weights is not None:
                     def verify_at_write():
@@ -549,7 +571,9 @@ class Session:
                 store.register(**details, borrowed_on=today().isoformat(), items=items.items(),
                                detected_items=available, before_write=before_write)
             else:
-                store.record_detected_returns(**details, items=items.items(), before_write=before_write)
+                eligible = r2.return_loan_filter(payload) if r2 is not None else None
+                store.record_detected_returns(**details, items=items.items(), before_write=before_write,
+                                              eligible=eligible)
             label = '대여' if action == 'borrow' else '반납'
             receipt = dict(message=f'{label} {sum(items.values())}개를 저장했습니다.')
             with self.ready:
@@ -682,22 +706,13 @@ def run_detector(args, session, *, loader=None):
                 history.clear()
                 last_scan = scan
             with torch.inference_mode():
-                detection = session.predict_frame(model, frame, device)
-            boxes = detection_boxes(detection)
+                boxes, objects = session.detect_frame(model, frame, device)
             history.append(Counter(name for name, _, _ in boxes))
             confirmed = stable_counts(history) if len(history) == history.maxlen else None
             if confirmed is not None:
                 ok, snapshot = cv2.imencode('.jpg', annotate(frame, boxes), [cv2.IMWRITE_JPEG_QUALITY, 80])
                 if not ok:
                     raise RuntimeError('감지 결과 이미지 변환 실패')
-                if session.r2_return is not None:
-                    raw = detection.boxes
-                    objects = [
-                        {'name': detection.names[label], 'class': label, 'confidence': confidence,
-                         'box': dict(zip(('x1', 'y1', 'x2', 'y2'), coords))}
-                        for coords, label, confidence in zip(
-                            raw.xyxy.tolist(), raw.cls.int().tolist(), raw.conf.tolist())
-                    ]
             first_comparison = None
             with session.ready:
                 session.inference_running = False
@@ -711,7 +726,7 @@ def run_detector(args, session, *, loader=None):
                         for name, n in sorted(confirmed.items()) if n
                     ])
                     session.scan_jpeg = snapshot.tobytes()
-                    if session.r2_return is not None:
+                    if session.collect_raw:
                         session.update_r2_scan(dict(
                             scan_id=scan['id'], frame_sequence=previous, captured_monotonic=captured,
                             yolo=objects, counts={name: n for name, n in confirmed.items() if n},

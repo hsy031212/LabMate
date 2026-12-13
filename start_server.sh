@@ -6,6 +6,7 @@ IMAGE=ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04
 NAME=labmate_llm
 PORT="${LABMATE_LLM_PORT:-8081}"
 MODEL="${LABMATE_MODEL:-Qwen3-0.6B-Q8_0.gguf}"
+CONTEXT="${LABMATE_LLM_CONTEXT:-4096}"
 case "${1:-start}" in
   pull) docker pull "$IMAGE"; exit ;;
   logs) docker logs -f "$NAME"; exit ;;
@@ -30,7 +31,8 @@ docker run -d --name "$NAME" --runtime=nvidia \
   --label labmate.root="$ROOT" -p "127.0.0.1:$PORT:8080" \
   -v "$ROOT/models:/models:ro" -v "$ROOT/.cache/llama:/root/.cache" \
   "$IMAGE" llama-server -m "/models/${MODEL_PATH#"$ROOT/models/"}" \
-  --alias labmate-qwen3 --jinja --reasoning-budget 0 -c 8192 -np 1 -ngl 99 --cache-ram 0 \
+  --alias labmate-qwen3 --jinja --reasoning-budget 0 -c "$CONTEXT" -np 1 -ngl 99 \
+  --batch-size 512 --ubatch-size 128 --cache-ram 0 \
   --host 0.0.0.0 --port 8080
 
 echo "LabMate 시작 중: http://127.0.0.1:$PORT / 로그: bash start_server.sh logs"

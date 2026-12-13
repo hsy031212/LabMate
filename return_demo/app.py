@@ -25,6 +25,7 @@ from .utterances import voice_item
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CSV = ROOT / "return_demo" / "weight-references.csv"
+DEFAULT_WEIGHT_DB = ROOT.parent / "function_calling_mat" / "need_files" / "data" / "weight_db.json"
 SPEECH_WORKTREE = ROOT.parent / "LabMate-speech-korean-stt"
 WHISPER_CHECKPOINT = "models/whisper/base.pt"
 PAGE_TITLE = "LabMate · 물품 반납 시연"
@@ -176,30 +177,45 @@ class DemoRequestHandler(WSGIRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weekly", action="store_true", help="11~14주차 준비물 통합 대여·반납 시연")
-    parser.add_argument("--reference-csv", type=Path, default=DEFAULT_CSV)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--weekly", action="store_true", help="11~14주차 준비물 통합 대여·반납 시연")
+    mode.add_argument("--function-calling", action="store_true", help="Qwen 함수 호출을 사용하는 실시간 대여·반납 시연")
+    parser.add_argument("--reference-csv", type=Path, default=DEFAULT_CSV, help="기본 반납·주차 시연의 중량 기준 CSV")
+    parser.add_argument("--weight-db", type=Path, default=DEFAULT_WEIGHT_DB, help="함수 호출 시연의 중량 기준 JSON")
     speech_root = ROOT
     if not (ROOT / WHISPER_CHECKPOINT).is_file() and (SPEECH_WORKTREE / WHISPER_CHECKPOINT).is_file():
         speech_root = SPEECH_WORKTREE
     parser.add_argument("--speech-root", type=Path, default=speech_root, help="Whisper 소스와 모델을 준비한 경로")
     parser.add_argument("--mic", default="plughw:CARD=WEBCAM,DEV=0")
     parser.add_argument("--serial-port", help="Uno 시리얼 경로. 생략하면 Arduino USB 장치 한 개를 찾습니다.")
-    parser.add_argument("--server", default="http://127.0.0.1:8081")
+    parser.add_argument("--server", default="http://127.0.0.1:8081", help="기존 RAG Qwen 서버")
+    parser.add_argument("--transaction-server", default="http://127.0.0.1:8082", help="대여·반납 함수 호출 모델 서버")
+    parser.add_argument("--transaction-model", default="labmate-qwen3-loans", help="대여·반납 Qwen 모델 이름")
+    parser.add_argument("--loan-db", type=Path, help="함수 호출 모드에서 사용할 SQLite 대여 장부")
     parser.add_argument("--camera", type=int, default=0)
-    parser.add_argument("--port", type=int, help="기본 5018, 통합 시연 5019")
+    parser.add_argument("--port", type=int, help="반납 5018, 주차 시연 5019, 함수 호출 5020")
     parser.add_argument("--model", help="카메라 모델")
     parser.add_argument("--components-model", default="return-components-fp16.engine", help="주차별 Jetson 구성품 모델")
     parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
     parser.add_argument("--conf", type=float, default=.4)
     args = parser.parse_args()
-    args.port = args.port if args.port is not None else (5019 if args.weekly else 5018)
-    args.model = args.model or ("eesob.engine" if args.weekly else "return-components-fp16.engine")
-    args.camera_720p = args.weekly
+    title = PAGE_TITLE
+    default_port = 5018
+    if args.function_calling:
+        from .function_calling import DEFAULT_PORT, PAGE_TITLE as title, FunctionCallingDemo, configure_function_calling
+
+        default_port = DEFAULT_PORT
+    elif args.weekly:
+        from .weekly import PAGE_TITLE as title, WeeklyDemo, configure_weekly
+
+        default_port = 5019
+    args.port = args.port if args.port is not None else default_port
+    args.camera_720p = args.weekly or args.function_calling
+    args.model = args.model or ("eesob.engine" if args.camera_720p else "return-components-fp16.engine")
     if not 0 < args.conf <= 1 or args.camera < 0 or not 1 <= args.port <= 65535:
         parser.error("카메라, 포트, YOLO 신뢰도 값을 확인하세요.")
-    title = PAGE_TITLE
-    if args.weekly:
-        from .weekly import PAGE_TITLE as title, WeeklyDemo, configure_weekly
+    if args.loan_db and not args.function_calling:
+        parser.error("--loan-db는 --function-calling에서 사용합니다.")
 
     if demo_is_running(args.port, title):
         print(f"LabMate 반납 시연이 이미 실행 중입니다. http://127.0.0.1:{args.port}/", flush=True)
@@ -213,7 +229,10 @@ def main():
 
     app = Flask(__name__)
     with make_server("127.0.0.1", args.port, app, threaded=True, request_handler=DemoRequestHandler) as server:
-        if args.weekly:
+        if args.function_calling:
+            demo = FunctionCallingDemo(args, Recorder)
+            configure_function_calling(app, demo)
+        elif args.weekly:
             demo = WeeklyDemo(args, Recorder)
             configure_weekly(app, demo)
         else:
@@ -222,11 +241,11 @@ def main():
             configure_http(app, demo)
         session = demo.session
         directory = demo.directory
-        loader = demo.load_detector if args.weekly else None
+        loader = demo.load_detector if args.camera_720p else None
         workers = [Thread(target=run_camera, args=(args, session), daemon=True),
                    Thread(target=run_detector, args=(args, session), kwargs={"loader": loader}, daemon=True),
                    Thread(target=demo.scale.run, daemon=True),
-                   Thread(target=demo.warm_voice, daemon=True)]
+                   Thread(target=demo.check_voice, daemon=True)]
         server.timeout = .5
         write_atomic(directory / "server.json", {"port": server.server_port, "pid": os.getpid()})
         signal.signal(signal.SIGINT, lambda *_: session.stop.set())
