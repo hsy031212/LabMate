@@ -1,105 +1,169 @@
 # LabMate
 
-Jetson Orin Nano에서 C270 카메라·마이크, HX711 저울과 로컬 Qwen으로 실습 물품을 확인하고 SQLite에 대여·반납을 기록합니다.
+Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품의 대여·반납을 기록합니다.
 
-## 2026 기말 제출 · 3조
+[60초 시연 영상 (MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Demo-60s.mp4)
 
-LabMate의 최종 보고서, 발표자료, 60초 검증 시연 영상입니다. 공개 보고서와 발표자료에는 팀원 이름과 합의된 역할·기여도를 기재했습니다.
+## 1. 시스템 구성
 
-- [최종 보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx)
-- [60초 백업 시연과 검증 증빙](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
-- [팀 Colab 노트북](training/colab/fine_tuning_colab.ipynb) · [학습·검증 입력 ZIP](training/colab/colab_inputs.zip) · [증빙 파일 해시](submission/validation-evidence.sha256)
-- [12월 14일 원본 지표](evaluation/raw/final-2026-12-14/review.MsDWlZ/) · [모델 출처 및 변환 안내](docs/final-demo.md#jetson에서-준비하고-실행하기)
+검증 환경은 **Jetson Orin Nano 8 GB · JetPack 6.2.1 · Jetson Linux R36.4.4 · TensorRT 10.3 · Python 3.10**입니다.
 
-아래 실행 절차에 필요한 Jetson용 모델은 팀 제출 폴더의 모델 ZIP과 모델 배포 경로를 사용합니다. 카메라·저울·Arduino를 사용하는 실행 환경은 Jetson Orin Nano입니다.
+- **LLM 오케스트레이터**는 Jetson의 `llama-server`에서 실행하는 LoRA 튜닝 Qwen3-0.6B(Q8_0)입니다. 사용자 명령, 검출 수량, 저울값과 기준 무게, PDF 준비물 목록, 미반납 장부를 읽어 거래 판정과 장치 동작을 제안합니다. 5020 앱은 검수 조건을 확인한 뒤 SQLite 기록과 Uno 제어를 적용합니다.
+- **전문가 모델**은 TensorRT FP16의 EESOB YOLO와 팀의 4종 구성품 YOLO입니다. 카메라 영상에서 품목·수량을 검출하며, 4종 모델은 Jetson 본체·원박스·USB 케이블·HDMI 케이블을 담당합니다. Whisper.cpp Base Q8_0은 C270 마이크의 한국어 음성을 명령 텍스트로 전사합니다.
 
-## 최종 발표 시연 · 5020
-
-12월 13일 기준 실험은 동결 실행 소스 `83b386d`에서 수행했습니다. 이 버전의 5020은 Qwen이 승인하더라도 요청 품목과 카메라 검출 수량, 기준 무게와 HX711 실측을 대조한 뒤 SQLite를 갱신합니다.
-
-```bash
-git clone --branch submission/labmate-final-2026-12-14 --single-branch https://github.com/hsy031212/LabMate.git LabMate-5020
-cd LabMate-5020
-```
-
-Python 환경과 모델을 준비하고 C270과 Uno를 연결합니다. [5020 설치 및 모델 준비](return_demo/README.md#jetson에서-5020-준비)
-
-```bash
-bash scripts/run-transaction-models.sh
-curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/health
-./run_return_demo.sh --function-calling --weight-db return_demo/weight-db.json
-```
-
-Jetson의 브라우저에서 <http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭에서 `5020`을 전달합니다. 화면에서 카메라와 Uno 상태를 확인하고, 상판을 비운 상태에서 저울 영점을 맞춥니다. [시연 순서와 화면 안내](return_demo/README.md#최종-발표-시연--labmate-실습-물품-대여반납)
-
-12월 13일 실물 시험에서 정상 10건과 수량·무게 오류 10건이 저장됐습니다. 같은 25건의 센서 입력과 Qwen 응답을 시험 장부와 모의 Uno로 재생하면 보완판은 정상 10건을 저장하고 오류 15건을 모두 차단합니다. 발표 시연에는 실행마다 생성되는 시연용 SQLite 장부를 사용합니다. [동결 소스 실험 기록](docs/LabMate_Development_Report.md#1-제출-후보와-우선-확인-결과) · [격리 실행과 확인 순서](return_demo/README.md#인터넷-경로를-제거한-5020-실행)
-
-12월 13일 검증 원본의 파일 목록과 12월 14일 제출 자료를 확인할 수 있습니다. [이전 증빙 목록](evaluation/raw/final-2026-12-13/publication-manifest.json) · [최종 자료 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
-
-## 어디서 시작하나요?
-
-| 필요한 일 | 열어볼 파일 |
+| LLM 도구 | 역할 |
 | --- | --- |
-| Jetson 설치와 모델 준비 | [설치 안내](agent/README.md) · [모델 출처](docs/model_sources.md) |
-| C270·마이크·HX711 실시간 반납 | [실물 반납 시연](return_demo/README.md) |
-| 11–14주차 최종 시연과 과제 증빙 | [최종 시연 가이드](docs/final-demo.md) |
-| 반납 시연과 실제 장치 준비 상태 | [시연 가이드](docs/e2-handoff-and-hardware-integration.md) |
-| 카메라·Qwen·무게 반납 코드 | [check_materials.py](check_materials.py) · [return_decision.py](agent/return_decision.py) · [return_weight.py](agent/return_weight.py) |
-| 동결 버전의 실험 결과와 과제 대응 | [통합 개발 기록](docs/LabMate_Development_Report.md) · [측정 원본](evaluation/raw/final-2026-12-13/) · [재집계 파일](evaluation/outputs/final-performance-20261213/) |
-| 네 가지 반납 구성품 촬영·학습·양자화 | [모델 학습과 벤치마크](benchmarks/yolo_tensorrt/README.md) |
+| `transaction_success` | 대여·반납 승인과 처리 품목·수량 반환 |
+| `transaction_failure` | 대여·반납 거절과 누락·초과 품목 또는 실패 사유 반환 |
+| `set_leds` | 초록·빨강 LED의 점등 상태 지정 |
+| `set_lcd` | 1602 LCD의 판정 문구와 품목·수량 표시 |
+| `set_servo` | 대여함 닫기(0°) 또는 열기(90°) |
 
-## 준비물 조회·카메라 대시보드 · 5002
+| 장치 | 연결 위치와 핀 |
+| --- | --- |
+| Logitech C270 카메라·마이크 | Jetson USB · 기본 카메라 번호 `0`, ALSA 마이크 `plughw:CARD=WEBCAM,DEV=0` |
+| Arduino Uno | Jetson USB 데이터 연결 · 시리얼 115200 baud |
+| 로드셀·HX711 | Uno D4(DOUT), D5(SCK), 공통 GND |
+| 빨강·초록 LED | Uno D6(빨강), D7(초록) |
+| 1602 I²C LCD | Uno A4(SDA), A5(SCL) |
+| 서보모터 | Uno D9(제어 신호) |
 
-Python 환경은 [설치 안내](agent/README.md)에 따라 준비합니다. 이 저장소의 `models/`에 EESOB 엔진과 팀 튜닝 GGUF를, `documents/`에 수업 자료를 둡니다. 카메라 번호는 C270이 연결된 장치에 맞춥니다.
+[LLM 도구 정의](return_demo/fc/contract.py) · [Uno 펌웨어](hardware/labmate_loan/labmate_loan.ino)
 
-```bash
-LABMATE_MODEL=qwen3-0.6b-labmate-Q8_0.gguf bash start_server.sh start
-.venv/bin/python check_materials.py --camera 0 --model eesob.engine --port 5002
+## 2. 디렉터리 구조
+
+```text
+LabMate/
+├── return_demo/               5020 앱, 거래 도구, 무게 기준표
+├── run_return_demo.sh         5020 앱 실행
+├── scripts/                   llama-server 실행
+├── check_materials.py         YOLO 로드와 TensorRT 변환
+├── hardware/labmate_loan/     Uno 펌웨어
+├── models/                    가중치·엔진 배치
+├── training/colab/            학습 노트북과 학습·검증 입력
+├── benchmarks/yolo_tensorrt/  ONNX 변환·엔진 빌드·지연시간 측정
+├── evaluation/                검증 스크립트와 측정 결과
+└── requirements.txt           Python 의존성
 ```
 
-같은 GGUF로 만든 기존 `labmate_llm` 컨테이너가 정지 상태면 `docker start labmate_llm`으로 서버를 시작할 수 있습니다. `curl -fsS http://127.0.0.1:8081/health`로 준비 상태를 확인합니다.
+## 3. 전문가 모델 준비
 
-VS Code Remote SSH의 **포트** 탭에서 5002를 전달하고 전달된 주소를 엽니다. Qwen과 무게를 함께 사용하는 R2는 [시연 가이드](docs/e2-handoff-and-hardware-integration.md)의 격리 실행으로 확인합니다. 독립 대여 관리 화면은 `.venv/bin/python loan_system/loan.py`로 실행합니다. [SQLite 사용법](data/README.md)
-
-## 구현 상태
-
-- C270 → EESOB → 로컬 Qwen → Python 승인 조건 → SQLite를 Uno·브레드보드로 시연했습니다. 가상 무게 정상, 무게 초과, 브레드보드 누락의 승인과 차단을 확인했습니다.
-- 실물 반납 시연은 C270 카메라·마이크와 Uno의 HX711 실측값을 R2에서 함께 사용합니다. [실물 반납 시연](return_demo/README.md)
-- 거래 모델의 학습 재현에는 팀 Colab 노트북과 학습·검증 ZIP을 사용합니다. 배포 Epoch 3의 실제 학습과 변환 기록은 통합 보고서에서 확인합니다. [Colab 노트북](training/colab/fine_tuning_colab.ipynb) · [Colab 입력 ZIP](training/colab/colab_inputs.zip) · [학습·검증 기록](docs/LabMate_Development_Report.md#현행-네-도구-계약과-epoch-3)
-
-## 시스템 구성과 파일
-
-검증 환경은 Jetson Orin Nano, JetPack 6.2.1 계열, L4T R36.4.4입니다. C270에서 카메라와 마이크 입력을 받고, EESOB·보강 TensorRT FP16 엔진에서 품목과 수량을 감지합니다. llama.cpp에서 실행한 Qwen이 `transaction_success` 또는 `transaction_failure` 뒤에 `set_leds`, `set_lcd`, `set_servo`를 생성합니다. Jetson은 SQLite 장부와 USB Serial 명령을 처리합니다. Uno 핀과 스케치 라이브러리는 [5020 하드웨어 준비](return_demo/README.md#jetson에서-5020-준비)에 있습니다.
-
-| 경로 | 내용 |
-| --- | --- |
-| `return_demo/`, `agent/`, `scripts/` | 5020 앱, 모델 실행, 무게 확인과 거래 도구 |
-| `hardware/labmate_loan/` | HX711·LED·LCD·서보용 Uno 펌웨어 |
-| `training/colab/`, `benchmarks/yolo_tensorrt/` | Qwen 학습·입력과 Vision 변환·비교 코드 |
-| `evaluation/`, `docs/`, `submission/` | 실험 코드·근거·통합 개발 기록·제출 자료 |
-
-## Colab 학습과 검증
-
-[Colab에서 열기](https://colab.research.google.com/github/hsy031212/LabMate/blob/submission/labmate-final-2026-12-14/training/colab/fine_tuning_colab.ipynb)에서 T4 GPU를 선택하고 [colab_inputs.zip](training/colab/colab_inputs.zip)을 업로드합니다. 학습 1,843건과 검증 209건의 JSONL은 `messages`에 사용자 명령과 센서·장부 입력, 정답 함수 호출을 담습니다. 노트북을 위에서부터 실행하면 튜닝 전후 지표, LoRA 어댑터와 Q8_0 GGUF가 `/content/labmate_fc/output/`에 생성됩니다. GGUF와 학습 결과를 내려받고, 발표 모델과 별도 이름으로 저장해 비교합니다. 실제 발표의 Epoch 3 파일명과 해시는 [모델 배치 안내](return_demo/README.md#jetson에서-5020-준비)에 있습니다.
-
-팀 제출 폴더의 `04_실행과_학습/06_거래모델_Colab_Epoch3_실행기록.ipynb`와 `07_거래모델_Epoch3_원본입력.zip`에는 배포 후보에 사용한 실행 출력과 입력이 있습니다. 원본 입력과 저장소의 재현용 입력은 각각 학습 1,843건·검증 209건이며 파일 해시가 다릅니다. 원본 출력에서는 같은 42건의 전체 함수 호출이 2/42 → 21/42 → 24/42였습니다. Jetson의 30건 비교는 별도 평가입니다.
-
-### 검증 시나리오와 명령
-
-시연용 장부에서 우노 1개 대여 → 빈 상판 대여 → 우노 1개 반납을 실행합니다. 기대 결과는 승인 → 거절 → 승인, 미반납 0 → 1 → 1 → 0입니다. LED·LCD·서보와 UI의 LLM 입출력을 함께 확인합니다. [실물 시험·회귀 실행 절차](return_demo/README.md#장부와-장치-재현-시험) · [비전 변환·FP32/FP16/INT8 스크립트](benchmarks/yolo_tensorrt/README.md) · [평가 파일 SHA-256](submission/validation-evidence.sha256)
-
-### 3조 담당 역할
-
-세 명이 공동 개발했고, 각자의 주 담당과 기여도에 전원 동의했습니다.
-
-| 팀원 | 주 담당 | 기여도 |
+| 모델 | 저장소 루트 기준 배치 경로 | 다운로드 |
 | --- | --- | --- |
+| EESOB YOLO | `models/eesob.pt` | [EESOB 가중치](https://raw.githubusercontent.com/yacin-hamdi/yolo-raspberrypi/7e14442337b56456f1452251fca3d3428cd6a933/eesob_yolo/models/eesob.pt) |
+| 4종 구성품 YOLO | `models/return-components-fp16.pt` | [구성품 가중치 ZIP](https://github.com/hsy031212/LabMate/releases/download/training-data-2026-12-11/labmate-yolo-return-checkpoints.zip)의 `reinforced/best.pt` |
+| Whisper.cpp Base Q8_0 | `models/whisper/ggml-base-q8_0.bin` | [Whisper 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q8_0.bin) |
+
+5절의 Python 환경을 준비한 뒤 Jetson 저장소 루트에서 실행합니다. 변환 코드는 각 `.pt`를 640×640·batch 1·opset 18의 ONNX로 내보냅니다. 이어서 `trtexec --fp16`으로 `models/eesob.engine`과 `models/return-components-fp16.engine`을 빌드하고 클래스 정보를 추가합니다. [변환 코드](check_materials.py#L120-L139)
+
+```bash
+.venv/bin/python - <<'PY'
+from check_materials import load_inference_model
+
+load_inference_model("eesob.pt", "cuda:0")
+load_inference_model("return-components-fp16.pt", "cuda:0")
+PY
+```
+
+## 4. LLM Fine-tuning (Colab)
+
+[학습 노트북](training/colab/fine_tuning_colab.ipynb) · [Open in Colab](https://colab.research.google.com/github/hsy031212/LabMate/blob/3203246e7652ac819ac6cef4d67e1ef05fed7f02/training/colab/fine_tuning_colab.ipynb) · [colab_inputs.zip](training/colab/colab_inputs.zip)
+
+ZIP에는 `train.jsonl` 1,843건과 `validation.jsonl` 209건이 있습니다. 각 줄의 `messages`에 시스템 지시, 사용자 명령·센서·장부 입력과 정답 `tool_calls`를 넣고, `tools`에 함수 스키마를 둡니다. 공개 노트북의 기본 설정은 2 epoch이며, 발표에 사용한 Epoch 3 GGUF는 5절에서 받습니다.
+
+1. Colab에서 T4 GPU를 선택하고 첫 코드 셀에서 `colab_inputs.zip`을 업로드합니다.
+2. 위에서부터 실행해 데이터 검사 → 학습 전 평가 → Qwen3 LoRA 학습 → 학습 후 평가 → Q8_0 GGUF 내보내기를 진행합니다.
+3. Colab 파일 패널의 `/content/labmate_fc/output/qwen3-0.6b-labmate-loans-Q8_0.gguf`를 다운로드합니다.
+4. 5절의 Jetson 디렉터리를 만든 뒤, GGUF를 받은 PC에서 전송합니다. `jetson@JETSON_HOST`에는 실제 SSH 사용자와 주소를 넣습니다.
+
+   ```bash
+   jetson_target=jetson@JETSON_HOST
+   scp ~/Downloads/qwen3-0.6b-labmate-loans-Q8_0.gguf "$jetson_target:LabMate-5020/models/transactions/"
+   ```
+
+## 5. Jetson 환경 설치
+
+JetPack의 TensorRT, Docker의 NVIDIA 런타임과 마이크 입력용 ALSA를 사용합니다. Jetson에서 다음 명령을 실행합니다.
+
+```bash
+git clone --branch submission/labmate-final-2026-12-14 --single-branch https://github.com/hsy031212/LabMate.git ~/LabMate-5020
+cd ~/LabMate-5020
+sudo apt install python3.10-venv python3-libnvinfer libnvinfer-bin alsa-utils
+python3.10 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install --no-deps --index-url https://pypi.jetson-ai-lab.io/jp6/cu126 torch==2.8.0 torchvision==0.23.0
+.venv/bin/python -m pip install -r requirements.txt pywhispercpp==1.5.1
+mkdir -p models/transactions models/whisper
+```
+
+| GGUF | 저장소 루트 기준 배치 경로 | 다운로드 |
+| --- | --- | --- |
+| 발표용 거래 모델 | `models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf` | [Epoch 3 GGUF ZIP](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Transaction-Model-Q8_0.zip) |
+| 비교용 거래 모델 | `models/Qwen3-1.7B-Q4_K_M.gguf` | [Qwen3-1.7B Q4_K_M](https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/daeb8e2d528a760970442092f6bf1e55c3b659eb/Qwen3-1.7B-Q4_K_M.gguf) |
+| 준비물 조회용 기본 모델 | `models/Qwen3-0.6B-Q8_0.gguf` | [Qwen3-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf) |
+
+3절의 전문가 모델을 준비하고 두 거래용 GGUF를 표의 위치에 둡니다. Colab에서 직접 만든 GGUF로 실행할 때도 표의 거래 모델 경로와 파일명을 사용합니다. 준비물 조회에는 표의 기본 모델 또는 팀의 `models/qwen3-0.6b-labmate-Q8_0.gguf`를 사용합니다.
+
+실행 스크립트는 NVIDIA 컨테이너에서 `llama-server`를 구동하고 `127.0.0.1:8082`로 연결합니다. 주요 옵션은 `--models-preset /models/presets.ini --models-max 1 --jinja --parallel 1 --batch-size 256 --ubatch-size 64 --cache-ram 0 --sleep-idle-seconds 30`이며, 발표 거래 모델의 프리셋은 컨텍스트 4,096, `n-gpu-layers = 99`, `reasoning-budget = 0`입니다. [서버 스크립트](scripts/run-transaction-models.sh) · [모델 프리셋](return_demo/fc/transaction-models.ini)
+
+Arduino IDE에서 `HX711 Arduino Library@0.7.5`, `hd44780@1.3.2`, `Servo@1.3.0`을 설치해 [발표용 스케치](hardware/labmate_loan/labmate_loan.ino)를 Uno에 올리고 C270과 Uno를 USB로 연결합니다.
+
+## 6. 실행 방법
+
+Jetson의 저장소 루트에서 `llama-server`를 먼저 시작합니다. 상태 확인에 성공하면 5020 앱을 실행하고 앱이 YOLO 엔진과 Whisper를 로드합니다.
+
+```bash
+bash scripts/run-transaction-models.sh &&
+  curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/health &&
+  ./run_return_demo.sh --function-calling --weight-db return_demo/weight-db.json
+```
+
+브라우저에서 <http://127.0.0.1:5020>을 엽니다. 원격 접속 시 5020 포트를 전달합니다. 화면에서 카메라와 Uno 연결을 확인합니다. 빈 상판에서 **빈 저울 영점 맞추기**를 누른 뒤 **검수 영역 지정**으로 카메라 영상의 상판을 표시합니다. 장치가 다르면 앱의 `--camera`, `--mic`, `--serial-port`를 지정합니다. [시연 화면 사용법](return_demo/README.md#최종-발표-시연--labmate-실습-물품-대여반납)
+
+## 7. 검증 방법
+
+같은 대여자 정보로 아래 순서대로 진행합니다. Uno 1개의 기준 무게는 26.20 ± 3.00 g입니다. 거래 판정 뒤의 도구 호출은 `set_leds` → `set_lcd` → `set_servo` 순서입니다. [무게 기준표](return_demo/weight-db.json)
+
+| 센서 조건·명령 | 전문가 모델 결과 | 기대 판정 함수 | 기대 장치·장부 동작 |
+| --- | --- | --- | --- |
+| Uno 1개, 정상 무게 · “아두이노 우노 한 개 대여할게요” | YOLO Uno 1개 | `transaction_success` | 초록 LED, 대여 승인 LCD, 서보 90° · 미반납 0→1 |
+| 빈 상판 · 같은 대여 요청 | YOLO Uno 0개 | `transaction_failure` | 빨강 LED, 거절 LCD, 서보 0° · 미반납 1 유지 |
+| Uno 1개 · “아두이노 우노 두 개 대여할게요” | YOLO Uno 1개로 수량 부족 | `transaction_failure` | 빨강 LED, 거절 LCD, 서보 0° · 미반납 1 유지 |
+| Uno 1개, 허용 범위보다 무거운 상태 · “아두이노 우노 한 개 반납할게요” | YOLO Uno 1개, HX711 과중 | `transaction_failure` | 빨강 LED, 거절 LCD, 서보 0° · 미반납 1 유지 |
+| Uno 1개, 정상 무게 · 같은 반납 요청 | YOLO Uno 1개 | `transaction_success` | 초록 LED, 반납 승인 LCD, 서보 90° · 미반납 1→0 |
+
+Qwen이 승인한 거래도 앱에서 검출 수량과 실측 무게를 확인한 뒤 저장합니다. **LLM 입출력 내역**의 제안과 **판정 결과**의 최종 함수·장치 응답을 대조합니다. [장부·장치 시험 절차](return_demo/README.md#장부와-장치-재현-시험)
+
+**LLM 튜닝 전후.** 4절의 Colab에서 같은 검증 입력에 대한 학습 전·후 점수를 비교합니다. 팀의 배포용 Epoch 3 원본 실행에서 전체 함수 호출 일치는 **2/42 → 24/42**였습니다. 별도 Jetson 동일 입력 30건에서 판정 함수명과 인자가 모두 맞은 건수는 **기본 0/30 → Epoch 3 16/30**이었습니다. [Jetson 전후 비교 원본](evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json)
+
+**FP32·FP16·INT8 지연시간.** Jetson의 저장소 루트에서 EESOB 가중치와 보정 이미지 500장, 독립 검증 이미지 60장을 사용합니다. 스크립트는 동일 ONNX에서 정밀도별 엔진을 만들고, INT8은 TensorRT PTQ 보정을 적용합니다. [벤치마크 스크립트](benchmarks/yolo_tensorrt/benchmark.py)
+
+```bash
+bench_inputs=$(mktemp -d)
+curl -fL --retry 2 https://github.com/hsy031212/LabMate/releases/download/training-data-2026-12-11/labmate-yolo-calibration-data.zip \
+  -o "$bench_inputs/calibration.zip"
+unzip -q "$bench_inputs/calibration.zip" -d "$bench_inputs"
+
+.venv/bin/python benchmarks/yolo_tensorrt/benchmark.py \
+  --weights models/eesob.pt \
+  --image "$bench_inputs/validation/images/V04_B01_P01/V04_B01_P01.jpg" \
+  --check-image "$bench_inputs/validation/images/V04_B01_P02/V04_B01_P02.jpg" \
+  --calibration-dir "$bench_inputs/calibration/images" \
+  --validation-manifest "$bench_inputs/validation_manifest.json" \
+  --workspace-mib 128 --builder-level 0 --conf 0.40 --iou 0.70
+```
+
+결과는 `benchmarks/yolo_tensorrt/runs/<실행 ID>/summary.csv`에 저장됩니다. 640×640·batch 1·고정 입력에서 GPU Compute Time을 3회 측정했습니다. 아래 값은 회차별 중앙값과 p95의 3회 중앙값입니다. [정밀도별 집계 CSV](evaluation/outputs/final-performance-20261213/yolo-comparison.csv)
+
+| EESOB 정밀도 | GPU 지연 중앙값 | GPU 지연 p95 | 수량 완전 일치 |
+| --- | ---: | ---: | ---: |
+| FP32 | 11.260 ms | 14.846 ms | 25/60 |
+| FP16 | 6.859 ms | 10.920 ms | 25/60 |
+| INT8 PTQ | 6.036 ms | 10.040 ms | 24/60 |
+
+## 8. 팀원 및 역할
+
+| 3조 팀원 | 주 담당 | 기여도 |
+| --- | --- | ---: |
 | 김선혁 | 저울 상판·HX711 제작과 보정, 거래 데이터셋, 실물 테스트 | 34% |
 | 정영준 | 5020 화면, Whisper·Qwen과 장치 연동, 통합 시연 | 33% |
 | 홍서연 | 한국어 STT 개발·독립평가, RAG, 초기 카메라 대시보드 | 33% |
-
-## GitHub 협업
-
-[hsy031212/LabMate](https://github.com/hsy031212/LabMate)의 `main`은 팀의 통합 기준입니다. 각자 본인 계정으로 기능 브랜치에 변경을 올리고 `main` 대상 PR에서 검토합니다. 보고서·발표자료의 기여율은 팀이 실제 수행한 소스, 하드웨어, 평가와 문서 작업을 바탕으로 합의합니다.
-
-가중치, 엔진, 촬영 원본, 실험 폴더, 운영 DB는 로컬 또는 팀이 정한 저장 공간에서 관리합니다. 저장소에는 소스, 재현 절차와 검증에 필요한 평가 자료를 올립니다.
