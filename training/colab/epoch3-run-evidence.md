@@ -1,6 +1,6 @@
 # Qwen3-0.6B Epoch 3 Colab 실행 증빙
 
-[Colab 실행 노트북](epoch3_execution.ipynb)에서 학습·평가·변환 출력을 발췌했다. [실제 사용한 입력 ZIP](epoch3_inputs.zip) 대괄호 안 번호는 셀 실행 번호다.
+[Colab 실행 노트북](epoch3_execution.ipynb)에서 학습·평가·변환 출력을 발췌했다. 대괄호 안 번호는 셀 실행 번호다. [실제 사용한 입력 ZIP](epoch3_inputs.zip)
 
 ```text
 [2] Tesla T4 bf16 가능 False
@@ -25,8 +25,8 @@ Tesla T4에서 FP16 LoRA로 2에폭(232 step)을 학습했다. 저장한 2에폭
 
 | 팀 원본 및 배포 파일 | SHA-256 |
 | --- | --- |
-| 06_거래모델_Colab_Epoch3_실행기록.ipynb | `a89d0427cc199610f4ee717c29613d5367719cce5363340cb3fbbbd17ce84c9c` |
-| 07_거래모델_Epoch3_원본입력.zip | `9f2ea64c3a0339060fbb570f73390397ee5e687f48b3fc8df42c7ee506be8fb9` |
+| epoch3_execution.ipynb | `a89d0427cc199610f4ee717c29613d5367719cce5363340cb3fbbbd17ce84c9c` |
+| epoch3_inputs.zip | `9f2ea64c3a0339060fbb570f73390397ee5e687f48b3fc8df42c7ee506be8fb9` |
 | 공개 재현용 colab_inputs.zip | `f549c654859385bd1ae5aa9a996191ae0f1e2d03622d86fb1283ca92b9a75947` |
 | 배포·제출 GGUF (639,446,816바이트) | `4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978` |
 

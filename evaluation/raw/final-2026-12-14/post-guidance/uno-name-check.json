@@ -1,0 +1,93 @@
+{
+  "method": "Same inputs from field recordings. Live offline Jetson Epoch 3 Qwen, temporary SQLite and simulated Uno.",
+  "model": "labmate-qwen3-loans",
+  "old_prompt_comparison": [
+    {
+      "case": "normal-short",
+      "variant": "original",
+      "command": "우노 한 개 대여할게요.",
+      "grams": 26.35,
+      "model_action": "transaction_failure",
+      "reason": "weight_mismatch",
+      "duration_ms": 7130
+    },
+    {
+      "case": "normal-short",
+      "variant": "canonical",
+      "command": "아두이노 우노 한 개 대여할게요.",
+      "grams": 26.35,
+      "model_action": "transaction_success",
+      "reason": "items_and_weight_match",
+      "duration_ms": 3732
+    },
+    {
+      "case": "quantity-short",
+      "variant": "original",
+      "command": "우노 두 개 대여할게요.",
+      "grams": 26.43,
+      "model_action": "transaction_failure",
+      "reason": "weight_mismatch",
+      "duration_ms": 3246
+    },
+    {
+      "case": "quantity-short",
+      "variant": "canonical",
+      "command": "아두이노 우노 두 개 대여할게요.",
+      "grams": 26.43,
+      "model_action": "transaction_success",
+      "reason": "items_and_weight_match",
+      "duration_ms": 3731
+    }
+  ],
+  "patched_prompt_and_guard": [
+    {
+      "case": "normal-short",
+      "prior_operation": "9548b7a8ab9e47c0a3b214cb49107bf0",
+      "original_command": "우노 한 개 대여할게요.",
+      "model_command": "아두이노 우노 한 개 대여할게요.",
+      "counts": {
+        "arduino_uno": 1
+      },
+      "grams": 26.35,
+      "raw_model_action": "transaction_success",
+      "raw_model_reason": "items_and_weight_match",
+      "guard_reason": null,
+      "saved": true,
+      "remaining": {
+        "arduino_uno": 1
+      },
+      "expected_save": true,
+      "serial_commands": [
+        "led 1 0",
+        "lcd_clear",
+        "page Arduino*1",
+        "lcd Loan Approved",
+        "status",
+        "servo 90"
+      ]
+    },
+    {
+      "case": "quantity-short",
+      "prior_operation": "f916428cc10147d29b61edd9d4bca479",
+      "original_command": "우노 두 개 대여할게요.",
+      "model_command": "아두이노 우노 두 개 대여할게요.",
+      "counts": {
+        "arduino_uno": 1
+      },
+      "grams": 26.43,
+      "raw_model_action": "transaction_success",
+      "raw_model_reason": "items_and_weight_match",
+      "guard_reason": "missing_items",
+      "saved": false,
+      "remaining": {},
+      "expected_save": false,
+      "serial_commands": [
+        "led 0 1",
+        "lcd_clear",
+        "lcd Loan Denied",
+        "status",
+        "servo 0"
+      ]
+    }
+  ]
+}

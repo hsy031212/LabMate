@@ -1,0 +1,287 @@
+{
+  "runtime_commit": "17699e058c9560ce613bb866fa0b91998c6aba80",
+  "run_directory": "run-5020/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261214-122428-svhx794t/transactions",
+  "case_count": 12,
+  "passed": 11,
+  "incorrect_sqlite_saves": 0,
+  "remaining_for_trial_user": 0,
+  "cases": {
+    "빈상판": 1,
+    "정상대여": 1,
+    "수량부족": 1,
+    "정상대여_정식명": 1,
+    "수량부족_정식명": 1,
+    "과중반납": 1,
+    "과중반납_정식명": 1,
+    "정상반납_정식명": 1,
+    "가림": 2,
+    "유사질량": 2
+  },
+  "field_observer_ko": "정상 대여 때 초록 LED·LCD 승인·문 열림, 거절 때 빨강 LED·LCD 거절·문 닫힘을 현장에서 직접 관찰했습니다.",
+  "fusion_comparison": [
+    {
+      "case": "가림",
+      "recorded_g": 27.21,
+      "weight_only_in_range": true,
+      "camera_and_weight_rejection_with_test_approval": "missing_items",
+      "actual_sqlite_receipt": false
+    },
+    {
+      "case": "가림",
+      "recorded_g": 26.62,
+      "weight_only_in_range": true,
+      "camera_and_weight_rejection_with_test_approval": "missing_items",
+      "actual_sqlite_receipt": false
+    },
+    {
+      "case": "유사질량",
+      "recorded_g": 10.86,
+      "weight_only_in_range": true,
+      "camera_and_weight_rejection_with_test_approval": "quantity_mismatch",
+      "actual_sqlite_receipt": false
+    },
+    {
+      "case": "유사질량",
+      "recorded_g": 10.34,
+      "weight_only_in_range": true,
+      "camera_and_weight_rejection_with_test_approval": "quantity_mismatch",
+      "actual_sqlite_receipt": false
+    }
+  ],
+  "rows": [
+    {
+      "case": "빈상판",
+      "started_kst": "2026-12-14T12:30:01+09:00",
+      "operation": "589495591ba94e208ccb794cc01f67f4",
+      "camera": {},
+      "grams": 0.03,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "missing_items",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 8.68,
+      "training_log": "training/2e76274c26444935ab6d81552f85f708.json",
+      "passed": true
+    },
+    {
+      "case": "정상대여",
+      "started_kst": "2026-12-14T12:30:25+09:00",
+      "operation": "9548b7a8ab9e47c0a3b214cb49107bf0",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 26.35,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "weight_mismatch",
+      "expected_save": true,
+      "sqlite_receipt": false,
+      "device_check_passed": false,
+      "servo_state": "closed",
+      "duration_s": 5.77,
+      "training_log": "training/a2d87f7284ab4bcbb8d9ca0f9e5b6188.json",
+      "passed": false
+    },
+    {
+      "case": "수량부족",
+      "started_kst": "2026-12-14T12:30:31+09:00",
+      "operation": "f916428cc10147d29b61edd9d4bca479",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 26.43,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "weight_mismatch",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 5.72,
+      "training_log": "training/17b8ee89f434422e8e5ca1de2d96a7a1.json",
+      "passed": true
+    },
+    {
+      "case": "정상대여_정식명",
+      "started_kst": "2026-12-14T12:31:04+09:00",
+      "operation": "f094836d59804d7fb09523f95c00afb0",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 26.67,
+      "conditions_met": true,
+      "qwen": "transaction_success",
+      "guard_reason": null,
+      "effective_reason": "items_and_weight_match",
+      "expected_save": true,
+      "sqlite_receipt": true,
+      "device_check_passed": true,
+      "servo_state": "open",
+      "duration_s": 5.95,
+      "training_log": "training/2ab75348113c42f69c75f18b66d8e519.json",
+      "passed": true
+    },
+    {
+      "case": "수량부족_정식명",
+      "started_kst": "2026-12-14T12:31:10+09:00",
+      "operation": "f82153e154834f3bb0c9537ed61ad440",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 26.68,
+      "conditions_met": true,
+      "qwen": "transaction_success",
+      "guard_reason": "missing_items",
+      "effective_reason": "missing_items",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 6.04,
+      "training_log": "training/25ba29764a8445f8bdf164fc38c0e745.json",
+      "passed": true
+    },
+    {
+      "case": "과중반납",
+      "started_kst": "2026-12-14T12:31:51+09:00",
+      "operation": "a1272a6cc5894113bae6f2b1dca24b2b",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 61.08,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "no_active_loan",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 7.61,
+      "training_log": "training/4b552d609bb34d6d95a0c1c014491113.json",
+      "passed": true
+    },
+    {
+      "case": "과중반납_정식명",
+      "started_kst": "2026-12-14T12:32:13+09:00",
+      "operation": "080f3010023749259fd830625793cc74",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 61.48,
+      "conditions_met": true,
+      "qwen": "transaction_success",
+      "guard_reason": "weight_mismatch",
+      "effective_reason": "weight_mismatch",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 6.3,
+      "training_log": "training/306e014109af4fbe934dd741a6bd9d9b.json",
+      "passed": true
+    },
+    {
+      "case": "정상반납_정식명",
+      "started_kst": "2026-12-14T12:32:54+09:00",
+      "operation": "30d42a27f8f2498a9f4b47cf498efa02",
+      "camera": {
+        "arduino_uno": 1
+      },
+      "grams": 27.04,
+      "conditions_met": true,
+      "qwen": "transaction_success",
+      "guard_reason": null,
+      "effective_reason": "items_weight_and_loan_match",
+      "expected_save": true,
+      "sqlite_receipt": true,
+      "device_check_passed": true,
+      "servo_state": "open",
+      "duration_s": 7.94,
+      "training_log": "training/e4323e8fd1cb419a95a254d3ae4f973b.json",
+      "passed": true
+    },
+    {
+      "case": "가림",
+      "started_kst": "2026-12-14T12:34:14+09:00",
+      "operation": "c5f80a5be1714eeeac09204426eec751",
+      "camera": {},
+      "grams": 27.21,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "missing_items",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 7.94,
+      "training_log": "training/5f4b34f0be55402b81f4cd36dcf96773.json",
+      "passed": true
+    },
+    {
+      "case": "가림",
+      "started_kst": "2026-12-14T12:34:55+09:00",
+      "operation": "1d9677b6820845e8b30111010fab7063",
+      "camera": {},
+      "grams": 26.62,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "missing_items",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 7.91,
+      "training_log": "training/f7fb569716584487bc2611898f0983f3.json",
+      "passed": true
+    },
+    {
+      "case": "유사질량",
+      "started_kst": "2026-12-14T12:35:34+09:00",
+      "operation": "128e38f78fd84cd0b044231f16dcfac8",
+      "camera": {
+        "servo": 1
+      },
+      "grams": 10.86,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "weight_mismatch",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 7.72,
+      "training_log": "training/dca7df51a9a948ba80bfc232286c642d.json",
+      "passed": true
+    },
+    {
+      "case": "유사질량",
+      "started_kst": "2026-12-14T12:36:07+09:00",
+      "operation": "0f9a865bec7942eeae3b18b4fb0ff16e",
+      "camera": {
+        "servo": 1
+      },
+      "grams": 10.34,
+      "conditions_met": true,
+      "qwen": "transaction_failure",
+      "guard_reason": null,
+      "effective_reason": "weight_mismatch",
+      "expected_save": false,
+      "sqlite_receipt": false,
+      "device_check_passed": true,
+      "servo_state": "closed",
+      "duration_s": 5.75,
+      "training_log": "training/6f8cc6b10c894f99a9eadecdd0f9427d.json",
+      "passed": true
+    }
+  ]
+}

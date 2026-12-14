@@ -1,0 +1,344 @@
+{
+  "firmware_ack_counts": {
+    "OK LCD DISPLAY": 7,
+    "ERR LCD_WRITE": 1,
+    "ERR LCD_BUS_LOW": 4
+  },
+  "led_acks": 12,
+  "servo_acks": 12,
+  "request_time_method": "app operation duration through device response and final model guidance, excluding recording/transcription",
+  "app_seconds": {
+    "min": 5.72,
+    "median": 6.955,
+    "max": 8.68
+  },
+  "tegrastats_method": "whole field test interval including time between cases, timestamps aligned at one-second resolution",
+  "tegrastats": {
+    "start_kst": "2026-12-14T12:30:01+09:00",
+    "end_kst": "2026-12-14T12:36:12+09:00",
+    "samples": 1453,
+    "ram_peak_mb": 5718,
+    "ram_total_mb": 7620,
+    "vdd_in_mean_w": 8.43,
+    "vdd_in_peak_w": 17.31
+  },
+  "lcd_reconnection_checks": [
+    {
+      "action_ko": "사용자가 Uno USB 및 LCD 전원을 재연결했습니다.",
+      "case": {
+        "case": "빈상판",
+        "started_kst": "2026-12-14T13:05:40+09:00",
+        "operation": "49b0d090a434441093d00d6df873daa5",
+        "camera": {},
+        "grams": -0.17,
+        "conditions_met": true,
+        "qwen": "transaction_failure",
+        "guard_reason": null,
+        "effective_reason": "missing_items",
+        "expected_save": false,
+        "sqlite_receipt": false,
+        "device_check_passed": true,
+        "servo_state": "closed",
+        "duration_s": 9.41,
+        "training_log": "training/fd285cd812fe459b8829a45bef4f7c89.json",
+        "passed": true
+      },
+      "device_responses": [
+        {
+          "name": "set_leds",
+          "arguments": {
+            "green": "off",
+            "red": "on"
+          },
+          "status": "confirmed",
+          "return_value": "OK LED",
+          "pins": "LED_PINS R=1 G=0 LCD=0"
+        },
+        {
+          "name": "set_lcd",
+          "arguments": {
+            "line1": "Missing Item",
+            "line2_pages": []
+          },
+          "status": "failed",
+          "return_value": null,
+          "response": "ERR LCD_BUS_LOW",
+          "error": "Uno 'lcd_clear' 응답 ERR LCD_BUS_LOW"
+        },
+        {
+          "name": "set_servo",
+          "arguments": {
+            "angle": 0
+          },
+          "status": "acknowledged",
+          "return_value": "OK SERVO 0",
+          "door_state": "closed"
+        }
+      ],
+      "record_sha256": "47b7749823b0e8f45266d47a96108d42f76150a51303742cbf8b4ccffa480973",
+      "run_directory": "run-5020/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261214-130323-dxnb27uh/transactions",
+      "model": "labmate-qwen3-loans"
+    },
+    {
+      "action_ko": "사용자가 LCD 커넥터를 확인하고 재연결했습니다.",
+      "case": {
+        "case": "빈상판",
+        "started_kst": "2026-12-14T13:06:25+09:00",
+        "operation": "89140d6efcfe45a0aa926c755ed644ef",
+        "camera": {},
+        "grams": -0.05,
+        "conditions_met": true,
+        "qwen": "transaction_failure",
+        "guard_reason": null,
+        "effective_reason": "missing_items",
+        "expected_save": false,
+        "sqlite_receipt": false,
+        "device_check_passed": true,
+        "servo_state": "closed",
+        "duration_s": 7.84,
+        "training_log": "training/46bed637458b4488a755287f4766da5e.json",
+        "passed": true
+      },
+      "device_responses": [
+        {
+          "name": "set_leds",
+          "arguments": {
+            "green": "off",
+            "red": "on"
+          },
+          "status": "confirmed",
+          "return_value": "OK LED",
+          "pins": "LED_PINS R=1 G=0 LCD=0"
+        },
+        {
+          "name": "set_lcd",
+          "arguments": {
+            "line1": "Missing Item",
+            "line2_pages": []
+          },
+          "status": "failed",
+          "return_value": null,
+          "response": "ERR LCD_BUS_LOW",
+          "error": "Uno 'lcd_clear' 응답 ERR LCD_BUS_LOW"
+        },
+        {
+          "name": "set_servo",
+          "arguments": {
+            "angle": 0
+          },
+          "status": "acknowledged",
+          "return_value": "OK SERVO 0",
+          "door_state": "closed"
+        }
+      ],
+      "record_sha256": "6f5f7798976fdb20022d61882d180f4cb61ef230e5baad5406cbfeefa5fad7c1",
+      "run_directory": "run-5020/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261214-130323-dxnb27uh/transactions",
+      "model": "labmate-qwen3-loans"
+    }
+  ],
+  "uno_reset_check": {
+    "reset_observation": {
+      "observed_kst": "2026-12-14T13:09:33+09:00",
+      "scale": {
+        "connected": true,
+        "tared": false,
+        "pending": false,
+        "grams": null,
+        "stable": false,
+        "raw": -262797,
+        "lcd": "ERR LCD_BUS_LOW",
+        "lcd_lines": [
+          "",
+          ""
+        ],
+        "message": "빈 상판에서 영점을 설정하세요."
+      }
+    },
+    "lcd_recovered_case": {
+      "field": {
+        "case": "빈상판",
+        "started_kst": "2026-12-14T13:10:29+09:00",
+        "operation": "d21d587669e2485791fc594b710ee4a5",
+        "camera": {},
+        "grams": 0.13,
+        "conditions_met": true,
+        "qwen": "transaction_failure",
+        "guard_reason": null,
+        "effective_reason": "missing_items",
+        "expected_save": false,
+        "sqlite_receipt": false,
+        "device_check_passed": true,
+        "servo_state": "closed",
+        "duration_s": 8.29,
+        "training_log": "training/c770f2d03d524f669f67613b9418c83c.json",
+        "passed": true
+      },
+      "run_dir": "run-5020/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261214-130323-dxnb27uh/transactions",
+      "qwen_model": "labmate-qwen3-loans",
+      "record_sha256": "60b5fc2c68bdf7eeb35db1f2a1980f19294432ffd520b0b788abe357a73ffe9b",
+      "device_responses": [
+        {
+          "name": "set_leds",
+          "arguments": {
+            "green": "off",
+            "red": "on"
+          },
+          "status": "confirmed",
+          "return_value": "OK LED",
+          "pins": "LED_PINS R=1 G=0 LCD=1"
+        },
+        {
+          "name": "set_lcd",
+          "arguments": {
+            "line1": "Missing Item",
+            "line2_pages": []
+          },
+          "status": "confirmed",
+          "return_value": "OK LCD DISPLAY"
+        },
+        {
+          "name": "set_servo",
+          "arguments": {
+            "angle": 0
+          },
+          "status": "acknowledged",
+          "return_value": "OK SERVO 0",
+          "door_state": "closed"
+        }
+      ]
+    },
+    "lcd_address_observed": "LCD_ADDR 0x27",
+    "observed_at_kst": "2026-12-14T13:14:23+09:00"
+  },
+  "post_reset_normal_transactions": {
+    "run_dir": "run-5020/evaluation/labmate_jetson/r2_camera_llm_return_test/function-calling-20261214-130323-dxnb27uh/transactions",
+    "checks": [
+      {
+        "field": {
+          "case": "정상대여_정식명",
+          "started_kst": "2026-12-14T13:13:53+09:00",
+          "operation": "0e5262ab01404da4b91c20cf43550f4e",
+          "camera": {
+            "arduino_uno": 1
+          },
+          "grams": 27.06,
+          "conditions_met": true,
+          "qwen": "transaction_success",
+          "guard_reason": null,
+          "effective_reason": "items_and_weight_match",
+          "expected_save": true,
+          "sqlite_receipt": true,
+          "device_check_passed": true,
+          "servo_state": "open",
+          "duration_s": 9.04,
+          "training_log": "training/c87e4d6fde124743bee58ab935835383.json",
+          "passed": true
+        },
+        "record_sha256": "896a605fc64fccae8a50b71b32a707ff9849d0b80bb0bc05360f63ddc981a2cb",
+        "device_responses": [
+          {
+            "name": "set_leds",
+            "arguments": {
+              "green": "on",
+              "red": "off"
+            },
+            "status": "confirmed",
+            "return_value": "OK LED",
+            "pins": "LED_PINS R=0 G=1 LCD=1"
+          },
+          {
+            "name": "set_lcd",
+            "arguments": {
+              "line1": "Loan Approved",
+              "line2_pages": [
+                "Arduino*1"
+              ]
+            },
+            "status": "confirmed",
+            "return_value": "OK LCD DISPLAY"
+          },
+          {
+            "name": "set_servo",
+            "arguments": {
+              "angle": 90
+            },
+            "status": "acknowledged",
+            "return_value": "OK SERVO 90",
+            "door_state": "open"
+          }
+        ],
+        "loans_after": [
+          {
+            "items": [
+              {
+                "item": "arduino_uno",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "field": {
+          "case": "정상반납_정식명",
+          "started_kst": "2026-12-14T13:14:04+09:00",
+          "operation": "60db6f322d1b4012914d49d0919f4e72",
+          "camera": {
+            "arduino_uno": 1
+          },
+          "grams": 27.1,
+          "conditions_met": true,
+          "qwen": "transaction_success",
+          "guard_reason": null,
+          "effective_reason": "items_weight_and_loan_match",
+          "expected_save": true,
+          "sqlite_receipt": true,
+          "device_check_passed": true,
+          "servo_state": "open",
+          "duration_s": 6.13,
+          "training_log": "training/1fc584bb736944e58919ed342ceae298.json",
+          "passed": true
+        },
+        "record_sha256": "47f853c7d32c6f6f67809556e894a2dc36f2c522f123cd942f69167504c413d1",
+        "device_responses": [
+          {
+            "name": "set_leds",
+            "arguments": {
+              "green": "on",
+              "red": "off"
+            },
+            "status": "confirmed",
+            "return_value": "OK LED",
+            "pins": "LED_PINS R=0 G=1 LCD=1"
+          },
+          {
+            "name": "set_lcd",
+            "arguments": {
+              "line1": "Return Approved",
+              "line2_pages": [
+                "Arduino*1"
+              ]
+            },
+            "status": "confirmed",
+            "return_value": "OK LCD DISPLAY"
+          },
+          {
+            "name": "set_servo",
+            "arguments": {
+              "angle": 90
+            },
+            "status": "acknowledged",
+            "return_value": "OK SERVO 90",
+            "door_state": "open"
+          }
+        ],
+        "loans_after": []
+      }
+    ],
+    "database_tables": [
+      "labmate_fc_transactions",
+      "loan_returns",
+      "loans"
+    ]
+  }
+}
