@@ -9,4 +9,4 @@
 
 프롬프트 예시 “기존 12개 녹음의 오류를 분석해 추가 개발·독립 검증 계획을 설계”
 
-팀원이 음성 녹음, 물품 배치와 장치 동작 확인을 맡았습니다. [개발 기록](LabMate_Development_Report.md) · [시험 재현](../README.md#2차-안내-회귀-시험과-장부-재생) · [기술보고서 §11](../submission/LabMate-Final-Report.pdf) · [발표자료 12장](../submission/LabMate-Presentation.pptx)
+팀원이 음성 녹음, 물품 배치와 장치 동작 확인을 맡았습니다. [개발 기록](LabMate_Development_Report.md) · [시험 재현](../README.md#2차-안내-회귀-시험과-장부-재생) · [기술보고서 §11](../submission/LabMate-Final-Report.pdf) · [발표자료 13장](../submission/LabMate_Final.pdf#page=13)
