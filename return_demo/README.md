@@ -44,7 +44,7 @@ python3.10 -m venv .venv
 
 | 저장소 루트 기준 경로 | 파일 준비 |
 | --- | --- |
-| `models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf` | 실제 발표에 사용한 팀 Epoch 3 가중치를 팀 보관본에서 복사합니다. SHA-256은 `4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978`입니다. |
+| `models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf` | [배포 Epoch 3 GGUF ZIP](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Transaction-Model-Q8_0.zip)을 풀고 GGUF를 이 경로에 복사합니다. SHA-256은 `4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978`입니다. |
 | `models/Qwen3-1.7B-Q4_K_M.gguf` | `8082`의 비교 모델입니다. 팀이 검증한 GGUF를 같은 파일명으로 둡니다. |
 | `models/qwen3-0.6b-labmate-Q8_0.gguf` | 준비물 조회용 GGUF입니다. `models/Qwen3-0.6B-Q8_0.gguf` 또는 `LABMATE_MODEL`로 파일명을 지정할 수 있습니다. |
 | `models/eesob.engine`, `models/return-components-fp16.engine` | 카메라용 TensorRT FP16 엔진입니다. [가중치 받기 및 Jetson에서 변환](../docs/final-demo.md#jetson에서-준비하고-실행하기) |
