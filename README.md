@@ -4,9 +4,9 @@ Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품�
 
 [제출 브랜치 전체 ZIP](https://github.com/hsy031212/LabMate/archive/refs/heads/submission/labmate-final-2026-12-14.zip) · [평가 기준별 증빙](docs/requirements_mapping.md) · [오프라인 발표자료](submission/LabMate-Offline.pptx) · [Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
 
-[기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx) · [제출 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
+[기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Presentation.pptx) · [발표자료 PDF](submission/LabMate_Final.pdf) · [제출 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
 
-보고서는 19쪽, 발표 본문은 14장입니다. 오프라인 발표자료는 14장 오른쪽 아래 **60초 영상 재생**을 누르면 숨겨 둔 영상 슬라이드로 이동합니다. 슬라이드 쇼에서 영상 화면을 클릭하면 됩니다. 별도 플레이어를 쓸 경우 위 MP4도 미리 내려받습니다.
+보고서는 19쪽, 발표자료는 16장입니다. PPTX 16장에서 영상 화면을 클릭하면 내장된 60초 시연 영상이 재생됩니다. [별도 재생용 MP4](submission/LabMate-Jetson-Demo-60s.mp4)
 
 ## 1. 시스템 구성
 
@@ -142,7 +142,7 @@ bash scripts/run-transaction-models.sh &&
 
 오프라인 검증은 앱과 컨테이너의 네트워크를 루프백으로 제한합니다. 릴리스의 모델 ZIP에는 Epoch 3 거래 모델이 들어 있습니다. 기본·비교 모델과 3절의 전문가 모델은 따로 준비합니다. [오프라인 실행·연결 확인](return_demo/README.md#인터넷-경로를-제거한-5020-실행)
 
-보고서에 적힌 버전은 당시의 기록입니다. 12월 14일 최초 릴리스는 [cc41e9c](https://github.com/hsy031212/LabMate/commit/cc41e9ca274a6f138e44edec4264588bf075dd6a), 공개 코드 대조 기준은 [24c396d](https://github.com/hsy031212/LabMate/commit/24c396d14d2a7c4b6b31a3d2dd7527ff8eaf54ca), Jetson 실행 기준은 [3203246](https://github.com/hsy031212/LabMate/commit/3203246e7652ac819ac6cef4d67e1ef05fed7f02)입니다. 보고서와 발표 원본은 [ee8ed31](https://github.com/hsy031212/LabMate/commit/ee8ed318e250b0f0e2faf2ff4e02c169a23452dd)과 같습니다. 이후 추가한 LCD 재시도·점검 기능은 모의 Uno에서 검증했습니다.
+보고서에 적힌 버전은 당시의 기록입니다. 12월 14일 최초 릴리스는 [cc41e9c](https://github.com/hsy031212/LabMate/commit/cc41e9ca274a6f138e44edec4264588bf075dd6a), 공개 코드 대조 기준은 [24c396d](https://github.com/hsy031212/LabMate/commit/24c396d14d2a7c4b6b31a3d2dd7527ff8eaf54ca), Jetson 실행 기준은 [3203246](https://github.com/hsy031212/LabMate/commit/3203246e7652ac819ac6cef4d67e1ef05fed7f02)입니다. [기술보고서](submission/LabMate-Final-Report.pdf)와 [최종 발표자료](submission/LabMate_Final.pdf)는 제출 브랜치에서 볼 수 있습니다. 이후 추가한 LCD 재시도·점검 기능은 모의 Uno에서 검증했습니다.
 
 ## 7. 검증 방법
 
