@@ -29,7 +29,7 @@ const decisionReasons = {
 };
 const modelStageLabels = {
   decision: '거래 함수 호출', close_door: '대여함 문 제어',
-  rag_answer: '준비물 답변', weekly_items: '주차 준비물 추출',
+  rag_answer: '준비물 답변', weekly_items: '주차 준비물 추출', guidance: '실행 결과 안내',
 };
 
 let current = null;
@@ -306,7 +306,9 @@ function recordedVerdict(call) {
 
 function transactionStatus(result) {
   if (Number.isInteger(result.failed_model_call_index)) return '함수 호출 실패';
-  if (result.error || result.hardware?.lcd_error) return '적용 확인 필요';
+  if (result.error || result.hardware?.lcd_error) {
+    return result.ledger_saved ? '장부 기록 완료 · 장치 확인 필요' : '적용 확인 필요';
+  }
   return result.ledger_saved ? '장부 기록 완료' : '장부 미기록';
 }
 
@@ -413,6 +415,9 @@ function renderResult() {
   const recorded = result?.recorded_verdict;
   const args = (verdict || recorded)?.arguments;
   const hardware = result?.hardware;
+  const devices = result?.execution_results?.devices || [];
+  const servo = devices.find(call => call.name === 'set_servo');
+  const doorStatus = {open: '문 열림', closed: '문 닫힘'}[servo?.door_state];
   const failedCall = Number.isInteger(result?.failed_model_call_index);
   if (running) {
     title = 'Jetson에서 요청을 처리하고 있습니다.';
@@ -429,7 +434,7 @@ function renderResult() {
     note = decisionReasons[args?.reason] || args?.reason || '';
     outcome = transactionStatus(result);
     tone = result.ledger_saved ? (result.error || hardware?.lcd_error ? 'wait' : 'ok') : 'error';
-  } else if (result?.answer) {
+  } else if (result?.action === 'rag' && result.answer) {
     title = '실습 자료 조회 결과';
     note = '';
     const hasSources = result.rag_sources?.length > 0;
@@ -437,8 +442,8 @@ function renderResult() {
     tone = hasSources ? 'ok' : 'wait';
   } else if (result?.model_output?.tool_calls?.[0]?.function?.name === 'set_servo') {
     title = 'Qwen이 대여함 문 닫기를 요청했습니다.';
-    note = hardware?.servo ? 'Uno가 문 닫기 명령을 확인했습니다.' : '';
-    outcome = hardware?.servo ? '장치 응답 확인' : '적용 확인 필요';
+    note = '';
+    outcome = doorStatus || (hardware?.servo ? '장치 응답 확인' : '적용 확인 필요');
     tone = hardware?.servo ? 'ok' : 'error';
   } else if (result?.error) {
     title = '요청을 처리하지 못했습니다.';
@@ -465,11 +470,12 @@ function renderResult() {
     const measurement = Number.isFinite(weight?.grams) ? `${weight.grams.toFixed(2)} g` : '측정값 없음';
     text('result-weight', [measurement, weight?.status === 'unstable' && '안정 대기'].filter(Boolean).join(' · '));
     const led = hardware?.led?.match(/R=(\d).*G=(\d)/);
-    const servo = hardware?.servo === 'OK SERVO 90' ? '열기 명령 확인' :
-      hardware?.servo === 'OK SERVO 0' ? '닫기 명령 확인' : '';
+    const lcd = hardware?.lcd ? 'LCD 표시 확인' :
+      devices.some(call => call.name === 'set_lcd') ? 'LCD 표시 미확인' : '';
+    const servoStatus = doorStatus || (hardware?.servo ? '서보 명령 응답 확인' : servo && '문 동작 미확인');
     text('result-ledger', result.ledger_saved ? '기록 완료' : '기록 없음');
     text('result-hardware', [led && (led[2] === '1' ? '초록 LED' : led[1] === '1' ? '빨강 LED' : 'LED 꺼짐'),
-      servo].filter(Boolean).join(' · ') || '장치 응답 없음');
+      lcd, servoStatus].filter(Boolean).join(' · ') || '장치 응답 없음');
   }
   const items = [['처리', args?.processed_items], ['부족', args?.missing_items], ['초과', args?.extra_items]];
   message('result-items', items.filter(([, rows]) => rows?.length).map(([name, rows]) => `${name} ${itemSummary(rows)}`).join(' / '));

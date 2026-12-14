@@ -15,7 +15,7 @@ from flask import Response, jsonify, render_template, request
 from agent import rag
 from check_materials import detection_boxes, detection_objects, load_inference_model
 from loan_system.loan import LoanConflict, LoanStore
-from .fc.client import decide_with_model, traced_chat
+from .fc.client import decide_with_model, request_guidance, traced_chat
 from .fc.commands import LOOKUP_QUERY, WEEK, route
 from .fc.contract import EMPTY_KIT_BOX, loan_items_only, transaction_model_input
 from .fc.device import UnoTools
@@ -274,6 +274,37 @@ class FunctionCallingDemo(VoiceReturn):
         return {"user_command": command, "yolo": yolo, "weight_sensor": sensor, "weight_db": weight_db,
                 "RAG_list": rag_list, "loan_db": loans, "user": user}
 
+    def execute_tools(self, operation, payload, user, output, result):
+        calls = [{**entry["function"], "status": "skipped", "return_value": None}
+                 for entry in output["tool_calls"]]
+        transaction = calls.pop(0) if user is not None else None
+        calls[-1]["door_state"] = "unknown"
+        result["execution_results"] = {"transaction": transaction, "devices": calls}
+
+        if transaction is not None:
+            verdict = output["tool_calls"][0]["function"]
+            result["action"] = verdict["arguments"]["action"]
+            if verdict["name"] == "transaction_success":
+                try:
+                    if not self.scale.state()["connected"]:
+                        raise RuntimeError("장부를 기록하기 전에 Uno 연결을 확인하세요.")
+                    saved, written = record_success(self.store.path, operation, payload, verdict)
+                except Exception as error:
+                    transaction.update(status="failed", error=str(error))
+                    raise
+                transaction.update(status="committed" if written else "already_committed", return_value=saved)
+                result["ledger_saved"] = True
+                if not written:
+                    result.update(action=saved["arguments"]["action"], recorded_verdict=saved, replayed=True)
+            else:
+                transaction.update(status="rejected", return_value={"reason": verdict["arguments"]["reason"]})
+            result["loan_db"] = loan_items_only(read_ledger(self.store.path, user))
+            if result.get("replayed"):
+                return
+
+        hardware = result["hardware"] = {}
+        result["hardware"] = self.scale.use_device(lambda port, read: UnoTools(port, read).apply(calls, hardware))
+
     def perform(self, operation, command, action, user, live, attempt):
         started = monotonic()
         trace = []
@@ -299,8 +330,10 @@ class FunctionCallingDemo(VoiceReturn):
             if user is not None:
                 prior = existing_receipt(self.store.path, operation, payload)
                 if prior is not None:
-                    result.update(action=prior["arguments"]["action"], recorded_verdict=prior, ledger_saved=True, replayed=True,
-                                  loan_db=loan_items_only(read_ledger(self.store.path, user)))
+                    receipt = {**prior, "status": "already_committed", "return_value": prior}
+                    result.update(action=prior["arguments"]["action"], recorded_verdict=prior, ledger_saved=True,
+                                  replayed=True, execution_results={"transaction": receipt, "devices": []})
+                    result["loan_db"] = loan_items_only(read_ledger(self.store.path, user))
                     return
 
             result["model"] = attempt.model
@@ -308,20 +341,7 @@ class FunctionCallingDemo(VoiceReturn):
             output = decide_with_model(model_args, payload)
             model_call_start = None
             result["model_output"] = output
-            if user is not None:
-                verdict = output["tool_calls"][0]["function"]
-                result["action"] = verdict["arguments"]["action"]
-                if verdict["name"] == "transaction_success":
-                    if not self.scale.state()["connected"]:
-                        raise RuntimeError("장부를 기록하기 전에 Uno 연결을 확인하세요.")
-                    saved = record_success(self.store.path, operation, payload, verdict)
-                    result["ledger_saved"] = True
-                    if saved != verdict:
-                        result.update(action=saved["arguments"]["action"], recorded_verdict=saved, replayed=True,
-                                      loan_db=loan_items_only(read_ledger(self.store.path, user)))
-                        return
-                result["loan_db"] = loan_items_only(read_ledger(self.store.path, user))
-            result["hardware"] = self.scale.use_device(lambda port, read: UnoTools(port, read).apply(output))
+            self.execute_tools(operation, payload, user, output, result)
         except (OSError, RuntimeError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
             result["error"] = str(error)
         except Exception as error:
@@ -330,6 +350,13 @@ class FunctionCallingDemo(VoiceReturn):
         finally:
             if model_call_start is not None and len(trace) > model_call_start:
                 result["failed_model_call_index"] = len(trace) - 1
+            if "model_output" in result and not result.get("replayed"):
+                try:
+                    result["answer"] = request_guidance(model_args, result, ITEM_LABELS)
+                except Exception as error:
+                    result["guidance_error"] = str(error)
+                    if trace and trace[-1]["stage"] == "guidance":
+                        trace[-1].setdefault("error", str(error))
             result["duration_s"] = round(monotonic() - started, 2)
             try:
                 inspection = dict(yolo=live[0], weight_sensor=live[1]) if live is not None else None

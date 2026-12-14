@@ -1,4 +1,4 @@
-"""Generate the Qwen transaction tools in one response and keep its original output."""
+"""Request Qwen tool calls and user-facing text in separate model calls."""
 
 from time import monotonic
 
@@ -7,6 +7,14 @@ from .commands import route
 from .contract import (
     DOOR_PROMPT, DOOR_TOOL, SYSTEM_PROMPT, TOOLS, normalize_tools, read_message_calls,
     transaction_model_input, user_content, validate_transaction_input,
+)
+from .guidance import guidance_input, verify_guidance
+
+
+GUIDANCE_PROMPT = (
+    "너는 LabMate의 사용자 안내 도우미다. 원래 요청과 실제 실행 결과를 보고 짧고 자연스러운 한국어로 안내하라. "
+    "대여·반납의 처리 결과와 장치 동작 결과를 구분하라. 성공이 확인된 동작만 완료됐다고 말하라. "
+    "거부나 오류의 사유가 결과에 있으면 그 사유를 설명하라. 응답이 없거나 확인할 수 없는 동작은 확인되지 않았다고 안내하라."
 )
 
 
@@ -83,3 +91,27 @@ def decide_with_model(args, payload):
         return normalize_tools(calls)
     except (RuntimeError, ValueError, IndexError, KeyError, TypeError, AttributeError) as error:
         raise RuntimeError(f"Qwen 함수 호출을 처리할 수 없습니다. {error}") from error
+
+
+def request_guidance(args, result, item_labels):
+    example, example_answer, content = guidance_input(result, item_labels)
+    body = {
+        "model": args.transaction_model, "temperature": 0.0, "max_tokens": 256, "stream": False,
+        "chat_template_kwargs": {"enable_thinking": False},
+        "messages": [
+            {"role": "system", "content": GUIDANCE_PROMPT},
+            {"role": "user", "content": example},
+            {"role": "assistant", "content": example_answer},
+            {"role": "user", "content": content},
+        ],
+    }
+    response = traced_chat(args, args.transaction_server.rstrip("/") + "/v1/chat/completions",
+                           body, stage="guidance", timeout=25)
+    choice = response["choices"][0]
+    message = choice["message"]
+    answer = message.get("content")
+    if (message.get("tool_calls") or not isinstance(answer, str) or not answer.strip()
+            or answer.lstrip().startswith(("{", "[", "<", "```")) or choice.get("finish_reason") == "length"):
+        raise ValueError("Qwen 안내 응답을 확인할 수 없습니다.")
+    verify_guidance(answer, result["execution_results"])
+    return answer.strip()

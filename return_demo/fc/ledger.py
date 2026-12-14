@@ -80,7 +80,7 @@ def read_receipt(encoded_result):
 
 
 def record_success(path, tx_id, payload, verdict):
-    """Apply the model's loan decision once in the existing SQLite ledger."""
+    """Return the persisted verdict and whether this call wrote the transaction."""
     verdict = normalize_call(verdict)
     if verdict["name"] != "transaction_success" or not tx_id.strip():
         raise ValueError("성공 판정과 비어 있지 않은 거래 ID가 필요합니다.")
@@ -103,7 +103,7 @@ def record_success(path, tx_id, payload, verdict):
                          (tx_id,)).fetchone()
         if old:
             require_same_request(old[0], payload)
-            return read_receipt(old[1])
+            return read_receipt(old[1]), False
         for row in arguments["processed_items"]:
             item, count = row["item"], row["quantity"]
             if action == "borrow":
@@ -113,7 +113,7 @@ def record_success(path, tx_id, payload, verdict):
             else:
                 apply_return(db, group, name, student, item, count, day)
         db.execute("INSERT INTO labmate_fc_transactions VALUES (?, ?, ?)", (tx_id, signature, json_text(verdict)))
-    return verdict
+    return verdict, True
 
 
 def apply_return(db, group, name, student, item, count, day):
