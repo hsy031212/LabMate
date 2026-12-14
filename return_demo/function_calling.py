@@ -19,7 +19,7 @@ from .fc.approval import rejected_approval
 from .fc.client import decide_with_model, request_guidance, traced_chat
 from .fc.commands import LOOKUP_QUERY, WEEK, route
 from .fc.contract import EMPTY_KIT_BOX, loan_items_only, transaction_model_input
-from .fc.device import UnoTools
+from .fc.device import LcdError, UnoError, UnoTools
 from .fc.ledger import existing_receipt, read_ledger, record_success, transaction_history
 from .fc.requests import rag_answer, weekly_items
 from .fc.training_log import TrainingLog
@@ -208,6 +208,31 @@ class FunctionCallingDemo(VoiceReturn):
         grams = scale["grams"] if scale["tared"] else None
         status = "unavailable" if grams is None else "stable" if scale["stable"] else "unstable"
         return yolo, {"status": status, "grams": grams, "raw_counts": scale["raw"]}
+
+    def check_lcd(self, operation):
+        """Use the existing Uno port. Never submit a request or alter a receipt."""
+        with self.lock:
+            scale = self.scale.state()
+            if self.busy() or scale.get("pending"):
+                raise ValueError("녹음·거래·영점 설정이 끝난 뒤 LCD를 확인하세요.")
+            if not scale["connected"]:
+                raise ValueError("Uno 연결과 저울 수신 상태를 확인하세요.")
+            result = self.result or {}
+            if operation != result.get("operation"):
+                raise ValueError("거래가 변경됐습니다. 최신 화면에서 다시 확인하세요.")
+            # Only display the last validated text when that specific display failed.
+            # Never accept arbitrary serial data from the browser.
+            lcd = {"line1": "LabMate", "line2_pages": ["LCD Check"]}
+            if result.get("hardware", {}).get("lcd_error"):
+                calls = result["execution_results"]["devices"]
+                lcd = next(call["arguments"] for call in calls if call["name"] == "set_lcd")
+            try:
+                ack = self.scale.use_device(lambda port, read: UnoTools(port, read).set_lcd(**lcd))
+            except LcdError as error:
+                raise ValueError(f"{error.response} · LCD 연결을 확인하세요. 거래를 다시 보내지 마세요.") from error
+            except (UnoError, OSError) as error:
+                raise ValueError("Uno 응답을 확인하지 못했습니다. 연결과 영점을 확인하세요.") from error
+            return ack
 
     def submit(self, body):
         with self.lock:
@@ -416,7 +441,7 @@ def configure_function_calling(app, demo):
 
     @app.post("/api/<action>")
     def control(action):
-        if action not in {"listen", "finish-recording", "tare", "region", "model", "execute", "history"}:
+        if action not in {"listen", "finish-recording", "tare", "lcd-check", "region", "model", "execute", "history"}:
             return jsonify(error="지원하지 않는 요청입니다."), 404
         body = request.get_json(silent=True)
         if not isinstance(body, dict):
@@ -428,6 +453,8 @@ def configure_function_calling(app, demo):
                 demo.finish_recording()
             elif action == "tare":
                 demo.tare()
+            elif action == "lcd-check":
+                return jsonify(ok=True, ack=demo.check_lcd(body.get("operation")))
             elif action == "region":
                 return jsonify(ok=True, region=demo.set_region(body.get("region")))
             elif action == "model":

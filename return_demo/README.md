@@ -54,7 +54,7 @@ Uno에 발표용 스케치를 올립니다. HX711은 DOUT D4·SCK D5, LED는 D7(
 
 ### 인터넷 경로를 제거한 5020 실행
 
-평가에 사용한 Jetson에는 `ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04` Docker 이미지와 모델을 미리 준비했습니다. 아래 실행에는 Linux 사용자 네임스페이스와 NVIDIA 컨테이너 런타임이 필요합니다. 모델 ZIP을 소스와 같은 폴더에 풀면 `models/`에 Epoch 3, 기본·비교·RAG 모델, Whisper와 TensorRT 엔진이 배치됩니다. 카메라·Uno·마이크 번호는 장치에 맞춰 지정합니다.
+평가에 사용한 Jetson에는 `ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04` Docker 이미지와 모델을 미리 준비했습니다. 아래 실행에는 Linux 사용자 네임스페이스와 NVIDIA 컨테이너 런타임이 필요합니다. 릴리스의 모델 ZIP에서 Epoch 3 GGUF를 꺼내 위 표의 경로에 둡니다. [기본·비교 모델](../README.md#5-jetson-환경-설치)과 [Whisper 및 YOLO 엔진](../README.md#3-전문가-모델-준비)은 따로 준비합니다. 준비물 조회 전용 GGUF가 없으면 기본 Qwen3-0.6B를 사용합니다. 카메라·Uno·마이크 번호는 장치에 맞춰 지정합니다.
 
 ```bash
 evidence_dir=$(mktemp -d /tmp/labmate-offline.XXXXXX)
@@ -77,12 +77,16 @@ LABMATE_EVAL_LIVE=1 LABMATE_EVAL_MODELS="$PWD/models" \
 | Uno 1개와 추가 무게, Uno 1개 반납 | 허용 질량 밖에서 차단 | 빨강, 거절 문구, 0° · 미반납 1 유지 |
 | Uno 1개, ‘아두이노 우노 한 개 반납할게요’ | 승인 | 초록, `Return Approved`, 90° · 미반납 1→0 |
 
-**판정 결과**의 Uno 응답과 실제 LCD·LED·문을 대조합니다. LCD에 `ERR LCD_BUS_LOW`가 표시되면 Uno와 LCD의 전원을 끈 상태에서 SDA/A4, SCL/A5, VCC와 GND 연결을 확인하고 전원을 다시 연결합니다. `OK LCD DISPLAY` 응답과 실제 문구를 모두 확인한 뒤 시연을 이어갑니다.
+**시연 전** 빈 상판에서 영점을 잡고 **LCD 점검**을 누릅니다. 응답이 `OK LCD DISPLAY`인지, 실제 두 줄에 `LabMate`와 `LCD Check`가 나타나는지 확인합니다. 우노 대여·반납 예시 버튼은 정식 품목명을 입력합니다.
+
+**거래 중** 판정 결과의 장부와 Uno 응답을 실제 LCD·LED·문에 대조합니다. Uno가 LCD 쓰기·연결 오류를 명시하면 0.15초 뒤 LCD 명령만 한 번 다시 보냅니다. 응답이 없거나 Uno가 재시작하면 자동 재시도를 중단합니다. 첫 시도 오류는 실행 로그의 `hardware.lcd_failures`에 남습니다.
+
+**표시가 계속 실패하면** 장부의 기록 여부부터 확인합니다. `ERR LCD_BUS_LOW`가 계속되면 전원을 끄고 SDA/A4, SCL/A5, VCC와 GND 연결을 확인합니다. Uno를 다시 연결한 뒤 빈 상판에서 영점을 다시 잡습니다. **LCD 다시 표시**는 현재 거래에서 놓친 두 줄만 다시 보냅니다. 장부·LED·서보와 거래 당시 기록은 그대로 유지합니다. 결과가 바뀌었으면 최근 장부를 확인하고 새 거래가 필요할 때만 요청합니다.
 
 카메라·모델·Uno 없이 거래 및 안내 회귀 시험을 실행할 수 있습니다. 이 경우 새 가상환경에 Flask 3.1.3과 pyserial 3.5로 충분합니다.
 
 ```bash
-.venv/bin/python -B -m unittest -v evaluation.final_validation.test_guidance
+.venv/bin/python -B -m unittest -v evaluation.final_validation.test_guidance evaluation.final_validation.test_lcd
 ```
 
 ### 학습 검토 로그
