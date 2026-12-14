@@ -4,6 +4,8 @@ Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품�
 
 [Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
 
+[최종 기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx) · [Epoch 3 Colab 실행 증빙](training/colab/epoch3-run-evidence.md)
+
 ## 1. 시스템 구성
 
 검증 환경은 **Jetson Orin Nano 8 GB · JetPack 6.2.1 · Jetson Linux R36.4.4 · TensorRT 10.3 · Python 3.10**입니다.
@@ -71,6 +73,8 @@ PY
 
 ZIP에는 `train.jsonl` 1,843건과 `validation.jsonl` 209건이 있습니다. 각 줄의 `messages`에 시스템 지시, 사용자 명령·센서·장부 입력과 정답 `tool_calls`를 넣고, `tools`에 함수 스키마를 둡니다. 공개 노트북의 기본 설정은 2 epoch이며, 발표에 사용한 Epoch 3 GGUF는 5절에서 받습니다.
 
+실제 팀 Colab 실행은 T4 FP16에서 2에폭(232 step) 학습 후 같은 어댑터를 불러 1에폭(116 step)을 더 학습했습니다. 같은 42문항의 전체 도구 호출 일치는 **학습 전 2/42 (4.8%) → 2에폭 21/42 (50.0%) → 3에폭 24/42 (57.1%)**였습니다. 실제 실행 입력은 공개 재현용 ZIP과 행 수가 같고 SHA-256이 다릅니다. 변환 파일명·실행 출력·배포 GGUF 대조는 [Colab 실행 증빙](training/colab/epoch3-run-evidence.md)에 있습니다.
+
 1. Colab에서 T4 GPU를 선택하고 첫 코드 셀에서 `colab_inputs.zip`을 업로드합니다.
 2. 위에서부터 실행해 데이터 검사 → 학습 전 평가 → Qwen3 LoRA 학습 → 학습 후 평가 → Q8_0 GGUF 내보내기를 진행합니다.
 3. Colab 파일 패널의 `/content/labmate_fc/output/qwen3-0.6b-labmate-loans-Q8_0.gguf`를 다운로드합니다.
@@ -133,7 +137,7 @@ bash scripts/run-transaction-models.sh &&
 
 Qwen이 승인한 거래도 앱에서 검출 수량과 실측 무게를 확인한 뒤 저장합니다. **LLM 입출력 내역**의 제안과 **판정 결과**의 최종 함수·장치 응답을 대조합니다. [장부·장치 시험 절차](return_demo/README.md#장부와-장치-재현-시험)
 
-**LLM 튜닝 전후.** 4절의 Colab에서 같은 검증 입력에 대한 학습 전·후 점수를 비교합니다. 팀의 배포용 Epoch 3 원본 실행에서 전체 함수 호출 일치는 **2/42 → 24/42**였습니다. 별도 Jetson 동일 입력 30건에서 판정 함수명과 인자가 모두 맞은 건수는 **기본 0/30 → Epoch 3 16/30**이었습니다. [Jetson 전후 비교 원본](evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json)
+**LLM 튜닝 전후.** 4절의 Colab에서 같은 검증 입력에 대한 학습 전·후 점수를 비교합니다. 팀의 배포용 Colab 원본 실행에서 동일 42문항의 전체 호출 일치는 **2/42 → 21/42 → 24/42**였습니다. 별도 Jetson에서 모의 Uno로 동일 입력 30건을 재생했을 때 판정 함수명과 인자가 모두 맞은 건수는 **기본 0/30 → Epoch 3 16/30**이었습니다. [실행 출력 발췌](training/colab/epoch3-run-evidence.md) · [Jetson 전후 비교 원본](evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json)
 
 **FP32·FP16·INT8 지연시간.** Jetson의 저장소 루트에서 EESOB 가중치와 보정 이미지 500장, 독립 검증 이미지 60장을 사용합니다. 스크립트는 동일 ONNX에서 정밀도별 엔진을 만들고, INT8은 TensorRT PTQ 보정을 적용합니다. [벤치마크 스크립트](benchmarks/yolo_tensorrt/benchmark.py)
 
