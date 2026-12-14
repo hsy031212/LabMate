@@ -44,6 +44,7 @@ let selecting = false;
 let drag = null;
 let lastPreview = 0;
 let resultKey = '';
+let redisplayed = null;
 let detectionKey = '';
 let modelListKey = '';
 let historyTimer;
@@ -73,7 +74,8 @@ function itemName(id) {
 }
 
 function modelName(id) {
-  return modelSelect.selectedOptions[0]?.value === id ? modelSelect.selectedOptions[0].textContent :
+  const selected = modelSelect.selectedOptions[0];
+  return selected && selected.value === id ? selected.textContent :
     presentation.model_labels[id] || id || '';
 }
 
@@ -98,6 +100,8 @@ function controls() {
   byId('listen').disabled = recording ? !stateOnline || sending :
     locked || !hasIdentity() || !['ready', 'error'].includes(current?.voice_status);
   byId('tare').disabled = locked || !current?.scale.connected || current.scale.pending;
+  byId('lcd-check').disabled = byId('tare').disabled;
+  text('lcd-check', current?.result?.hardware?.lcd_error ? 'LCD 다시 표시' : 'LCD 점검');
   byId('select-region').disabled = !canSelect;
   byId('full-region').disabled = locked || !current?.region || isFullRegion(current.region);
   if (!canSelect && selecting) setSelection(false);
@@ -233,7 +237,12 @@ function renderDevices() {
   const lines = scale.lcd_lines || [];
   text('lcd-line-1', lines[0] || '—');
   text('lcd-line-2', lines[1] || '');
-  text('lcd-status', scale.lcd?.startsWith('ERR LCD_') ? 'LCD 연결을 확인하세요.' : lines.some(Boolean) ?
+  const lcdFault = scale.lcd?.startsWith('ERR LCD_');
+  if (current.running || !scale.connected || lcdFault || (redisplayed && redisplayed !== current.result?.operation)) {
+    message('lcd-feedback', '');
+    redisplayed = null;
+  }
+  text('lcd-status', lcdFault ? scale.lcd + ' · 연결 확인 필요' : lines.some(Boolean) ?
     'Uno에서 수신한 표시' : '표시 수신 대기 중');
   message('voice', ['starting', 'recording', 'transcribing', 'error'].includes(voice) ? current.voice_message : '');
 }
@@ -304,9 +313,9 @@ function recordedVerdict(call) {
   }
 }
 
-function transactionStatus(result) {
+function transactionStatus(result, displayPending) {
   if (Number.isInteger(result.failed_model_call_index)) return '함수 호출 실패';
-  if (result.error || result.hardware?.lcd_error) {
+  if (result.error || displayPending) {
     return result.ledger_saved ? '장부 기록 완료 · 장치 확인 필요' : '적용 확인 필요';
   }
   return result.ledger_saved ? '장부 기록 완료' : '장부 미기록';
@@ -401,7 +410,8 @@ function renderRagSources(sources = []) {
 function renderResult() {
   const running = current?.running;
   const result = running ? null : current?.result;
-  const key = running ? 'running' : result?.training_log || result?.operation || 'idle';
+  const restored = Boolean(redisplayed && redisplayed === result?.operation);
+  const key = running ? 'running' : (result?.training_log || result?.operation || 'idle') + (restored ? '-lcd' : '');
   if (key === resultKey) return;
   resultKey = key;
 
@@ -417,6 +427,7 @@ function renderResult() {
   const recorded = result?.recorded_verdict;
   const args = (verdict || recorded)?.arguments;
   const hardware = result?.hardware;
+  const displayPending = hardware?.lcd_error && !restored;
   const devices = result?.execution_results?.devices || [];
   const servo = devices.find(call => call.name === 'set_servo');
   const doorStatus = {open: '문 열림', closed: '문 닫힘'}[servo?.door_state];
@@ -434,8 +445,8 @@ function renderResult() {
       title = recorded ? `이전에 기록된 ${label} 승인` : `${label} 판정 확인 필요`;
     }
     note = decisionReasons[args?.reason] || args?.reason || '';
-    outcome = transactionStatus(result);
-    tone = result.ledger_saved ? (result.error || hardware?.lcd_error ? 'wait' : 'ok') : 'error';
+    outcome = transactionStatus(result, displayPending);
+    tone = result.ledger_saved ? (result.error || displayPending ? 'wait' : 'ok') : 'error';
   } else if (result?.action === 'rag' && result.answer) {
     title = '실습 자료 조회 결과';
     note = '';
@@ -459,7 +470,9 @@ function renderResult() {
   message('decision-note', note);
   message('answer', result?.answer);
   message('result-error', [result?.error,
-    hardware?.lcd_error && 'Uno LCD 표시를 확인해 주세요.'].filter(Boolean).join(' '));
+    displayPending && (result.ledger_saved
+      ? '장부에 이미 기록했습니다. 거래를 다시 요청하지 말고 LCD 다시 표시를 누르세요.'
+      : '거래 당시 LCD 표시가 실패했습니다. LCD 다시 표시로 문구만 재전송할 수 있습니다.')].filter(Boolean).join(' '));
   byId('result-response').hidden = !failedCall;
   text('result-response-note', failedCall ? '실행 로그에서 Qwen 응답을 읽고 있습니다.' : '');
   message('result-response-text', '');
@@ -472,7 +485,8 @@ function renderResult() {
     const measurement = Number.isFinite(weight?.grams) ? `${weight.grams.toFixed(2)} g` : '측정값 없음';
     text('result-weight', [measurement, weight?.status === 'unstable' && '안정 대기'].filter(Boolean).join(' · '));
     const led = hardware?.led?.match(/R=(\d).*G=(\d)/);
-    const lcd = hardware?.lcd ? 'LCD 표시 확인' :
+    const lcd = restored ? 'LCD 재표시 응답 확인' :
+      hardware?.lcd ? (hardware.lcd_failures?.length ? 'LCD 재시도 응답 확인' : 'LCD 표시 확인') :
       devices.some(call => call.name === 'set_lcd') ? 'LCD 표시 미확인' : '';
     const servoStatus = doorStatus || (hardware?.servo ? '서보 명령 응답 확인' : servo && '문 동작 미확인');
     text('result-ledger', result.ledger_saved ? '기록 완료' : '기록 없음');
@@ -529,8 +543,10 @@ async function send(action, payload = {}) {
   if (!stateOnline || sending) return;
   sending = true;
   controls();
-  const errorId = ['region', 'tare'].includes(action) ? 'inspection-error' : 'request-error';
+  const errorId = ['region', 'tare', 'lcd-check'].includes(action) ? 'inspection-error' : 'request-error';
   message(errorId, '');
+  if (['lcd-check', 'execute', 'listen', 'tare'].includes(action)) message('lcd-feedback', '');
+  if (action === 'lcd-check') redisplayed = null;
   try {
     const response = await post(action, payload);
     stateRevision++;
@@ -541,6 +557,12 @@ async function send(action, payload = {}) {
     }
     if (action === 'finish-recording' && current.voice_status === 'recording') current.voice_status = 'transcribing';
     if (action === 'tare') current.scale.pending = true;
+    if (action === 'lcd-check' && response.ack === 'OK LCD DISPLAY' &&
+        (current.result?.operation ?? null) === payload.operation && !current.running) {
+      if (current.result?.hardware?.lcd_error) redisplayed = payload.operation;
+      message('lcd-feedback', 'LCD 응답을 받았습니다. 장치의 두 줄을 확인하세요. 장부와 서보는 그대로입니다.');
+      renderResult();
+    }
     if (action === 'execute') {
       current.running = true;
       pending = null;
@@ -626,6 +648,7 @@ byId('listen').onclick = () => {
   else if (hasIdentity()) send('listen', {...identityFields(), kit_on_scale: byId('kit-on-scale').checked});
 };
 byId('tare').onclick = () => send('tare');
+byId('lcd-check').onclick = () => send('lcd-check', {operation: current?.result?.operation ?? null});
 modelSelect.onchange = switchModel;
 for (const name of Object.keys(identityFields())) {
   form.elements.namedItem(name).addEventListener('input', () => {
