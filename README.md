@@ -10,7 +10,7 @@ Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품�
 
 검증 환경은 **Jetson Orin Nano 8 GB · JetPack 6.2.1 · Jetson Linux R36.4.4 · TensorRT 10.3 · Python 3.10**입니다.
 
-- **LLM 오케스트레이터**는 Jetson의 `llama-server`에서 실행하는 LoRA 튜닝 Qwen3-0.6B(Q8_0)입니다. 사용자 명령, 검출 수량, 저울값과 기준 무게, PDF 준비물 목록, 미반납 장부를 읽어 거래 판정과 장치 동작을 제안합니다. 5020 앱은 검수 조건을 확인한 뒤 SQLite 기록과 Uno 제어를 적용합니다.
+- **LLM 오케스트레이터**는 Jetson의 `llama-server`에서 실행하는 LoRA 튜닝 Qwen3-0.6B(Q8_0)입니다. 사용자 명령, 검출 수량, 저울값과 기준 무게, PDF 준비물 목록, 미반납 장부를 읽어 1차 판정과 장치 함수 호출을 생성합니다. Python은 저장 전 수량·무게 등을 검증하고 SQLite 장부 및 Arduino Uno를 제어합니다. 원래 요청과 SQLite 처리 결과, Arduino 응답·오류를 같은 Qwen에 전달하면 2차 호출이 한국어 사용자 안내를 생성합니다.
 - **전문가 모델**은 TensorRT FP16의 EESOB YOLO와 팀의 4종 구성품 YOLO입니다. 카메라 영상에서 품목·수량을 검출하며, 4종 모델은 Jetson 본체·원박스·USB 케이블·HDMI 케이블을 담당합니다. Whisper.cpp Base Q8_0은 C270 마이크의 한국어 음성을 명령 텍스트로 전사합니다.
 
 | LLM 도구 | 역할 |
@@ -137,7 +137,27 @@ bash scripts/run-transaction-models.sh &&
 
 Qwen이 승인한 거래도 앱에서 검출 수량과 실측 무게를 확인한 뒤 저장합니다. **LLM 입출력 내역**의 제안과 **판정 결과**의 최종 함수·장치 응답을 대조합니다. [장부·장치 시험 절차](return_demo/README.md#장부와-장치-재현-시험)
 
-**LLM 튜닝 전후.** 4절의 Colab에서 같은 검증 입력에 대한 학습 전·후 점수를 비교합니다. 팀의 배포용 Colab 원본 실행에서 동일 42문항의 전체 호출 일치는 **2/42 → 21/42 → 24/42**였습니다. 별도 Jetson에서 모의 Uno로 동일 입력 30건을 재생했을 때 판정 함수명과 인자가 모두 맞은 건수는 **기본 0/30 → Epoch 3 16/30**이었습니다. [실행 출력 발췌](training/colab/epoch3-run-evidence.md) · [Jetson 전후 비교 원본](evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json)
+### LLM 학습 효과와 배포 판정
+
+| 시험 | 평가 조건과 채점 기준 | 결과 |
+| --- | --- | --- |
+| Jetson 배포 검증 30문항 | Q8_0 기본 모델과 Epoch 3을 실제 Jetson에서 순차 실행. 카메라 검출값·무게·장부 조건 고정, 시험용 SQLite·모의 Uno, 2차 안내 도입 전. 첫 판정 함수명·인자 일치 채점 | 기본 **0/30 (0%)** → Epoch 3 **16/30 (53.33%)** |
+| Colab 학습 검증 42문항 | 검증 분할 209건에서 같은 42건을 선정. T4 FP16에서 전체 함수명·인자·호출 순서 일치 채점 | 학습 전 **2/42 (4.8%)** → 2에폭 **21/42 (50.0%)** → 3에폭 **24/42 (57.1%)** |
+
+Jetson 결과는 배포 모델의 1차 거래 판정 지표입니다. Colab 결과는 2+1에폭의 학습 효과를 보여 줍니다. 입력·실행 환경·채점 범위가 달라 두 점수를 직접 비교할 수 없습니다. 실제 센서·Uno의 응답과 2차 안내는 별도 통합 시험에서 확인했습니다. [Jetson 30문항 원본](evaluation/raw/final-2026-12-13/paired-complete/paired-analysis.json) · [Colab 실행 증빙](training/colab/epoch3-run-evidence.md)
+
+### STT와 실물 시험
+
+| 시험 | 확인 결과 |
+| --- | --- |
+| 한국어 STT 독립 CLI 24건 | 같은 WAV에서 CER **22.76% → 15.17%** |
+| 5020 웹 STT 재평가 24건 | CER **17.24%**, 전사 중앙값 **3.540초**, 품목 단서 18/18 |
+| 12월 13일 실물 텍스트 25건 · 2차 안내 도입 전 | 정상 승인 10/10, 전체 판정 15/25, 오저장 10건. Uno 응답 반영 HTTP p50 4.292초 / p95 8.830초. 평균 VDD_IN **15.33 W**(요청 381표본), **15.28 W**(대기 포함 468표본) |
+| 12월 14일 오전 실물 음성 3건 · 2차 안내 도입 전 | 전사 시작 관측부터 Uno 응답을 반영한 앱 결과까지 **7.997 / 9.473 / 7.156초**. 미반납 0→1→1→0, RAM 피크 5,061 MB, 평균 VDD_IN 12.89 W |
+| 12월 14일 유사 질량 실물 | 초음파 센서 요청에 10.39 g 서보모터를 배치. 무게 단독 승인, 카메라·융합 및 실제 Qwen 거절, 장부 저장 0건. Qwen이 반환한 사유 weight_mismatch는 품목 불일치와 달랐다. |
+| 2차 안내 도입 후 보완 | 같은 텍스트 25건의 기록을 모의 Uno로 재생해 오저장 10→0건. 별도 보완판 실물 12건에서 오저장 0건, LCD 오류 5건. 실물 12건의 지연은 녹음·전사를 제외한 장치 응답과 2차 안내까지 측정했다. |
+
+[웹 STT 원본](evaluation/outputs/final-performance-20261213/stt-web-f/summary.json) · [실물 텍스트 25건](evaluation/raw/final-2026-12-13/physical-offline-02/physical-summary.json) · [음성 시연 3건](evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/voice-audit.json) · [유사 질량 실험](evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/servo-similar-mass-audit.json) · [보고서 §9·§12](submission/LabMate-Final-Report.pdf)
 
 **FP32·FP16·INT8 지연시간.** Jetson의 저장소 루트에서 EESOB 가중치와 보정 이미지 500장, 독립 검증 이미지 60장을 사용합니다. 스크립트는 동일 ONNX에서 정밀도별 엔진을 만들고, INT8은 TensorRT PTQ 보정을 적용합니다. [벤치마크 스크립트](benchmarks/yolo_tensorrt/benchmark.py)
 
@@ -163,6 +183,8 @@ unzip -q "$bench_inputs/calibration.zip" -d "$bench_inputs"
 | FP32 | 11.260 ms | 14.846 ms | 25/60 |
 | FP16 | 6.859 ms | 10.920 ms | 25/60 |
 | INT8 PTQ | 6.036 ms | 10.040 ms | 24/60 |
+
+모델 선정은 같은 60장의 TensorRT FP32에서 CircuitCoach 12/60, EESOB 25/60을 확인했습니다. 배포 EESOB FP16 엔진은 별도 측정에서 25/60, GPU 중앙값 9.645 ms였습니다. [모델별 원본 CSV](evaluation/outputs/final-performance-20261213/yolo-comparison.csv)
 
 ## 8. 팀원 및 역할
 
