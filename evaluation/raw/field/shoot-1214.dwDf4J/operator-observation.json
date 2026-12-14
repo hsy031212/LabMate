@@ -1,0 +1,15 @@
+{
+  "observed_case": "normal-return",
+  "observed_after_kst": "2026-12-14T09:02:16.150+09:00",
+  "reported_at_kst": "2026-12-14T09:04:40+09:00",
+  "source": "on-site operator in this chat",
+  "reported_text": "LED초록, 리턴 어푸루브 아두이노*1, 문 열림",
+  "led": "green",
+  "lcd": [
+    "Return Approved",
+    "Arduino*1"
+  ],
+  "door": "open",
+  "phone_video_received": false,
+  "agrees_with_recorded_uno_ack": true
+}

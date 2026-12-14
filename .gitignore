@@ -48,6 +48,7 @@
 /outputs/
 /artifacts/
 *.zip
+!/training/colab/colab_inputs.zip
 *.tar
 *.tar.gz
 *.tgz

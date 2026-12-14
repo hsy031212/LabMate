@@ -1,0 +1,345 @@
+{
+  "archive_sha256": "f549c654859385bd1ae5aa9a996191ae0f1e2d03622d86fb1283ca92b9a75947",
+  "notebook_sha256": "f4d6ff980fa57937cbc723f60cb679ee7148f6e613764604795c32de7b98994e",
+  "colab": {
+    "code_cells": 8,
+    "run_count_present": 0,
+    "has_output": 0
+  },
+  "splits": {
+    "train.jsonl": {
+      "rows": 1843,
+      "unique_canonical_commands": 1134,
+      "unique_full_inputs": 1843,
+      "with_intended_utterance": 496,
+      "commands_with_email_or_mobile_pattern": 0,
+      "transaction_rows": 1747,
+      "with_weekly_rag_items": 209,
+      "with_borrower_fields": 0,
+      "reference_weights_valid": 1747,
+      "exact_generated_prompt_schema_and_labels": 1843,
+      "exact_generated_labels": 1843,
+      "compatible_with_deployed_normalizer": 1843,
+      "door_rows": 96,
+      "by_action_verdict_and_reason": [
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "extra_items",
+          "rows": 63
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "missing_items",
+          "rows": 48
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "quantity_mismatch",
+          "rows": 48
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "request_unresolved",
+          "rows": 34
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_mismatch",
+          "rows": 149
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_reference_missing",
+          "rows": 35
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_unavailable",
+          "rows": 40
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_unstable",
+          "rows": 38
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_success",
+          "reason": "items_and_weight_match",
+          "rows": 362
+        },
+        {
+          "action": "close_door",
+          "verdict": "set_servo",
+          "reason": "",
+          "rows": 96
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "extra_items",
+          "rows": 69
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "loan_quantity_exceeded",
+          "rows": 49
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "missing_items",
+          "rows": 60
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "no_active_loan",
+          "rows": 41
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "quantity_mismatch",
+          "rows": 40
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "request_unresolved",
+          "rows": 31
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_mismatch",
+          "rows": 143
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_reference_missing",
+          "rows": 32
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_unavailable",
+          "rows": 31
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_unstable",
+          "rows": 35
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_success",
+          "reason": "items_weight_and_loan_match",
+          "rows": 399
+        }
+      ],
+      "origin_counts": {
+        "measured_weight_simulation": 828,
+        "stt/simulation": 478,
+        "door_close_command": 96,
+        "scenario/kit_box_weight": 56,
+        "scenario/partial_return": 28,
+        "scenario/specified_breadboard": 55,
+        "synthetic_weight_simulation": 89,
+        "scenario/loan_limit": 28,
+        "stt/unresolved": 18,
+        "scenario/camera_misclassification": 28,
+        "scenario/weight_pair": 43,
+        "scenario/all_return": 28,
+        "scenario/mixed_breadboards": 56,
+        "scenario/empty_tray_false_detection": 12
+      },
+      "normalizer_error_counts": {}
+    },
+    "validation.jsonl": {
+      "rows": 209,
+      "unique_canonical_commands": 145,
+      "unique_full_inputs": 209,
+      "with_intended_utterance": 45,
+      "commands_with_email_or_mobile_pattern": 0,
+      "transaction_rows": 177,
+      "with_weekly_rag_items": 12,
+      "with_borrower_fields": 0,
+      "reference_weights_valid": 177,
+      "exact_generated_prompt_schema_and_labels": 209,
+      "exact_generated_labels": 209,
+      "compatible_with_deployed_normalizer": 209,
+      "door_rows": 32,
+      "by_action_verdict_and_reason": [
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "extra_items",
+          "rows": 2
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "missing_items",
+          "rows": 4
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "quantity_mismatch",
+          "rows": 4
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "request_unresolved",
+          "rows": 2
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_mismatch",
+          "rows": 18
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_reference_missing",
+          "rows": 3
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_unavailable",
+          "rows": 4
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_failure",
+          "reason": "weight_unstable",
+          "rows": 3
+        },
+        {
+          "action": "borrow",
+          "verdict": "transaction_success",
+          "reason": "items_and_weight_match",
+          "rows": 29
+        },
+        {
+          "action": "close_door",
+          "verdict": "set_servo",
+          "reason": "",
+          "rows": 32
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "extra_items",
+          "rows": 9
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "loan_quantity_exceeded",
+          "rows": 7
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "missing_items",
+          "rows": 4
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "no_active_loan",
+          "rows": 5
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "quantity_mismatch",
+          "rows": 4
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "request_unresolved",
+          "rows": 3
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_mismatch",
+          "rows": 16
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_reference_missing",
+          "rows": 3
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_unavailable",
+          "rows": 2
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_failure",
+          "reason": "weight_unstable",
+          "rows": 3
+        },
+        {
+          "action": "return",
+          "verdict": "transaction_success",
+          "reason": "items_weight_and_loan_match",
+          "rows": 52
+        }
+      ],
+      "origin_counts": {
+        "measured_weight_simulation": 49,
+        "stt/simulation": 36,
+        "scenario/specified_breadboard": 10,
+        "door_close_command": 32,
+        "scenario/camera_misclassification": 8,
+        "scenario/kit_box_weight": 10,
+        "jetson_5020/uno_2_weight": 2,
+        "scenario/partial_return": 8,
+        "scenario/weight_pair": 8,
+        "scenario/mixed_breadboards": 10,
+        "stt/example": 5,
+        "scenario/empty_tray_false_detection": 2,
+        "scenario/loan_limit": 8,
+        "scenario/all_return": 8,
+        "jetson_5020/extra_breadboards": 1,
+        "motor_spec/servo_return": 2,
+        "jetson_5020/item_absent_from_loan": 1,
+        "jetson_5020/all_return": 1,
+        "stt/unresolved": 4,
+        "synthetic_weight_simulation": 2,
+        "jetson_5020/partial_usb": 1,
+        "jetson_5020/usb_36_12": 1
+      },
+      "normalizer_error_counts": {}
+    }
+  },
+  "overlap": {
+    "full_input": 0,
+    "command_text_distinct": 1,
+    "validation_rows_with_seen_command_text": 1
+  },
+  "label_and_weight_issues": []
+}

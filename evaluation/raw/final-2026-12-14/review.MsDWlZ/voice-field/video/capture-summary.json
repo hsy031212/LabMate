@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-14T09:09:47.218+09:00",
+  "finished_at": "2026-12-14T09:18:27.054+09:00",
+  "source": "http://127.0.0.1:5020/preview.jpg",
+  "video": "c270.mp4",
+  "fps": 12,
+  "size": [
+    800,
+    450
+  ],
+  "frames": 6238,
+  "capture_errors": 0
+}

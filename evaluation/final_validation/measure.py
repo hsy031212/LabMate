@@ -445,6 +445,6 @@ if __name__ == "__main__":
     parser.add_argument("--training-zip", required=True, type=Path)
     parser.add_argument("--speech-root", type=Path, default=Path.home() / "LabMate-speech-korean-stt")
     parser.add_argument("--server", default="http://127.0.0.1:8082")
-    parser.add_argument("--models", nargs="+", choices=MODELS, default=MODELS)
+    parser.add_argument("--models", nargs="+", choices=(*MODELS, "labmate-qwen3-1.7b"), default=MODELS)
     parser.add_argument("--match", help="Measure only cases whose ID starts with this string.")
     measure(parser.parse_args())

@@ -1,0 +1,17 @@
+{
+  "codec": "H.264",
+  "size": [
+    1280,
+    720
+  ],
+  "frames": 1200,
+  "fps": 20,
+  "duration_s": 60,
+  "checked_frame_indices": [
+    60,
+    540,
+    1040,
+    1140,
+    1199
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "labmate-qwen3-1.7b": {
+    "primary": {
+      "verdict_name": [
+        0,
+        25
+      ],
+      "verdict_args": [
+        0,
+        25
+      ],
+      "verdict_exact": [
+        0,
+        25
+      ],
+      "four_tool_names": [
+        0,
+        25
+      ],
+      "decision_correct": [
+        0,
+        25
+      ],
+      "ledger_correct": [
+        15,
+        25
+      ],
+      "simulated_device_correct": [
+        0,
+        25
+      ],
+      "lcd_policy_correct": [
+        0,
+        25
+      ],
+      "replay_loop_correct": [
+        0,
+        25
+      ],
+      "false_approval_saved": [
+        0,
+        25
+      ]
+    },
+    "normal_approvals": [
+      0,
+      10
+    ],
+    "abnormal_detections": [
+      0,
+      15
+    ],
+    "evaluation_set": {
+      "verdict_name": [
+        0,
+        30
+      ],
+      "verdict_args": [
+        0,
+        30
+      ],
+      "verdict_exact": [
+        0,
+        30
+      ],
+      "four_tool_names": [
+        0,
+        30
+      ]
+    },
+    "text_replay_ms": {
+      "n": 30,
+      "mean": 210.611,
+      "median": 65.002,
+      "min": 44.381,
+      "max": 3303.113,
+      "p95": 1411.596
+    },
+    "stage_ms": {
+      "cached_inputs": {
+        "n": 30,
+        "mean": 0.003,
+        "median": 0.003,
+        "min": 0.002,
+        "max": 0.004,
+        "p95": 0.004
+      },
+      "llama_http": {
+        "n": 30,
+        "mean": 187.791,
+        "median": 34.034,
+        "min": 29.877,
+        "max": 3272.319,
+        "p95": 1382.667
+      },
+      "db_record": null,
+      "db_read": {
+        "n": 30,
+        "mean": 1.866,
+        "median": 1.84,
+        "min": 1.191,
+        "max": 2.767,
+        "p95": 2.46
+      },
+      "simulated_serial": null
+    },
+    "tokens_per_second": {
+      "n": 2,
+      "mean": 27.105,
+      "median": 27.105,
+      "min": 26.643345902723574,
+      "max": 27.565705615906072,
+      "p95": 27.565705615906072
+    }
+  }
+}

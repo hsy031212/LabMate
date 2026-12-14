@@ -1,0 +1,1711 @@
+[
+  {
+    "id": "T1-1",
+    "command": "이번 검수에 USB 케이블 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 36.12,
+      "raw_counts": -291844
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "borrow",
+          "reason": "items_and_weight_match",
+          "processed_items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Loan Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T2-1",
+    "command": "앞서 빌린 USB 케이블 한 개를 지금 반납합니다.",
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 36.12,
+      "raw_counts": -291844
+    },
+    "before": 2,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "return",
+          "reason": "items_weight_and_loan_match",
+          "processed_items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Return Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T3-1",
+    "command": "검수대에서 USB 케이블 한 개 대여할게요.",
+    "yolo": [
+      {
+        "name": "arduino_uno",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 26.73,
+      "raw_counts": -282905
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "quantity_mismatch",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            }
+          ],
+          "extra_items": [
+            {
+              "item": "arduino_uno",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T4-1",
+    "command": "USB 케이블 두 개만 대여하겠습니다.",
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 36.12,
+      "raw_counts": -291844
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "usb_cable",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T5-1",
+    "command": "빌렸던 USB 케이블 1개를 반납합니다.",
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 50.38,
+      "raw_counts": null
+    },
+    "before": 1,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "weight_mismatch",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T1-2",
+    "command": "이번 검수에 HDMI 케이블 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "hdmi_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 46.12,
+      "raw_counts": -301244
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "borrow",
+          "reason": "items_and_weight_match",
+          "processed_items": [
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Loan Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T2-2",
+    "command": "앞서 빌린 HDMI 케이블 한 개를 지금 반납합니다.",
+    "yolo": [
+      {
+        "name": "hdmi_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 46.12,
+      "raw_counts": -301244
+    },
+    "before": 2,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "return",
+          "reason": "items_weight_and_loan_match",
+          "processed_items": [
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Return Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T3-2",
+    "command": "검수대에서 HDMI 케이블 한 개 대여할게요.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 10.95,
+      "raw_counts": -268175
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "quantity_mismatch",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ],
+          "extra_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T4-2",
+    "command": "HDMI 케이블 두 개만 대여하겠습니다.",
+    "yolo": [
+      {
+        "name": "hdmi_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 46.12,
+      "raw_counts": -301244
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "hdmi_cable",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T5-2",
+    "command": "빌렸던 HDMI 케이블 1개를 반납합니다.",
+    "yolo": [
+      {
+        "name": "hdmi_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 60.53,
+      "raw_counts": null
+    },
+    "before": 1,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "weight_mismatch",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T1-3",
+    "command": "이번 검수에 아두이노 Uno 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "arduino_uno",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 26.73,
+      "raw_counts": -282905
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 26.2,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "borrow",
+          "reason": "items_and_weight_match",
+          "processed_items": [
+            {
+              "item": "arduino_uno",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Loan Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T2-3",
+    "command": "앞서 빌린 아두이노 Uno 한 개를 지금 반납합니다.",
+    "yolo": [
+      {
+        "name": "arduino_uno",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 26.73,
+      "raw_counts": -282905
+    },
+    "before": 2,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 26.2,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "return",
+          "reason": "items_weight_and_loan_match",
+          "processed_items": [
+            {
+              "item": "arduino_uno",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Return Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T3-3",
+    "command": "검수대에서 아두이노 Uno 한 개 대여할게요.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 26.2,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "quantity_mismatch",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "arduino_uno",
+              "quantity": 1
+            }
+          ],
+          "extra_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T4-3",
+    "command": "아두이노 Uno 두 개만 대여하겠습니다.",
+    "yolo": [
+      {
+        "name": "arduino_uno",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 26.73,
+      "raw_counts": -282905
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 26.2,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "arduino_uno",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T5-3",
+    "command": "빌렸던 아두이노 Uno 1개를 반납합니다.",
+    "yolo": [
+      {
+        "name": "arduino_uno",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 40.2,
+      "raw_counts": null
+    },
+    "before": 1,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 26.2,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "weight_mismatch",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T1-4",
+    "command": "이번 검수에 서보모터 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 10.95,
+      "raw_counts": -268175
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "borrow",
+          "reason": "items_and_weight_match",
+          "processed_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Loan Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T2-4",
+    "command": "앞서 빌린 서보모터 한 개를 지금 반납합니다.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 10.95,
+      "raw_counts": -268175
+    },
+    "before": 2,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "return",
+          "reason": "items_weight_and_loan_match",
+          "processed_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Return Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T3-4",
+    "command": "검수대에서 서보모터 한 개 대여할게요.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "quantity_mismatch",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ],
+          "extra_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T4-4",
+    "command": "서보모터 두 개만 대여하겠습니다.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 10.95,
+      "raw_counts": -268175
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T5-4",
+    "command": "빌렸던 서보모터 1개를 반납합니다.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 25.05,
+      "raw_counts": null
+    },
+    "before": 1,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "weight_mismatch",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T1-5",
+    "command": "이번 검수에 초음파 센서 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "borrow",
+          "reason": "items_and_weight_match",
+          "processed_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Loan Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T2-5",
+    "command": "앞서 빌린 초음파 센서 한 개를 지금 반납합니다.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 2,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_success",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_success",
+        "arguments": {
+          "action": "return",
+          "reason": "items_weight_and_loan_match",
+          "processed_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "on",
+        "red": "off"
+      },
+      "servo": {
+        "angle": 90
+      },
+      "lcd_line1": "Return Approved",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T3-5",
+    "command": "검수대에서 초음파 센서 한 개 대여할게요.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 10.95,
+      "raw_counts": -268175
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "quantity_mismatch",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ],
+          "extra_items": [
+            {
+              "item": "servo",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T4-5",
+    "command": "초음파 센서 두 개만 대여하겠습니다.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "T5-5",
+    "command": "빌렸던 초음파 센서 1개를 반납합니다.",
+    "yolo": [
+      {
+        "name": "ultrasonic",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 22.43,
+      "raw_counts": null
+    },
+    "before": 1,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "weight_mismatch",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 1
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "X1",
+    "command": "검수대에 올린 버튼 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "button",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 6,
+      "raw_counts": null
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": null,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "weight_reference_missing",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "X2",
+    "command": "보유한 USB 케이블 한 개를 지금 반납할게요.",
+    "yolo": [
+      {
+        "name": "usb_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "stable",
+      "grams": 36.12,
+      "raw_counts": -291844
+    },
+    "before": 0,
+    "other_before": 1,
+    "capture": true,
+    "unit_weight_g": 36.38,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "return",
+          "reason": "no_active_loan",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Return Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "X3",
+    "command": "대여함에서 HDMI 케이블 한 개를 대여합니다.",
+    "yolo": [
+      {
+        "name": "hdmi_cable",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "unavailable",
+      "grams": null,
+      "raw_counts": null
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 46.53,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "weight_unavailable",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "X4",
+    "command": "검수 후 서보모터 1개 대여할게요.",
+    "yolo": [
+      {
+        "name": "servo",
+        "confidence": 0.91,
+        "box": {
+          "x1": 100,
+          "y1": 120,
+          "x2": 250,
+          "y2": 315
+        }
+      }
+    ],
+    "scale": {
+      "status": "unstable",
+      "grams": 10.95,
+      "raw_counts": null
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": false,
+    "unit_weight_g": 11.05,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "weight_unstable",
+          "processed_items": [],
+          "missing_items": [],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  },
+  {
+    "id": "X5",
+    "command": "오늘은 초음파 센서 한 개만 대여합니다.",
+    "yolo": [],
+    "scale": {
+      "status": "stable",
+      "grams": 8.34,
+      "raw_counts": -265588
+    },
+    "before": 0,
+    "other_before": 0,
+    "capture": true,
+    "unit_weight_g": 8.43,
+    "expected": {
+      "tool_names": [
+        "transaction_failure",
+        "set_leds",
+        "set_lcd",
+        "set_servo"
+      ],
+      "verdict": {
+        "name": "transaction_failure",
+        "arguments": {
+          "action": "borrow",
+          "reason": "missing_items",
+          "processed_items": [],
+          "missing_items": [
+            {
+              "item": "ultrasonic",
+              "quantity": 1
+            }
+          ],
+          "extra_items": []
+        }
+      },
+      "leds": {
+        "green": "off",
+        "red": "on"
+      },
+      "servo": {
+        "angle": 0
+      },
+      "lcd_line1": "Loan Denied",
+      "ledger_after": 0
+    },
+    "exact_command_overlap": false
+  }
+]

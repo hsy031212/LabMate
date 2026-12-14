@@ -1,0 +1,6 @@
+id,question,required_answer,observed,correct,retrieved_required_terms,all_citations_exist,correct_with_valid_citations,http_ms,retrieve_and_other_ms,wall_ms,source_pages
+Q11,11주차 수업 자료에서 UART 8N1로 1바이트를 전송할 때 총 몇 비트를 보내나요?,10비트,10비트,True,True,True,True,5151.0,19314.428,24465.428,"11,68,33"
+Q12,12주차 자료에서 일반 MQTT TCP 포트와 MQTT over TLS 포트는 각각 몇 번인가요?,"TCP 1883, TLS 8883",두 포트 모두 1,False,True,True,False,1744.314,19423.096,21167.41,"33,19"
+Q13,13주차 자료에서 JSON Schema로 필수 함수 인자를 지정하는 키 이름은 무엇인가요?,required,angle,False,True,True,False,1099.946,19955.329,21055.275,"11,5"
+Q14,14주차 Colab 절차에서 Jetson에 옮기는 GGUF의 양자화 타입은 무엇인가요?,Q8_0,LoRA,False,True,True,False,2857.587,19844.253,22701.84,"13,12,5"
+Q15,15주차 BLE 실습에서 주변장치와 중앙장치 역할을 맡는 보드는 각각 무엇인가요?,"Peripheral Arduino Nano 33 BLE, Central Jetson","보드 역할은 일치, 발췌문 1개인데 [2] 인용 추가",True,True,False,False,1345.738,19530.672,20876.41,11

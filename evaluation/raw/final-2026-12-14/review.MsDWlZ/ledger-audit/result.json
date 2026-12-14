@@ -1,0 +1,40 @@
+{
+  "passed": 5,
+  "tests": [
+    {
+      "test": "four_concurrent_calls_same_operation",
+      "owners_remaining": 1,
+      "loans": 1,
+      "returns": 0,
+      "receipts": 1
+    },
+    {
+      "test": "same_operation_changed_borrower",
+      "error": "같은 거래 ID가 다른 작업에 사용됐습니다.",
+      "loans": 1,
+      "returns": 0,
+      "receipts": 1
+    },
+    {
+      "test": "over_return_rolls_back",
+      "error": "장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.",
+      "loans": 1,
+      "returns": 0,
+      "receipts": 1
+    },
+    {
+      "test": "wrong_borrower_keeps_loan",
+      "error": "장부의 미반납 수량이 Qwen이 승인한 반납 수량보다 적습니다.",
+      "loans": 1,
+      "returns": 0,
+      "receipts": 1
+    },
+    {
+      "test": "same_return_repeated_once",
+      "owners_remaining": 0,
+      "loans": 1,
+      "returns": 1,
+      "receipts": 2
+    }
+  ]
+}

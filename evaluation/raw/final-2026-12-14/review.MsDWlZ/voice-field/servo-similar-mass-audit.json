@@ -1,0 +1,41 @@
+{
+  "requested": "ultrasonic",
+  "actual": "servo",
+  "model_detections": [
+    "servo"
+  ],
+  "stable_g": 10.39,
+  "ultrasonic_allowed_g": [
+    5.43,
+    11.43
+  ],
+  "weight_only_approves": true,
+  "camera_only_approves": false,
+  "both_approve": false,
+  "expected_approval": false,
+  "qualifies_as_similar_mass": true,
+  "model_decision": {
+    "name": "transaction_failure",
+    "arguments": {
+      "action": "borrow",
+      "processed_items": [],
+      "missing_items": [],
+      "extra_items": [],
+      "reason": "weight_mismatch"
+    }
+  },
+  "receipt": false,
+  "ledger_rows": 0,
+  "hardware": {
+    "lcd": "OK LCD DISPLAY",
+    "lcd_text": {
+      "line1": "Weight Mismatch",
+      "line2_pages": []
+    },
+    "led": "LED_PINS R=1 G=0 LCD=1",
+    "servo": "OK SERVO 0"
+  },
+  "started_at": "2026-12-14T09:18:07.989+09:00",
+  "finished_at": "2026-12-14T09:18:14.455+09:00",
+  "http_ms": 6465.749
+}

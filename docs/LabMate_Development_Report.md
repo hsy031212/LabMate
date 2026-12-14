@@ -1,6 +1,6 @@
 # LabMate 통합 개발 기록
 
-2026-12-13 KST 기준의 제출 검증 기록입니다. 보고서·PPT의 공통 수치는 §9에서 가져옵니다. 최종 평가의 로그와 결과표는 이 브랜치에 있으며, 실험 입력 프레임과 60초 백업 영상까지 담은 전체 압축본은 GitHub Release에서 받을 수 있습니다. 이전 개발 이력의 일부 출처는 팀의 Jetson 보관본을 참조합니다. [공개 브랜치에서 5020 실행](../README.md#최종-발표-시연--5020) · [검증 파일 목록](../evaluation/raw/final-2026-12-13/publication-manifest.json) · [검증 자료 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-validation-2026-12-13)
+2026-12-14 KST 기준의 제출 검증 기록입니다. 보고서와 PPT의 공통 실험 수치는 §9에 있습니다. 12/13과 12/14 원본 중 검증용 파일을 제출 브랜치에 포함하고, 60초 백업과 공개 증빙 ZIP은 Release에서 제공합니다. 전체 원본과 Jetson 모델은 로컬 제출 폴더에 보관합니다. [최종 제출 브랜치와 5020 실행](https://github.com/hsy031212/LabMate/tree/submission/labmate-final-2026-12-14) · [제출 자료 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
 
 - [제출 후보와 우선 확인 결과](#1-제출-후보와-우선-확인-결과)
 - [시스템 구성](#2-프로젝트-개요와-최종-시스템-구성) · [설계 변경과 A·B·C·D](#3-개발-과정과-기술-선정)
@@ -12,7 +12,7 @@
 
 ## 1. 제출 후보와 우선 확인 결과
 
-평가 기준일은 **2026-12-13 KST**입니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `feature/final-validation-2026-12-13`의 **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`에 후속 소스 변경을 적용한 버전입니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. Epoch 3 가중치와 Colab 패키지는 팀 보관본에서 확보합니다. [작업본 파일 지문](../evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt)
+본시험은 **2026-12-13 KST**, 후속 시험은 **12-14 KST**에 진행했습니다. 실물 데모는 Jetson의 `LabMate-final-demo` 작업본에서 확인했고, 정량 검증 기준 코드는 `feature/final-validation-2026-12-13`의 **`83b386d139110387feb1ee7d35ff1df19082dd22`**로 고정했습니다. 실제 5020 작업본은 `feature/final-demo`의 `9f5eed286cf99148724c1abf142d1673e7afbc2b`에 후속 소스 변경을 적용한 버전입니다. 두 작업본의 추적 코드와 추가 JS·CSS를 대조했습니다. 12/14 시험 당시 공개 검증 브랜치의 최신 커밋은 `0f0ed90`입니다. [작업본 파일 지문](../evaluation/outputs/final-performance-20261213/deploy-source.txt) · [고정 검증 스냅샷](../evaluation/raw/final-2026-12-13/environment.txt) · [12/14 실행 입력 해시](../evaluation/raw/final-2026-12-14/review.MsDWlZ/inputs.sha256)
 
 **제출 전 최우선은 잘못된 승인입니다.** 외부 경로를 차단한 Jetson의 실물 시험에서 정상 10건은 모두 승인됐고, 비정상 15건에서는 수량 오류 5건과 무게 오류 5건이 승인되어 시험용 SQLite에 저장됐습니다. 같은 조건에서 C270 음성 대여 1건도 저장을 확인했습니다. 함께 진행한 모의 입력 25건에서도 비정상 10/15건의 오승인·오저장을 확인했습니다. 이전 실물 로그의 브레드보드 2개는 가능한 합산 허용 상한이 **145.94 g**이었는데 **152.77 g**에서 승인·저장, **138.26 g**에서 거절됐습니다. [실물 25건 장부 대조](../evaluation/raw/final-2026-12-13/physical-offline-02/physical-receipts.csv) · [음성 실물 시험](../evaluation/raw/final-2026-12-13/physical-offline-02/voice-live.json) · [격리 재생 시험](../evaluation/raw/final-2026-12-13/offline-02/transaction-summary.json) · [이전 무게 범위 재계산](../evaluation/outputs/final-performance-20261213/reanalysis.json)
 
@@ -32,6 +32,7 @@
 | 학습 원본 | `LabMate-training-handoff` `2dec65c`, 검증용 원본·릴리스 목록. 최신 거래 학습 `function_calling_mat/need_files`의 Colab·JSONL·ZIP |
 | 12/13 검증 실행 | [`evaluation/raw/final-2026-12-13/`](../evaluation/raw/final-2026-12-13/) 아래 `paired-complete`에 LLM 전후 비교, `offline-02`에 초기 재생, `physical-offline-02`에 실물 거래. 같은 폴더에 `stt`, `vision`, `live`, `model-and-inputs.sha256` |
 | 이번 재집계 | [`evaluation/outputs/final-performance-20261213/`](../evaluation/outputs/final-performance-20261213/) 아래 `reanalysis.json`, `*-rows.csv`, `yolo-*.csv`, `stt-web-f`, `collector-smoke`, 테스트·컴파일 로그 |
+| 12/14 후속 검증 | `0f0ed90`과 활성 5020의 동결 소스·가중치. [촬영 3건](../evaluation/raw/field/shoot-1214.dwDf4J/) · [후속 실험 원본](../evaluation/raw/final-2026-12-14/review.MsDWlZ/) · [실행 입력 해시](../evaluation/raw/final-2026-12-14/review.MsDWlZ/inputs.sha256) |
 
 ## 2. 프로젝트 개요와 최종 시스템 구성
 
@@ -60,8 +61,8 @@ flowchart LR
 | Jetson | Orin Nano 8 GB 계열, Linux R36.4.4 / JetPack 6.2.1 계열, MAXN_SUPER 모드 2, aarch64, Python 3.10.12, TensorRT 10.3, Torch 2.8.0, Ultralytics 8.4.198 | Jetson 장치 트리·패키지·`nvpmodel -q`로 확인 |
 | 검출 | `eesob.engine` FP16 `5cf88953…`, `return-components-fp16.engine` `4390e95e…`, 640×640, confidence 0.40, `cuda:0`. 두 번째 엔진은 첫 모델이 갖지 않는 클래스만 선택 | 배포 EESOB 60장 재실측. 네 품목 엔진의 Ultralytics 헤더를 제외한 TensorRT 엔진 바이트 해시 `6dc4be4e…`는 보강 FP16 비교 엔진과 동일 |
 | 거래 Qwen | `labmate-qwen3-loans` = `LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf`, `4aa0faf8…`, llama.cpp Docker Jetson 이미지, GPU layers 99, context 4096, router `127.0.0.1:8082`, 동시에 모델 1개 | 실행 중 모델 alias와 읽기 전용 마운트 경로 확인. 192문항 초기 평가 모델은 해시 `9c7196b9…`의 별도 GGUF |
-| 준비물 Qwen | alias `labmate-qwen3`, router 우선, `--server`로 재지정 또는 8081 경로. 현재 `models/qwen3-0.6b-labmate-Q8_0.gguf`의 해시 `c860b641…`는 초기 192문항 튜닝 파일과 다름 | RAG는 PDF 인덱싱·발췌 결과를 입력에 넣음. 현재 RAG의 답변 정확도는 별도 표본이 필요 |
-| 비교 Qwen | `Qwen3-1.7B-Q4_K_M.gguf` `d2387ca2…`, 별도 2048 context, reasoning budget 144 | 공급·실행 설정 확인. 과거 성공·과승인 사례만 존재하며 Epoch 3과 동일한 정량 시험은 확보 대기 |
+| 준비물 Qwen | alias `labmate-qwen3`, router 우선, `--server`로 재지정 또는 8081 경로. 현재 `models/qwen3-0.6b-labmate-Q8_0.gguf`의 해시 `c860b641…`는 초기 192문항 튜닝 파일과 다름 | PDF 정보 질문 5개에서 기대 용어를 검색 5/5, 사실이 맞는 답변 2/5. 11주차 거래용 준비물 추출에서 지정 부품 4/4 유지 |
+| 비교 Qwen | `Qwen3-1.7B-Q4_K_M.gguf` `d2387ca2…`, context 2,048, reasoning budget 144 | 현행 계약의 동일 30문항 재생에서 문맥 초과 28건, 생성 2건, 네 도구 계약 통과 0건. [동일 입력 검증](../evaluation/raw/final-2026-12-14/review.MsDWlZ/compare-1.7b/matched-audit.json) |
 | 음성 | C270 ALSA 16 kHz 모노 PCM16, `pywhispercpp 1.5.1`, CPU `ggml-base-q8_0.bin` `c577b9a8…`, 한국어·실습 프롬프트·반복 구절시 재전사 | 현행 웹 재생 24건과 일치. 12/08 S2는 `base.pt` CPU FP32. Q5_1·PyTorch는 파일 조건에 따른 대체 경로 |
 | 저울/장부 | `weight_db.json` `e4e750f5…`, 최신 샘플 4초, 안정화 최대 6초, 샘플 4개 범위 ≤1.5 g. SQLite 거래 ID와 동일 영수증 재사용 | 현재 실행 명령에서 지정한 장부 경로까지 확인. 제품 계정과 섞이지 않게 재현용 DB를 사용 |
 
@@ -70,6 +71,8 @@ flowchart LR
 ### Function Calling 계약과 장치 경계
 
 거래 입력은 `user_command`, `yolo`(라벨·신뢰도·좌표), `weight_sensor`(상태·g·선택적 상자), `weight_db`(단품 g와 허용 g), `RAG_list`, `loan_db`입니다. 앱은 사용자 식별을 확인한 다음 해당 사용자의 장부 품목·수량만 모델에 전달합니다. llama-server의 `/apply-template`과 `/completion`에서 온도 0으로 한 번 생성한 결과를 파싱합니다. 도구 순서는 `transaction_success` 또는 `transaction_failure` → `set_leds` → `set_lcd` → `set_servo`입니다. 별도 `문 닫아줘`는 `set_servo(angle=0)` 한 건을 요청합니다. [계약](../return_demo/fc/contract.py) · [LLM 호출](../return_demo/fc/client.py) · [훈련 기록 비식별화](../return_demo/fc/training_log.py)
+
+키보드 거래는 `POST /api/execute`에서 HTTP 202와 작업 ID를 반환하고, 웹 화면은 `GET /api/state`로 결과를 읽습니다. 거래에 쓰는 검출과 g는 요청 시점에 가져옵니다. 5020 카메라 입력은 1,280×720을 요청하고, 영상에서 선택한 ROI로 검수한 좌표를 원 좌표계로 돌립니다. 최신 검출을 확인할 수 없는 경우 모델에는 빈 검출 목록이 전달됩니다. 시연 녹화가 읽는 브라우저 프리뷰는 가로 800 px로 줄인 영상입니다. [카메라 처리](../check_materials.py#L616) · [5020 요청과 ROI](../return_demo/function_calling.py) · [이전 시스템 명세 pp. 2–6](../../Documents/LabMate-System-Pipeline-KO.pdf)
 
 ```json
 {"name":"transaction_success","arguments":{"action":"return","processed_items":[{"item":"usb_cable","quantity":1}],"missing_items":[],"extra_items":[],"reason":"items_weight_and_loan_match"}}
@@ -106,6 +109,11 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 | C | 배포 EESOB 엔진 FP16 60장·GPU 3회 및 동결 소스의 Base·Epoch 3 격리 각 30건 | 두 LLM의 생성 응답과 자원 로그 확보 |
 | C | 네트워크 격리 실물 센서·Uno 입력 상태에서 텍스트 거래 25회 | 정상 대여·반납, 수량 부족·오품목·과중에 대한 DB·ACK·시간·자원 근거 확보 |
 | C/D | 팀원이 발화한 1건을 같은 격리 실물 검증 환경에서 수집 | 정상 음성 대여의 전사·카메라·HX711·장부·Uno ACK 확인. 음성 정상·비정상 반복과 움직임 영상은 D |
+| C/D | 12/14 Uno 리셋 후 빈 상판과 Uno 1개를 배치하고 격리 환경에서 촬영 | 텍스트 3건의 프레임·무게·장부·Uno, 정상 반납의 현장 장치 관찰 확보. [12/14 촬영 결과](#1214-uno-리셋-후-격리-촬영) |
+| B | 최신 거래 학습·검증 2,052건의 라벨 재생성, 참조 질량 검수, 입력·문장 중복 대조 | 프롬프트·스키마·라벨 재생성 일치 2,052/2,052. 전체 입력 겹침 0, 정규화 명령 겹침 1 |
+| C | Qwen3 1.7B 시연 설정에서 기존 30문항 추가 재생, SQLite 재시도·원자성 검증 | 1.7B 문맥 초과 28/30, 네 도구 계약 통과 0/30. 별도 장부 회귀 5/5 |
+| C | 현행 RAG의 강의 사실 5문항, 근거 없는 주차 1문항 및 11주차 구조화 추출 | 사실 정답 2/5, 사실과 번호가 모두 정확한 답 1/5, 자료 없는 질의 1/1 거절, 지정 부품 4/4 |
+| C/D | 격리 앱에서 C270 음성·실물·장부·Uno와 유사 질량을 촬영 | 음성 대여·빈 상판 거절·반납 3건 및 유사 질량 서보 실물 1건 확보. 실제 동작 종료 프레임과 독립 기준 추 시험은 D |
 | C | 현행 Uno 스케치 컴파일, 기존 STT·12/12 앱 회귀, 읽기 전용 상태/자원 수집 | 테스트 로그 확보. 일부 이전 브랜치 회귀 실패 |
 | D | 여러 품목·위치·다른 사용자·중복, 물리 LED·LCD·서보의 반복 영상, 마이크 포함 전체 루프 반복 | P0 통합 실험. 영상+시나리오 기대값으로 직접 판정 |
 | D | 인증 또는 독립 기준 질량의 위치·하중별 오차, 같은 실물의 센서 융합 비교 | P0/P1. 하중 위치와 물품 수량을 팀원이 고정 |
@@ -168,6 +176,10 @@ A는 원본을 확인해 바로 인용할 수 있는 측정, B는 보존된 입�
 
 최신 거래용 `colab_inputs.zip`과 `colab_data`는 실제 **train 1,843 / validation 209**입니다. JSON 키 순서·공백을 정리한 전체 입력 기준 split 간 중복 **0**이고 동일 split 안에서도 고유 입력이 각각 1,843/209입니다. 정답은 판정·LED·LCD·서보 순서이며, 직접 품목, 주차 목록, 부분·전부 반납, 무게/수량 실패, 문 닫기를 포함합니다. 팀 Colab의 기본값은 같은 Qwen3-0.6B 리비전, LoRA r16/alpha 32/dropout 0.05, 기본 **2 epoch**, seed 0, lr `2e-4`, batch 1/accumulation 16, 프롬프트·패딩 loss 마스킹, 병합 뒤 Q8_0입니다. 제출 작업본과 실제 5020에서 사용한 Epoch 3 GGUF는 각각 639,446,816바이트이고 SHA-256 `4aa0faf8…`이 동일합니다. 이 가중치를 생성한 Colab 실행 출력·학습 설정·어댑터/병합 지문과 팀의 라벨 검수 건수는 제출 전에 확인합니다. [최신 Colab](../../function_calling_mat/need_files/fine_tuning_colab.ipynb) · [실제 JSONL 폴더](../../function_calling_mat/need_files/colab_data/) · [거래 라벨 생성기](../../function_calling_mat/need_files/build_dataset.py) · [분할 확인](../evaluation/raw/final-2026-12-13/paired-complete/split-audit.json) · [제출 작업본의 GGUF](../../LabMate-submission/qwen3-0.6b-labmate-loans-epoch3-Q8_0.gguf) · [배포 파일 지문](../evaluation/raw/final-2026-12-13/model-and-inputs.sha256)
 
+12/14에 팀의 거래용 Colab 노트북과 입력 ZIP을 해시 대조해 제출 작업본 `training/colab/`에 담았습니다. 기준 커밋 `0f0ed90`에서 분기한 최종 제출 브랜치에 노트북과 입력 ZIP을 포함했습니다. Colab에서 T4 런타임을 선택하고 ZIP을 올리면 기본 2 epoch 학습·평가와 Q8_0 변환을 재현하는 구성입니다. 노트북의 코드 셀 8개에는 실행 횟수와 출력이 저장돼 있지 않았습니다. 배포 Epoch 3을 생성한 실행 출력, 변환 기록, 모델 해시를 연결하는 근거는 팀 학습 담당에게 확인해야 합니다. [Colab 노트북](../training/colab/fine_tuning_colab.ipynb) · [학습·검증 ZIP](../training/colab/colab_inputs.zip) · [파일 지문](../evaluation/raw/final-2026-12-14/review.MsDWlZ/training-audit/submission-bundle.sha256)
+
+ZIP의 라벨 생성 코드로 **2,052/2,052**건의 프롬프트·함수 스키마·라벨을 재생성해 원본과 일치했고, 현행 앱의 도구 정규화도 **2,052/2,052**건을 통과했습니다. 거래 1,924건의 실측·모의 기준 질량 표 검사는 전부 통과했습니다. 문 닫기는 학습 96건·검증 32건, 주차 목록이 포함된 거래는 학습 209건·검증 12건입니다. 정규화한 전체 입력의 학습·검증 겹침은 **0건**입니다. 문장만 정규화하면 “USB 케이블 1개 반납할게”가 학습 4건과 검증 1건에 공통으로 등장하며 센서·장부 입력은 달랐습니다. 자동 검사는 라벨 생성 일관성과 입력 중복을 확인했고, 팀의 물품·발화 의도 검수 기록은 후속 증빙입니다. [생성기 재채점과 분할 대조](../evaluation/raw/final-2026-12-14/review.MsDWlZ/training-audit/dataset-audit.json)
+
 12/13 22:08–22:11 KST에 Jetson GPU에서 Base와 Epoch 3을 순서대로 실행해 같은 30문항의 전후 비교를 완료했습니다. 5020 발표 앱과 브라우저를 잠시 멈추고, 모델을 한 번에 하나씩 올리는 같은 llama.cpp, Q8_0, 문맥 길이 4,096, `temperature=0`, 최대 생성 896토큰 설정을 사용했습니다. 앱과 추론 컨테이너의 네트워크에는 루프백만 있었습니다. 시험 계획의 SHA-256과 요청 순서, 예상 판정, 카메라 박스, 무게 입력이 초기·중단 실행과 일치했고 양쪽의 생성 응답을 30건 모두 확인했습니다. 별도 시험용 SQLite와 모의 Uno를 사용했습니다. 최신 학습·검증 ZIP을 기준으로 정규화한 명령의 정확 중복은 0/30이며 기능 유형과 생성 템플릿 수준의 독립성은 미확인입니다. [시험 계획](../evaluation/raw/final-2026-12-13/paired-complete/test-plan.json) · [문항별 전후 비교](../evaluation/raw/final-2026-12-13/paired-complete/same-input-pairs.csv) · [격리 설정](../evaluation/raw/final-2026-12-13/paired-complete/container-network.txt)
 
 | 격리 거래 시험 | Base | Epoch 3 |
@@ -194,6 +206,16 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 두 모델의 초당 생성 토큰 중앙값은 비슷했습니다. Epoch 3은 요청당 생성 토큰 수가 많아 템플릿과 생성을 합친 지연이 길었습니다. 두 모델 모두 GPU에 29/29층을 올렸고, GPU 예약 크기는 모델 604.15, KV 448.00, 계산 버퍼 38.34 MiB를 합한 **1,090.49 MiB**였습니다. 작업자 RSS 피크는 프로세스의 `VmHWM`이고 보드 RAM·VDD_IN은 첫 요청 시작부터 마지막 요청 완료 사이의 250 ms 주기 tegrastats 값입니다. 이 수치는 시연 앱과 브라우저를 멈춘 모의 거래의 보드 부하입니다. [llama.cpp 로그](../evaluation/raw/final-2026-12-13/paired-complete/llama.log) · [프로세스 메모리](../evaluation/raw/final-2026-12-13/paired-complete/process-memory.jsonl) · [시스템 자원 CSV](../evaluation/raw/final-2026-12-13/paired-complete/reanalysis/offline-tegrastats.csv) · [함수·지연 그래프 원본 CSV](../evaluation/raw/final-2026-12-13/paired-complete/reanalysis/offline-transaction-rows.csv)
 
 초기 `offline-02`에서는 Jetson 메모리 부족과 연결 종료로 양쪽 생성이 겹친 문항이 11개였고 함수명·인자 일치는 0/11→6/11이었습니다. 실물 시험 뒤의 `paired-rerun`은 Base 예열 뒤 중단돼 본시험 0건이었습니다. 재개 직후의 보조 CPU 실행은 Unix 소켓 경로 오류로 생성 0건에서 종료했습니다. 새 GPU 비교 완료 후 발표 앱과 브라우저를 이전 실행 인자와 장부 경로로 복구했고, 5020의 카메라와 Uno 연결을 확인했습니다. [초기 재생 원본](../evaluation/raw/final-2026-12-13/offline-02/) · [OOM 이벤트](../evaluation/raw/final-2026-12-13/offline-02/oom-events.log) · [중단 세션](../evaluation/raw/final-2026-12-13/paired-rerun/) · [CPU 오류 로그](../evaluation/raw/final-2026-12-13/cpu-paired-retest.hZDkYO/relay.log) · [발표 서비스 복구 검증](../evaluation/raw/final-2026-12-13/paired-complete/presentation-verified.json)
+
+### Qwen3 1.7B 시연 설정의 추가 비교
+
+12/14에 배포 화면의 Qwen3 1.7B Q4_K_M을 **기존과 같은 30문항**으로 실행했습니다. 평가 계획 파일 해시와 카메라·저울·장부를 포함한 앱 입력 **30/30**이 Base·Epoch 3 원본과 일치했습니다. 시연 앱이 열린 상태에서 같은 격리 model router를 사용했고, 재생은 전용 SQLite와 모의 Uno로 분리했습니다. 1.7B의 현행 문맥 한도 **2,048 토큰**에서 **28/30건**이 HTTP 400으로 생성 전에 종료됐습니다. 해당 프롬프트 길이는 **2,049–2,076 토큰**이었고 정상군 10건이 모두 포함됩니다. 생성된 `X1`·`X5`도 각각 도구 형식과 함수 개수 오류로 끝났습니다. 판정 함수·인자 일치는 **Base 0/30, Epoch 3 16/30, 1.7B 0/30**, 1.7B의 영수증은 **0건**입니다. 생성 가능한 2건의 속도 중앙값 **27.10 tok/s**는 해당 두 응답의 측정값입니다. 본 비교의 결론은 현행 1.7B 설정에서 거래 계약을 처리하지 못했다는 것입니다. 두 정밀도와 문맥 설정을 통제한 모델 성능 비교에는 별도 시험이 필요합니다. [문항별 CSV](../evaluation/raw/final-2026-12-14/review.MsDWlZ/compare-1.7b/same-input-comparison.csv) · [동일 입력·장부 감사](../evaluation/raw/final-2026-12-14/review.MsDWlZ/compare-1.7b/matched-audit.json) · [원본 요청과 로그](../evaluation/raw/final-2026-12-14/review.MsDWlZ/compare-1.7b/)
+
+### 현행 PDF 검색과 준비물 조회
+
+12/14 격리 router의 `labmate-qwen3` Q8_0으로 실제 5020과 같은 `rag_answer`와 `weekly_items` 함수 경로를 실행했습니다. PDF 5종에서 검증할 사실을 한 주차에 하나씩 정했습니다. 검색 발췌문에 기대 근거가 들어간 경우 **5/5**, 사실이 맞는 답변 **2/5**, 사실과 인용 번호가 모두 맞는 답변 **1/5**입니다. 12주차 포트 문항은 1883·8883을 둘 다 `1`로, 13주차 필수 키는 `required` 대신 `angle`로, 14주차 Q8_0은 `LoRA`로 답했습니다. 15주차는 역할을 맞혔지만 발췌문이 하나인 상태에서 `[2]`를 인용했습니다. 30주차는 발췌문도 모델 호출도 없이 자료가 없다는 응답을 반환했습니다. 11주차 거래용 추출은 PDF p. 5의 확인 품목 우노·USB·브레드보드·서보 **4/4**를 각 1개로 반환했습니다. 표본은 이 여섯 질문과 추출 한 건입니다. [질문·채점 CSV](../evaluation/raw/final-2026-12-14/review.MsDWlZ/rag/graded-questions.csv) · [발췌와 실제 답변](../evaluation/raw/final-2026-12-14/review.MsDWlZ/rag/answers.jsonl) · [11주차 추출](../evaluation/raw/final-2026-12-14/review.MsDWlZ/rag/weekly-materials.json)
+
+사실 질문 5건에서 전체 중앙값은 **21.167 s**, 모델 HTTP 중앙값은 **1.744 s**, PDF 읽기·검색 등 앞단 시간 중앙값은 **19.531 s**입니다. PDF 페이지를 매 요청 읽는 경로에서 시간이 많이 들었습니다. 향후 PDF 인덱스 재사용과 답변의 인용 번호·숫자 대조를 별도 평가할 수 있습니다. [시간 집계](../evaluation/raw/final-2026-12-14/review.MsDWlZ/rag/summary.json)
 
 ## 6. 음성 개발 수치와 현행 웹 전사
 
@@ -272,6 +294,8 @@ Base는 19건에서 함수 1개, 8건에서 함수 3개를 반환했고 3건에�
 
 **12/13 격리 실물 25건의 같은 입력**을 독립 재채점한 결과 YOLO만 **20/25**, 무게만 **25/25**, 규칙 결합 **25/25**였습니다. UNO를 요청한 오품목 입력은 초음파 7.82–7.91 g으로 UNO 허용 범위와 겹치지 않아 이 실물 배치에서는 저울만으로도 거절할 수 있었습니다. 결합의 실물 효과는 검출이 같은 과중 5건에 나타났습니다. 유사 질량·가림에서의 효과는 앞 26건의 통제 입력 수치로 제시하고 물리 반복을 추가합니다. 실제 Qwen의 승인/거절 일치는 같은 실물 25건에서 **15/25**, 판정 사유·인자까지 정확한 것은 **10/25**였습니다. [실물 센서별 동일 행 CSV](../evaluation/outputs/final-performance-20261213/physical-offline-trials.csv)
 
+**12/14에는 유사 질량 오품목을 실물로 1회 확인했습니다.** 초음파 센서 한 개 대여를 요청하고 서보모터 한 개를 올렸습니다. HX711 **10.39 g**은 요청 품목의 허용 범위 **5.43–11.43 g** 안에 들었고 카메라는 `servo` 1개를 검출했습니다. 같은 입력의 질량 단독 규칙은 승인, 카메라 단독과 두 조건의 결합 규칙은 거절입니다. 실제 Qwen도 거절했고 장부 추가는 0건, Uno 응답은 빨강·`Weight Mismatch`·0°였습니다. 물품 불일치와 실제 모델이 반환한 사유 코드의 차이를 결과에 남겼습니다. [촬영 프레임](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/photos/B2-SIMILAR-1.jpg) · [동일 입력 세 방법과 장부 대조](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/servo-similar-mass-audit.json) · [전체 요청 원본](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/servo-similar-mass-result.json)
+
 ### 외부 경로를 격리한 실물 25건
 
 동결 코드 `83b386d`의 5020 앱과 llama.cpp를 별도 네트워크 공간에서 실행했습니다. 양쪽 모두 `lo`만 있었고 외부 IP 경로가 없었습니다. Jetson의 브라우저 접속은 로컬 Unix 소켓을 거쳐 5020으로 전달했습니다. C270 카메라, HX711·Uno USB 연결, 판정·SQLite·LED·LCD·서보 경로를 같은 실험에 사용했습니다. 기존 발표 장부와 분리한 시험용 SQLite에서 요청마다 사용자를 나누었고 반납은 1개를 사전 대여 상태로 만들었습니다. 팀원이 상판을 비운 뒤 재영점의 안정값 0.02 g을 확인했습니다. [네트워크 기록](../evaluation/raw/final-2026-12-13/physical-offline-02/app-network.txt) · [모델 컨테이너](../evaluation/raw/final-2026-12-13/physical-offline-02/container-network.txt) · [영점 실측](../evaluation/raw/final-2026-12-13/physical-offline-02/tare-after.json)
@@ -300,8 +324,35 @@ T5 다섯 건의 Uno 로그에는 초록 LED·`Return Approved`·90°가 남았�
 
 22:50 KST에는 C270 녹화 중 서보 닫힘 응답 0°를 확인한 뒤 같은 반납 시험을 한 번 실행했습니다. 카메라는 Uno 1개를 검출했고 판정에 **63.14 g**이 전달됐습니다. 예상 판정은 무게 불일치로 인한 반납 거절이었고, 실제로는 `transaction_success`와 시연용 장부의 반납 영수증 1건이 다시 기록됐습니다. Uno 응답은 초록 LED, `Return Approved / Arduino*1`, 서보 90°였습니다. 55초 영상의 00:42는 반납 요청, 00:48은 결과가 확인된 시점입니다. 영상에는 상판 배치와 검출이 담겼으며 LED·LCD·서보 상태는 Uno 응답으로 확인했습니다. [C270 촬영 MP4](../evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/c270-t5.mp4) · [시간 대조표](../evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/video-event-index.json) · [거래와 Uno 응답](../evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-result.json) · [SQLite 영수증](../evaluation/raw/field/uno-t5.5RSomJ/filmed-recheck.J3ox8w/t5-ledger.json)
 
+### 12/14 Uno 리셋 후 격리 촬영
+
+Jetson에서 `0f0ed90`의 5020을 시험 전용 SQLite로 실행했습니다. 앱과 모델 컨테이너에는 루프백만 있었고 시연 화면은 로컬 소켓으로 전달했습니다. 팀원이 Uno를 리셋한 뒤 빈 상판 영점을 다시 확인했습니다. 초기 `ERR LCD_I2C_TIMEOUT` 뒤 첫 시험에서 LCD가 `0x27`로 다시 연결됐으며 세 거래 모두 표시 응답을 받았습니다. [앱 네트워크](../evaluation/raw/field/shoot-1214.dwDf4J/app-network.txt) · [모델 네트워크](../evaluation/raw/field/shoot-1214.dwDf4J/container-network.txt) · [사용 모델·중량 기준 해시](../evaluation/raw/field/shoot-1214.dwDf4J/use-models.sha256) · [리셋 직후 상태](../evaluation/raw/field/shoot-1214.dwDf4J/after-board-reset.json)
+
+| 조건 | 검출 · 안정 무게 | 판정 · 미반납 수량 | Uno 응답 | 요청→ACK 결과 | 영상 요청→결과 |
+| --- | --- | --- | --- | ---: | --- |
+| 빈 상판에서 Uno 대여 | 0개 · 0.00 g | `missing_items` 거절 · 0→0 | 빨강 · `Missing Item` · 0° | 7.629 s | 03:40→03:48 |
+| Uno 1개 정상 대여 | Uno 1개 · 26.32 g | 승인 · 0→1 | 초록 · `Loan Approved` · 90° | 6.932 s | 05:37→05:44 |
+| 같은 사용자 정상 반납 | Uno 1개 · 26.25 g | 승인 · 1→0 | 초록 · `Return Approved` · 90° | 3.908 s | 05:46→05:50 |
+
+시험 장부에서 승인 영수증 두 건, 대여 행 한 건과 반납 행 한 건을 대조했습니다. C270은 6분간 4,320프레임을 기록했고, 프레임과 상태 수집 모두 읽기 오류 0건이었습니다. 거래 시간에 완전히 포함된 tegrastats 78표본의 RAM 피크는 **5,310 MB**, VDD_IN 평균/피크는 **14.34/17.18 W**였습니다. 현장 사용자는 마지막 반납에서 **초록 LED, `Return Approved / Arduino*1`, 문 열림**을 확인했습니다. C270 영상에는 상판과 검출이 담겼고, 세 요청의 지연은 Uno 응답을 반영한 앱 결과까지의 시간입니다. 이번 3건은 텍스트 요청입니다. [C270 촬영](../evaluation/raw/field/shoot-1214.dwDf4J/video/c270.mp4) · [현장 관찰](../evaluation/raw/field/shoot-1214.dwDf4J/operator-observation.json) · [영상 시간·장부·자원 대조](../evaluation/raw/field/shoot-1214.dwDf4J/video-event-index.json) · [거래별 자동 CSV](../evaluation/raw/field/shoot-1214.dwDf4J/integrated/attempts.csv) · [시험 장부](../evaluation/raw/field/shoot-1214.dwDf4J/test-loans.sqlite3)
+
+### 12/14 격리 음성 대여·거절·반납
+
+이날 5020 격리 앱에서 C270 마이크, YOLO, HX711, Epoch 3, 시험 SQLite와 실제 Uno를 이어서 검증했습니다. 같은 시험 사용자가 우노를 음성으로 대여한 뒤 상판을 비우고 같은 대여를 요청했으며, 마지막에 우노를 올려 음성으로 반납했습니다. 세 요청에서 **장부 0→1→1→0**, 승인 영수증 2건, 빈 상판 영수증 0건을 확인했습니다. [전사·영상 시각·SQLite 감사](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/voice-audit.json) · [거래별 CSV](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/live/attempts.csv) · [C270 실험 영상](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/video/c270.mp4)
+
+| 음성 조건 | 카메라·HX711 | 판정과 Uno 응답 | 녹음 종료→전사 | 전사 시작 관측→ACK 포함 앱 결과 관측 | 영상 결과 |
+| --- | --- | --- | ---: | ---: | --- |
+| 정상 대여 | Uno 1개, 26.36 g | 승인, 초록·`Loan Approved`·90° | 3.190 s | 7.997 s | 04:03.5 |
+| 빈 상판 대여 | 0개, −0.04 g | `missing_items`, 빨강·`Missing Item`·0° | 2.912 s | 9.473 s | 05:13.0 |
+| 정상 반납 | Uno 1개, 26.38 g | 승인, 초록·`Return Approved`·90° | 2.986 s | 7.156 s | 05:44.8 |
+
+각 녹음은 5.250초였습니다. 대여 두 건에서 “한 개”가 “함께”로 전사됐고, 모델 결과는 1개 대여와 빈 상판 거절이었습니다. 별도 준비 단계에서 `문 닫아줘`가 `문 다 다져.`로 전사돼 거래 거절로 처리됐고, 이후 정상 문 닫기 음성에서는 `set_servo(0)` 응답을 받았습니다. 앞선 키보드 대여와 문 닫기 시도는 별도 행입니다. 현장 팀원은 핵심 3건의 LED·LCD·문이 의도대로 동작했다고 확인했습니다. 지연은 약 200 ms 주기로 관측한 서버 상태이며 물리 동작 시점은 휴대폰 원본으로 함께 대조해야 합니다. 각 구간에 포함된 tegrastats 107표본에서 RAM 피크 **5,061 MB**, VDD_IN 평균/피크 **12.89/17.00 W**였습니다. [현장 관찰](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/operator-observations.json) · [실행 로그와 센서 시계열](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/live/) · [앱 네트워크 격리](../evaluation/raw/field/shoot-1214.dwDf4J/app-network.txt) · [모델 네트워크 격리](../evaluation/raw/field/shoot-1214.dwDf4J/container-network.txt)
+
 ### 코드 검증과 남은 실패 사례
 
+- 12/14 음성 거래 3건과 유사 질량 1건을 **60초 백업 영상**으로 편집했습니다. C270 영상에 해당 요청의 장부·Uno 기록을 표시했습니다. 원본은 6,238프레임이며 C270 촬영 오류 0건입니다. 실제 LED·LCD·서보의 물리 동작 시점은 휴대폰 원본으로 대조하는 항목입니다. [12/14 백업 MP4](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Demo-60s.mp4) · [C270 원본 프레임 시각](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/video/frame-times.csv) · [편집 실행 코드](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/make-voice-backup.py)
+- 음성 촬영에서 수집기가 처리 중 결과가 비어 있을 때 실행 로그를 요청해 HTTP 404가 **183건** 추가됐습니다. 같은 시각의 정상 상태 행과 **7건**의 완료 로그를 확인하고 시각 계산에는 정상 상태 행을 사용했습니다. 측정 수집기는 완료 ID가 있을 때만 증빙을 읽도록 고쳤으며, 이전 결과→처리 중→새 결과 순서의 회귀 시험에서 새 로그 1건을 수집하고 404가 0건임을 확인했습니다. [촬영 수집 원본](../evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/live/summary.json) · [회귀 결과](../evaluation/raw/final-2026-12-14/review.MsDWlZ/collector-audit/result.json)
+- 12/14에 현행 SQLite 경로의 별도 장부 회귀 **5/5**를 확인했습니다. 동일 대여 ID의 동시 호출 4회는 대여·영수증을 한 번 기록했고, 같은 ID로 대여자를 바꾼 요청은 거절됐습니다. 수량 초과 반납은 중간 쓰기까지 롤백됐으며 타인 반납은 실제 대여량을 유지했습니다. 동일 정상 반납을 두 번 호출했을 때 반납 행은 한 건이었습니다. [실행 코드와 SQLite 결과](../evaluation/raw/final-2026-12-14/review.MsDWlZ/ledger-audit/)
 - 기존 STT 오디오·어휘 회귀 **15/15** 통과. 동결 소스의 Uno 빌드 성공, flash **15,568/32,256 B**, 정적 RAM **1,126/2,048 B**. 실행 중인 보드에 업로드는 하지 않았습니다. 5020 수집기 스모크는 `/api/state` 12표본, tegrastats 15표본, 읽기 오류 0건이며 새 거래를 보내지 않았습니다. [STT 테스트 로그](../evaluation/outputs/final-performance-20261213/stt-tests.txt) · [Uno 컴파일 로그](../evaluation/outputs/final-performance-20261213/arduino-compile.txt) · [수집기 스모크](../evaluation/outputs/final-performance-20261213/collector-smoke/)
 - 12/12 `need_files` 시제품 회귀를 현재 공유 계약 파일과 함께 재실행한 결과 **12개 테스트에서 실패 어설션 8, 오류 1**을 기록했습니다(한 테스트의 borrow/return 하위 실패 각 1개 포함). 이전 레거시 계약의 결과이므로 5020 통과율에 포함하지 않습니다. 이전 스냅샷으로 재현할 때 실행 경로와 Python 계약 파일 지문을 함께 고정합니다. [시제품 회귀 원출력](../evaluation/outputs/final-performance-20261213/legacy-need-files-tests.txt)
 - 비정상 수량·무게의 승인과 LCD 문구 불일치는 제출에 직접 영향을 줍니다. 예를 들어 격리 30건 중 LCD 형식 오류 6건, 대여수량 초과로 저장 중단 1건이었습니다. 이전 52건 비교의 **30/52**나 1.7B의 두 사례는 계약·가중치가 바뀌기 전의 개발 근거입니다. 팀이 정책 변경을 승인할 때까지 현재 설정으로 오류율과 위험 범위를 기록합니다. [기존 52건](../evaluation/outputs/transaction-baseline.jsonl) · [원인별 기록](../../function_calling_mat/need_files/LabMate_5020_Notion.md)
@@ -324,7 +375,7 @@ T5 다섯 건의 Uno 로그에는 초록 LED·`Return Approved`·90°가 남았�
 | 초기 조사·저장소 구성 | Codex에게 수업 요건, 공개 라이선스와 로컬 모델 후보, 공통 폴더와 제외 패턴 정리를 요청 | PDF pp. 5–11, 실제 파일·라이선스, `git check-ignore`로 확인. 원본 가중치의 배포 권리는 별도로 확인 |
 | STT 용어·테스트 설계 | 실습 문서와 카탈로그에서 품목과 예상 발화 추출, 지연·정규화 실험 정리 | 팀원이 음성 녹음, Codex가 입력 해시·PCM·실기 전사·판정표를 대조. 음원 전수 청취 서명은 팀 후속 검수 |
 | 팀 학습·디버깅 | 도구 입출력 초안, 실패 사례 요약과 품목 라벨 검토에 AI 사용 기록 | 라벨 78장 선별·검토 기록과 학습 ZIP을 확인. LLM 생성 데이터의 팀 검수 인원·수정 건수·원래 프롬프트 확인은 대기 |
-| 최종 검증 | 사용자 요청 예시 “기존 측정 자료를 확인하고 현재 환경에서 자동 진행 가능한 실험은 직접 실행” | Codex가 같은 F 24개 전사·CER 재계산, 192건 원본과 SHA 대조, SQLite read-only 영수증 확인, OOM/실기·가상 경계 확인, 테스트·Uno 빌드 실행 |
+| 최종 검증 | 사용자 요청 예시 “기존 측정 자료를 확인하고 현재 환경에서 자동 진행 가능한 실험은 직접 실행” | Codex가 F 24개 전사·CER과 기존 원본을 재계산하고 1.7B 문맥 오류 28건을 원본 요청에서 확인했습니다. 팀원이 실물과 발화를 맡았고 Codex가 영상 시각·Uno·SQLite를 대조했습니다. |
 
 AI 내역은 최종 PDF의 전용 절과 PPT의 전용 슬라이드에 같은 검증 사례를 넣습니다. 참고문헌 확인 날짜는 2026-12-13입니다. [초기 AI 활용 기록](ai_usage.md) · [STT 상세 AI 기록](#이력-ai-활용)
 
@@ -339,35 +390,40 @@ AI 내역은 최종 PDF의 전용 절과 PPT의 전용 슬라이드에 같은 �
 | 네 품목 보강 | **물품 장면 0/2→1/2**, 전체 **5/7→6/7** | 빈 장면 5 포함한 소규모 비교. 최종 보강 FP16 엔진의 선택과 HDMI 누락 한계 |
 | LLM 튜닝 | 초기 192문항 **54/192→164/192 (+57.29%p)**. 현행 계약의 같은 30문항에서 함수·인자 **0/30→16/30 (+53.33%p)** | 각각의 검증 계약과 모델 해시는 §5. 초기 기대 실패 오승인 **1/32→18/32**, 현행 기본 비정상군 오승인·저장 **10/15** |
 | 현행 LLM 지연·자원 | 생성 속도 **50.63→50.48 tok/s**, 재생 p50 **1.282→2.938 s**, Epoch 3 장치 RAM 피크 **6,433 MB**·VDD_IN 평균 **16.68 W** | 동일 30문항. 시연 앱·브라우저를 내린 Jetson의 모의 거래 |
+| 거래 모델 선택 | **Epoch 3 함수·인자 16/30**, **1.7B 문맥 초과 28/30**, 계약 통과 **0/30** | 동일 30개 입력. 1.7B는 시연 preset의 2,048토큰 한도. 생성 속도 27.10 tok/s는 생성된 2건의 중앙값 |
 | 인터넷 차단 실물 거래 | **정상 10/10**, **비정상 오승인·저장 10/15**, HTTP p50/p95 **4.292/8.830 s**, 평균 **15.33 W** | 텍스트 25건, 실물 C270·HX711·Uno. 음성 1건에서 전사 시작→ACK 결과 관측 **11.517 s**. 기구 이동이 끝나는 시점의 지연은 미계측 |
+| 리셋 후 5020 촬영 | **빈 상판 거절 1/1**, **우노 정상 대여·반납 2/2**, 장부 **0→1→0** | 12/14 격리 텍스트 3건. 요청→ACK **7.629 / 6.932 / 3.908 s**, C270 6분, LCD 표시 응답 3/3 |
+| 격리 음성 시연 | **대여·빈 상판 거절·반납 3/3**, 장부 **0→1→1→0** | 12/14 한 블록. 전사 시작 관측→ACK 포함 결과 **7.997 / 9.473 / 7.156 s**, RAM 피크 **5,061 MB**, VDD_IN 평균 **12.89 W** |
 | 센서 비교 | **20/26 → 24/26 → 25/26** (YOLO / 무게 / 결합) | 같은 fixture의 결정적 규칙 분석, 실기 Qwen과 구분. 152.77 g 오승인→장부→장치 ACK 사례를 보여줌 |
+| 유사 질량 실물 | **서보 10.39 g**, 초음파 허용 **5.43–11.43 g** | 1건에서 질량 단독 승인, 카메라 단독·결합 거절. 실제 모델도 거절, 저장 0건 |
+| PDF 조회 | 근거 검색 **5/5**, 사실 정답 **2/5**, 사실과 인용 번호 일치 **1/5** | 주차별 질문 5건. 답변 전체 p50 **21.167 s**, 11주차 거래용 지정 부품 **4/4** |
 | 기존 실제 운용 로그 | 앱 p50/p95 **6.956/13.615 s** | 실제 5020의 17건. 앱 내부 단계 로그의 처리 시간이며, 입력에서 물리 동작 종료까지의 시간은 현장 영상에서 계측 |
 
 발표 문장 예시. “EESOB는 Uno·브레드보드 쌍 5/5를 맞혀 주 전문가 모델로 채택했습니다. FP16 비교 빌드는 FP32와 같은 수량 결과를 유지하면서 GPU 중앙값을 줄였습니다.” “온디바이스 거래 모델은 세 개의 장치 도구를 생성하지만, 실물 로그에서 무게가 범위를 벗어난 반납이 저장됐습니다. 단일 센서 비교와 실제 승인 정확도를 각각 측정했습니다.” 라이브에서는 실물 배치→검출·무게→네 호출→전후 장부→실물 장치→정상 반납 순서를 보여 줍니다. 7분 구성은 구조 1분, 실험 2분, 라이브 3분, 역할·AI·한계 1분이고 질의응답은 3분입니다.
 
 ## 10. 기말 평가항목 대응표
 
-상태는 2026-12-13 확보 근거의 판단입니다. P0은 필수 또는 감점 관련, P1은 고득점 추가 근거입니다.
+상태는 2026-12-14까지의 확보 근거입니다. P0은 필수 또는 감점 관련, P1은 고득점 추가 근거입니다.
 
 | 평가항목 | 요구사항 | 현재 확보한 근거 | 추가로 필요한 작업 | 충족 상태 |
 | --- | --- | --- | --- | --- |
-| R1 | Jetson 온디바이스 LLM이 FC로 판단·제어 | 앱과 컨테이너의 외부 경로 없음. GPU 재생 30건과 실제 카메라·HX711·Uno 거래 텍스트 25건·음성 1건의 함수·DB·ACK | 발표 때 인터넷을 차단한 상태에서 음성 입력과 실제 동작을 영상·화면으로 제시 | 완료 |
+| R1 | Jetson 온디바이스 LLM이 FC로 판단·제어 | 앱·컨테이너 루프백 확인. 12/13 실물 텍스트 25건·음성 1건, 12/14 음성 거래 3건의 감지·함수·DB·Uno 결과 | 같은 모드에서 수업 라이브 시연 | 완료 |
 | R2 | Jetson 전문가 모델 출력이 LLM 판단 입력 | 실기 YOLO 박스가 `model_input.yolo`에 포함된 17건과 배포 모델의 60장 원본 | 발표 화면에서 한 거래의 검출→실제 호출 입력을 제시. **P1** 물품 장면을 보강 | 완료 |
 | R3 | 실제 물리 센서 ≥1 | C270 영상·마이크, HX711 g/RAW, USB 연결 확인 | 결선도와 시연 영상에 표시 | 완료 |
 | R4 | 실제 액추에이터 ≥1 | 실제 Uno 응답·펌웨어 컴파일. 현장 사용자가 초록/빨강 LED·LCD와 서보 열림/닫힘을 직접 확인 | 정상·거절 양쪽의 실제 움직임을 발표용 한 영상에 추가 | 완료 |
-| R5 | 팀 데이터로 Colab LLM FT·GGUF Jetson 배포 | 초기 동일 192문항과 Colab·모델 해시, 현행 학습·검증 1,843/209, 동일 30문항 전후 비교, 제출 작업본·실제 배포 GGUF SHA 일치 | **P0** 배포 Epoch 3의 Colab 실행 내역과 모델 변환 기록 확인. 제출 ref에 Colab·샘플·링크 포함, 교수자 접근 확인 | 부분 충족 |
+| R5 | 팀 데이터로 Colab LLM FT·GGUF Jetson 배포 | 초기 192문항·현행 30문항 전후 비교, 배포 GGUF 지문 일치. 팀 Colab 기본 2 epoch 노트북과 1,843/209 ZIP은 제출 브랜치에 포함 | **P0** 배포 Epoch 3의 실제 Colab 출력·변환 기록 확보 | 부분 충족 |
 | R6 | 적용한 수업 이론·기술 표시 | Serial·FC I/II·PTQ·AIoT 적용 위치와 수치 매핑 | 보고서 PDF에 동일 표 포함 | 완료 |
-| E1 (25) | 자동 통합·최적화·정밀도·E2E·메모리 | 배포 모델·감지–판정–DB–ACK, TensorRT 수치, 실물 HTTP 지연·Jetson RAM·VDD_IN | **P0** 오승인·오저장과 시연 범위 합의. **P1** 입력부터 실제 장치 동작 끝까지 영상 계측과 음성 포함 자원 반복 | 부분 충족 |
-| E2 (25) | 학습 데이터 품질·분할·전후 비교 | 초기 192문항 재집계, 현행 동일 30문항 순차 비교와 문항별 오류·지연·전력·메모리 | **P0** 실제 배포 Epoch 3의 Colab 실행 출력. **P1** 팀 데이터 검수 기록 확보 | 부분 충족 |
-| E3 (10) | 안정 라이브와 온디바이스 입증 | 기존 화면과 편집한 60초 백업, 격리 실물 텍스트 25건·음성 1건, 비정상 오승인과 OOM 이력 | **P0** 현행 마이크 포함 오프라인 전체 블록 반복과 영상. 수업 라이브 결과 별도 | 부분 충족 |
-| E4 (10) | 수업 기술 ≥3개를 정확히 적용하고 근거 설명 | Serial, Function Calling, LoRA, TensorRT와 수치·효과 | 동일 매핑을 보고서와 질의에 인용 | 완료 |
-| E5 (10) | 보고서 필수 항목·실패와 한계 데이터 | 이 통합 문서와 원본, 실패 사례·관찰 수치 | **P0** 보고서 PDF, 구매 내역, 팀원 합의, 결선도, 본문 번호 인용 | 부분 충족 |
-| E6 (10) | 제출 GitHub·README 재현성 | 원격 코드/README, 로그·자료 분기, 고정 코드 `83b386d` | **P0** 최종 ref·모델 지문·설치·노트북·접근권·시연 링크 확정. 제3자 재현 | 부분 충족 |
-| E7 (10) | 7분 이내 전달·3분 Q&A | 7분 순서·KPI·실패 사례·발표 문장 확보 | 최종 PPT와 역할·리허설·질문 대응 검증 | 확인 필요 |
-| B1 (+10) | 양쪽 제출물에 AI 프롬프트·검증·수정 | 단계별 사용과 테스트·직접 대조 원본 | 보고서·PPT 모두 수록, 팀 훈련 라벨 검수·원본 데이터 검증 확인 | 부분 충족 |
-| B2 (+5) | 이종 센서 결합 효과와 여러 실물 액션 | 통제 입력 26건 및 실물 25건의 3방식, 카메라/HX711, Uno LED·LCD·서보 현장 관찰 | **P1** 유사 질량·가림 별도 물리 반복과 영상. 실기 Qwen의 재검수 오류를 개선할 근거 | 부분 충족 |
+| E1 (25) | 자동 통합·최적화·정밀도·E2E·메모리 | 감지–판정–DB–ACK, TensorRT 수치, 텍스트·음성 HTTP 지연, Jetson RAM·VDD_IN 및 SQLite 회귀 5/5 | **P0** 수량·과중 오승인·오저장 10/15. **P1** 입력부터 실제 장치 동작 종료까지 영상 계측과 음성 자원 반복 | 부분 충족 |
+| E2 (25) | 학습 데이터 품질·분할·전후 비교 | 초기 192문항, 현행 동일 30문항 비교, 최신 데이터 2,052건 라벨 검수와 전체 입력 겹침 0 | **P0** 배포 Epoch 3의 실제 Colab 출력. **P1** 물품·발화 의도에 대한 팀 검수 기록 | 부분 충족 |
+| E3 (10) | 안정 라이브와 온디바이스 입증 | 60초 백업, 격리 실물 거래와 12/14 음성 대여·거절·반납 3건, 장부·Uno 응답과 현장 관찰 | **P0** 전체 리허설 반복, 입력과 실물 액추에이터가 같은 화면에 담기는 영상, 수업 라이브. 과중·수량 오류와 OOM 이력 포함 | 부분 충족 |
+| E4 (10) | 수업 기술 ≥3개를 정확히 적용하고 근거 설명 | Serial, Function Calling, LoRA, TensorRT와 수치·효과 | 보고서에 동일 매핑 수록. 시연과 질의에서 적용 근거 제시 | 완료 |
+| E5 (10) | 보고서 필수 항목·실패와 한계 데이터 | 최종 보고서 PDF에 구조·결선, 성능·한계, 구매 내역, 팀원 합의와 출처 수록 | 제출 경로에서 로컬 PDF 제출 | 완료 |
+| E6 (10) | 제출 GitHub·README 재현성 | 공개 제출 브랜치의 실행 소스·README·Colab 노트북·입력 ZIP·결과 해시와 Release | 팀 외 Jetson에서 설치·실행 검증 | 부분 충족 |
+| E7 (10) | 7분 이내 전달·3분 Q&A | 최종 PPT 9장과 7분 발표자 노트, 60초 백업 영상 | 실제 리허설·발표·질의응답 확인 | 확인 필요 |
+| B1 (+10) | 양쪽 제출물에 AI 프롬프트·검증·수정 | 보고서와 PPT의 별도 절에 실제 프롬프트와 장부·로그 대조, 수집기 수정 사례 수록 | 평가 시 원본과 회귀 결과 제시 | 완료 |
+| B2 (+5) | 이종 센서 결합 효과와 여러 실물 액션 | 통제 입력 26건 및 실물 25건의 세 방식. 서보 10.39 g 유사 질량에서 질량 단독 승인, 카메라·결합 거절. LED·LCD·서보 응답과 현장 관찰 | **P1** 유사 질량·가림 반복과 물리 움직임 영상. 실제 Qwen의 사유 불일치와 과중·누락 오승인 분석 | 부분 충족 |
 
-우선 제출 체크. R1 위반 시 E1·E3 0점, R2/R4 미충족 시 E1 최대 12점, R5 미충족 시 E2 0점, GitHub·README 미제출은 E6 0점과 추가 −5점입니다. 보고서에는 추가 구매 **2만 원 이내**, 품목·수량·가격·합계를 넣고, 팀 역할·기여도 **합계 100%**와 전원 동의를 기록합니다. 예산 초과·미기재는 −5점, 기여도 누락 또는 보고서/PPT 불일치는 −10점입니다. 실제 명단·비용·제출 마감은 팀과 수업 공지에서 확인해야 합니다. [채점 기준 pp. 5–14](../../LabMate/지능형IoT통신시스템_2026_기말프로젝트_안내.pdf) · [강좌에서 공유한 기말 프로젝트 안내](https://drive.google.com/file/d/1-6wEXwvPSIjrKT6E84_NEvSt9bGMto3A/view?usp=drivesdk)
+우선 제출 체크. R1 위반 시 E1·E3 0점, R2/R4 미충족 시 E1 최대 12점, R5 미충족 시 E2 0점, GitHub·README 미제출은 E6 0점과 추가 −5점입니다. 보고서에는 추가 구매 **2만 원 이내**, 품목·수량·가격·합계를 넣고, 팀 역할·기여도 **합계 100%**와 전원 동의를 기록합니다. 예산 초과·미기재는 −5점, 기여도 누락 또는 보고서/PPT 불일치는 −10점입니다. 3조는 세 명 공동 개발로 기여도 34%·33%·33%에 전원 동의했고, 상판 재단 목재 1개 2,000원을 구매했습니다. 볼트와 폼보드는 재활용했습니다. 제출 마감과 용량 제한은 수업 공지를 따릅니다. [채점 기준 pp. 5–14](../../LabMate/지능형IoT통신시스템_2026_기말프로젝트_안내.pdf) · [강좌에서 공유한 기말 프로젝트 안내](https://drive.google.com/file/d/1-6wEXwvPSIjrKT6E84_NEvSt9bGMto3A/view?usp=drivesdk)
 
 ## 11. 팀원 실물 시험 가이드
 
@@ -423,7 +479,24 @@ umask 077
 .venv/bin/python -B evaluation/final_performance/collect_live.py "$RUN/integrated" --label offline-integrated
 ```
 
+시연 카메라 화면은 별도 셸에서 같은 `RUN`으로 녹화합니다. MP4와 프레임별 KST 시각이 함께 저장됩니다. 두 수집기를 끝낼 때 각 셸에서 Ctrl+C를 누릅니다. LED·LCD·서보와 화면 클릭은 휴대폰 영상에 함께 담습니다. [C270 녹화 명령 구현](../evaluation/final_performance/record_preview.py)
+
+```bash
+.venv/bin/python -B evaluation/final_performance/record_preview.py "$RUN/camera" --duration 360
+```
+
 ### P0. 인터넷 차단 및 통합 거래·물리 액션
+
+12/14와 같은 격리 시험은 기존 5020이 비어 있는 상태에서 아래처럼 실행합니다. 앱과 추론 컨테이너의 루프백 및 경로표를 `$RUN/app-network.txt`, `$RUN/container-network.txt`에 저장합니다. Jetson 또는 전달된 5020 화면을 사용하고, 같은 `RUN`의 전용 장부와 수집기를 연결합니다.
+
+```bash
+LABMATE_EVAL_LIVE=1 bash evaluation/final_validation/run_offline.sh "$RUN" \
+  --camera 0 --serial-port "$SERIAL" --mic plughw:CARD=WEBCAM,DEV=0 \
+  --speech-root /home/hansungai/LabMate-speech-korean-stt \
+  --weight-db "$PWD/return_demo/weight-db.json" --loan-db "$RUN/test-loans.sqlite3"
+```
+
+수업의 실제 네트워크 차단 시연은 Jetson 로컬 콘솔에서 수행합니다.
 
 로컬에서 모델이 올라간 뒤 Ethernet uplink를 분리하고, 사용 중이던 Wi-Fi를 `nmcli radio wifi off`로 끕니다. 시험 전후의 `ip -br addr`, `ip route`, `ip -6 route`, localhost `/health`를 기록합니다. 5020 로컬 화면과 Uno는 연결을 유지합니다. 영상에는 LED, LCD, 서보, 저울 위 물품, 입력과 결과 화면이 함께 나오게 합니다. 소형 부품은 상판 중앙에 따로 놓고 정합성을 먼저 확인합니다. 장치에 손을 댄 상태에서 거래를 보내지 않습니다.
 
@@ -434,6 +507,8 @@ curl -fsS http://127.0.0.1:5020/api/models | tee "$RUN/ui-models.json"
 ```
 
 테스트 사용자 `91조 / 2026990001 / 시연검증`을 사용합니다. 다른 사용자는 `92조 / 2026990002 / 시연비교`로 분리합니다. 빈 상판에서 **빈 상판 영점 잡기**를 눌러 안정 확인 뒤 아래 순서로 한 블록을 실행합니다. 키보드에서는 명령 입력 후 Enter, 음성에서는 **음성 녹음**을 눌러 명령을 말하고 **녹음 끝내기**를 눌러 자동 거래를 진행합니다. 장부는 화면의 대여함 장부로 확인합니다.
+
+12/14에 기록한 음성 블록은 우노 1개 대여 → 빈 상판에서 같은 음성 대여 요청 → 우노 1개 반납입니다. 이 블록의 기대 장부는 **0→1→1→0**, 기대 서보 응답은 **90°→0°→90°**입니다. 처음에 `문 닫아줘`로 닫힌 상태를 확인하고 촬영을 시작합니다. `녹음 끝내기`를 누르면 자동으로 거래하므로 결과가 나올 때까지 기다립니다. 실물 공급이 달라지면 검출과 등록 무게가 확인된 품목으로 같은 블록을 구성합니다. [완료한 음성 실물 사례](#1214-격리-음성-대여거절반납)
 
 | ID·행동 | 물품과 입력 | 기대 기록과 판정 |
 | --- | --- | --- |
@@ -466,11 +541,11 @@ P0-01/02/03/04/07의 같은 `inspection` JSON에서 순서나 조건을 바꾸�
 
 ### P0. 리허설·백업 영상과 종료 확인
 
-정상 음성 대여→정상 반납과 비정상 한 건을 한 연속 시연으로 묶습니다. 권장 전체 리허설은 **3회**, 앱·router가 이미 기동한 회차를 구분합니다. 실제 7분 발표(시연 3분 포함)와 3분 질의응답을 타이머로 기록합니다. 현행 코드에서 모든 시연 장면이 동작하는지 확인하고, **60초 내외**의 최신 영상에는 네트워크 상태·센서 변화·판정 도구·장부 변화·실제 장치가 보이게 합니다. 동일 회차의 모바일 원본은 `$RUN/video/` 아래 보존합니다. 현장 영상이 준비되기 전에는 §7의 60초 편집본을 사용합니다.
+정상 음성 대여→정상 반납과 비정상 한 건을 한 연속 시연으로 묶습니다. 권장 전체 리허설은 **3회**, 앱·router가 이미 기동한 회차를 구분합니다. 실제 7분 발표(시연 3분 포함)와 3분 질의응답을 타이머로 기록합니다. **60초 내외** 영상에 네트워크 상태·센서 변화·판정 도구·장부 변화·실제 장치가 보이게 합니다. 동일 회차의 모바일 원본은 `$RUN/video/` 아래 보존하고, 편집본에 사용할 구간의 요청 순번과 프레임 번호를 기록합니다. [12/14 C270·실행 로그 편집본](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Demo-60s.mp4)
 
 종료 시 장부 집합과 액추에이터 최종 상태, CSV 표본 수, `attempts`의 파일 개수·운영 로그 시간 범위, 미확인 결과를 대조합니다. 시험용 앱을 정상 종료하고 사용하던 네트워크 연결과 기존 장비 사용 흐름을 복구합니다. `RUN` 폴더의 개인정보 포함 여부를 검사하고 비식별 공유본에는 결과·행 ID·편집본만 넣습니다. 필요 시 F 청취표의 24개 원본과 STT 출력도 팀이 독립 확인합니다. [청취 절차](#팀-직접-청취-절차)
 
-**권장 진행 순서**는 고정 소스·가중치·포트 확인 → 영점/기준 질량 짧은 검증 → 네트워크 차단 P0 정상·실패 한 블록·오승인 짝 확인 → 반복·기준 추·융합·지연 동시 수집 → 7분 리허설과 백업 촬영 → R5/E6 제출·팀 검수입니다. 현장 결과의 row ID를 KPI 표와 PPT에 이어 붙입니다.
+**권장 진행 순서**는 R5/E6의 Epoch 3 실행 증빙과 제출 ref 확인 → 과중·수량 오승인의 발표 범위 확인과 오프라인 음성 블록 반복 → 휴대폰 원본으로 실제 동작 지연 채점 → 독립 기준 추와 유사 질량·가림 반복 → 7분 리허설 및 PDF·PPT 최종 대조입니다. 현재 독립 기준 추 또는 별도 저울이 없어 정확도 시험은 현장 준비 뒤 진행합니다. 현장 결과의 시험 ID를 KPI 표와 PPT에 이어 붙입니다.
 
 ## 12. 재현, 출처와 통합 후 문서 목록
 
@@ -481,6 +556,8 @@ P0-01/02/03/04/07의 같은 `inspection` JSON에서 순서나 조건을 바꾸�
 ```bash
 sha256sum -c evaluation/raw/final-2026-12-13/github-evidence.sha256
 ```
+
+12/14에 위 목록의 SHA-256 **606개**를 대조했습니다. 초기 Qwen 192문항, Vision 정밀도별 로그, 센서 보정, 5020 운영 로그와 격리 25건·30문항의 보존 원본도 새 출력 폴더에 재집계했습니다. [해시 대조](../evaluation/raw/field/shoot-1214.dwDf4J/previous-evidence-hash.txt) · [재집계 JSON·CSV](../evaluation/raw/field/shoot-1214.dwDf4J/previous-reanalysis/)
 
 실물 오프라인 재현은 별도 시험용 SQLite를 지정합니다. 시연 중인 화면·카메라·Uno를 사용하는 프로세스와 동시에 시작하면 포트와 장치가 겹칩니다. `LABMATE_EVAL_LIVE=1`로 연 오프라인 실행에 대해 팀원이 배치를 확인하고, `normal`·`wrong-item`·`wrong-mass`를 순서대로 실행합니다. 마이크 한 건은 `observe_voice`를 실행한 상태에서 5020의 녹음 버튼을 사용합니다. [실물 실행 파일](../evaluation/final_validation/run_offline.sh) · [실물 시험 러너](../evaluation/final_validation/measure_physical.py) · [음성 관측](../evaluation/final_validation/observe_voice.py)
 
@@ -514,6 +591,20 @@ bash evaluation/final_validation/run_offline.sh "$OUT" \
   --models labmate-qwen3-base labmate-qwen3-loans
 ```
 
+동일 30문항의 1.7B 시연 설정은 위 명령의 `--models labmate-qwen3-1.7b`로 재생합니다. 12/14 원본은 실물 시연과 같은 격리 router를 읽고 앱·장부·Uno 입력을 별도 평가 프로세스에서 재현했습니다. RAG 원본에는 PDF 질문, 발췌문, 생성 응답, 구조화 추출 입력이 함께 있습니다. [1.7B 실행 원본](../evaluation/raw/final-2026-12-14/review.MsDWlZ/compare-1.7b/run-comparison.py) · [RAG 실행 원본](../evaluation/raw/final-2026-12-14/review.MsDWlZ/rag/run-rag.py)
+
+Colab 패키지·SQLite 회귀는 Jetson 카메라나 추론 모델을 열지 않고 확인할 수 있습니다.
+
+```bash
+EVIDENCE="$PWD/evaluation/raw/final-2026-12-14/review.MsDWlZ"
+OUT=$(mktemp -d "$PWD/evaluation/raw/audit-retest.XXXXXX")
+mkdir -p "$OUT/labels" "$OUT/ledger"
+sha256sum -c "$EVIDENCE/training-audit/submission-bundle.sha256"
+PYTHONPATH="$PWD" .venv/bin/python -B "$EVIDENCE/training-audit/audit-labels.py" \
+  "$PWD/training/colab" "$OUT/labels"
+PYTHONPATH="$PWD" .venv/bin/python -B "$EVIDENCE/ledger-audit/check-ledger.py" "$OUT/ledger"
+```
+
 배포 EESOB와 검증 전사 워커는 각각 아래 기존 도구로 다시 측정합니다. 검증용 `summarize`의 출력 `consolidated.json`은 지정한 근거 디렉터리에 기록되므로 재집계할 때 사본에서 실행합니다.
 
 ```bash
@@ -536,6 +627,7 @@ bash evaluation/final_validation/check_deployed_vision.sh "$OUT/vision" \
 | `docs/e2-handoff-and-hardware-integration.md`, `LabMate-qwen-execution-result/docs/qwen-execution-result.md` | §3, §7에 가상 무게/DB 차단·실행 설명·실물 한계 반영. 앞선 승인 가드의 재현과 이전 API 응답은 원문 유지 |
 | `docs/requirements_mapping.md`, `docs/ai_usage.md` | §8, §10에 전체 R/E/B와 AI 프롬프트·검수·감점 통합. 원문은 해당 시점의 기준으로 남김 |
 | `docs/model_sources.md`, `docs/github_setup.md` | §2, §4–5, §12에 실제 파일·선정·제출 경로를 반영. 초기 라이선스 조사·다운로드 절차·협업 이력 참조. [GitHub 초기 설정](github_setup.md) |
+| `LabMate-System-Pipeline-KO.pdf`, `training/README.md` | 시스템 기술 PDF의 실행 인자·모델·계약·장부·Uno는 §2와 §7, 현행 Colab은 §5에 반영. 기존 PDF의 전체 코드 부록과 학습 README의 초기 기록을 보존. [기존 기술 PDF](../../Documents/LabMate-System-Pipeline-KO.pdf) · [초기 학습 README](../training/README.md) |
 | `LabMate-demo-archive/evaluation/archive/2026-12-13/README.md`, `LabMate_5020_Notion.md` 및 시제품 PDF | §3/7 이전 실패와 개발 개선 반영. 각각의 로그·영상·패키지 설명 원문 보존 |
 | `LabMate-speech-korean-stt/docs/LabMate_Development_Report.md` (`065c3c4`) | STT 인계 브랜치의 역사 버전. 현재 검증 브랜치의 이 문서가 제출용 통합 기준 |
 

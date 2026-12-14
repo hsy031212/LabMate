@@ -1,0 +1,5 @@
+0bc6b0c2698e6a9b18f9f2468e5dee8bfd7bd7e6be21e8bac85262a9a39369be  evaluation/raw/final-2026-12-13/paired-complete/test-plan.json
+e4e750f546473074c18c4d1fe5a7220767ffba8f83fefd910d0384d90d0af87a  return_demo/weight-db.json
+d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5  ../LabMate-final-demo/models/Qwen3-1.7B-Q4_K_M.gguf
+4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978  ../LabMate-final-demo/models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf
+c860b641c1f4a9b956cf1d67828add56ce4b7774e5c292592a9f9eb502ac5419  ../LabMate-final-demo/models/qwen3-0.6b-labmate-Q8_0.gguf

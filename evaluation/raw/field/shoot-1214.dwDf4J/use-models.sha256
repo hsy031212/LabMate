@@ -1,0 +1,4 @@
+5cf88953ea960406a64c70376132f920b2e9e54296f5c287b78ef07e5cc94d31  models/eesob.engine
+4390e95e8826fd092be3f2339aa61fa1ac221b9a3f59646728590c865d456e33  models/return-components-fp16.engine
+e4e750f546473074c18c4d1fe5a7220767ffba8f83fefd910d0384d90d0af87a  return_demo/weight-db.json
+4aa0faf84e54b4d331b21c45408f0f2f5043b5e44f9c2932ab9c0126f0701978  ../LabMate-final-demo/models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf

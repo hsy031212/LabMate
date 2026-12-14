@@ -1,0 +1,23 @@
+{
+  "same_plan_sha256": "0bc6b0c2698e6a9b18f9f2468e5dee8bfd7bd7e6be21e8bac85262a9a39369be",
+  "same_app_input_rows": 30,
+  "context_rejected": 28,
+  "context_rejected_prompt_min_max": [
+    2049,
+    2076
+  ],
+  "primary_normal_context_rejected": 10,
+  "generated_count": 2,
+  "generated_cases": [
+    "X1",
+    "X5"
+  ],
+  "median_tokens_per_s_of_generated_cases": 27.1,
+  "decision_and_args_exact": {
+    "base_exact": 0,
+    "epoch3_exact": 16,
+    "candidate_exact": 0
+  },
+  "candidate_receipts": 0,
+  "candidate_saved_returns": 0
+}

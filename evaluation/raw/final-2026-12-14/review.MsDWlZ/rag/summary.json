@@ -1,0 +1,11 @@
+{
+  "fact_prompts": 5,
+  "facts_correct": 2,
+  "retrieval_contains_expected_terms": 5,
+  "correct_with_valid_citations": 1,
+  "median_wall_ms": 21167.41,
+  "median_model_http_ms": 1744.314,
+  "median_pdf_retrieval_and_other_ms": 19530.672,
+  "unsupported_week_refusal_without_model": true,
+  "weekly_11_documented_components_found": 4
+}

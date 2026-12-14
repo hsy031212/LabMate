@@ -1,0 +1,118 @@
+{
+  "core_voice_requests": [
+    {
+      "case": "음성 정상 대여",
+      "started_at": "2026-12-14T09:13:45.573+09:00",
+      "finished_at": "2026-12-14T09:13:50.598+09:00",
+      "observed_result_at": "2026-12-14T09:13:50.733+09:00",
+      "transcribing_observed_at": "2026-12-14T09:13:42.736000+09:00",
+      "attempt_id": "5132900d851d4f8b88ea20bf1fb28e56",
+      "command": "아두이노 우노 함께 빌릴게요.",
+      "decision": "transaction_success",
+      "reason": "items_and_weight_match",
+      "receipt": true,
+      "uno_before": 0,
+      "uno_after": 1,
+      "detected": [
+        "arduino_uno"
+      ],
+      "grams": 26.36,
+      "audio_ms": 5250,
+      "decode_ms": 2846,
+      "audio_stop_to_transcript_ms": 3190,
+      "transcript_dispatch_to_app_result_ms": 5024,
+      "transcribing_observed_to_http_result_ms": 7997,
+      "video_transcribing_s": 235.5,
+      "video_result_s": 243.5,
+      "hardware": {
+        "lcd": "OK LCD DISPLAY",
+        "lcd_text": {
+          "line1": "Loan Approved",
+          "line2_pages": [
+            "Arduino*1"
+          ]
+        },
+        "led": "LED_PINS R=0 G=1 LCD=1",
+        "servo": "OK SERVO 90"
+      }
+    },
+    {
+      "case": "음성 빈 상판 거절",
+      "started_at": "2026-12-14T09:14:53.587+09:00",
+      "finished_at": "2026-12-14T09:15:00.079+09:00",
+      "observed_result_at": "2026-12-14T09:15:00.234+09:00",
+      "transcribing_observed_at": "2026-12-14T09:14:50.761000+09:00",
+      "attempt_id": "fe36dbde985f4254a52b9fb0b87ba772",
+      "command": "아두이노 우노 함께 대여할게요.",
+      "decision": "transaction_failure",
+      "reason": "missing_items",
+      "receipt": false,
+      "uno_before": 1,
+      "uno_after": 1,
+      "detected": [],
+      "grams": -0.04,
+      "audio_ms": 5250,
+      "decode_ms": 2908,
+      "audio_stop_to_transcript_ms": 2912,
+      "transcript_dispatch_to_app_result_ms": 6492,
+      "transcribing_observed_to_http_result_ms": 9473,
+      "video_transcribing_s": 303.5,
+      "video_result_s": 313.0,
+      "hardware": {
+        "lcd": "OK LCD DISPLAY",
+        "lcd_text": {
+          "line1": "Missing Item",
+          "line2_pages": []
+        },
+        "led": "LED_PINS R=1 G=0 LCD=1",
+        "servo": "OK SERVO 0"
+      }
+    },
+    {
+      "case": "음성 정상 반납",
+      "started_at": "2026-12-14T09:15:27.848+09:00",
+      "finished_at": "2026-12-14T09:15:31.877+09:00",
+      "observed_result_at": "2026-12-14T09:15:32.030+09:00",
+      "transcribing_observed_at": "2026-12-14T09:15:24.874000+09:00",
+      "attempt_id": "03765f8209614ad584f5a1c7e70636d8",
+      "command": "아두이노 우노, 한개 반납할게요.",
+      "decision": "transaction_success",
+      "reason": "items_weight_and_loan_match",
+      "receipt": true,
+      "uno_before": 1,
+      "uno_after": 0,
+      "detected": [
+        "arduino_uno"
+      ],
+      "grams": 26.38,
+      "audio_ms": 5250,
+      "decode_ms": 2981,
+      "audio_stop_to_transcript_ms": 2986,
+      "transcript_dispatch_to_app_result_ms": 4029,
+      "transcribing_observed_to_http_result_ms": 7156,
+      "video_transcribing_s": 337.67,
+      "video_result_s": 344.83,
+      "hardware": {
+        "lcd": "OK LCD DISPLAY",
+        "lcd_text": {
+          "line1": "Return Approved",
+          "line2_pages": [
+            "Arduino*1"
+          ]
+        },
+        "led": "LED_PINS R=0 G=1 LCD=1",
+        "servo": "OK SERVO 90"
+      }
+    }
+  ],
+  "core_cases_with_expected_verdict_and_ledger": 3,
+  "measured_camera_view": "C270 overhead preview of items",
+  "response_time_endpoint": "HTTP result including Uno acknowledgment",
+  "resource_window": {
+    "samples": 107,
+    "ram_mean_MB": 5019.1,
+    "ram_peak_MB": 5061,
+    "vdd_in_mean_W": 12.89,
+    "vdd_in_peak_W": 17.0
+  }
+}

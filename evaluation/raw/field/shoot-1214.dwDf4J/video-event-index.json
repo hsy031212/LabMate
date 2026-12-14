@@ -1,0 +1,99 @@
+{
+  "captured_frames": 4320,
+  "video_duration_s": 360.0,
+  "maximum_frame_interval_ms": 117,
+  "video_read_errors": 0,
+  "app_state_read_errors": 0,
+  "camera_view": "C270 tray with detection boxes",
+  "ledger": {
+    "loans": 1,
+    "returned_quantity": 1,
+    "return_rows": 1,
+    "receipts": 2
+  },
+  "isolated_app_and_model": true,
+  "physical_action_observation": {
+    "normal-return": {
+      "observed_case": "normal-return",
+      "observed_after_kst": "2026-12-14T09:02:16.150+09:00",
+      "reported_at_kst": "2026-12-14T09:04:40+09:00",
+      "source": "on-site operator in this chat",
+      "reported_text": "LED초록, 리턴 어푸루브 아두이노*1, 문 열림",
+      "led": "green",
+      "lcd": [
+        "Return Approved",
+        "Arduino*1"
+      ],
+      "door": "open",
+      "phone_video_received": false,
+      "agrees_with_recorded_uno_ack": true
+    },
+    "empty_and_normal-borrow": "Uno acknowledgments"
+  },
+  "voice_status": "no microphone transaction was observed",
+  "transactions": [
+    {
+      "case": "empty",
+      "at": "2026-12-14T09:00:06.416+09:00",
+      "result_at": "2026-12-14T09:00:14.045+09:00",
+      "request_video_s": 220.33,
+      "result_video_s": 228.0,
+      "grams": 0.0,
+      "camera_detected": [],
+      "decision": "transaction_failure",
+      "receipt": false,
+      "remaining_before": 0,
+      "remaining_after": 0,
+      "lcd": "Missing Item",
+      "led": "LED_PINS R=1 G=0 LCD=1",
+      "servo_ack": "OK SERVO 0",
+      "http_ms": 7629.108
+    },
+    {
+      "case": "normal-borrow",
+      "at": "2026-12-14T09:02:03.290+09:00",
+      "result_at": "2026-12-14T09:02:10.221+09:00",
+      "request_video_s": 337.25,
+      "result_video_s": 344.17,
+      "grams": 26.32,
+      "camera_detected": [
+        "arduino_uno"
+      ],
+      "decision": "transaction_success",
+      "receipt": true,
+      "remaining_before": 0,
+      "remaining_after": 1,
+      "lcd": "Loan Approved",
+      "led": "LED_PINS R=0 G=1 LCD=1",
+      "servo_ack": "OK SERVO 90",
+      "http_ms": 6931.536
+    },
+    {
+      "case": "normal-return",
+      "at": "2026-12-14T09:02:12.242+09:00",
+      "result_at": "2026-12-14T09:02:16.150+09:00",
+      "request_video_s": 346.17,
+      "result_video_s": 350.08,
+      "grams": 26.25,
+      "camera_detected": [
+        "arduino_uno"
+      ],
+      "decision": "transaction_success",
+      "receipt": true,
+      "remaining_before": 1,
+      "remaining_after": 0,
+      "lcd": "Return Approved",
+      "led": "LED_PINS R=0 G=1 LCD=1",
+      "servo_ack": "OK SERVO 90",
+      "http_ms": 3908.122
+    }
+  ],
+  "request_telemetry": {
+    "n": 78,
+    "ram_avg_mb": 5179.0,
+    "ram_peak_mb": 5310,
+    "vdd_in_mean_w": 14.34,
+    "vdd_in_peak_w": 17.18,
+    "rule": "200 ms tegrastats rows whose entire printed KST second lies inside a transaction interval"
+  }
+}

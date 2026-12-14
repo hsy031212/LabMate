@@ -135,7 +135,7 @@ def collect(args):
                     if row["connected"] and row["tared"] and row["stable"] and isinstance(row["grams"], (int, float)):
                         stable_weights.append(row["grams"])
                     attempt = current_id(state)
-                    if attempt not in seen:
+                    if attempt is not None and attempt not in seen:
                         record = get(f"evidence/{attempt}")
                         write_json(evidence / f"{attempt}.json", record)
                         values = attempt_row(record, state.get("voice_timing") or {}, sampled)

@@ -1,0 +1,8 @@
+[
+  {"id":"Q11","question":"11주차 수업 자료에서 UART 8N1로 1바이트를 전송할 때 총 몇 비트를 보내나요?","reference_page":11,"must_match":["10\\s*(?:비트|bits?)"]},
+  {"id":"Q12","question":"12주차 자료에서 일반 MQTT TCP 포트와 MQTT over TLS 포트는 각각 몇 번인가요?","reference_page":33,"must_match":["\\b1883\\b","\\b8883\\b"]},
+  {"id":"Q13","question":"13주차 자료에서 JSON Schema로 필수 함수 인자를 지정하는 키 이름은 무엇인가요?","reference_page":11,"must_match":["\\brequired\\b"]},
+  {"id":"Q14","question":"14주차 Colab 절차에서 Jetson에 옮기는 GGUF의 양자화 타입은 무엇인가요?","reference_page":6,"must_match":["\\bQ8[_ -]0\\b"]},
+  {"id":"Q15","question":"15주차 BLE 실습에서 주변장치와 중앙장치 역할을 맡는 보드는 각각 무엇인가요?","reference_page":11,"must_match":["Nano\\s*33\\s*BLE","Jetson"]},
+  {"id":"Q30","question":"30주차 실습 준비물을 알려주세요.","reference_page":null,"must_match":[]}
+]

@@ -1,0 +1,46 @@
+{
+  "started_at": "2026-12-14T09:08:26.817+09:00",
+  "model": {
+    "id": "labmate-qwen3-1.7b",
+    "aliases": [],
+    "tags": [],
+    "object": "model",
+    "owned_by": "llamacpp",
+    "created": 1797206906,
+    "status": {
+      "value": "unloaded",
+      "args": [
+        "/usr/local/bin/llama-server",
+        "--host",
+        "127.0.0.1",
+        "--jinja",
+        "--port",
+        "0",
+        "--reasoning-budget",
+        "144",
+        "--sleep-idle-seconds",
+        "30",
+        "--alias",
+        "labmate-qwen3-1.7b",
+        "--batch-size",
+        "256",
+        "--ctx-size",
+        "2048",
+        "--cache-ram",
+        "0",
+        "--model",
+        "/models/qwen3-1.7b.gguf",
+        "--n-gpu-layers",
+        "99",
+        "--parallel",
+        "1",
+        "--ubatch-size",
+        "64"
+      ],
+      "preset": "[labmate-qwen3-1.7b]\njinja = 1\nreasoning-budget = 144\nsleep-idle-seconds = 30\nbatch-size = 256\nctx-size = 2048\ncache-ram = 0\nmodel = /models/qwen3-1.7b.gguf\nn-gpu-layers = 99\nparallel = 1\nubatch-size = 64\n\n"
+    }
+  },
+  "server_socket": "/home/hansungai/LabMate-final-validation/evaluation/raw/field/shoot-1214.dwDf4J/llama.sock",
+  "physical_app": "5020 remains online; isolated test ledger and simulated Uno",
+  "reference_plan": "/home/hansungai/LabMate-final-validation/evaluation/raw/final-2026-12-13/paired-complete/test-plan.json"
+}

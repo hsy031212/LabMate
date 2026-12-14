@@ -1,0 +1,8 @@
+{
+  "requests": {
+    "/api/state": 17,
+    "/api/evidence/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": 1
+  },
+  "completed_attempts": 1,
+  "read_errors": 0
+}

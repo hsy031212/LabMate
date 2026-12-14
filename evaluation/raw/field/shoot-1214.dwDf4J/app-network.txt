@@ -1,0 +1,5 @@
+net:[4026534136]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+[(1, 'lo')]
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+
