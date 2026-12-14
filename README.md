@@ -4,7 +4,7 @@ Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품�
 
 [Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
 
-[최종 기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx) · [Epoch 3 Colab 실행 증빙](training/colab/epoch3-run-evidence.md)
+[최종 기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx)
 
 ## 1. 시스템 구성
 
