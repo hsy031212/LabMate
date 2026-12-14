@@ -13,7 +13,7 @@
 | --- | --- |
 | E1 구현 / 25 | FP32·FP16·INT8 같은 입력 비교, 실제 거래 지연·RAM·전력. 25건 재생에서 장부 일치 25/25·오저장 0건. [검증 절차](../README.md#7-검증-방법) |
 | E2 학습 / 25 | Colab 같은 42건의 전체 호출 2 → 21 → 24건. Jetson 고정 입력 30건의 1차 판정 0 → 16건. 분할 간 전체 입력 중복 0건. [학습과 데이터](../README.md#4-llm-fine-tuning-colab) |
-| E3 라이브 / 10 | 네트워크 격리에서 음성 대여·빈 상판 거절·반납과 Uno 응답. [60초 백업 영상](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4) |
+| E3 라이브 / 10 | 네트워크 격리에서 음성 대여·빈 상판 거절·반납과 Uno 응답. [오프라인 발표자료 14장에서 영상 열기](../submission/LabMate-Offline.pptx) · [별도 60초 MP4](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4) |
 | E4 강좌 활용 / 10 | 기술별 구현 위치·선택 이유·실측 효과를 보고서 §10과 발표자료 11장에 표시. [기술보고서](../submission/LabMate-Final-Report.pdf) |
 | E5 보고서 / 10 | 장비·예산·모델·학습·검증·실패·한계·참고문헌·팀원 기여도. [19쪽 PDF](../submission/LabMate-Final-Report.pdf) |
 | E6 GitHub·README / 10 | 환경·핀·모델 링크·설치·오프라인 실행·검증. Jetson의 2차 안내 회귀 15/15와 장부 재생 25/25. [README](../README.md) |
