@@ -11,6 +11,11 @@ models="${LABMATE_EVAL_MODELS:-$root/../LabMate-final-demo/models}"
 base="${LABMATE_EVAL_BASE:-$root/../LabMate/models/Qwen3-0.6B-Q8_0.gguf}"
 image="${LABMATE_EVAL_IMAGE:-ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04}"
 trained="$models/transactions/LabMate-Transaction-Qwen3-0.6B-epoch3-Q8_0.gguf"
+comparison="$models/Qwen3-1.7B-Q4_K_M.gguf"
+rag_model="$models/${LABMATE_MODEL:-qwen3-0.6b-labmate-Q8_0.gguf}"
+if [[ -z "${LABMATE_MODEL:-}" && ( ! -f "$rag_model" || ! -s "$rag_model" ) ]]; then
+    rag_model="$base"
+fi
 container="labmate_final_validation_$$"
 relay="$root/evaluation/final_validation/offline_socket.py"
 live="${LABMATE_EVAL_LIVE:-0}"
@@ -20,6 +25,12 @@ if [[ -e "$out/llama.sock" || -e "$out/tegrastats.log" ]]; then
     echo 'Choose an unused evidence directory.' >&2
     exit 1
 fi
+for model in "$trained" "$comparison" "$base" "$rag_model"; do
+    if [[ ! -f "$model" || ! -s "$model" ]]; then
+        echo "모델 파일을 확인하세요. $model" >&2
+        exit 1
+    fi
+done
 cp return_demo/fc/transaction-models.ini "$out/presets.ini"
 cat >>"$out/presets.ini" <<'EOF'
 
@@ -30,8 +41,8 @@ EOF
 # Match the production router and add only the pre-tuning model.
 docker run --pull never -d --rm --name "$container" --network none --runtime=nvidia --oom-score-adj 950 \
     -v "$trained:/models/labmate-loans.gguf:ro" \
-    -v "$models/Qwen3-1.7B-Q4_K_M.gguf:/models/qwen3-1.7b.gguf:ro" \
-    -v "$models/qwen3-0.6b-labmate-Q8_0.gguf:/rag-models/labmate-qwen3.gguf:ro" \
+    -v "$comparison:/models/qwen3-1.7b.gguf:ro" \
+    -v "$rag_model:/rag-models/labmate-qwen3.gguf:ro" \
     -v "$base:/models/qwen3-base.gguf:ro" -v "$out:/evidence" \
     -v "$relay:/offline_socket.py:ro" --entrypoint /bin/sh "$image" -c '
     python3 /offline_socket.py unix /evidence/llama.sock 8080 &
