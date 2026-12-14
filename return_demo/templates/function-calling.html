@@ -52,11 +52,13 @@
       <p id="inspection-error" class="notice" role="alert" hidden></p>
       <div class="lcd-row">
         <div><h3>장치 LCD</h3><p id="lcd-status" class="muted">표시 수신 대기 중</p></div>
+        <button id="lcd-check" class="button outline" type="button" disabled>LCD 점검</button>
         <div class="lcd" id="lcd-display" aria-label="Uno LCD에 표시된 두 줄">
           <span id="lcd-line-1">—</span>
           <span id="lcd-line-2"></span>
         </div>
       </div>
+      <p id="lcd-feedback" class="helper" role="status" hidden></p>
     </section>
 
     <section class="panel request-panel" aria-labelledby="request-title">
@@ -80,6 +82,8 @@
         </label>
         <p id="voice" class="helper" role="status" hidden></p>
         <div class="examples" role="group" aria-label="시연 요청 예시">
+          <button class="button chip" type="button" data-command="아두이노 우노 한 개 대여할게요.">우노 대여</button>
+          <button class="button chip" type="button" data-command="아두이노 우노 한 개 반납할게요.">우노 반납</button>
           <button class="button chip" type="button" data-command="USB 케이블 한 개를 대여할게요.">USB 대여</button>
           <button class="button chip" type="button" data-command="USB 케이블 한 개를 반납할게요.">USB 반납</button>
           <button class="button chip" type="button" data-command="11주차 준비물을 알려주세요.">준비물 조회</button>
