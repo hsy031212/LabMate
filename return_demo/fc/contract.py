@@ -12,6 +12,7 @@ ACTIONS = ("borrow", "return")
 EMPTY_KIT_BOX = "empty_kit_box"
 MODEL_INPUT_FIELDS = ("user_command", "yolo", "weight_sensor", "weight_db", "RAG_list", "loan_db")
 INPUT_FIELDS = {*MODEL_INPUT_FIELDS, "user"}
+UNO_NAME = re.compile(r"(?<!\w)(?:아두이노[ \t]+)?우노(?=[을를은는]?\b)")
 LIST_FIELDS = ("processed_items", "missing_items", "extra_items")
 SUCCESS_REASONS = {
     "borrow": "items_and_weight_match",
@@ -122,6 +123,7 @@ def transaction_model_input(payload):
     """Project a server transaction to the notebook's six model input fields."""
     return {
         **{field: payload[field] for field in MODEL_INPUT_FIELDS},
+        "user_command": UNO_NAME.sub("아두이노 우노", payload["user_command"]),
         "yolo": [{key: box[key] for key in ("name", "class", "confidence", "box") if key in box}
                  for box in payload["yolo"]],
         "weight_sensor": {key: payload["weight_sensor"][key] for key in ("status", "grams", "container")

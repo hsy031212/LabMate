@@ -15,6 +15,7 @@ from flask import Flask
 from return_demo import function_calling, live
 from return_demo.fc import client, evaluate
 from return_demo.fc.approval import rejected_approval
+from return_demo.fc.contract import transaction_model_input
 from return_demo.fc.ledger import transaction_history
 
 from .measure import Case, UnoProtocolReplay
@@ -39,13 +40,14 @@ class GuidanceFlowTests(TestCase):
         self.browser = app.test_client()
         self.user = evaluate.test_user(1)
 
-    def execute(self, *, before=2, weight_rejected=False, servo_reply=None, door_only=False,
+    def execute(self, *, before=2, weight_rejected=False, servo_reply=None, door_only=False, command=None,
                 answer=None, failure=None, detections=("servo", "servo"), grams=22.1):
-        command = "문 닫아줘" if door_only else self.command
+        command = "문 닫아줘" if door_only else command or self.command
+        item = detections[0]
         reason = "weight_mismatch" if weight_rejected else "items_weight_and_loan_match"
-        case = Case("return", command, "return", "servo", 2, detections,
+        case = Case("return", command, "return", item, 2, detections,
                     100 if weight_rejected else grams, reason, before=before)
-        evaluate.seed(self.demo.store, self.user, "servo", before)
+        evaluate.seed(self.demo.store, self.user, item, before)
         expected = case.stage_expectations
         calls = [
             expected["verdict"], {"name": "set_leds", "arguments": expected["leds"]},
@@ -214,6 +216,36 @@ class GuidanceFlowTests(TestCase):
         self.assertEqual(result["guidance_error"], "2차 모델 연결 실패")
         self.assertEqual([row["quantity"] for row in returns], [2])
         self.assertEqual(commands, ["led 1 0", "lcd_clear", "page Servo*2", "lcd Return Approved", "status", "servo 90"])
+
+    def test_short_uno_name_is_expanded_only_for_the_model_input(self):
+        command = "우노 두 개 반납할게요."
+        expanded = "아두이노 우노 두 개 반납할게요."
+        result, _, returns = self.execute(
+            command=command, detections=("arduino_uno", "arduino_uno"), grams=52.4,
+            answer="우노 2개 반납이 완료됐습니다. 문이 열렸습니다.",
+        )
+        record = self.browser.get(f"/api/evidence/{Path(result['training_log']).stem}").get_json()
+        model_message = record["model_calls"][0]["request"]["messages"][-1]["content"]
+        self.assertEqual(json.loads(model_message)["user_command"], expanded)
+        self.assertEqual(result["model_input"]["user_command"], expanded)
+        self.assertEqual(result["user_command"], command)
+        self.assertEqual(record["request"]["user_command"], command)
+        self.assertEqual([row["quantity"] for row in returns], [2])
+
+
+class ModelInputTests(TestCase):
+    def test_uno_expansion_preserves_the_rest_of_the_request(self):
+        for command, expected in (
+            ("아두이노 우노 한 개 대여할게요.", "아두이노 우노 한 개 대여할게요."),
+            ("우노를 반납할게요.", "아두이노 우노를 반납할게요."),
+            ("우노 한 개와 서보 두 개 대여할게요.", "아두이노 우노 한 개와 서보 두 개 대여할게요."),
+            ("키우노 한 개 대여할게요.", "키우노 한 개 대여할게요."),
+        ):
+            with self.subTest(command=command):
+                payload = {"user_command": command, "yolo": [], "weight_sensor": {},
+                           "weight_db": {}, "RAG_list": [], "loan_db": []}
+                self.assertEqual(transaction_model_input(payload)["user_command"], expected)
+                self.assertEqual(payload["user_command"], command)
 
 
 class ApprovalInputTests(TestCase):

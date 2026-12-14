@@ -24,9 +24,9 @@ curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/h
 
 Uno LCD는 시작할 때 `LabMate`를 표시합니다. 거래 시 모델에 `Loan Approved`, `Loan Denied`, `Return Approved`, `Return Denied`와 `Servo*2` 같은 표기를 안내합니다. LCD에 실제 표시되는 값은 Qwen의 `set_lcd`에 담긴 문구와 품목·수량입니다. Uno는 한 줄에 최대 16자의 ASCII를 받습니다.
 
-거래 모델에 학습 예제의 `user_command`, `yolo`, `weight_sensor`, `weight_db`, `RAG_list`, `loan_db` 여섯 필드를 보냅니다. `user_command`에는 전사된 문장이나 직접 입력한 요청이 들어갑니다. llama.cpp의 모델 채팅 템플릿으로 프롬프트를 만든 뒤 한 번 생성해 Qwen의 판정·LED·LCD·서보 호출을 받습니다. 함수 구성이 잘못된 응답은 **판정 결과**에서 원문을 확인할 수 있습니다.
+거래 모델에 학습 예제의 `user_command`, `yolo`, `weight_sensor`, `weight_db`, `RAG_list`, `loan_db` 여섯 필드를 보냅니다. 모델에 보내는 요청의 ‘우노’를 ‘아두이노 우노’로 맞추고, 브라우저와 증빙 로그에는 사용자가 말하거나 입력한 문장도 남깁니다. llama.cpp의 모델 채팅 템플릿으로 프롬프트를 만든 뒤 Qwen의 판정·LED·LCD·서보 호출을 받습니다. 함수 구성이 잘못된 응답은 **판정 결과**에서 원문을 확인할 수 있습니다.
 
-브라우저에서 입력한 대여자 정보는 Jetson이 장부를 검색하거나 기록할 때 사용합니다. Qwen에는 그 사람의 미반납 품목과 수량만 `loan_db`로 보냅니다. 직접 물품 명령의 `RAG_list`는 `[]`이며, 주차를 지정한 거래에는 실습 자료의 준비물 중 무게 DB에 등록된 품목을 보냅니다. Jetson은 함수 인자와 장부에 기록할 수 있는 수량을 확인한 뒤 Qwen의 호출을 적용합니다.
+브라우저에서 입력한 대여자 정보는 Jetson이 장부를 검색하거나 기록할 때 사용합니다. Qwen에는 그 사람의 미반납 품목과 수량만 `loan_db`로 보냅니다. 직접 물품 명령의 `RAG_list`는 `[]`이며, 주차를 지정한 거래에는 실습 자료의 준비물 중 무게 DB에 등록된 품목을 보냅니다. Jetson은 Qwen이 승인한 거래의 카메라 검출 품목·수량과 안정된 실측 무게를 기준표에 대조합니다. 검사를 통과하면 SQLite를 갱신하고 장치 응답을 확인합니다. Qwen의 도구 제안과 실제 거래·장치 결과는 증빙 로그에서 각각 볼 수 있습니다.
 
 `11주차 물품 빌릴게`는 RAG 준비물 목록을 거래 모델에 함께 보냅니다. `11주차 필요한 물품 알려줘`는 기존 RAG의 답변을 표시합니다. `문 닫아줘`는 서보 0도 함수를 호출합니다. 승인된 거래는 이 실행에 생성한 시연 SQLite에 기록합니다. 기존 장부를 사용하려면 `--loan-db /경로/loans.sqlite3`를 지정합니다.
 
@@ -51,6 +51,39 @@ python3.10 -m venv .venv
 | `models/whisper/ggml-base-q8_0.bin` | 검증에 사용한 한국어 전사 모델입니다. SHA-256은 `c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9`입니다. [Whisper.cpp 모델 파일](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base-q8_0.bin) |
 
 Uno에 발표용 스케치를 올립니다. HX711은 DOUT D4·SCK D5, LED는 D7(초록)·D6(빨강), LCD는 SDA A4·SCL A5, 서보는 D9에 연결합니다. 검증 때 사용한 스케치 라이브러리는 `HX711 Arduino Library@0.7.5`, `hd44780@1.3.2`, `Servo@1.3.0`입니다. [Uno 스케치](../hardware/labmate_loan/labmate_loan.ino)
+
+### 인터넷 경로를 제거한 5020 실행
+
+평가에 사용한 Jetson에는 `ghcr.io/nvidia-ai-iot/llama_cpp:r36.4-tegra-aarch64-cu126-22.04` Docker 이미지와 모델을 미리 준비했습니다. 아래 실행에는 Linux 사용자 네임스페이스와 NVIDIA 컨테이너 런타임이 필요합니다. 모델 ZIP을 소스와 같은 폴더에 풀면 `models/`에 Epoch 3, 기본·비교·RAG 모델, Whisper와 TensorRT 엔진이 배치됩니다. 카메라·Uno·마이크 번호는 장치에 맞춰 지정합니다.
+
+```bash
+evidence_dir=$(mktemp -d /tmp/labmate-offline.XXXXXX)
+LABMATE_EVAL_LIVE=1 LABMATE_EVAL_MODELS="$PWD/models" \
+  LABMATE_EVAL_BASE="$PWD/models/Qwen3-0.6B-Q8_0.gguf" \
+  bash evaluation/final_validation/run_offline.sh "$evidence_dir" \
+  --camera 0 --serial-port /dev/ttyACM0 --mic plughw:CARD=WEBCAM,DEV=0 \
+  --weight-db return_demo/weight-db.json
+```
+
+브라우저에서 <http://127.0.0.1:5020>을 열고, 별도 터미널에서 `curl -fsS http://127.0.0.1:5020/api/state`로 `camera`, `detector`, `voice_status`, `scale.connected`를 확인합니다. 명령을 실행한 폴더의 `app-network.txt`와 `container-network.txt`에서는 양쪽 모두 `lo`만 있고 컨테이너가 `none` 모드로 시작했는지 확인합니다. `tegrastats.log`에는 거래 중 RAM·전력 표본이 남습니다. 앱 종료는 실행 터미널에서 Ctrl+C를 누릅니다.
+
+### 장부와 장치 재현 시험
+
+| 상판과 요청 | 기대 결과 | Uno와 장부 |
+| --- | --- | --- |
+| Uno 1개, ‘아두이노 우노 한 개 대여할게요’ | 승인 | 초록, `Loan Approved`, 90° · 미반납 0→1 |
+| 빈 상판, 같은 대여 요청 | 거절 | 빨강, 거절 문구, 0° · 미반납 1 유지 |
+| Uno 1개, ‘아두이노 우노 두 개 대여할게요’ | 수량 부족으로 차단 | 빨강, 거절 문구, 0° · 미반납 1 유지 |
+| Uno 1개와 추가 무게, Uno 1개 반납 | 허용 질량 밖에서 차단 | 빨강, 거절 문구, 0° · 미반납 1 유지 |
+| Uno 1개, ‘아두이노 우노 한 개 반납할게요’ | 승인 | 초록, `Return Approved`, 90° · 미반납 1→0 |
+
+**판정 결과**의 Uno 응답과 실제 LCD·LED·문을 대조합니다. LCD에 `ERR LCD_BUS_LOW`가 표시되면 Uno와 LCD의 전원을 끈 상태에서 SDA/A4, SCL/A5, VCC와 GND 연결을 확인하고 전원을 다시 연결합니다. `OK LCD DISPLAY` 응답과 실제 문구를 모두 확인한 뒤 시연을 이어갑니다.
+
+카메라·모델·Uno 없이 거래 및 안내 회귀 시험을 실행할 수 있습니다. 이 경우 새 가상환경에 Flask 3.1.3과 pyserial 3.5로 충분합니다.
+
+```bash
+.venv/bin/python -B -m unittest -v evaluation.final_validation.test_guidance
+```
 
 ### 학습 검토 로그
 

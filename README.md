@@ -15,7 +15,7 @@ LabMate의 최종 보고서, 발표자료, 60초 검증 시연 영상입니다. 
 
 ## 최종 발표 시연 · 5020
 
-최종 제출 브랜치에는 Jetson에서 검증한 발표용 실행 소스 `83b386d`, 후속 검증 스크립트와 Colab 학습 자료를 담았습니다.
+12월 13일 기준 실험은 동결 실행 소스 `83b386d`에서 수행했습니다. 이 버전의 5020은 Qwen이 승인하더라도 요청 품목과 카메라 검출 수량, 기준 무게와 HX711 실측을 대조한 뒤 SQLite를 갱신합니다.
 
 ```bash
 git clone --branch submission/labmate-final-2026-12-14 --single-branch https://github.com/hsy031212/LabMate.git LabMate-5020
@@ -32,7 +32,7 @@ curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8082/h
 
 Jetson의 브라우저에서 <http://127.0.0.1:5020>을 엽니다. VS Code Remote SSH에서는 **포트** 탭에서 `5020`을 전달합니다. 화면에서 카메라와 Uno 상태를 확인하고, 상판을 비운 상태에서 저울 영점을 맞춥니다. [시연 순서와 화면 안내](return_demo/README.md#최종-발표-시연--labmate-실습-물품-대여반납)
 
-12월 13일 실물 시험에서 정상 거래는 10/10건이 승인됐습니다. 비정상 거래는 수량 오류 5건과 무게 오류 5건이 승인되어 시험 장부에 저장됐습니다. 발표 시연에는 실행마다 생성되는 시연용 SQLite 장부를 사용합니다. [최종 검증 결과](docs/LabMate_Development_Report.md#1-제출-후보와-우선-확인-결과)
+12월 13일 실물 시험에서 정상 10건과 수량·무게 오류 10건이 저장됐습니다. 같은 25건의 센서 입력과 Qwen 응답을 시험 장부와 모의 Uno로 재생하면 보완판은 정상 10건을 저장하고 오류 15건을 모두 차단합니다. 발표 시연에는 실행마다 생성되는 시연용 SQLite 장부를 사용합니다. [동결 소스 실험 기록](docs/LabMate_Development_Report.md#1-제출-후보와-우선-확인-결과) · [격리 실행과 확인 순서](return_demo/README.md#인터넷-경로를-제거한-5020-실행)
 
 12월 13일 검증 원본의 파일 목록과 12월 14일 제출 자료를 확인할 수 있습니다. [이전 증빙 목록](evaluation/raw/final-2026-12-13/publication-manifest.json) · [최종 자료 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
 
@@ -82,9 +82,11 @@ VS Code Remote SSH의 **포트** 탭에서 5002를 전달하고 전달된 주소
 
 [Colab에서 열기](https://colab.research.google.com/github/hsy031212/LabMate/blob/submission/labmate-final-2026-12-14/training/colab/fine_tuning_colab.ipynb)에서 T4 GPU를 선택하고 [colab_inputs.zip](training/colab/colab_inputs.zip)을 업로드합니다. 학습 1,843건과 검증 209건의 JSONL은 `messages`에 사용자 명령과 센서·장부 입력, 정답 함수 호출을 담습니다. 노트북을 위에서부터 실행하면 튜닝 전후 지표, LoRA 어댑터와 Q8_0 GGUF가 `/content/labmate_fc/output/`에 생성됩니다. GGUF와 학습 결과를 내려받고, 발표 모델과 별도 이름으로 저장해 비교합니다. 실제 발표의 Epoch 3 파일명과 해시는 [모델 배치 안내](return_demo/README.md#jetson에서-5020-준비)에 있습니다.
 
+팀 제출 폴더의 `04_실행과_학습/06_거래모델_Colab_Epoch3_실행기록.ipynb`와 `07_거래모델_Epoch3_원본입력.zip`에는 배포 후보에 사용한 실행 출력과 입력이 있습니다. 원본 입력과 저장소의 재현용 입력은 각각 학습 1,843건·검증 209건이며 파일 해시가 다릅니다. 원본 출력에서는 같은 42건의 전체 함수 호출이 2/42 → 21/42 → 24/42였습니다. Jetson의 30건 비교는 별도 평가입니다.
+
 ### 검증 시나리오와 명령
 
-시연용 장부에서 우노 1개 대여 → 빈 상판 대여 → 우노 1개 반납을 실행합니다. 기대 결과는 승인 → 거절 → 승인, 미반납 0 → 1 → 1 → 0입니다. LED·LCD·서보와 UI의 LLM 입출력을 함께 확인합니다. 수량·무게 오류에서 관찰한 오승인과 실제 재현 명령은 [통합 개발 기록](docs/LabMate_Development_Report.md#12-재현-출처와-통합-후-문서-목록)에 있습니다. [비전 변환·FP32/FP16/INT8 스크립트](benchmarks/yolo_tensorrt/README.md) · [평가 파일 SHA-256](submission/validation-evidence.sha256)
+시연용 장부에서 우노 1개 대여 → 빈 상판 대여 → 우노 1개 반납을 실행합니다. 기대 결과는 승인 → 거절 → 승인, 미반납 0 → 1 → 1 → 0입니다. LED·LCD·서보와 UI의 LLM 입출력을 함께 확인합니다. [실물 시험·회귀 실행 절차](return_demo/README.md#장부와-장치-재현-시험) · [비전 변환·FP32/FP16/INT8 스크립트](benchmarks/yolo_tensorrt/README.md) · [평가 파일 SHA-256](submission/validation-evidence.sha256)
 
 ### 3조 담당 역할
 
