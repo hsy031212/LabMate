@@ -2,7 +2,7 @@
 
 Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품의 대여·반납을 기록합니다.
 
-[60초 시연 영상 (MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Demo-60s.mp4)
+[Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
 
 ## 1. 시스템 구성
 
