@@ -1,7 +1,7 @@
 """Execute the Qwen hardware calls on the scale's open Uno port."""
 
 from contextlib import contextmanager
-from time import monotonic
+from time import monotonic, sleep
 
 from .contract import SERVO_OPEN
 
@@ -15,6 +15,14 @@ class UnoError(RuntimeError):
 
 class LcdError(UnoError):
     """The Uno reported an LCD peripheral error."""
+
+
+# The loan sketch clears its page queue on lcd_clear and re-probes the LCD.
+# Retry only a definite LCD failure. A reset or a lost ACK is not a rejection.
+RETRYABLE_LCD = frozenset({
+    "ERR LCD_WRITE", "ERR LCD_BUS_LOW", "ERR LCD_I2C_TIMEOUT",
+    "ERR LCD_INIT", "ERR LCD_NOT_FOUND",
+})
 
 
 @contextmanager
@@ -55,11 +63,20 @@ class UnoTools:
     def set_leds(self, green, red):
         return self.command(f"led {int(green == 'on')} {int(red == 'on')}", "OK LED")
 
-    def set_lcd(self, line1, line2_pages):
-        self.command("lcd_clear", "OK LCD CLEAR")
-        for page in line2_pages:
-            self.command("page " + page, "OK PAGE")
-        return self.command("lcd " + line1, "OK LCD DISPLAY")
+    def set_lcd(self, line1, line2_pages, *, log=None):
+        """Retry a failed display once without replaying the transaction or actuators."""
+        for attempt in (1, 2):
+            try:
+                self.command("lcd_clear", "OK LCD CLEAR")
+                for page in line2_pages:
+                    self.command("page " + page, "OK PAGE")
+                return self.command("lcd " + line1, "OK LCD DISPLAY")
+            except LcdError as error:
+                if log is not None:
+                    log.setdefault("lcd_failures", []).append(error.response)
+                if attempt == 2 or error.response not in RETRYABLE_LCD:
+                    raise
+                sleep(0.15)
 
     def set_servo(self, angle):
         return self.command(f"servo {angle}", f"OK SERVO {angle}")
@@ -73,7 +90,7 @@ class UnoTools:
                 led_call.update(status="acknowledged", return_value=self.set_leds(**leds))
             try:
                 with record_device_error(lcd_call):
-                    hardware["lcd"] = self.set_lcd(**lcd)
+                    hardware["lcd"] = self.set_lcd(**lcd, log=hardware)
                     hardware["lcd_text"] = lcd
                     lcd_call.update(status="confirmed", return_value=hardware["lcd"])
             except LcdError as error:
