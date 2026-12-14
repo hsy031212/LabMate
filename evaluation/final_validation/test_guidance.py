@@ -14,6 +14,7 @@ from flask import Flask
 
 from return_demo import function_calling, live
 from return_demo.fc import client, evaluate
+from return_demo.fc.approval import rejected_approval
 from return_demo.fc.ledger import transaction_history
 
 from .measure import Case, UnoProtocolReplay
@@ -38,11 +39,12 @@ class GuidanceFlowTests(TestCase):
         self.browser = app.test_client()
         self.user = evaluate.test_user(1)
 
-    def execute(self, *, before=2, weight_rejected=False, servo_reply=None, door_only=False, answer=None, failure=None):
+    def execute(self, *, before=2, weight_rejected=False, servo_reply=None, door_only=False,
+                answer=None, failure=None, detections=("servo", "servo"), grams=22.1):
         command = "문 닫아줘" if door_only else self.command
         reason = "weight_mismatch" if weight_rejected else "items_weight_and_loan_match"
-        case = Case("return", command, "return", "servo", 2, ("servo", "servo"),
-                    100 if weight_rejected else 22.1, reason, before=before)
+        case = Case("return", command, "return", "servo", 2, detections,
+                    100 if weight_rejected else grams, reason, before=before)
         evaluate.seed(self.demo.store, self.user, "servo", before)
         expected = case.stage_expectations
         calls = [
@@ -153,6 +155,31 @@ class GuidanceFlowTests(TestCase):
         self.assertEqual(commands[-1], "servo 0")
         self.assertFalse(returns)
 
+    def test_apparent_approval_with_missing_units_closes_door_and_preserves_ledger(self):
+        answer = "물품 수량이 부족해 반납이 거부됐습니다. 대여함 문이 닫혔습니다."
+        result, commands, returns = self.execute(detections=("servo",), grams=11.05, answer=answer)
+        transaction = result["execution_results"]["transaction"]
+        self.assertEqual(result["model_output"]["tool_calls"][0]["function"]["name"], "transaction_success")
+        self.assertEqual(result["validation_rejection"], "missing_items")
+        self.assertEqual(transaction["arguments"]["missing_items"], [{"item": "servo", "quantity": 1}])
+        self.assertEqual(transaction["status"], "rejected")
+        self.assertEqual(result["answer"], answer)
+        self.assertEqual(commands, ["led 0 1", "lcd_clear", "lcd Return Denied", "status", "servo 0"])
+        self.assertFalse(returns)
+        self.assertEqual(evaluate.remaining(self.demo.store, self.user), {"servo": 2})
+
+    def test_apparent_approval_with_excess_weight_closes_door_and_preserves_ledger(self):
+        answer = "실측 무게가 맞지 않아 반납이 거부됐습니다. 대여함 문이 닫혔습니다."
+        result, commands, returns = self.execute(grams=100, answer=answer)
+        transaction = result["execution_results"]["transaction"]
+        self.assertEqual(result["model_output"]["tool_calls"][0]["function"]["name"], "transaction_success")
+        self.assertEqual(result["validation_rejection"], "weight_mismatch")
+        self.assertEqual(transaction["return_value"], {"reason": "weight_mismatch"})
+        self.assertEqual(result["answer"], answer)
+        self.assertEqual(commands, ["led 0 1", "lcd_clear", "lcd Return Denied", "status", "servo 0"])
+        self.assertFalse(returns)
+        self.assertEqual(evaluate.remaining(self.demo.store, self.user), {"servo": 2})
+
     def test_servo_error_response_leaves_the_door_state_unknown(self):
         text = "서보모터 2개 반납이 완료됐습니다. 서보 오류로 문이 열렸는지는 확인하지 못했습니다."
         result, _, _ = self.execute(servo_reply="ERR INVALID_SERVO_ANGLE", answer=text)
@@ -187,3 +214,39 @@ class GuidanceFlowTests(TestCase):
         self.assertEqual(result["guidance_error"], "2차 모델 연결 실패")
         self.assertEqual([row["quantity"] for row in returns], [2])
         self.assertEqual(commands, ["led 1 0", "lcd_clear", "page Servo*2", "lcd Return Approved", "status", "servo 90"])
+
+
+class ApprovalInputTests(TestCase):
+    def checked_approval(self, command, item, quantity, grams, *, container=False):
+        references = json.loads(
+            (Path(__file__).resolve().parents[2] / "return_demo/weight-db.json").read_text()
+        )
+        detections = [{"name": item}] * quantity
+        sensor = {"status": "stable", "grams": grams}
+        if container:
+            detections.append({"name": "empty_kit_box"})
+            sensor["container"] = "empty_kit_box"
+        data = {"user_command": command, "yolo": detections, "weight_sensor": sensor, "weight_db": references,
+                "RAG_list": [], "loan_db": []}
+        model = {"name": "transaction_success", "arguments": {
+            "action": "borrow", "processed_items": [{"item": item, "quantity": quantity}],
+        }}
+        return rejected_approval(data, model)
+
+    def test_combined_breadboard_sizes_and_range(self):
+        command = "브레드보드 두 개 대여할게요."
+        self.assertIsNone(self.checked_approval(command, "breadboard", 2, 45.58))
+        rejection = self.checked_approval(command, "breadboard", 2, 152.77)
+        self.assertEqual(rejection[0]["arguments"]["reason"], "weight_mismatch")
+
+    def test_named_breadboard_size_uses_its_own_weight(self):
+        command = "작은 브레드보드 한 개 대여할게요."
+        self.assertIsNone(self.checked_approval(command, "breadboard", 1, 13.61))
+        rejection = self.checked_approval(command, "breadboard", 1, 69.97)
+        self.assertEqual(rejection[0]["arguments"]["reason"], "weight_mismatch")
+
+    def test_empty_container_contributes_weight_but_not_item_count(self):
+        command = "우노 한 개 대여할게요."
+        self.assertIsNone(self.checked_approval(command, "arduino_uno", 1, 197.55, container=True))
+        rejection = self.checked_approval(command, "arduino_uno", 1, 26.2, container=True)
+        self.assertEqual(rejection[0]["arguments"]["reason"], "weight_mismatch")

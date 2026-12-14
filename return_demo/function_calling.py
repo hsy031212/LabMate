@@ -15,6 +15,7 @@ from flask import Response, jsonify, render_template, request
 from agent import rag
 from check_materials import detection_boxes, detection_objects, load_inference_model
 from loan_system.loan import LoanConflict, LoanStore
+from .fc.approval import rejected_approval
 from .fc.client import decide_with_model, request_guidance, traced_chat
 from .fc.commands import LOOKUP_QUERY, WEEK, route
 from .fc.contract import EMPTY_KIT_BOX, loan_items_only, transaction_model_input
@@ -275,14 +276,19 @@ class FunctionCallingDemo(VoiceReturn):
                 "RAG_list": rag_list, "loan_db": loans, "user": user}
 
     def execute_tools(self, operation, payload, user, output, result):
-        calls = [{**entry["function"], "status": "skipped", "return_value": None}
-                 for entry in output["tool_calls"]]
+        functions = [entry["function"] for entry in output["tool_calls"]]
+        if user is not None and functions[0]["name"] == "transaction_success":
+            rejected = rejected_approval(payload, functions[0])
+            if rejected is not None:
+                functions = rejected
+                result["validation_rejection"] = functions[0]["arguments"]["reason"]
+        calls = [{**function, "status": "skipped", "return_value": None} for function in functions]
         transaction = calls.pop(0) if user is not None else None
         calls[-1]["door_state"] = "unknown"
         result["execution_results"] = {"transaction": transaction, "devices": calls}
 
         if transaction is not None:
-            verdict = output["tool_calls"][0]["function"]
+            verdict = functions[0]
             result["action"] = verdict["arguments"]["action"]
             if verdict["name"] == "transaction_success":
                 try:

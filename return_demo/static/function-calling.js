@@ -411,7 +411,9 @@ function renderResult() {
   let tone = 'wait';
   const transaction = ['borrow', 'return', 'transaction'].includes(result?.action);
   const label = {borrow: '대여', return: '반납'}[result?.action] || '거래';
-  const verdict = transaction ? recordedVerdict(result.model_output?.tool_calls?.[0]) : null;
+  const validationRejected = Boolean(result?.validation_rejection);
+  const verdict = validationRejected ? result.execution_results?.transaction :
+    transaction ? recordedVerdict(result.model_output?.tool_calls?.[0]) : null;
   const recorded = result?.recorded_verdict;
   const args = (verdict || recorded)?.arguments;
   const hardware = result?.hardware;
@@ -427,7 +429,7 @@ function renderResult() {
     if (verdict) {
       const action = args.action === 'borrow' ? '대여' : '반납';
       const decision = verdict.name === 'transaction_success' ? '승인' : '불가';
-      title = `Qwen 판단 · ${action} ${decision}`;
+      title = `${validationRejected ? "검수 결과" : "Qwen 판단"} · ${action} ${decision}`;
     } else {
       title = recorded ? `이전에 기록된 ${label} 승인` : `${label} 판정 확인 필요`;
     }
