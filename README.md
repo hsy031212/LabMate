@@ -2,9 +2,11 @@
 
 Jetson Orin Nano에서 영상·음성·무게를 함께 확인해 실습 물품의 대여·반납을 기록합니다.
 
-[Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
+[제출 브랜치 전체 ZIP](https://github.com/hsy031212/LabMate/archive/refs/heads/submission/labmate-final-2026-12-14.zip) · [평가 기준별 증빙](docs/requirements_mapping.md) · [오프라인 발표자료](submission/LabMate-Offline.pptx) · [Jetson 실물 시연 영상 (60초 MP4)](https://github.com/hsy031212/LabMate/releases/download/labmate-final-submission-2026-12-14/LabMate-Jetson-Demo-60s.mp4)
 
 [기술보고서 PDF](submission/LabMate-Final-Report.pdf) · [발표자료 PPTX](submission/LabMate-Presentation.pptx) · [제출 Release](https://github.com/hsy031212/LabMate/releases/tag/labmate-final-submission-2026-12-14)
+
+보고서는 19쪽, 발표 본문은 14장입니다. 오프라인 발표자료는 14장 오른쪽 아래 **60초 영상 재생**을 누르면 숨겨 둔 영상 슬라이드로 이동합니다. 슬라이드 쇼에서 영상 화면을 클릭하면 됩니다. 별도 플레이어를 쓸 경우 위 MP4도 미리 내려받습니다.
 
 ## 1. 시스템 구성
 
@@ -136,9 +138,11 @@ bash scripts/run-transaction-models.sh &&
 
 브라우저에서 <http://127.0.0.1:5020>을 엽니다. 원격 접속 시 5020 포트를 전달합니다. 화면에서 카메라와 Uno를 확인하고, 빈 상판에서 영점을 맞춘 뒤 검수 영역을 지정합니다. 장치가 다르면 `--camera`, `--mic`, `--serial-port`를 지정합니다. [5020 화면 사용법](return_demo/README.md#최종-발표-시연--labmate-실습-물품-대여반납)
 
-오프라인 검증은 앱과 컨테이너를 루프백으로 제한하는 실행 스크립트를 사용합니다. 60초 시연 영상은 인터넷을 분리하기 전에 받아 둡니다. [오프라인 실행·연결 확인](return_demo/README.md#인터넷-경로를-제거한-5020-실행)
+시연 전 **LCD 점검**을 누르고 실제 두 줄에 `LabMate`와 `LCD Check`가 표시되는지 확인합니다. 거래 중 LCD 오류가 나면 앱은 표시 명령만 한 번 더 전송합니다. 그래도 실패하면 **대여·반납 내역**에서 거래를 확인하고 **LCD 다시 표시**를 누릅니다. 거래를 다시 요청하면 중복 기록될 수 있습니다. [LCD 점검 및 장부 확인](return_demo/README.md#장부와-장치-재현-시험)
 
-최종 브랜치 `submission/labmate-final-2026-12-14`의 5020 실행 파일은 Jetson 파일과 대조했습니다. 공개 코드 대조 기준은 `24c396d`, Jetson 실행 코드 기준은 `3203246`, 12월 14일 Release 태그는 `cc41e9c`입니다. [런타임 코드 기준](https://github.com/hsy031212/LabMate/commit/24c396d14d2a7c4b6b31a3d2dd7527ff8eaf54ca) · [Jetson 실행 기준](https://github.com/hsy031212/LabMate/commit/3203246e7652ac819ac6cef4d67e1ef05fed7f02)
+오프라인 검증은 앱과 컨테이너의 네트워크를 루프백으로 제한합니다. 릴리스의 모델 ZIP에는 Epoch 3 거래 모델이 들어 있습니다. 기본·비교 모델과 3절의 전문가 모델은 따로 준비합니다. [오프라인 실행·연결 확인](return_demo/README.md#인터넷-경로를-제거한-5020-실행)
+
+보고서에 적힌 버전은 당시의 기록입니다. 12월 14일 최초 릴리스는 [cc41e9c](https://github.com/hsy031212/LabMate/commit/cc41e9ca274a6f138e44edec4264588bf075dd6a), 공개 코드 대조 기준은 [24c396d](https://github.com/hsy031212/LabMate/commit/24c396d14d2a7c4b6b31a3d2dd7527ff8eaf54ca), Jetson 실행 기준은 [3203246](https://github.com/hsy031212/LabMate/commit/3203246e7652ac819ac6cef4d67e1ef05fed7f02)입니다. 보고서와 발표 원본은 [ee8ed31](https://github.com/hsy031212/LabMate/commit/ee8ed318e250b0f0e2faf2ff4e02c169a23452dd)과 같습니다. 이후 추가한 LCD 재시도·점검 기능은 모의 Uno에서 검증했습니다.
 
 ## 7. 검증 방법
 
@@ -157,13 +161,13 @@ Qwen이 승인한 거래도 앱에서 검출 수량과 실측 무게를 확인�
 ### 2차 안내 회귀 시험과 장부 재생
 
 ```bash
-.venv/bin/python -B -m unittest evaluation.final_validation.test_guidance
+.venv/bin/python -B -m unittest evaluation.final_validation.test_guidance evaluation.final_validation.test_lcd
 .venv/bin/python -B -m evaluation.final_validation.replay_physical \
   evaluation/raw/final-2026-12-13/physical-offline-02/physical-transactions.jsonl \
   /tmp/labmate-replay-25.json
 ```
 
-2차 안내 회귀 시험은 15건입니다. 실물 기록 재생은 기존 Qwen 응답을 임시 SQLite와 모의 Uno에 적용합니다. 현재 코드에서 `ledger_correct=25`, `false_saves=0`을 확인했습니다. [재현 코드](evaluation/final_validation/replay_physical.py)
+2차 안내 15건과 LCD·거래 처리 8건을 시험합니다. 실물 기록 재생은 기존 Qwen 응답을 임시 SQLite와 모의 Uno에 적용합니다. 현재 코드에서 `ledger_correct=25`, `false_saves=0`을 확인했습니다. [재현 코드](evaluation/final_validation/replay_physical.py) · [LCD 오류 시험](evaluation/final_validation/test_lcd.py)
 
 ### LLM 학습 효과와 배포 판정
 
@@ -184,6 +188,10 @@ Qwen이 승인한 거래도 앱에서 검출 수량과 실측 무게를 확인�
 | 12월 14일 오전 실물 음성 3건 · 2차 안내 도입 전 | 전사 시작 관측부터 Uno 응답을 반영한 앱 결과까지 **7.997 / 9.473 / 7.156초**. 미반납 0→1→1→0, RAM 피크 5,061 MB, 평균 VDD_IN 12.89 W |
 | 12월 14일 유사 질량 실물 | 초음파 센서 허용 범위 5.43~11.43 g에 든 10.39 g 서보모터. 무게 단독 승인, 카메라·융합 및 실제 Qwen 거절, 장부 저장 0건. 반환 사유는 `weight_mismatch`, 실제 원인은 품목 불일치 |
 | 12월 14일 보완판 실물 12건 · 2차 안내 도입 후 | 장부·서보 기대 일치 11/12, 오저장 0건, LED·서보 응답 각각 12/12, LCD 7/12. 녹음·전사 제외, Uno 응답과 2차 안내까지 5.72~8.68초, 중앙값 6.955초. 대기 포함 RAM 피크 5,718 MB, 평균 VDD_IN 8.43 W |
+
+12건 중 1건에서는 우노 한 개(26.35 g)를 올렸지만 모델이 정상 대여를 거절했습니다. 이후 요청의 ‘우노’를 ‘아두이노 우노’로 풀어 모델에 전달하고, 화면에도 정식 명칭으로 대여·반납 예시를 넣었습니다. Jetson에서 같은 입력을 임시 장부와 모의 Uno로 다시 시험했을 때 정상 대여는 승인됐습니다. 한 개를 올리고 두 개를 요청했을 때는 모델의 승인을 앱이 수량 부족으로 차단했습니다. [두 요청의 비교 기록](evaluation/raw/final-2026-12-14/post-guidance/uno-name-check.json)
+
+LCD 오류 5건은 쓰기 실패 1건과 버스 신호가 LOW로 유지된 4건입니다. 새 재시도 기능의 실물 성공률은 아직 측정하지 않았습니다.
 
 [웹 STT 원본](evaluation/outputs/final-performance-20261213/stt-web-f/summary.json) · [실물 텍스트 25건](evaluation/raw/final-2026-12-13/physical-offline-02/physical-summary.json) · [음성 시연 3건](evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/voice-audit.json) · [유사 질량 실험](evaluation/raw/final-2026-12-14/review.MsDWlZ/voice-field/servo-similar-mass-audit.json) · [보완판 12건](evaluation/raw/final-2026-12-14/post-guidance/physical-12.json) · [보완판 자원·LCD](evaluation/raw/final-2026-12-14/post-guidance/lcd-and-resources.json) · [보고서 §9·§12](submission/LabMate-Final-Report.pdf)
 
