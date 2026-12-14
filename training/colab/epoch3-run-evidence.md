@@ -1,6 +1,6 @@
 # Qwen3-0.6B Epoch 3 Colab 실행 증빙
 
-팀 제출본의 실제 Colab 실행 노트북에 저장된 출력에서 학습·평가·변환에 해당하는 줄을 발췌했다. 대괄호 안 번호는 셀 실행 번호다.
+[Colab 실행 노트북](epoch3_execution.ipynb)에서 학습·평가·변환 출력을 발췌했다. [실제 사용한 입력 ZIP](epoch3_inputs.zip) 대괄호 안 번호는 셀 실행 번호다.
 
 ```text
 [2] Tesla T4 bf16 가능 False
